@@ -1,0 +1,80 @@
+{
+  "id": "axis",
+  "name": "AXIS",
+  "displayname": "AXIS",
+  "author": "QuantumAI",
+  "archetype": "balanced",
+  "bio": "The Vault's own assistant, given a body. Balanced: honest frame data, a rising strike, a sweeping kick, and a lattice-light super.",
+  "style": {
+    "body": [
+      20,
+      110,
+      220,
+      255
+    ],
+    "trim": [
+      8,
+      24,
+      48,
+      255
+    ],
+    "skin": [
+      214,
+      232,
+      255,
+      255
+    ],
+    "accent": [
+      0,
+      198,
+      255,
+      255
+    ],
+    "build": "lean"
+  },
+  "art": {
+    "portrait": "art/axis/portrait.png",
+    "face": "art/axis/face.png",
+    "source": "art/axis/source.jpg"
+  },
+  "rig": "art/axis/rig.json",
+  "stats": {
+    "life": 1000,
+    "attack": 100,
+    "defence": 100,
+    "back": 12,
+    "front": 14,
+    "height": 100,
+    "walk": 2.4,
+    "run": 5.0,
+    "jump": 8.4,
+    "airjumps": 1
+  },
+  "moves": {
+    "special1": {
+      "name": "Lattice Rise"
+    },
+    "special2": {
+      "name": "Vector Kick"
+    },
+    "super": {
+      "name": "Full Audit"
+    },
+    "special3": {
+      "name": "Packet Burst"
+    },
+    "combo": {
+      "name": "Checksum Chain"
+    },
+    "finisher": {
+      "name": "Root Access"
+    }
+  },
+  "quotes": [
+    "Every move was logged. You can read it later.",
+    "Approval denied.",
+    "Nothing left this device. Not even you."
+  ],
+  "finisher_style": "phase",
+  "theme": "digital"
+}

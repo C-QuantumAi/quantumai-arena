@@ -1,0 +1,180 @@
+{
+  "id": "yosef",
+  "name": "Yosef ben Ephraim",
+  "displayname": "Yosef ben Ephraim",
+  "author": "QuantumAI",
+  "archetype": "balanced",
+  "bio": "Son of Ephraim, a swordsman in lion-gilded armour who guards the ancient walls above the city. The strongest, fastest and most durable fighter in the Arena: a long blade, a rising cut, a thrown sword wave and a ten-strike rush.",
+  "style": {
+    "body": [
+      40,
+      44,
+      58,
+      255
+    ],
+    "trim": [
+      200,
+      160,
+      80,
+      255
+    ],
+    "skin": [
+      198,
+      150,
+      112,
+      255
+    ],
+    "accent": [
+      255,
+      190,
+      80,
+      255
+    ],
+    "build": "heavy",
+    "hair": {
+      "style": "short",
+      "color": [
+        22,
+        18,
+        18,
+        255
+      ]
+    },
+    "beard": {
+      "color": [
+        28,
+        22,
+        20,
+        255
+      ]
+    },
+    "brow": [
+      22,
+      18,
+      18,
+      255
+    ],
+    "armor": {
+      "pauldron": [
+        150,
+        156,
+        166,
+        255
+      ],
+      "collar": [
+        112,
+        94,
+        76,
+        255
+      ],
+      "bracer": [
+        70,
+        46,
+        30,
+        255
+      ],
+      "straps": [
+        58,
+        36,
+        24,
+        255
+      ],
+      "greave": [
+        54,
+        40,
+        32,
+        255
+      ],
+      "emblem": [
+        210,
+        214,
+        222,
+        255
+      ]
+    },
+    "cape": {
+      "color": [
+        40,
+        70,
+        150,
+        255
+      ]
+    },
+    "weapon": {
+      "type": "sword",
+      "length": 46,
+      "width": 2.8,
+      "blade": [
+        206,
+        212,
+        222,
+        255
+      ],
+      "edge": [
+        255,
+        236,
+        210,
+        255
+      ],
+      "guard": [
+        150,
+        140,
+        128,
+        255
+      ],
+      "grip": [
+        92,
+        52,
+        30,
+        255
+      ],
+      "hit_reach": 0.55
+    },
+    "fx": "slash"
+  },
+  "art": {
+    "portrait": "art/yosef/portrait.png",
+    "face": "art/yosef/face.png",
+    "source": "art/yosef/source.jpg"
+  },
+  "rig": "art/yosef/rig.json",
+  "stats": {
+    "life": 1200,
+    "attack": 122,
+    "defence": 122,
+    "back": 14,
+    "front": 16,
+    "height": 104,
+    "walk": 3.1,
+    "run": 6.6,
+    "jump": 9.2,
+    "airjumps": 1
+  },
+  "moves": {
+    "special1": {
+      "name": "Rising Blade"
+    },
+    "special2": {
+      "name": "Iron Heel"
+    },
+    "super": {
+      "name": "Wrath of the Judges"
+    },
+    "special3": {
+      "name": "Blade Wave"
+    },
+    "combo": {
+      "name": "Seven Cuts"
+    },
+    "finisher": {
+      "name": "Last Stand of Ephraim"
+    }
+  },
+  "quotes": [
+    "Stand your ground, or step aside.",
+    "My father's sword does not miss twice.",
+    "Ephraim remembers."
+  ],
+  "finisher_style": "plunge",
+  "theme": "lion"
+}

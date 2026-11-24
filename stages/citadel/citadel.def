@@ -1,0 +1,113 @@
+; Storm Citadel — QuantumAI Arena Brawl Room stage (tools/brawlforge.py, tools/brawlstages.py)
+; Long ramparts and a central tower on a mountain fortress.
+; Platforms, hazard and items come from the attached stage character kit/ (engine patch 0006).
+[Info]
+name = "Storm Citadel"
+displayname = "Storm Citadel"
+versiondate = 11,21,2026
+mugenversion = 1.1
+author = "QuantumAI"
+attachedchar = kit/kit.def
+
+[Camera]
+startx = 0
+starty = 0
+boundleft = -282
+boundright = 282
+boundhigh = -170
+boundlow = 0
+tension = 60
+floortension = 0
+verticalfollow = .25
+ytensionenable = 1
+tensionhigh = 30
+tensionlow = 40
+overdrawhigh = 0
+overdrawlow = 0
+cuthigh = 0
+cutlow = 0
+; the camera zooms in when the fighters are close and out when they spread
+zoomout = 0.4
+zoomin = 0.55
+zoomanchor = bottom
+
+[PlayerInfo]
+p1startx = -308
+p1starty = -130
+p1facing = 1
+p2startx = 308
+p2starty = -130
+p2facing = -1
+p3startx = -110
+p3starty = -130
+p3facing = 1
+p4startx = 110
+p4starty = -130
+p4facing = -1
+leftbound = -372
+rightbound = 372
+
+[Bound]
+screenleft = 15
+screenright = 15
+
+[StageInfo]
+zoffset = 290
+autoturn = 1
+resetBG = 1
+localcoord = 427, 240
+xscale = 1
+yscale = 1
+
+[Shadow]
+intensity = 0
+
+[Music]
+bgmusic =
+bgmvolume = 100
+
+[BGdef]
+spr = citadel.sff
+debugbg = 0
+bgclearcolor = 26, 34, 44
+
+[BG layer 0]
+type = normal
+spriteno = 0, 0
+start = 0, 0
+delta = 0.05, 0.1
+tile = 1, 0
+mask = 1
+scalestart = 0.222222, 0.222222
+
+
+[BG layer 1]
+type = normal
+spriteno = 1, 0
+start = 0, 0
+delta = 0.25, 0.3
+tile = 1, 0
+mask = 1
+scalestart = 0.222222, 0.222222
+
+
+[BG layer 2]
+type = normal
+spriteno = 2, 0
+start = 0, 0
+delta = 0.55, 0.6
+tile = 1, 0
+mask = 1
+scalestart = 0.222222, 0.222222
+
+
+[BG layer 3]
+type = normal
+spriteno = 3, 0
+start = 0, 0
+delta = 0.8, 0.85
+tile = 1, 0
+mask = 1
+scalestart = 0.222222, 0.222222
+velocity = -0.2, 0
+trans = add

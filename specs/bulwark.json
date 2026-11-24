@@ -1,0 +1,81 @@
+{
+  "id": "bulwark",
+  "name": "Bulwark",
+  "displayname": "BULWARK",
+  "author": "QuantumAI",
+  "archetype": "grappler",
+  "bio": "A cold-storage custodian built like a vault door. Slow, armored, and devastating once he gets a grip: command throw, trip sweep, big damage.",
+  "style": {
+    "body": [
+      70,
+      80,
+      96,
+      255
+    ],
+    "trim": [
+      28,
+      32,
+      40,
+      255
+    ],
+    "skin": [
+      196,
+      170,
+      140,
+      255
+    ],
+    "accent": [
+      255,
+      213,
+      79,
+      255
+    ],
+    "build": "heavy"
+  },
+  "art": {
+    "portrait": "art/bulwark/portrait.png",
+    "face": "art/bulwark/face.png",
+    "source": "art/bulwark/source.jpg"
+  },
+  "rig": "art/bulwark/rig.json",
+  "stats": {
+    "life": 1150,
+    "attack": 118,
+    "defence": 118,
+    "back": 16,
+    "front": 18,
+    "height": 112,
+    "walk": 1.8,
+    "run": 3.8,
+    "jump": 7.6,
+    "airjumps": 0,
+    "scale": 1.08
+  },
+  "moves": {
+    "special1": {
+      "name": "Deadbolt"
+    },
+    "special2": {
+      "name": "Vault Slam"
+    },
+    "super": {
+      "name": "Lockdown"
+    },
+    "special3": {
+      "name": "Firewall Rush"
+    },
+    "combo": {
+      "name": "Cold Storage"
+    },
+    "finisher": {
+      "name": "Total Lockout"
+    }
+  },
+  "quotes": [
+    "Cold storage. No withdrawals.",
+    "You knocked. I answered.",
+    "Try the password again. Slowly."
+  ],
+  "finisher_style": "quake",
+  "theme": "vault"
+}

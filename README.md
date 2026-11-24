@@ -1,0 +1,261 @@
+# QuantumAI Arena
+
+A free-to-play fighting game for the QuantumAI ($QAI) community, built on the
+open-source **Ikemen GO** engine (MIT). Windows and macOS downloads; plays
+offline; online rooms arrive in Phase 2.
+
+**Phase 1 (this repo):** engine fork + Arena screenpack + six original
+fighters with painted HD art + three stages + CI builds. See
+[docs/PHASE1.md](docs/PHASE1.md) for what is done and what is placeholder.
+
+## Installing
+
+| Platform | Download | What happens |
+|---|---|---|
+| Windows | `QuantumAI-Arena-Setup.exe` | Installs for the current user (no admin prompt) into `%LOCALAPPDATA%\Programs\QuantumAI Arena`. Adds Start Menu shortcuts (**QuantumAI Arena**, **Add Fighters folder**, **Uninstall**), an optional desktop shortcut, and an entry in *Settings → Apps*. |
+| macOS | `QuantumAI-Arena-macOS.dmg` | Open it and drag the **QuantumAI Arena** folder onto **Applications**. The first time, right-click the app and choose **Open**. |
+| Linux | `QuantumAI-Arena-Linux.zip` | Unzip and run `QuantumAI_Arena_Linux`. |
+
+To update, run the newer installer over the old one. Saves, controller settings
+and imported fighters/stages are kept, and the game puts imported fighters back
+on the roster the next time it starts. Uninstalling removes the game but leaves
+imported fighters and saves behind; delete the folder to remove them as well.
+A portable `QuantumAI-Arena-Windows.zip` is still published for people who
+prefer not to install.
+
+## Roster
+
+Yosef ben Ephraim is the strongest, fastest and most durable fighter in the game (most life, attack, defence, walk, run and jump); Lior ben Iftah is second in every one of those.
+
+| Fighter | Archetype | Specials | Super (1 bar) | Finisher (3 bars) |
+|---|---|---|---|---|
+| **AXIS** | balanced | Lattice Rise (QCF+P), Vector Kick (QCB+K), Packet Burst — projectile (QCB+P) | Full Audit | Root Access — X-cut storm |
+| **Bulwark** | grappler | Deadbolt (QCF+P), Vault Slam — command grab (HCB+K), Firewall Rush — charge through projectiles (QCB+P) | Lockdown | Total Lockout — unblockable quake grab |
+| **Cipher** | zoner | Key Shard — projectile (QCF+P), Handshake Kick (QCB+K), Encrypt — teleport (QCB+P) | Replay Attack | Zero-Knowledge Storm — arrow rain |
+| **Volt** | rushdown | Spike (QCF+P), Triple Fill — 3-hit dash (QCB+K), Short Circuit — low slide (QCB+P) | Market Open | Liquidation — lightning rush |
+| **Yosef ben Ephraim** | balanced, sword | Rising Blade (QCF+P), Iron Heel (QCB+K), Blade Wave — sword-wave projectile (QCB+P) | Wrath of the Judges | Last Stand of Ephraim — launch and plunging blade |
+| **Lior ben Iftah** | zoner, angel | Light of Dawn — projectile (QCF+P), Seraph Kick (QCB+K), Wings of Passage — teleport (QCB+P) | Host of Heaven | The Flaming Sword — pillar of light |
+| **Israel** | grappler, superhero | Rising Star (QCF+P), Jericho Slam — command grab (HCB+K), Lion's Charge — charge through projectiles (QCB+P) | Seven Gates | Walls of Jericho — slams that shake the walls, then bring them down |
+| **Super Stuntz** | rushdown, stuntman | High Fall (QCF+P), Triple Take — 3-hit dash (QCB+K), Power Slide — low slide (QCB+P) | Stunt Double | Final Take — pyrotechnics on every hit, then the big explosion |
+| **Rossella** | rushdown, twin knives | Rising Edge (QCF+P), Ruin Step — 3-hit dash (QCB+K), Spark Slide — low slide (QCB+P) | Storm Knives | Last Light — charged knife cuts, then a final cross |
+| **The Sitra Achra** | zoner, three-headed demon | Black Ember — projectile (QCF+P), Thorn Lash (QCB+K), Other Side — teleport (QCB+P) | Three Crowns | Pillar of Black Fire |
+| **The Satan** | grappler, demon | Hellrise (QCF+P), Brimstone Grip — command grab (HCB+K), Burning Charge — charge through projectiles (QCB+P) | Fallen Crown | Abyssal Descent — slams that split the ground and loose hellfire |
+
+**All eleven fighters are painted HD fighters.** Their in-fight sprites come from their artwork, not the stick-figure renderer. `tools/rigforge.py` cuts each image (`art/<id>/cutout.png`) into parts along the polygons in `art/<id>/rig.json`: torso and head, upper arms, forearms, legs, and the weapons with the hands that hold them. The weapons are AXIS's twin electric daggers, Bulwark's hammer and shield, Cipher's bow and shield, Volt's spear, Yosef's sword, and Lior's wings and sword of light. Israel and Super Stuntz fight bare-handed, and their capes are rigged like Lior's wings: they follow the body and lift on jumps. Blades the art didn't fully show are painted to match: AXIS's daggers, Volt's upper spearhead and Lior's sword. It fills what was hidden behind the arms and sword, then poses the parts for every animation frame:
+- feet stay planted (leg IK);
+- both hands stay on the hilt (arm IK);
+- the sword angle follows the move (thrust, rising cut, overhead).
+
+Hitboxes are measured on the posed rig. The sprites are drawn at 4.5 pixels per game unit and shown at 1/4.5 through `[Size] xscale/yscale`, so they are native at 1080p (the screen is 240 units tall: 240 × 4.5 = 1080). Hit sparks, projectiles, banners and Brawl items are drawn at the same resolution.
+
+To rebuild them you need `pip install numpy opencv-python` (build time only). To improve a pose, adjust the joint points or cut polygons in `rig.json` and rerun `python3 tools/charforge.py specs/yosef.json chars/`. Their portraits (`art/<id>/portrait.png`, `face.png`) are used on the select screen, VS screen and life bars.
+
+Every fighter has the same complete toolkit:
+
+- **Basics:** 6 standing, 6 crouching (including a launcher and a sweep) and 6 air normals, an overhead (F+MP), a throw, dash, backdash and double jump.
+- **Combos:** chains (light > medium > heavy), cancels (normal > special > super or finisher), a launcher air combo (cr.HP > Up > air buttons), and a named signature combo (MP > HK). The combo counter shows hits and damage.
+- **Specials:** three each, plus the 1-bar **Super** (QCF QCF + P).
+- **Finisher:** QCF QCF + K, costs all 3 bars. Each fighter has their own cinematic (`finisher_style` in the spec): AXIS cuts a storm of X-slashes, Bulwark's hammer slams quake the ground, Cipher rains electric arrows, Volt calls three lightning strikes and a spear dive, Yosef launches the opponent and plunges his blade, Lior calls down a pillar of light, Israel's slams bring the walls down, Satan looses hellfire, Super Stuntz sets off pyrotechnics, Rossella ends on a final cross, and the Sitra Achra calls a pillar of black fire. It stamps **QUANTUM FINISH** when it scores the KO.
+- **Modern controls:** one Special button (P / LT) does every special: Special, Forward/Back + Special, Down + Special for the Super, Down, Down + Special for the Finisher.
+- **Parry and Rage:** MP + MK just before a hit parries it (freeze, flash, meter). At a quarter life you enter Rage (more damage) and can fire a once-per-round **Rage Art** with HP + HK.
+- **Power Charge and Quantum Step:** hold LK + MK to charge your gauge with a flaring aura; MK + HK blinks you forward (Back + MK + HK steps back).
+- **Presentation:** every fighter has their own entrance (Israel flies down into a hero landing, Satan erupts from hellfire, Volt arrives in a lightning bolt, Super Stuntz leaps out of an explosion…), a themed aura (flames, black smoke, data pixels or lightning), three win poses picked at random, a portrait cut-in for the Super and Finisher, rigid limbs with rounded joints (no stretching when kicking), and a crisp outline so they stand out on every stage.
+- **Tag and assists:** in Tag matches, LP + LK calls your partner in for an assist special; Throw + Special tags them in.
+
+The in-game Command List (pause menu) shows each fighter's full moveset. The AI chains, cancels and uses finishers too.
+
+## Branding
+
+The downloads contain `QuantumAI_Arena.exe` (Windows), `QuantumAI Arena.app` (macOS) and `QuantumAI_Arena_Linux`. The icon comes from the QuantumAI Arena key art in `branding/`. The release workflow applies it before compiling: it is embedded in the .exe with QuantumAI version info, used as the macOS app icon, and shown as the window icon. Icons of 32 px and below use a close crop of the fists so they stay readable.
+
+## Look
+
+The interface is "volcanic ruins":
+- **Title:** a zigzag of carved stone hexagon buttons with glowing cracks. The selected button gets an electric aura, over a lava-lit ruin with rising embers.
+- **Select:** the fighters as a strip along the bottom, big portraits with "P1 / P2" and carved names, and a FIGHTERS tab.
+- **Versus:** big portraits on each side with carved names.
+
+Everything is 16:9 and made for 1920×1080: menus and stages are 427×240 units (1 unit = 4.5 px at 1080p), and 4K screens get a smooth 2× upscale. The game opens full screen at 1920×1080; change it in Options → Video Settings. All the art is procedural (`tools/uiforge.py`, `tools/stageforge.py`, `tools/brawlforge.py`). Stage art is drawn through `tools/hdraw.py` at 4.5 px per unit. Headings use **Cinzel** (SIL OFL). The title menu is grouped into Arcade, Story Tower, Versus (One vs One / Team / Brawl Room), Training, The Vault, Extras (Survival, Watch, Add Fighters), Settings (Controls / Options) and Quit.
+
+## Arcade
+
+Pick your fighter on the select screen, then **choose every opponent yourself**: before each of the 6 matches a "Choose your opponent" screen shows the roster (Arena and imported fighters) with your fighter on the left and the highlighted opponent on the right. Fighters you've beaten are marked and can't be picked again; the Random card picks one you haven't beaten. Then **choose the stage** for that match (any of the six stages, or Random) on the "Choose the stage" screen; Esc there goes back to the opponent picker. Esc on the opponent picker leaves Arcade. The script is `data/arena/arcade.lua`; its sprites, stage previews (`art/stage-previews/`) and stage list come from `tools/arcadeforge.py`.
+
+## Story Tower and the Vault
+
+**Story Tower** (title menu) is a six-chapter story: a forked signal turns the fighters against each other, and each chapter puts you in a different fighter's place (AXIS → Volt → Cipher → Bulwark → Yosef → Lior), ending in the Vault. Lose and you can continue. The script is `data/arena/tower.lua`, declared in `data/select.def [StoryMode]`.
+
+**The Vault** spends **QAI Credits** on fighter skins (Shadow, Frost, Crimson, Ember, Gold, Holo, 100–600 credits each), per fighter. Credits are earned in every mode except Training and Watch:
+
+| | Credits |
+|---|---|
+| Match played | 10 |
+| Win | +40 |
+| Perfect | +25 |
+| Win with a Finisher KO | +25 |
+| Parry | +2 each (up to 20 per match) |
+| Story Tower chapter, first clear | +60 |
+| Story Tower conquered | +250 |
+
+Equipped skins are worn by the human-controlled side. The Vault also shows your record. Credits are an **in-game currency saved on this computer** (`save/arena_vault.lua`): they are not tokens, have no cash value and are not on-chain. Linking the Vault to a $QAI wallet on Cardano is planned for Phase 2. Code: `data/arena/vault.lua`.
+
+## Brawl Room (4-player free-for-all)
+
+**Versus → Brawl Room.** Up to four fighters, everyone against everyone, with Smash-style rules:
+
+- **No life bars.** Hits raise a fighter's **damage %**, and the higher it is, the farther the next hit launches them (past about 60 %, every hit launches).
+- **Stocks.** Fly past the sides or top of the screen, or fall off the island into the clouds, and you lose a stock; you respawn above the stage at 0 % with a moment of invincibility. The last fighter with stocks left wins.
+- **Twelve stages**, picked on a stage-select screen (Stage → Confirm, or Left/Right on the Stage row; Random picks one at the start). Each has its own layout and trick, and **Stage Hazards** can be switched off:
+
+  | Stage | Layout | Hazard / trick |
+  |---|---|---|
+  | Sky Ledger | floating island, two side pads, drifting top pad | — |
+  | Bastion Spire | sky-fortress roof, two balconies | repulsor node drifts over the roof and blasts fighters away |
+  | Canopy Rig | jungle deck at sunset, two bobbing platforms | launch pod patrols below and fires falling fighters back up |
+  | Storm Citadel | long ramparts, a central tower, two ledges | cyclone wanders the ramparts and carries fighters up |
+  | Magma Core | rock islands in a volcanic cavern | magma rises over the lower rocks every 25 s |
+  | Paper Isle | cut-paper island, three clouds | clouds fade away after you stand on them, then return |
+  | Elder Grove | grassy isle, three platforms, giant data-tree | gusts push everyone left or right |
+  | Starhull | cruiser hull in deep space, dorsal deck, two fins | laser strafes: a red marker, then a beam |
+  | Neon Exchange | two skyscraper roofs, a gap, a moving lift | roof hatches launch security drones |
+  | Block Run | retro block world | two linked balance lifts: weigh one down, the other rises |
+  | Crystal Rift | crystal cavern | three shards orbit above the floor |
+  | Void Terminal | one flat platform | — |
+
+  The stages are original designs inspired by classic platform-fighter layouts (no Nintendo art, names or characters). Stages are sized to the fighters: main floors are 6–7 fighter-heights across, and every platform is within a jump or double jump. The four fighters start spread across the floor and respawn at separate points. Fighters can stand on, jump through and drop off every platform. The camera zooms in when the fighters are close and pulls out as they spread.
+- **Items** drop from the sky: **Data Crate** (heavy throw), **Quantum Bomb** (explodes), **Plasma Orb** (fast straight shot) and **Med Pack** (heals 30 % on touch). Press **Throw** next to an item to pick it up and **Throw** again to throw it; hold Up to lob it, or Down in the air to spike it.
+- **Setup:** each of the 4 slots is Human (using that player's controls), CPU or Off, with any fighter or Random; CPU level 1–8, 1–5 stocks, items Off / Rare / Normal / Lots, stage (or Random) and stage hazards On / Off.
+- CPU fighters keep away from the edges and fly back after being knocked off, and they pick up and throw items too.
+- Human players earn QAI Credits: 10 per brawl, +40 for the winner, +5 per KO.
+- **Imported fighters** can join: they brawl, get hit by everyone and stand on the platforms, but only the eleven Arena fighters can pick up items.
+
+How it's built: engine patch 0006 (`src/arena_brawl.go`) adds the rules (everyone-hits-everyone, damage %, knockback, blast zones, respawns, the CPU edge guard), switches on the engine's projectile platforms, lets stage hazards hit every fighter and tells the stage which platform each fighter stands on. `tools/brawlstages.py` describes the twelve stages (art, platforms, hazard) and `tools/brawlforge.py` builds each one with its attached stage character, which places and moves the platforms, runs the hazard and drops the items, plus the stage-select previews (`data/arena/brawlstages.sff`, `brawl_stages.lua`). The fighters' throw and hold code comes from `tools/charforge.py`, and the room and its display are in `data/arena/brawl.lua`.
+
+## Wallet link, $QAI holder skins and NFT skins
+
+**The Vault → Wallet & NFTs** opens a page in the player's browser where they link a Cardano wallet (any CIP-30 wallet) and, optionally, an Ethereum wallet by signing a message. No transaction, no keys shared. Linked wallets unlock:
+
+- **$QAI holder skins:** Cardano Blue at 1,000 QAI and Abyss at 100,000 QAI, for every fighter.
+- **Arena editions:** Genesis and Quantum Edition skins per fighter, sold as Cardano NFTs for QAI by the Arena Shop. Paying and minting happen in one transaction.
+- **Your own NFTs as skins:** any Cardano or Ethereum NFT with a picture, for a 1 QAI import fee. The fighter takes the NFT's colours and the Vault shows its art.
+
+It runs on **Cardano preprod** (testnet) until the shop goes live. Setup, the shop server (`tools/arena-shop/`) and the mainnet checklist are in [docs/WALLET.md](docs/WALLET.md).
+
+## Stages
+
+| Stage | Notes |
+|---|---|
+| **The Vault** | server racks, blinking LEDs, drifting dust, glossy floor |
+| **On the Ledger** | block chain on the horizon with packets travelling along it and confirmations sweeping |
+| **Rooftop, 3 AM** | night skyline, flickering windows, antenna light, drifting clouds, rain, wet floor |
+| **Mempool Station** | subway platform, a "block train" passing through, departure board |
+| **Genesis Block** | deep space, a rotating wireframe genesis block, glass platform |
+| **Third Heights** | full **3D** stage by SuperFromND (CC BY 3.0), from the Ikemen GO screenpack |
+
+The five originals are generated by `tools/stageforge.py`. Each has 4–7 parallax layers, animated elements, drifting strips and a reflective floor.
+
+**Effects:**
+- camera zoom on supers and finishers;
+- afterimage trails on rushes, charges and supers;
+- the fighter's own accent-coloured spark on heavy hits;
+- dust on dashes, landings and knockdowns.
+
+## Adding MUGEN / Ikemen fighters and stages (free)
+
+Players can add any MUGEN or Ikemen character or stage they've downloaded:
+
+1. Put the `.zip`, the `.rar` (all parts of a split RAR) or the extracted folder in the `import` folder next to the game (on Windows: Start Menu → **QuantumAI Arena - Add Fighters folder**). Extract 7z files first.
+2. Start the game.
+
+The fighter appears on the select screen, or the stage in the stage list. The title menu's **Add Fighters** shows what happened.
+
+On import, Arena adjusts each character to fit:
+- fixes file names whose upper/lower case doesn't match, which breaks many Windows-made characters on macOS;
+- resets extreme life, attack and defence to Arena's standard, and sets power to 3 bars (the originals are kept as `*.orig`);
+- builds a pause-menu command list if the character has none;
+- grows the select grid to 10×3. When there are more imports than free cells, they share cells (alphabetical "slot" cells marked with a **+** badge), and the **Throw** button cycles a cell's fighters. There is no roster limit; 427 fighters were tested.
+
+**Whole MUGEN / Ikemen game builds** (compilations such as "Mega" or "HD Remix" collections) can be dropped in as one folder, `.zip` or `.rar`. Arena reads the build's own roster, the `select.def` its screenpack uses, and imports exactly the fighters and stages listed there. Alternate `.def` files, helpers and leftovers the build's author left out are skipped. Each fighter gets its own folder in `chars/`:
+- a fighter's folder is moved as a whole, including alternate versions in subfolders;
+- a `.def` lying loose in the build's `chars/` folder gets a new folder with copies of the files it uses;
+- files a fighter or stage takes from elsewhere in the build (custom common states in `data/`, voices in `sound/`, `stages/x.sff`, `sound/x.mp3`, `../` paths) are copied into its folder.
+
+Fighters listed in the build but missing from it are reported in `import/import-log.txt`. Whatever is left of a build in `import/_done` (its screenpack, menu sounds and so on) can be deleted afterwards. Importing the same download again, whether as a folder, `.zip` or `.rar`, updates it in place rather than adding duplicates. A 400-fighter, 60-stage test build imported in about 15 seconds. Imported fighters and stages survive game updates: the game re-applies `chars/arena-imports.txt` and `stages/arena-stages.txt` to the roster at every start.
+
+Unpacking is sandboxed: no paths outside the folder, no links, and an unpacked-size limit of 12× the archive (minimum 600 MB). Password-protected RARs are reported rather than opened. The import runs in the background, so the window stays responsive and the title bar shows progress (427 fighters took a few seconds). Two different downloads that use the same folder name are installed side by side (`ryu`, `ryu-2`). Imported fighters use their own inputs; the one-button Throw is for Arena fighters.
+
+Adding MUGEN fighters is free. QuantumAI doesn't host, bundle or sell third-party characters: players bring their own, as with MUGEN itself. The QAI fee applies only to NFT-character imports (planned for a later phase).
+
+## Controls
+
+Fully rebindable keyboard and controller settings for up to 4 players, from the
+title screen (**Controls**) or the in-match pause menu. Defaults: P1 WASD +
+U/I/O punches, J/K/L kicks, Space throw; P keyboard Special (Modern); P2 arrows + numpad; controllers use a
+fight-pad layout (X/Y/RB punches, A/B/RT kicks, LB throw, LT Special) with stick **and** D-pad. Xbox, PlayStation and Switch controllers (USB or Bluetooth) are detected automatically and get their own button names, light-bar colour and rumble settings.
+Full tables and options: [docs/CONTROLS.md](docs/CONTROLS.md).
+
+## Layout
+
+```
+chars/<id>/        generated character (def, sff, air, cmd, cns, movelist)
+specs/<id>.json    the character's spec — edit this, rerun charforge
+stages/            five layered stages (stageforge) + third-heights/ (3D, CC BY 3.0)
+data/arena/        screenpack: system.def + generated system.sff, lifebar fonts
+data/              lifebars, hit FX, sounds (Ikemen GO Screenpack, CC BY 3.0)
+font/              Open Sans (OFL) + engine debug fonts
+tools/charforge.py builds a character from a spec (SFFv2 PNG32 writer, AIR/CMD/CNS generators)
+tools/motifforge.py builds system.sff + menu.sff (with tools/uiforge.py); tools/stageforge.py builds the stages
+build/             assemble.sh (engine + content → game folder), Windows launcher
+save/config.ini    boots the Arena motif at 1920×1080 (16:9, full screen) with the Arena control layout
+data/arena/arena.lua  menu module (hexagon title menu, Controls, Arena defaults, controller auto-detection, Add Fighters)
+data/arena/vault.lua  QAI Credits, the Vault screen, skins applied in matches
+data/arena/tower.lua  Story Tower chapters
+data/arena/brawl.lua  Brawl Room: setup, in-match display, results (+ brawl_match.lua)
+stages/<brawl stage>/  the 12 Brawl Room stages, each with its stage character kit/ (platforms, hazard, items) — tools/brawlforge.py + brawlstages.py
+data/arena/chain.json on-chain settings (network, Koios, QAI policy, skins policy, tiers, editions)
+data/arena/web/    the wallet link page (served by the game on localhost)
+tools/arena-shop/  Arena Shop server: edition NFT sales and the NFT import fee (PyCardano)
+data/common.cmd    tag-team inputs (Throw + Special)
+patches/           engine patches applied by CI (0001 stick + D-pad, 0002 controller detection, 0003 character import, 0004 wallet link, 0005 motif folder path, 0006 Brawl Room, 0007 widescreen select grid)
+external/          SDL_GameControllerDB controller mappings (zlib)
+.github/workflows/release.yml  builds Windows / macOS / Linux packages from a pinned engine commit
+```
+
+## Building
+
+The engine is built from a **pinned commit** of
+[ikemen-engine/Ikemen-GO](https://github.com/ikemen-engine/Ikemen-GO) by the
+release workflow — push a `v*` tag and GitHub Actions produces
+`QuantumAI-Arena-Setup.exe` (Inno Setup, script in `installer/`),
+`QuantumAI-Arena-macOS.dmg` and `QuantumAI-Arena-{Windows,macOS,Linux}.zip`,
+each with a SHA-256 file, and a release.
+The quantumai.computer Downloads page can read that release exactly like the Vault's.
+
+Locally (any OS with Go 1.27 and the engine's build deps):
+
+```bash
+git clone https://github.com/ikemen-engine/Ikemen-GO engine && (cd engine && ./build/build.sh Linux)   # or Win64 / MacOS
+python3 tools/charforge.py --all specs chars
+python3 tools/motifforge.py data/arena stages
+build/assemble.sh engine dist/QuantumAI-Arena
+cd dist/QuantumAI-Arena && ./Ikemen_GO_Linux
+```
+
+Quick match from the command line (useful for testing):
+`./Ikemen_GO_Linux -p1 axis -p2 bulwark -p1.ai 8 -p2.ai 8 -s vault -rounds 1`
+2v2: add `-tmode1 1 -tmode2 1 -p3 volt -p4 cipher`.
+
+## Replacing the placeholder art
+
+Each character's `_frames/` dump (run charforge with `--dump`) shows every
+sprite as `group-number.png` with the axis at (80,152) on a 160×160 canvas.
+An artist replaces frames one-for-one with the same group/number and axis; the
+AIR (timings, collision boxes) and CNS (frame data, damage) keep working.
+`tools/charforge.py` can be extended to read PNG frames from a folder instead
+of rendering them — that is the Phase 1 → art hand-off.
+
+## Licence
+
+Game content is proprietary to QuantumAI; engine MIT; screenpack lifebars/FX
+CC BY 3.0; Open Sans OFL. Full notices in [docs/CREDITS.md](docs/CREDITS.md)
+and [LICENSE](LICENSE). No Elecbyte (non-commercial) assets are used.

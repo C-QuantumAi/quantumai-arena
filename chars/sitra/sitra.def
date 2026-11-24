@@ -1,0 +1,31 @@
+; The Sitra Achra — QuantumAI Arena (charforge)
+[Info]
+name = "The Sitra Achra"
+displayname = "THE SITRA ACHRA"
+versiondate = 11,17,2026
+mugenversion = 1.1
+author = "QuantumAI"
+pal.defaults = 1
+localcoord = 320,240
+portraitscale = .25
+
+[Files]
+cmd = sitra.cmd
+cns = sitra.cns
+st = sitra.cns
+stcommon = common1.cns
+sprite = sitra.sff
+anim = sitra.air
+sound =
+movelist = movelist.dat
+pal1 =
+
+[Palette Keymap]
+x = 1
+y = 1
+z = 1
+a = 1
+b = 1
+c = 1
+
+[Arcade]
