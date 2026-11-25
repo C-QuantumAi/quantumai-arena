@@ -77,5 +77,7 @@
   ],
   "finisher_style": "stunt",
   "finisher_desc": "rush: a take full of pyrotechnics, then a diving stomp into the big explosion",
-  "theme": "stunt"
+  "theme": "stunt",
+  "stance": "guard",
+  "moveset": "stunt"
 }

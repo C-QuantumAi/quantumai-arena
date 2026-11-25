@@ -84,6 +84,22 @@ def _ik(A, T, L1, L2, bend, max_stretch=1.3):
     return E, T, k
 
 
+def _knee_forward(A, T, L1, L2, bend):
+    """Knees only bend one way. Pick the IK solution whose knee sits in front of
+    (or above) the hip-to-foot line: forward is +x (every rig's art faces right),
+    up is -y. A knee behind that line would be a leg bending backwards."""
+    best = None
+    for b in (bend, -bend):
+        E, Tt, _ = _ik(A, T, L1, L2, b, 1.0)
+        u = _sub(Tt, A); L = _len(u) or 1.0
+        e = _sub(E, A); t = (e[0] * u[0] + e[1] * u[1]) / (L * L)
+        off = (e[0] - u[0] * t, e[1] - u[1] * t)
+        score = off[0] - off[1]           # forward (+x) and up (-y)
+        if best is None or score > best[0]:
+            best = (score, b)
+    return best[1]
+
+
 class Rig:
     def __init__(self, path, out=3, work=2):
         self.cfg = json.load(open(path))
@@ -473,6 +489,7 @@ class Rig:
                 # rigid bones: the shin keeps its rest length (to the planted foot) in
                 # every pose, so a kick never stretches or squashes the leg
                 L2 = _len(_sub(F0r, K0))
+                bend = _knee_forward(T["hip_" + side], Ft, L1, L2, bend)
                 Kt, Ft, k = _ik(T["hip_" + side], Ft, L1, L2, bend, 1.0)
                 X["thigh_" + side] = (_seg_map(H0, K0, T["hip_" + side], Kt, stretch=False), H0, T["hip_" + side])
                 X["shin_" + side] = (_seg_map(K0, F0, Kt, Ft, stretch=F0r != F0), K0, Kt)

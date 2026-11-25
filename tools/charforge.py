@@ -2072,6 +2072,25 @@ trans = add
 """
     for st, t in ((1100, 22), (3000, 70), (3110, 140)) + (((1200, 24),) if arch in ("grappler", "rushdown") else ()):
         text = _insert_after_header(text, st, ai(st, t))
+    # 2b. stunt work (theme "stunt"): pyrotechnics and stunt dust on the specials
+    if spec.get("theme") == "stunt":
+        ex = lambda st, name, trig, anim, pos, extra="": f"""[State {st}, {name}]
+type = Explod
+trigger1 = {trig}
+anim = {anim}
+postype = p1
+pos = {pos}
+sprpriority = -1
+ownpal = 1
+removetime = -2
+{extra}
+"""
+        text = _insert_after_header(text, 1000, ex(1000, "launch blast", "Time = 2", 3184, "-10, 0", "scale = .55, .5")
+                                    + "[State 1000, launch shake]\ntype = EnvShake\ntrigger1 = Time = 2\ntime = 8\nampl = 3\n")
+        text = _insert_after_header(text, 1100, ex(1100, "dash dust", "Time % 4 = 1", 3193, "-8, 0", "scale = 1.2, 1"))
+        text = _insert_after_header(text, 1200, ex(1200, "slide sparks", "Time % 3 = 0", 3194, "6, -4", "scale = .7, .5")
+                                    + ex(1200, "slide dust", "Time % 5 = 0", 3193, "-6, 0"))
+        text = _insert_after_header(text, 3000, ex(3000, "stunt blast", "Time = 0", 3184, "-30, 0", "scale = .9, .9"))
     # 3. camera zoom on super and finisher
     zoom = lambda st, t, sc: f"""[State {st}, zoom]
 type = Zoom
@@ -3654,10 +3673,85 @@ def render_fx(fx, style, spec):
         g["Image"], g["ImageDraw"], g["ImageFilter"] = saved
     return img, int(round(ax * FX_SCALE)), int(round(ay * FX_SCALE))
 
+# Movesets (spec "moveset"): a fighter's own animation for the shared special-move states.
+# Frame counts, timings and hit frames stay the same as the archetype's, so the state code
+# (and the game balance) is unchanged; only the poses and the striking limb differ.
+RISING_UPPER = pose(head=(6, 122), neck=(6, 108), hip=(2, 68), shr=(12, 104), elbr=(22, 120), handr=(24, 142),
+                    shl=(-6, 104), elbl=(-14, 90), handl=(-8, 78), kneer=(18, 52), footr=(10, 32), kneel=(-6, 36), footl=(-12, 8))
+TUCK = pose(head=(4, 112), neck=(4, 98), hip=(0, 66), shr=(10, 94), elbr=(16, 82), handr=(14, 70), shl=(-6, 94), elbl=(2, 80), handl=(6, 70),
+            kneer=(16, 56), footr=(6, 42), kneel=(10, 52), footl=(0, 40))
+KNEE_STRIKE = pose(head=(4, 110), neck=(4, 96), hip=(0, 58), kneer=(20, 66), footr=(8, 44), kneel=(-8, 30), footl=(-14, 0))
+STEP_IN = pose(head=(10, 106), neck=(9, 94), hip=(4, 56), kneer=(16, 30), footr=(24, 0), kneel=(-10, 30), footl=(-20, 0))
+CROSS = dict(PUNCH_HARD, kneer=(18, 30), footr=(26, 0), kneel=(-12, 28), footl=(-24, 0))
+
+MOVESETS = {
+    "stunt": {   # Super Stuntz: a stuntman's fight choreography
+        1000: [(lerp_pose(STAND, CROUCH, 0.8), None), (lerp_pose(CROUCH, RISING_UPPER, 0.5), ("elbr", "handr")),
+               (RISING_UPPER, ("elbr", "handr")), (RISING_UPPER, ("elbr", "handr", "kneer")), (TUCK, None), (lerp_pose(CROUCH, STAND, 0.3), None)],
+        1100: [(STEP_IN, None), (dict(PUNCH, kneer=(14, 30), footr=(22, 0)), ("elbr", "handr")), (KNEE_STRIKE, ("kneer", "footr")),
+               (CROSS, ("elbr", "handr")), (lerp_pose(CROSS, STAND, 0.6), None)],
+        1200: [(lerp_pose(STAND, SLIDE, 0.5), None), (SLIDE, ("kneer", "footr")), (lerp_pose(SLIDE, CROUCH, 0.6), None), (lerp_pose(CROUCH, STAND, 0.5), None)],
+        3000: [(lerp_pose(STAND, CROUCH, 0.5), None), (dict(PUNCH, kneer=(14, 30), footr=(22, 0)), ("elbr", "handr")), (KNEE_STRIKE, ("kneer", "footr")),
+               (CROSS, ("elbr", "handr")), (KICK_HIGH, ("kneer", "footr")), (RISING_UPPER, ("elbr", "handr")), (TUCK, None), (lerp_pose(CROUCH, STAND, 0.4), None)],
+    },
+}
+
+def apply_moveset(table, name):
+    ms = MOVESETS.get(name)
+    if not ms:
+        return table
+    out = dict(table)
+    for no, frames in ms.items():
+        old = [f for f in table.get(no, [])]
+        if len(old) != len(frames) or any(f[0] is None for f in old):
+            raise ValueError(f"moveset {name}: action {no} needs {len(old)} pose frames")
+        out[no] = [(p, f[1], j, f[3]) + tuple(f[4:]) for (p, j), f in zip(frames, old)]
+    return out
+
+# Fighting stances (spec "stance"): reshape every frame so the fighter looks ready to fight.
+STANCE_ARMS = {   # side: (elbow, hand) relative to the shoulder
+    "guard": {"r": ((5, -17), (17, -5)), "l": ((8, -12), (20, 0))},
+}
+_REST = {"r": ((6, -18), (2, -32)), "l": ((-6, -18), (0, -32))}
+
+def apply_stance(table, stance):
+    """Fists up when the arms are at rest (blending out as an arm strikes), knees
+    bent when standing, and the body leaning into straight punches."""
+    arms = STANCE_ARMS.get(stance)
+    if not arms:
+        return table
+    def fix(p):
+        q = dict(p)
+        for sd in ("r", "l"):
+            sh, el, ha = q["sh" + sd], q["elb" + sd], q["hand" + sd]
+            rel_e = (el[0] - sh[0], el[1] - sh[1]); rel_h = (ha[0] - sh[0], ha[1] - sh[1])
+            re, rh = _REST[sd]; ge, gh = arms[sd]
+            dist = math.hypot(rel_h[0] - rh[0], rel_h[1] - rh[1]) + 0.5 * math.hypot(rel_e[0] - re[0], rel_e[1] - re[1])
+            w = max(0.0, 1.0 - dist / 22.0)
+            q["elb" + sd] = (el[0] + (ge[0] - re[0]) * w, el[1] + (ge[1] - re[1]) * w)
+            q["hand" + sd] = (ha[0] + (gh[0] - rh[0]) * w, ha[1] + (gh[1] - rh[1]) * w)
+        grounded = abs(q["footl"][1]) < 1 and abs(q["footr"][1]) < 1 and q["hip"][1] > 50
+        reach = q["handr"][0] - q["shr"][0]
+        lean = max(0.0, min(1.0, (reach - 22) / 20.0)) * 6 if q["handr"][1] > q["shr"][1] - 14 else 0.0
+        drop = 3.0 if grounded else 0.0
+        for k in ("head", "neck", "shl", "shr", "elbl", "elbr", "handl", "handr", "hip"):
+            x, y = q[k]
+            dx = lean if k in ("head", "neck", "shl", "shr", "elbl", "elbr", "handl", "handr") else lean * 0.3
+            q[k] = (x + dx, y - drop)
+        return q
+    out = {}
+    for no, frames in table.items():
+        out[no] = [((fix(fr[0]),) + tuple(fr[1:])) if fr[0] is not None else fr for fr in frames]
+    return out
+
 def build(spec, out_root, write_png_dump=False):
     cid = spec["id"]; arch = spec["archetype"]; style = spec["style"]
     d = os.path.join(out_root, cid); os.makedirs(d, exist_ok=True)
     table = anims(arch, spec.get("finisher_style"))
+    if spec.get("moveset"):
+        table = apply_moveset(table, spec["moveset"])
+    if spec.get("stance"):
+        table = apply_stance(table, spec["stance"])
     sprites, frame_index = [], {}
     rig, boxes, seen = None, None, {}
     if spec.get("rig"):
