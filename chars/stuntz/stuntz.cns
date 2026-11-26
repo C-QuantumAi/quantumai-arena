@@ -1,8 +1,8 @@
 ; Super Stuntz — constants and states (charforge, QuantumAI Arena)
 [Data]
-life = 960
-attack = 100
-defence = 96
+life = 1100
+attack = 110
+defence = 106
 fall.defence_up = 50
 liedown.time = 60
 airjuggle = 15
@@ -30,16 +30,16 @@ shadowoffset = 0
 draw.offset = 0,0
 
 [Velocity]
-walk.fwd = 2.7
-walk.back = -2.29
-run.fwd = 5.8, 0
-run.back = -5.22, -3.8
-jump.neu = 0, -8.8
-jump.back = -2.55, -8.8
-jump.fwd = 2.5, -8.8
-runjump.back = -2.55, -8.50
-runjump.fwd = 4, -8.50
-airjump.neu = 0, -8.50
+walk.fwd = 3.25
+walk.back = -2.76
+run.fwd = 6.8, 0
+run.back = -6.12, -3.8
+jump.neu = 0, -9.0
+jump.back = -2.55, -9.0
+jump.fwd = 2.5, -9.0
+runjump.back = -2.55, -8.70
+runjump.fwd = 4, -8.70
+airjump.neu = 0, -8.70
 airjump.back = -2.55
 airjump.fwd = 2.5
 air.gethit.groundrecover = -.15, -3.5
@@ -92,7 +92,7 @@ sprpriority = 2
 type = HitDef
 trigger1 = AnimElem = 3
 attr = S, NA
-damage = 23, 0
+damage = 25, 0
 animtype = Light
 guardflag = MA
 hitflag = MAF
@@ -137,7 +137,7 @@ sprpriority = 2
 type = HitDef
 trigger1 = AnimElem = 3
 attr = S, NA
-damage = 38, 0
+damage = 42, 0
 animtype = Medium
 guardflag = MA
 hitflag = MAF
@@ -182,7 +182,7 @@ sprpriority = 2
 type = HitDef
 trigger1 = AnimElem = 3
 attr = S, NA
-damage = 62, 0
+damage = 68, 0
 animtype = Hard
 guardflag = MA
 hitflag = MAF
@@ -227,7 +227,7 @@ sprpriority = 2
 type = HitDef
 trigger1 = AnimElem = 3
 attr = S, NA
-damage = 25, 0
+damage = 28, 0
 animtype = Light
 guardflag = MA
 hitflag = MAF
@@ -272,7 +272,7 @@ sprpriority = 2
 type = HitDef
 trigger1 = AnimElem = 3
 attr = S, NA
-damage = 40, 0
+damage = 44, 0
 animtype = Medium
 guardflag = MA
 hitflag = MAF
@@ -317,7 +317,7 @@ sprpriority = 2
 type = HitDef
 trigger1 = AnimElem = 3
 attr = S, NA
-damage = 66, 0
+damage = 73, 0
 animtype = Hard
 guardflag = MA
 hitflag = MAF
@@ -363,7 +363,7 @@ sprpriority = 2
 type = HitDef
 trigger1 = AnimElem = 2
 attr = C, NA
-damage = 20, 0
+damage = 22, 0
 animtype = Light
 guardflag = MA
 hitflag = MAF
@@ -408,7 +408,7 @@ sprpriority = 2
 type = HitDef
 trigger1 = AnimElem = 2
 attr = C, NA
-damage = 34, 0
+damage = 37, 0
 animtype = Medium
 guardflag = MA
 hitflag = MAF
@@ -453,7 +453,7 @@ sprpriority = 2
 type = HitDef
 trigger1 = AnimElem = 2
 attr = C, NA
-damage = 58, 0
+damage = 64, 0
 animtype = Hard
 guardflag = MA
 hitflag = MAF
@@ -500,7 +500,7 @@ sprpriority = 2
 type = HitDef
 trigger1 = AnimElem = 2
 attr = C, NA
-damage = 18, 0
+damage = 20, 0
 animtype = Light
 guardflag = L
 hitflag = MAF
@@ -545,7 +545,7 @@ sprpriority = 2
 type = HitDef
 trigger1 = AnimElem = 2
 attr = C, NA
-damage = 34, 0
+damage = 37, 0
 animtype = Medium
 guardflag = L
 hitflag = MAF
@@ -590,7 +590,7 @@ sprpriority = 2
 type = HitDef
 trigger1 = AnimElem = 2
 attr = C, NA
-damage = 56, 0
+damage = 62, 0
 animtype = Hard
 guardflag = L
 hitflag = MAF
@@ -636,7 +636,7 @@ sprpriority = 2
 type = HitDef
 trigger1 = AnimElem = 2
 attr = A, NA
-damage = 26, 0
+damage = 29, 0
 animtype = Light
 guardflag = HA
 hitflag = MAF
@@ -681,7 +681,7 @@ sprpriority = 2
 type = HitDef
 trigger1 = AnimElem = 2
 attr = A, NA
-damage = 46, 0
+damage = 51, 0
 animtype = Hard
 guardflag = HA
 hitflag = MAF
@@ -727,7 +727,7 @@ sprpriority = 2
 type = HitDef
 trigger1 = AnimElem = 2
 attr = A, NA
-damage = 34, 0
+damage = 37, 0
 animtype = Medium
 guardflag = HA
 hitflag = MAF
@@ -772,7 +772,7 @@ sprpriority = 2
 type = HitDef
 trigger1 = AnimElem = 2
 attr = A, NA
-damage = 48, 0
+damage = 53, 0
 animtype = Hard
 guardflag = HA
 hitflag = MAF
@@ -818,7 +818,7 @@ sprpriority = 2
 type = HitDef
 trigger1 = AnimElem = 3
 attr = S, NA
-damage = 44, 0
+damage = 48, 0
 animtype = Medium
 guardflag = HA
 hitflag = MAF
@@ -863,7 +863,7 @@ sprpriority = 2
 type = HitDef
 trigger1 = AnimElem = 3
 attr = S, NA
-damage = 64, 0
+damage = 70, 0
 animtype = Hard
 guardflag = MA
 hitflag = MAF
@@ -971,7 +971,7 @@ value = 5030
 [State 821, dmg]
 type = LifeAdd
 trigger1 = Time = 0
-value = -90
+value = -99
 kill = 1
 
 [State 821, fly]
@@ -998,22 +998,6 @@ anim = 1000
 poweradd = 50
 sprpriority = 2
 
-[State 1000, launch blast]
-type = Explod
-trigger1 = Time = 2
-anim = 3184
-postype = p1
-pos = -10, 0
-sprpriority = -1
-ownpal = 1
-removetime = -2
-scale = .55, .5
-[State 1000, launch shake]
-type = EnvShake
-trigger1 = Time = 2
-time = 8
-ampl = 3
-
 [State 1000, step]
 type = VelSet
 trigger1 = AnimElem = 1
@@ -1034,7 +1018,7 @@ y = .4
 type = HitDef
 trigger1 = AnimElem = 2
 attr = S, SA
-damage = 70, 8
+damage = 77, 8
 animtype = Hard
 guardflag = MA
 hitflag = MAF
@@ -1071,17 +1055,6 @@ anim = 1100
 poweradd = 45
 sprpriority = 2
 
-[State 1100, dash dust]
-type = Explod
-trigger1 = Time % 4 = 1
-anim = 3193
-postype = p1
-pos = -8, 0
-sprpriority = -1
-ownpal = 1
-removetime = -2
-scale = 1.2, 1
-
 [State 1100, afterimage]
 type = AfterImage
 trigger1 = Time = 0
@@ -1107,7 +1080,7 @@ x = 0
 type = HitDef
 trigger1 = AnimElem = 2
 attr = S, SA
-damage = 48, 0
+damage = 53, 0
 animtype = Medium
 guardflag = MA
 hitflag = MAF
@@ -1130,7 +1103,7 @@ air.hittime = 18
 type = HitDef
 trigger1 = AnimElem = 3
 attr = S, SA
-damage = 28, 0
+damage = 31, 0
 animtype = Light
 guardflag = MA
 hitflag = MAF
@@ -1152,7 +1125,7 @@ air.hittime = 15
 type = HitDef
 trigger1 = AnimElem = 4
 attr = S, SA
-damage = 52, 0
+damage = 57, 0
 animtype = Hard
 guardflag = MA
 hitflag = MAF
@@ -1198,6 +1171,55 @@ value = 0
 ctrl = 1
 
 
+; ── Special 4: Blast Wave (a fast ki-style blast) ─────────────────────
+[Statedef 1300]
+type = S
+movetype = A
+physics = S
+juggle = 2
+velset = 0,0
+ctrl = 0
+anim = 1300
+poweradd = 40
+sprpriority = 2
+
+[State 1300, proj]
+type = Projectile
+trigger1 = AnimElem = 3
+projid = 1300
+projanim = 1250
+projhitanim = 3192
+projremanim = 3192
+projpriority = 1
+offset = 34, -64
+velocity = 5.2, 0
+projremovetime = 120
+projhits = 1
+projmisstime = 0
+attr = S, SP
+damage = 68, 4
+animtype = Medium
+guardflag = MA
+hitflag = MAF
+priority = 4, Hit
+pausetime = 0, 12
+sparkxy = 0, 0
+hitsound = S5, 1
+guardsound = S6, 0
+ground.type = High
+ground.hittime = 18
+ground.velocity = -6
+air.velocity = -2, -4
+air.fall = 1
+projshadow = 0
+
+[State 1300, end]
+type = ChangeState
+trigger1 = AnimTime = 0
+value = 0
+ctrl = 1
+
+
 ; ── Special 3: Power Slide (low slide, goes under projectiles) ─────────
 [Statedef 1200]
 type = C
@@ -1209,27 +1231,6 @@ ctrl = 0
 anim = 1200
 poweradd = 40
 sprpriority = 2
-
-[State 1200, slide sparks]
-type = Explod
-trigger1 = Time % 3 = 0
-anim = 3194
-postype = p1
-pos = 6, -4
-sprpriority = -1
-ownpal = 1
-removetime = -2
-scale = .7, .5
-[State 1200, slide dust]
-type = Explod
-trigger1 = Time % 5 = 0
-anim = 3193
-postype = p1
-pos = -6, 0
-sprpriority = -1
-ownpal = 1
-removetime = -2
-
 
 [State 1200, afterimage]
 type = AfterImage
@@ -1267,7 +1268,7 @@ x = 0
 type = HitDef
 trigger1 = AnimElem = 2
 attr = C, SA
-damage = 58, 0
+damage = 64, 0
 animtype = Medium
 guardflag = L
 hitflag = MAF
@@ -1377,7 +1378,7 @@ x = 0
 type = HitDef
 trigger1 = AnimElem = 3
 attr = S, HA
-damage = 30, 10
+damage = 33, 10
 animtype = Hard
 guardflag = MA
 hitflag = MAF
@@ -1438,7 +1439,7 @@ pos = 28, 0
 type = HitDef
 trigger1 = AnimElem = 1
 attr = S, HA
-damage = 20, 0
+damage = 22, 0
 animtype = Medium
 guardflag =
 hitflag = MAF
@@ -1462,7 +1463,7 @@ ampl = 2
 type = HitDef
 trigger1 = AnimElem = 2
 attr = S, HA
-damage = 20, 0
+damage = 22, 0
 animtype = Hard
 guardflag =
 hitflag = MAF
@@ -1486,7 +1487,7 @@ ampl = 2
 type = HitDef
 trigger1 = AnimElem = 3
 attr = S, HA
-damage = 20, 0
+damage = 22, 0
 animtype = Medium
 guardflag =
 hitflag = MAF
@@ -1510,7 +1511,7 @@ ampl = 2
 type = HitDef
 trigger1 = AnimElem = 4
 attr = S, HA
-damage = 20, 0
+damage = 22, 0
 animtype = Hard
 guardflag =
 hitflag = MAF
@@ -1534,7 +1535,7 @@ ampl = 2
 type = HitDef
 trigger1 = AnimElem = 5
 attr = S, HA
-damage = 20, 0
+damage = 22, 0
 animtype = Medium
 guardflag =
 hitflag = MAF
@@ -1558,7 +1559,7 @@ ampl = 2
 type = HitDef
 trigger1 = AnimElem = 6
 attr = S, HA
-damage = 20, 0
+damage = 22, 0
 animtype = Hard
 guardflag =
 hitflag = MAF
@@ -1582,7 +1583,7 @@ ampl = 2
 type = HitDef
 trigger1 = AnimElem = 7
 attr = S, HA
-damage = 20, 0
+damage = 22, 0
 animtype = Medium
 guardflag =
 hitflag = MAF
@@ -1606,7 +1607,7 @@ ampl = 2
 type = HitDef
 trigger1 = AnimElem = 8
 attr = S, HA
-damage = 20, 0
+damage = 22, 0
 animtype = Hard
 guardflag =
 hitflag = MAF
@@ -1635,7 +1636,7 @@ value = 3160
 [State 3110, launch dmg]
 type = TargetLifeAdd
 trigger1 = AnimElem = 10
-value = -40
+value = -44
 kill = 0
 
 [State 3110, rise]
@@ -1658,7 +1659,7 @@ y = 7
 [State 3110, final]
 type = TargetLifeAdd
 trigger1 = AnimElem = 12
-value = -150
+value = -165
 kill = 1
 
 [State 3110, spike]
@@ -1926,17 +1927,6 @@ time = 42
 lag = .2
 endlag = .15
 
-[State 3000, stunt blast]
-type = Explod
-trigger1 = Time = 0
-anim = 3184
-postype = p1
-pos = -30, 0
-sprpriority = -1
-ownpal = 1
-removetime = -2
-scale = .9, .9
-
 [State 3000, afterimage]
 type = AfterImage
 trigger1 = Time = 0
@@ -1996,7 +1986,7 @@ x = 0
 type = HitDef
 trigger1 = AnimElem = 2
 attr = S, HA
-damage = 30, 0
+damage = 33, 0
 animtype = Medium
 guardflag = MA
 hitflag = MAF
@@ -2018,7 +2008,7 @@ air.hittime = 20
 type = HitDef
 trigger1 = AnimElem = 3
 attr = S, HA
-damage = 30, 0
+damage = 33, 0
 animtype = Medium
 guardflag = MA
 hitflag = MAF
@@ -2040,7 +2030,7 @@ air.hittime = 20
 type = HitDef
 trigger1 = AnimElem = 4
 attr = S, HA
-damage = 35, 0
+damage = 38, 0
 animtype = Medium
 guardflag = MA
 hitflag = MAF
@@ -2062,7 +2052,7 @@ air.hittime = 20
 type = HitDef
 trigger1 = AnimElem = 5
 attr = S, HA
-damage = 50, 0
+damage = 55, 0
 animtype = Hard
 guardflag = MA
 hitflag = MAF
@@ -2084,7 +2074,7 @@ air.hittime = 20
 type = HitDef
 trigger1 = AnimElem = 6
 attr = S, HA
-damage = 95, 0
+damage = 105, 0
 animtype = Hard
 guardflag = MA
 hitflag = MAF
@@ -2839,8 +2829,192 @@ trigger1 = AnimTime = 0 || Time >= 22
 value = 50
 ctrl = 1
 
-; ── Entrance: leaps out of a pyrotechnic explosion ──
+; ── Entrance: random of three ──
 [Statedef 190]
+type = S
+movetype = I
+physics = S
+ctrl = 0
+anim = 190
+velset = 0, 0
+
+[State 190, intro]
+type = AssertSpecial
+trigger1 = 1
+flag = Intro
+
+[State 190, pick 0]
+type = ChangeState
+trigger1 = Random % 3 = 0
+value = 1901
+
+[State 190, pick 1]
+type = ChangeState
+trigger1 = Random % 3 = 1
+value = 1902
+
+[State 190, pick 2]
+type = ChangeState
+trigger1 = 1
+value = 1903
+
+; ── Entrance (aura): powers up in a rising aura with shaking ground and flying rubble ──
+[Statedef 1901]
+type = S
+movetype = I
+physics = S
+ctrl = 0
+anim = 191
+velset = 0, 0
+
+[State 1901, intro]
+type = AssertSpecial
+trigger1 = 1
+flag = Intro
+
+[State 1901, rubble]
+type = Explod
+trigger1 = Time = 4 || Time = 24 || Time = 44
+anim = 3272
+postype = p1
+pos = 0, 0
+sprpriority = 4
+ownpal = 1
+
+removetime = 40
+[State 1901, crack]
+type = Explod
+trigger1 = Time = 6 || Time = 30 || Time = 54
+anim = 3230
+postype = p1
+pos = 0, 0
+sprpriority = -1
+ownpal = 1
+removetime = -2
+scale = 1.2, 1
+[State 1901, aura back]
+type = Explod
+trigger1 = Time = 10
+anim = 3196
+postype = p1
+pos = 0, 0
+sprpriority = -1
+ownpal = 1
+
+trans = add
+bindtime = 100
+removetime = 100
+[State 1901, aura front]
+type = Explod
+trigger1 = Time = 10
+anim = 3196
+postype = p1
+pos = 0, 0
+sprpriority = 4
+ownpal = 1
+
+trans = addalpha
+alpha = 90, 256
+bindtime = 100
+removetime = 100
+[State 1901, ring]
+type = Explod
+trigger1 = Time = 10 || Time = 34 || Time = 58
+anim = 3198
+postype = p1
+pos = 0, 0
+sprpriority = -1
+ownpal = 1
+removetime = -2
+trans = add
+scale = 1.2, 1.2
+[State 190, glow]
+type = PalFX
+trigger1 = Time = 10
+time = 90
+add = 51, 19, 14
+sinadd = 51, 19, 14, 10
+
+[State 190, shake 0]
+type = EnvShake
+trigger1 = Time = 0
+time = 20
+ampl = 1
+freq = 60
+
+[State 190, shake 20]
+type = EnvShake
+trigger1 = Time = 20
+time = 28
+ampl = 2
+freq = 60
+
+[State 190, shake 48]
+type = EnvShake
+trigger1 = Time = 48
+time = 40
+ampl = 4
+freq = 70
+
+[State 190, pose]
+type = ChangeAnim
+trigger1 = Time = 60
+value = 190
+elem = 3
+
+[State 190, flash]
+type = PalFX
+trigger1 = Time = 62
+time = 14
+add = 230, 230, 230
+mul = 256, 256, 256
+
+[State 1901, burst]
+type = Explod
+trigger1 = Time = 62
+anim = 3192
+postype = p1
+pos = 0, -61
+sprpriority = 4
+ownpal = 1
+removetime = -2
+trans = add
+scale = 1.5, 1.5
+[State 1901, ring big]
+type = Explod
+trigger1 = Time = 62
+anim = 3198
+postype = p1
+pos = 0, 0
+sprpriority = -1
+ownpal = 1
+removetime = -2
+trans = add
+scale = 2, 2
+[State 190, shake 62]
+type = EnvShake
+trigger1 = Time = 62
+time = 20
+ampl = 8
+freq = 60
+
+[State 190, sound 0]
+type = PlaySnd
+trigger1 = Time = 0
+value = S20, 0
+
+[State 190, sound 62]
+type = PlaySnd
+trigger1 = Time = 62
+value = S5, 2
+
+[State 190, done]
+type = ChangeState
+trigger1 = Time >= 96
+value = 0
+
+; ── Entrance (stunt): leaps out of a pyrotechnic explosion ──
+[Statedef 1902]
 type = S
 movetype = I
 physics = N
@@ -2848,7 +3022,7 @@ ctrl = 0
 anim = 187
 velset = 0, 0
 
-[State 190, intro]
+[State 1902, intro]
 type = AssertSpecial
 trigger1 = 1
 flag = Intro
@@ -2858,7 +3032,7 @@ type = PosAdd
 trigger1 = Time = 0
 x = -100
 
-[State 190, blast]
+[State 1902, blast]
 type = Explod
 trigger1 = Time = 0
 anim = 3184
@@ -2902,7 +3076,7 @@ trigger1 = Anim = 187 && Time > 4 && Pos Y >= 0
 x = 0
 y = 0
 
-[State 190, dust]
+[State 1902, dust]
 type = Explod
 trigger1 = Anim = 187 && Time > 4 && Pos Y >= 0
 anim = 3193
@@ -2916,6 +3090,84 @@ scale = 1.8, 1.4
 type = ChangeAnim
 trigger1 = Anim = 187 && Time > 4 && Pos Y >= 0
 value = 190
+
+[State 190, done]
+type = ChangeState
+trigger1 = AnimTime = 0 && (Anim = 190 || Anim = 186 || Anim = 188 || Anim = 193)
+value = 0
+
+; ── Entrance (lightning): a lightning bolt strikes and he crackles to life ──
+[Statedef 1903]
+type = S
+movetype = I
+physics = S
+ctrl = 0
+anim = 190
+velset = 0, 0
+
+[State 1903, intro]
+type = AssertSpecial
+trigger1 = 1
+flag = Intro
+
+[State 190, hidden]
+type = AssertSpecial
+trigger1 = Time < 9
+flag = Invisible
+
+[State 1903, bolt]
+type = Explod
+trigger1 = Time = 0
+anim = 3220
+postype = p1
+pos = 0, 0
+sprpriority = 4
+ownpal = 1
+removetime = -2
+
+[State 190, flash]
+type = PalFX
+trigger1 = Time = 8
+time = 12
+add = 200, 200, 90
+mul = 256, 256, 256
+
+[State 190, shake 8]
+type = EnvShake
+trigger1 = Time = 8
+time = 14
+ampl = 5
+freq = 60
+
+[State 1903, crackle]
+type = Explod
+trigger1 = Time = 9 || Time = 22 || Time = 36 || Time = 50
+anim = 3194
+postype = p1
+pos = 0, -50
+sprpriority = 4
+ownpal = 1
+removetime = -2
+
+[State 1903, crackle 2]
+type = Explod
+trigger1 = Time = 15 || Time = 30 || Time = 44
+anim = 3194
+postype = p1
+pos = -10, -33
+sprpriority = 4
+ownpal = 1
+removetime = -2
+scale = .7, .7
+[State 190, sound 0]
+type = PlaySnd
+trigger1 = Time = 0
+value = S5, 2
+
+[State 190, sound 9]
+type = PlaySnd
+trigger1 = Time = 9
+value = S5, 1
 
 [State 190, done]
 type = ChangeState

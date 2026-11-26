@@ -370,5 +370,6 @@
  ],
  "hit_reach": 0.6,
  "wing_flap": 16,
- "arm_stretch": 1.1
+ "arm_stretch": 1.1,
+ "robe": true
 }

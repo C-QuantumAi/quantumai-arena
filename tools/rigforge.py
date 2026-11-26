@@ -110,6 +110,8 @@ class Rig:
         self.work = work
         self.J = {k: tuple(v) for k, v in c["joints"].items()}
         self.rigid = c.get("rigid", True)          # bones keep their length (no stretch)
+        self.robe = c.get("robe", False)           # long robe hides the legs: one cloth part that swings, no thigh/shin
+        self._rd = None
         self.caps = c.get("joint_caps", True)       # rounded joints: no gaps when limbs bend
         self.ground = c["ground"]; self.axis_x = c["axis_x"]
         self._bone_of = {}
@@ -230,11 +232,23 @@ class Rig:
         for ms in c.get("make_weapons", []):
             self._make_sword(ms, W0, H)
 
+        robe_rgb, robe_m = None, np.zeros_like(alpha)
         for n in order:
             bone = parts[n]["bone"]
             m = owner[n]
             prgb = rgba[:, :, :3]
-            if bone.startswith("leg"):
+            if bone.startswith("leg") and self.robe:
+                sw_m = dil(owner.get("sword", np.zeros_like(alpha)), 16)
+                ge = dil(glow_erase, 3)
+                m = m & ~sw_m & ~ge
+                hole = polys[n] & (alpha | sw_m | ge) & ~m & ~drop
+                prgb = inpaint(m, hole)
+                m = main_pieces(m | hole)
+                if robe_rgb is None:
+                    robe_rgb = prgb.copy()
+                robe_rgb[m] = prgb[m]
+                robe_m |= m
+            elif bone.startswith("leg"):
                 # fill where the sword covered the leg, then extend the shin into a boot
                 sw_m = dil(owner.get("sword", np.zeros_like(alpha)), 16)
                 ge = dil(glow_erase, 3)
@@ -253,6 +267,33 @@ class Rig:
                     if jn in J and limb.any():
                         prgb, m = self._cap(prgb, m, limb, J[jn], 0.9 if bone.startswith("upper") else 1.0)
                 self._add_part(n, prgb, m, parts[n]["z"], rgba)
+        if robe_rgb is not None:
+            self._finish_robe(rgba, robe_rgb, robe_m, c.get("robe_z", 2))
+        if c.get("back_arm") and "upper_f" in self.parts and "shoulder_b" not in J:
+            self._make_back_arm(c["back_arm"])
+
+    def _make_back_arm(self, cfg):
+        """Art that shows one arm (the near one): copy it as the far arm, a little darker and
+        behind the torso, so both fists work. It peeks out past the chest when it punches or guards."""
+        J = self.J
+        dx, dy = cfg.get("shift", [60, 8]); shade = cfg.get("shade", 0.7); z = cfg.get("z", 2.5)
+        for a, b in (("upper_f", "upper_b"), ("fore_f", "fore_b")):
+            if a not in self.parts:
+                continue
+            src = self.parts[a]
+            im = src["img"].copy()
+            px = np.array(im).astype(np.float32)
+            px[:, :, :3] *= shade
+            im = Image.fromarray(np.clip(px, 0, 255).astype(np.uint8), "RGBA")
+            self.parts[b] = dict(img=im, off=(src["off"][0] + dx * self.ws, src["off"][1] + dy * self.ws), z=z + (0.1 if b == "fore_b" else 0), bone=b)
+            self._bone_of[b] = b
+        for jn in ("shoulder", "elbow", "wrist"):
+            if jn + "_f" in J:
+                J[jn + "_b"] = (J[jn + "_f"][0] + dx, J[jn + "_f"][1] + dy)
+
+    def _finish_robe(self, rgba, rgb, m, z):
+        self._bone_of["robe"] = "robe"
+        self._add_part("robe", rgb, m, z, rgba)
 
     def _make_sword(self, ms, W0, H):
         """Paint a sword (for art that has none): blade from the guard along
@@ -353,19 +394,32 @@ class Rig:
         region = (smn > 100)
         rgb[top:top + newh, x0:x1 + 1][region] = np.array(si)[region]
         m[top:top + newh, x0:x1 + 1] |= region
-        # boot: darkened copy of the shin colour, toe pointing forward (+x)
+        # boot: shin colour darkened, toe pointing forward (+x): rounded toe cap, instep,
+        # a lighter sole edge and a soft highlight, so it reads as a boot and not a black block
         col = np.array(si)[int(newh * 0.6):, :][region[int(newh * 0.6):, :]]
-        base = (col.mean(axis=0) * 0.55).astype(np.uint8) if len(col) else np.array([40, 30, 26], np.uint8)
-        boot = Image.new("L", (rgb.shape[1], rgb.shape[0]), 0); d = ImageDraw.Draw(boot)
+        base = (col.mean(axis=0) * 0.95 + np.array([8, 10, 18])).astype(np.float32) if len(col) else np.array([40, 30, 26], np.float32)
         fx, fy = foot
-        w = (x1 - x0) * 0.62
-        d.rounded_rectangle([fx - w * 0.55, fy - 70, fx + w * 0.75, fy + 6], radius=34, fill=255)
-        d.ellipse([fx + w * 0.2, fy - 62, fx + w * 1.05, fy + 8], fill=255)
-        bm = np.array(boot) > 0
-        shade = np.linspace(1.15, 0.7, rgb.shape[0])[:, None, None]
-        bootrgb = np.clip(base[None, None, :] * shade, 0, 255).astype(np.uint8)
-        bootrgb = np.broadcast_to(bootrgb, rgb.shape).copy()
-        rgb[bm] = bootrgb[bm]
+        u = self.S                                   # source px per game unit
+        P = lambda a_, b_: (fx + a_ * u, fy - b_ * u)
+        prof = [P(-5.2, 0.3), P(11.5, 0.3), P(14.2, 1.3), P(14.6, 2.7), P(12.6, 4.0), P(8.2, 5.3), P(3.4, 6.6), P(3.0, 9.0), P(-4.2, 9.0), P(-5.6, 5.0)]
+        SS = 3
+        Hh, Ww = rgb.shape[:2]
+        mask = Image.new("L", (Ww * SS, Hh * SS), 0)
+        ImageDraw.Draw(mask).polygon([(x_ * SS, y_ * SS) for x_, y_ in prof], fill=255)
+        mask = mask.resize((Ww, Hh), Image.LANCZOS)
+        bm = np.array(mask) > 90
+        yy = np.arange(Hh, dtype=np.float32)[:, None]
+        t = np.clip((yy - (fy - 9.0 * u)) / (9.0 * u), 0, 1)                    # 0 at the ankle, 1 at the sole
+        lum = (1.18 - 0.55 * t)[:, :, None]
+        bootrgb = np.clip(base[None, None, :] * lum, 0, 255)
+        sole = (yy > fy - 1.5 * u)[:, :, None]
+        bootrgb = np.where(sole, bootrgb * 0.55, bootrgb)
+        hl = np.zeros((Hh, Ww), np.float32)                                      # highlight along the toe cap
+        xs_ = np.arange(Ww, dtype=np.float32)[None, :]
+        hl = np.exp(-(((yy - (fy - 3.6 * u)) / (0.7 * u)) ** 2)) * np.clip((xs_ - (fx + 1 * u)) / (6 * u), 0, 1) * np.clip((fx + 13 * u - xs_) / (3 * u), 0, 1)
+        bootrgb = np.clip(bootrgb + hl[:, :, None] * 46, 0, 255)
+        rgb = rgb.copy(); m = m.copy()
+        rgb[bm] = bootrgb.astype(np.uint8)[bm]
         m |= bm
         return rgb, m
 
@@ -498,6 +552,12 @@ class Rig:
                 X["thigh_" + side] = (_seg_map(H0, K0, T["hip_" + side], Kt), H0, T["hip_" + side])
                 X["shin_" + side] = (_seg_map(K0, F0, Kt, Ft), K0, Kt)
             T["knee_" + side], T["foot_" + side] = Kt, Ft
+        if self.robe:
+            X["robe"] = (Mt, J["hip"], hipt)
+            def fd(ff):
+                dx, dy = p[ff][0] - stand[ff][0], p[ff][1] - stand[ff][1]
+                return (max(-24, min(34, dx)) * 0.85, max(0, min(40, dy)) * 0.55)    # units: forward, lift
+            self._rd = (fd("footr"), fd("footl"))
         vh = (p["handr"][0] - p["shr"][0] - (stand["handr"][0] - stand["shr"][0]),
               p["handr"][1] - p["shr"][1] - (stand["handr"][1] - stand["shr"][1]))
         if "guard" not in J:
@@ -571,6 +631,31 @@ class Rig:
             T["elbow_" + side] = Et
         return X, T
 
+    def _robe_warp(self, part):
+        """Swing the robe like cloth: the hem follows the feet's target (forward / lifted),
+        the cloth near the hip stays put, and the front and back halves blend smoothly."""
+        import cv2
+        ws, S, J = self.ws, self.S, self.J
+        (fx, fl), (bx, bl) = self._rd
+        img = part["img"]; ox, oy = part["off"]
+        w, h = img.size
+        pad = int(max(abs(fx), abs(bx), 40) * S * ws * 0.9) + 24
+        arr = np.zeros((h + pad, w + 2 * pad, 4), np.uint8)
+        arr[:h, pad:pad + w] = np.array(img)
+        H2, W2 = arr.shape[:2]
+        uu, vv = np.meshgrid(np.arange(W2, dtype=np.float32), np.arange(H2, dtype=np.float32))
+        hip_v = J["hip"][1] * ws - oy
+        hem_v = (self.ground) * ws - oy
+        t = np.clip((vv - hip_v) / max(1.0, hem_v - hip_v), 0, 1)
+        xb, xf = J["foot_b"][0] * ws - ox + pad, J["foot_f"][0] * ws - ox + pad
+        sx = np.clip((uu - xb) / max(1.0, xf - xb), 0, 1)
+        sx = sx * sx * (3 - 2 * sx)
+        dxu = ((1 - sx) * bx + sx * fx) * S * ws * (t ** 1.6)
+        dyu = ((1 - sx) * bl + sx * fl) * S * ws * (t ** 2.0)          # lift, upward
+        mapx = (uu - dxu).astype(np.float32); mapy = (vv + dyu).astype(np.float32)
+        out = cv2.remap(arr, mapx, mapy, cv2.INTER_LINEAR, borderMode=cv2.BORDER_CONSTANT, borderValue=(0, 0, 0, 0))
+        return dict(img=Image.fromarray(out, "RGBA"), off=(ox - pad, oy), z=part["z"], bone=part["bone"])
+
     def _finish(self, img):
         """Final look: crisp detail (unsharp mask on the colour only) and a thin dark
         rim, so the fighter reads clearly against any stage."""
@@ -621,6 +706,9 @@ class Rig:
             b = Mi @ t0 + np.array(As)
             # p = A (c/ws) + b ... scaled: p = ws*(A c / ws + b) - off = A c + ws*b - off
             off = np.array(part["off"])
+            if name == "robe" and self._rd is not None:
+                part = self._robe_warp(part)
+                off = np.array(part["off"])
             cvec = ws * b - off
             data = (A[0, 0], A[0, 1], cvec[0], A[1, 0], A[1, 1], cvec[1])
             layer = part["img"].transform((cw, ch), Image.AFFINE, data, resample=Image.BICUBIC)

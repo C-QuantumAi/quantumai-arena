@@ -389,5 +389,13 @@
  "arm_stretch": 1.15,
  "leg_stretch": 1.3,
  "plant_feet": true,
- "clip_below_ground": true
+ "clip_below_ground": true,
+ "back_arm": {
+  "shift": [
+   110,
+   10
+  ],
+  "shade": 0.72,
+  "z": 2.5
+ }
 }

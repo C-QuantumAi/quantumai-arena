@@ -44,8 +44,8 @@ def pose(**kw):
     base.update(kw); return base
 
 STAND = pose()
-CROUCH = pose(head=(4, 70), neck=(4, 58), hip=(0, 34), shl=(-4, 56), elbl=(-12, 44), handl=(-4, 34),
-              shr=(12, 56), elbr=(22, 44), handr=(18, 32), kneel=(-18, 18), footl=(-16, 0), kneer=(20, 18), footr=(20, 0))
+CROUCH = pose(head=(8, 76), neck=(6, 62), hip=(-3, 40), shl=(-2, 58), elbl=(-10, 46), handl=(-2, 36),
+              shr=(14, 58), elbr=(24, 46), handr=(20, 34), kneel=(-16, 20), footl=(-14, 0), kneer=(18, 20), footr=(16, 0))
 WALK_A = pose(kneel=(-14, 32), footl=(-22, 0), kneer=(12, 34), footr=(18, 0), handl=(6, 62), handr=(-4, 60), elbl=(-6, 76), elbr=(4, 78))
 WALK_B = pose(kneel=(12, 32), footl=(20, 0), kneer=(-12, 34), footr=(-18, 0), handl=(-10, 60), handr=(12, 64), elbl=(-14, 78), elbr=(16, 76))
 JUMP_UP = pose(head=(0, 116), neck=(0, 102), hip=(0, 64), kneel=(-10, 40), footl=(-14, 22), kneer=(10, 42), footr=(12, 20),
@@ -346,7 +346,7 @@ def FX(kind, ticks, clsn1=None, clsn2=None, frame=0):
     """A non-skeleton sprite frame (projectile, beam, banner…): (None, ticks, None, "", fxinfo)."""
     return (None, ticks, None, "", dict(kind=kind, clsn1=clsn1, clsn2=clsn2, frame=frame))
 
-def anims(arch, fstyle=None):
+def anims(arch, fstyle=None, multi2=False, s4=None):
     """Return list of (action_no, frames) where frames = [(pose, ticks, clsn1 joints|None, flags)]"""
     A = {}
     A[0] = [(breathe(i * math.pi / 3), 6, None, "") for i in range(6)]
@@ -433,7 +433,10 @@ def anims(arch, fstyle=None):
         # rising palm: the first active frame reaches forward at head height (hits standing), then the uppercut
         A[1000] = [(lerp_pose(STAND, CROUCH, 0.5), 3, None, ""), (lerp_pose(PUNCH_HARD, UPPER, 0.35), 3, ("elbr", "handr"), ""), (UPPER, 4, ("elbr", "handr"), ""),
                    (UPPER, 10, ("elbr", "handr"), ""), (JUMP_DOWN, 10, None, ""), (lerp_pose(STAND, CROUCH, 0.5), 8, None, "")]
-    if arch == "rushdown":
+    if multi2 and arch != "rushdown":    # kick flurry: low, mid, high
+        A[1100] = [(lerp_pose(STAND, KICK, 0.5), 2, None, ""), (KICK, 3, ("kneer", "footr"), ""), (lerp_pose(KICK, KICK_HIGH, 0.5), 3, ("kneer", "footr"), ""),
+                   (KICK_HIGH, 3, ("kneer", "footr"), ""), (lerp_pose(KICK_HIGH, STAND, 0.5), 9, None, "")]
+    elif arch == "rushdown":
         A[1100] = [(lerp_pose(STAND, PUNCH, 0.5), 2, None, ""), (PUNCH, 3, ("elbr", "handr"), ""), (mirror_arms(PUNCH), 3, ("elbl", "handl"), ""), (PUNCH, 3, ("elbr", "handr"), ""), (lerp_pose(PUNCH, STAND, 0.5), 8, None, "")]
     elif arch == "grappler":
         A[1100] = [(lerp_pose(STAND, THROW_GRAB, 0.5), 6, None, ""), (THROW_GRAB, 4, ("elbr", "handr", "handl"), ""), (THROW_GRAB, 8, None, ""), (lerp_pose(THROW_GRAB, STAND, 0.5), 14, None, "")]
@@ -463,6 +466,11 @@ def anims(arch, fstyle=None):
         A[1200] = [(GUARD, 3, None, ""), (lerp_pose(GUARD, CROUCH, 0.5), 3, None, ""), (CROUCH, 14, None, ""), (lerp_pose(CROUCH, STAND, 0.5), 4, None, ""), (STAND, 8, None, "")]
     else:                     # rushdown: low slide
         A[1200] = [(lerp_pose(STAND, SLIDE, 0.4), 4, None, ""), (SLIDE, 14, ("kneer", "footr"), ""), (lerp_pose(SLIDE, CROUCH, 0.5), 10, None, ""), (CROUCH, 6, None, "")]
+    if s4:   # Special 4: a ranged blast (ki-wave orb or a beam of heat), fired with both hands / the eyes
+        A[1300] = [(lerp_pose(STAND, CROUCH, 0.4), 4, None, ""), (lerp_pose(CROUCH, BEAM_POSE, 0.7), 5, None, ""), (BEAM_POSE, 6, None, ""),
+                   (BEAM_POSE, 14, None, ""), (lerp_pose(BEAM_POSE, STAND, 0.5), 12, None, "")]
+        if s4.get("kind") == "beam":
+            A[1350] = [FX("beam", 2, clsn1=(-10, -16, 260, 16), clsn2=(-10, -16, 260, 16)), FX("beam2", 2, clsn1=(-10, -16, 260, 16), clsn2=(-10, -16, 260, 16))]
     # projectile sprites (orb hits with a real Clsn1; 1250 = special 3 shot)
     A[1050] = [FX("orb", 4, clsn1=(-16, -16, 16, 16), clsn2=(-16, -16, 16, 16))]
     A[1250] = [FX("orb2", 4, clsn1=(-14, -14, 14, 14), clsn2=(-14, -14, 14, 14))]
@@ -491,6 +499,8 @@ def anims(arch, fstyle=None):
     A[3210] = [FX("arc", 2, frame=i) for i in range(6)]
     A[3220] = [FX("bolt", 2, frame=i) for i in range(8)]
     A[3230] = [FX("quake", 2, frame=i) for i in range(9)]
+    A[3270] = [FX("crater", 4 if i < 8 else 5, frame=i) for i in range(12)]
+    A[3272] = [FX("debris", 3, frame=i) for i in range(10)]
     A[3240] = [FX("arrowdown", 4, clsn1=(-9, -34, 9, 34), clsn2=(-9, -34, 9, 34))]
     A[3250] = [FX("pillar", 3, clsn1=(-24, -250, 24, 0), clsn2=(-24, -250, 24, 0), frame=i) for i in range(4)]
     if fstyle in ("light_pillar", "arrow_rain"):
@@ -638,6 +648,9 @@ def write_cmd(path, spec):
     for k in "xyz": cmd(s1["name"], f"~D, DF, F, {k}")
     for k in "abc": cmd(s2["name"], f"~D, DB, B, {k}" if arch != "grappler" else f"~F, DF, D, DB, B, {k}")
     for k in "xyz": cmd(s3["name"], f"~D, DB, B, {k}")
+    if m.get("special4"):
+        for k in "abc": cmd(m["special4"]["name"], f"~D, DF, F, {k}")
+        cmd("m_s4", "~D, DF, w", 15)
     cmd("throw", "/$F, x+y", 1); cmd("throw", "/$B, x+y", 1); cmd("throw", "d", 1)   # d = Throw button
     cmd("recovery", "x+y", 1)
     for k in "xyzabc": cmd(k, k, 1)
@@ -675,6 +688,8 @@ def write_cmd(path, spec):
     # Modern controls (same moves, one button)
     change(3100, "m_fin", ["triggerall = power >= 3000", "trigger1 = statetype != A && ctrl"] + cancel_into_super)
     change(3000, "m_sup", ["triggerall = power >= 1000", "trigger1 = statetype != A && ctrl"] + cancel_into_super)
+    if m.get("special4"):
+        change(1300, "m_s4", ["trigger1 = statetype != A && ctrl", f"trigger2 = {GROUND_NORMALS} && movecontact"])
     for st, name in ((1100, "m_s2"), (1200, "m_s3"), (1000, "m_s1")):
         change(st, name, ["trigger1 = statetype != A && ctrl", f"trigger2 = {GROUND_NORMALS} && movecontact"])
     # Parry: on the ground, from neutral (throws beat it)
@@ -695,6 +710,8 @@ def write_cmd(path, spec):
                 "triggerall = roundstate = 2 && TeamMode = Tag && NumPartner >= 1",
                 "trigger1 = map(arena_assist_cd) <= 0 && partner, map(arena_assist) = 1", ""])
     # Specials: from neutral or cancelled from any ground normal on contact
+    if m.get("special4"):
+        change(1300, m["special4"]["name"], ["trigger1 = statetype != A && ctrl", f"trigger2 = {GROUND_NORMALS} && movecontact"])
     for st, name in ((1200, s3["name"]), (1100, s2["name"]), (1000, s1["name"])):
         change(st, name, ["trigger1 = statetype != A && ctrl", f"trigger2 = {GROUND_NORMALS} && movecontact"])
     change(800, "throw", ["triggerall = statetype = S && ctrl", "triggerall = map(arena_hold) = 0 && map(arena_near) = 0",
@@ -731,6 +748,8 @@ def write_cmd(path, spec):
     ai(700, 3, ["trigger1 = statetype != A && ctrl && p2movetype = A && p2bodydist x < 50"])
     ai(1000, 3, ["trigger1 = statetype != A && ctrl && p2bodydist x < " + ("200" if arch == "zoner" else "40")])
     ai(1100, 3, ["trigger1 = statetype != A && ctrl && p2bodydist x < 90"])
+    if m.get("special4"):
+        ai(1300, 2, ["trigger1 = statetype != A && ctrl && p2bodydist x > 90 && NumProjID(1300) = 0"])
     ai(1200, 1, ["trigger1 = statetype != A && ctrl && p2bodydist x " + ("> 100 && NumProjID(1200) = 0" if arch == "balanced" else ("> 140" if arch == "zoner" else "< 110"))])
     ai(800, 4, ["trigger1 = statetype = S && ctrl && p2bodydist x < 12 && p2statetype != A"])
     # AI combos: keep going while the hits land
@@ -781,6 +800,7 @@ def hitdef(st, elem, attr, dmg, atype="Light", gflag="MA", hflag="MAF", prio=3, 
 
 def write_cns(path, spec):
     S = spec; st = spec["stats"]; arch = spec["archetype"]; m = spec["moves"]
+    multi2 = arch == "rushdown" or bool(m["special2"].get("multi"))   # 3-hit flurry version of Special 2
     o = []
     o.append(f"""; {S['name']} — constants and states (charforge, QuantumAI Arena)
 [Data]
@@ -1217,16 +1237,16 @@ sprpriority = 2
 [State 1100, dash]
 type = VelSet
 trigger1 = AnimElem = 1
-x = {'5' if arch == 'rushdown' else '2.5'}
+x = {'5' if multi2 else '2.5'}
 
 [State 1100, stop]
 type = VelSet
-trigger1 = AnimElem = {'4' if arch == 'rushdown' else '3'}
+trigger1 = AnimElem = {'4' if multi2 else '3'}
 x = 0
 
-{hitdef(1100, 2, "S, SA", round((48 if arch == 'rushdown' else 75) * a), "Medium" if arch == 'rushdown' else "Hard", "MA", "MAF", 5, 9, 1, -st['height'] // 2, 2, "High", 10, 15, "-5", "-3,-6", 18, "" if arch == 'rushdown' else "fall = 1")}
+{hitdef(1100, 2, "S, SA", round((48 if multi2 else 75) * a), "Medium" if multi2 else "Hard", "MA", "MAF", 5, 9, 1, -st['height'] // 2, 2, "High", 10, 15, "-5", "-3,-6", 18, "" if multi2 else "fall = 1")}
 """)
-        if arch == "rushdown":
+        if multi2:
             o.append(f"""{hitdef(1100, 3, "S, SA", round(28 * a), "Light", "MA", "MAF", 5, 7, 1, -st['height'] // 2, 1, "High", 6, 12, "-3", "-2,-3", 15, "").replace('[State 1100, hit]', '[State 1100, hit2]')}
 {hitdef(1100, 4, "S, SA", round(52 * a), "Hard", "MA", "MAF", 5, 10, 2, -st['height'] // 2, 2, "High", 12, 18, "-7", "-4,-7", 20, "fall = 1").replace('[State 1100, hit]', '[State 1100, hit3]')}
 """)
@@ -1260,6 +1280,58 @@ ctrl = 1
 """)
     # ── Special 3 ─────────────────────────────────────────────────────────
     s3 = m["special3"]; fin = m["finisher"]; H = st["height"]
+    s4 = m.get("special4")
+    if s4:
+        beam = s4.get("kind") == "beam"
+        o.append(f"""; ── Special 4: {s4['name']} ({'a beam from the eyes' if beam else 'a fast ki-style blast'}) ─────────────────────
+[Statedef 1300]
+type = S
+movetype = A
+physics = S
+juggle = 2
+velset = 0,0
+ctrl = 0
+anim = 1300
+poweradd = 40
+sprpriority = 2
+
+[State 1300, proj]
+type = Projectile
+trigger1 = AnimElem = 3
+projid = 1300
+projanim = {1350 if beam else 1250}
+projhitanim = 3192
+projremanim = 3192
+projpriority = 1
+offset = {26 if beam else 34}, -{round(H * (0.8 if beam else 0.6))}
+velocity = {0 if beam else 5.2}, 0
+projremovetime = {16 if beam else 120}
+projhits = {3 if beam else 1}
+projmisstime = {5 if beam else 0}
+attr = S, SP
+damage = {round((24 if beam else 62) * a)}, 4
+animtype = Medium
+guardflag = MA
+hitflag = MAF
+priority = 4, Hit
+pausetime = 0, {6 if beam else 12}
+sparkxy = 0, 0
+hitsound = S5, 1
+guardsound = S6, 0
+ground.type = High
+ground.hittime = {12 if beam else 18}
+ground.velocity = {-2 if beam else -6}
+air.velocity = -2, -4
+air.fall = {0 if beam else 1}
+projshadow = 0
+
+[State 1300, end]
+type = ChangeState
+trigger1 = AnimTime = 0
+value = 0
+ctrl = 1
+
+""")
     if arch == "balanced":
         o.append(f"""; ── Special 3: {s3['name']} (slow projectile) ─────────────────────────
 [Statedef 1200]
@@ -2072,25 +2144,6 @@ trans = add
 """
     for st, t in ((1100, 22), (3000, 70), (3110, 140)) + (((1200, 24),) if arch in ("grappler", "rushdown") else ()):
         text = _insert_after_header(text, st, ai(st, t))
-    # 2b. stunt work (theme "stunt"): pyrotechnics and stunt dust on the specials
-    if spec.get("theme") == "stunt":
-        ex = lambda st, name, trig, anim, pos, extra="": f"""[State {st}, {name}]
-type = Explod
-trigger1 = {trig}
-anim = {anim}
-postype = p1
-pos = {pos}
-sprpriority = -1
-ownpal = 1
-removetime = -2
-{extra}
-"""
-        text = _insert_after_header(text, 1000, ex(1000, "launch blast", "Time = 2", 3184, "-10, 0", "scale = .55, .5")
-                                    + "[State 1000, launch shake]\ntype = EnvShake\ntrigger1 = Time = 2\ntime = 8\nampl = 3\n")
-        text = _insert_after_header(text, 1100, ex(1100, "dash dust", "Time % 4 = 1", 3193, "-8, 0", "scale = 1.2, 1"))
-        text = _insert_after_header(text, 1200, ex(1200, "slide sparks", "Time % 3 = 0", 3194, "6, -4", "scale = .7, .5")
-                                    + ex(1200, "slide dust", "Time % 5 = 0", 3193, "-6, 0"))
-        text = _insert_after_header(text, 3000, ex(3000, "stunt blast", "Time = 0", 3184, "-30, 0", "scale = .9, .9"))
     # 3. camera zoom on super and finisher
     zoom = lambda st, t, sc: f"""[State {st}, zoom]
 type = Zoom
@@ -2423,14 +2476,47 @@ ENTRANCES = {   # theme: (description, animation)
     "stunt": "leaps out of a pyrotechnic explosion",
     "lightning": "a lightning bolt strikes and he crackles to life",
     "lion": "raises his sword to a golden lion's roar",
+    "aura": "powers up in a rising aura with shaking ground and flying rubble",
+}
+
+ALT_THEMES = {   # fighter id: three entrances (the first is the signature one); one is picked at random each round
+    "axis": ["digital", "glyph", "lightning"], "bulwark": ["vault", "hero", "lightning"],
+    "cipher": ["glyph", "digital", "shadow"], "israel": ["hero", "lion", "aura"],
+    "lior": ["holy", "hero", "aura"], "rossella": ["blades", "lightning", "shadow"],
+    "satan": ["hellfire", "shadow", "vault"], "sitra": ["shadow", "hellfire", "glyph"],
+    "stuntz": ["aura", "stunt", "lightning"], "volt": ["lightning", "stunt", "blades"],
+    "yosef": ["lion", "blades", "vault"],
 }
 
 def entrance_state(spec, H, ex):
-    """Each fighter's own entrance (spec "theme")."""
-    th = spec.get("theme", "holy"); acc = spec["style"]["accent"]
-    st = 190
-    head = lambda anim, physics="S": f"""; ── Entrance: {ENTRANCES.get(th, '')} ──
+    """State 190 picks one of three entrance states (1901-1903) at random; imported/unknown fighters get their single theme."""
+    themes = spec.get("themes") or ALT_THEMES.get(spec.get("id"), [spec.get("theme", "holy")])
+    themes = (list(themes) * 3)[:3] if len(themes) < 3 else list(themes)[:3]
+    out = """; ── Entrance: random of three ──
 [Statedef 190]
+type = S
+movetype = I
+physics = S
+ctrl = 0
+anim = 190
+velset = 0, 0
+
+[State 190, intro]
+type = AssertSpecial
+trigger1 = 1
+flag = Intro
+
+"""
+    for i, th in enumerate(themes):
+        out += f"[State 190, pick {i}]\ntype = ChangeState\ntrigger1 = {'Random % 3 = ' + str(i) if i < 2 else '1'}\nvalue = {1901 + i}\n\n"
+    for i, th in enumerate(themes):
+        out += _entrance_body(spec, H, ex, th, 1901 + i)
+    return out
+
+def _entrance_body(spec, H, ex, th, st):
+    acc = spec["style"]["accent"]
+    head = lambda anim, physics="S": f"""; ── Entrance ({th}): {ENTRANCES.get(th, '')} ──
+[Statedef {st}]
 type = S
 movetype = I
 physics = {physics}
@@ -2438,7 +2524,7 @@ ctrl = 0
 anim = {anim}
 velset = 0, 0
 
-[State 190, intro]
+[State {st}, intro]
 type = AssertSpecial
 trigger1 = 1
 flag = Intro
@@ -2452,6 +2538,19 @@ flag = Intro
     fadein = lambda t0, t1: _sc("fade in", "Trans", f"Time < {t1}", trans="addalpha",
                                 alpha=f"floor(256 * (Time - {t0}) / {t1 - t0}) * (Time >= {t0}), 256 - floor(256 * (Time - {t0}) / {t1 - t0}) * (Time >= {t0})")
     aura_glow = f"{acc[0] // 5}, {acc[1] // 5}, {acc[2] // 5}"
+    if th == "aura":
+        end = lambda t: _sc("done", "ChangeState", f"Time >= {t}", value=0)
+        return (head(191) + ex(st, "rubble", "Time = 4 || Time = 24 || Time = 44", 3272, prio=4, extra="removetime = 40")
+                + ex(st, "crack", "Time = 6 || Time = 30 || Time = 54", 3230, pos="0, 0", prio=-1, extra="scale = 1.2, 1")
+                + ex(st, "aura back", "Time = 10", 3196, prio=-1, extra="trans = add\nbindtime = 100\nremovetime = 100")
+                + ex(st, "aura front", "Time = 10", 3196, prio=4, extra="trans = addalpha\nalpha = 90, 256\nbindtime = 100\nremovetime = 100")
+                + ex(st, "ring", "Time = 10 || Time = 34 || Time = 58", 3198, prio=-1, extra="trans = add\nscale = 1.2, 1.2")
+                + _sc("glow", "PalFX", "Time = 10", time=90, add=aura_glow, sinadd=f"{acc[0] // 5}, {acc[1] // 5}, {acc[2] // 5}, 10")
+                + shake(0, 20, 1, 60) + shake(20, 28, 2, 60) + shake(48, 40, 4, 70)
+                + _sc("pose", "ChangeAnim", "Time = 60", value=190, elem=3)
+                + flash(62, "230, 230, 230", 14) + ex(st, "burst", "Time = 62", 3192, pos=f"0, -{round(H * 0.6)}", prio=4, extra="trans = add\nscale = 1.5, 1.5")
+                + ex(st, "ring big", "Time = 62", 3198, prio=-1, extra="trans = add\nscale = 2, 2")
+                + shake(62, 20, 8) + snd(0, "S20, 0") + snd(62, "S5, 2") + end(96))
     if th == "digital":
         return (head(188) + fadein(4, 40) + ex(st, "scan", "Time = 0", 3180, prio=4, extra="trans = add")
                 + ex(st, "pixels", "Time = 20", 3199, pos="0, -10", prio=4, extra="trans = add")
@@ -2466,10 +2565,12 @@ flag = Intro
                 + _sc("cape", "AfterImage", "Time = 0", time=15, length=4, timegap=2, framegap=2, paladd=aura_glow, palmul=".5, .5, .7", trans="add")
                 + _sc("land pos", "PosSet", "Anim = 192 && Pos Y >= 0", y=0)
                 + _sc("land vel", "VelSet", "Anim = 192 && Pos Y >= 0", x=0, y=0)
-                + ex(st, "quake", "Anim = 192 && Pos Y >= 0", 3230, pos="0, 0", prio=-1)
+                + ex(st, "crater", "Anim = 192 && Pos Y >= 0", 3270, pos="0, 0", prio=-3, extra="removetime = 52")
+                + ex(st, "rubble", "Anim = 192 && Pos Y >= 0", 3272, pos="0, 0", prio=4, extra="removetime = 40")
+                + ex(st, "quake", "Anim = 192 && Pos Y >= 0", 3230, pos="0, 0", prio=-1, extra="scale = 1.6, 1.3")
                 + ex(st, "ring", "Anim = 192 && Pos Y >= 0", 3198, prio=-1, extra="trans = add\nscale = 1.4, 1.4")
                 + ex(st, "dust", "Anim = 192 && Pos Y >= 0", 3193, prio=4, extra="scale = 2.2, 1.6")
-                + _sc("land shake", "EnvShake", "Anim = 192 && Pos Y >= 0", time=20, ampl=7)
+                + _sc("land shake", "EnvShake", "Anim = 192 && Pos Y >= 0", time=26, ampl=10)
                 + _sc("land sound", "PlaySnd", "Anim = 192 && Pos Y >= 0", value="S5, 2")
                 + _sc("land", "ChangeAnim", "Anim = 192 && Pos Y >= 0", value=190) + done)
     if th == "vault":
@@ -3097,6 +3198,7 @@ def write_movelist(path, spec):
         f"{m['special1']['name']}{T}_QDF^P",
         f"{m['special2']['name']}{T}{s2cmd}",
         f"{m['special3']['name']} {G('(' + SPECIAL3_DESC[arch] + ')')}{T}_QDB^P",
+        *([f"{m['special4']['name']} {G('(' + ('beam' if m['special4'].get('kind') == 'beam' else 'fast blast') + ')')}{T}_QDF^K"] if m.get("special4") else []),
         "",
         H("Super Move"),
         f"{m['super']['name']} {G('(1 bar)')}{T}_QDF_QDF^P",
@@ -3557,6 +3659,38 @@ def _render_fx_units(fx, style, spec):
             px = cx + rr.uniform(-rx, rx); py = cy - rr.uniform(0, 8 + n * 4) * (1 - n / 10)
             s_ = rr.uniform(2, 5); d.rectangle([px - s_, py - s_, px + s_, py + s_], fill=(90, 84, 80, a))
         return img.filter(ImageFilter.GaussianBlur(.6)), cx, cy
+    if kind == "crater":     # landing crater: a dark pit with radial cracks and a broken rim (grows, holds, fades)
+        import random as _r
+        n = fx["frame"]; w, h = 340, 90
+        img = Image.new("RGBA", (w, h), (0, 0, 0, 0)); d = ImageDraw.Draw(img)
+        g = min(n, 6) / 6.0; a = 255 if n < 8 else max(0, int(255 * (1 - (n - 7) / 5.0)))
+        cx, cy = w // 2, h - 22; rx = 16 + g * 128; ry = 3 + g * 13
+        d.ellipse([cx - rx * 1.08, cy - ry * 1.25, cx + rx * 1.08, cy + ry * 1.25], fill=(88, 80, 74, int(a * .85)))     # raised rim
+        d.ellipse([cx - rx, cy - ry, cx + rx, cy + ry], fill=(26, 22, 20, int(a * .95)))
+        d.ellipse([cx - rx * .62, cy - ry * .6, cx + rx * .62, cy + ry * .6], fill=(12, 10, 10, int(a * .9)))
+        rr = _r.Random(11)
+        for k in range(16):
+            ang = k * (math.pi * 2 / 16) + rr.uniform(-.12, .12); L = rx * rr.uniform(1.1, 1.55) * g
+            x1, y1 = cx + math.cos(ang) * rx * .5, cy + math.sin(ang) * ry * .5
+            x2, y2 = cx + math.cos(ang) * L, cy + math.sin(ang) * L * (ry / max(rx, 1)) * 1.1
+            xm, ym = (x1 + x2) / 2 + rr.uniform(-5, 5), (y1 + y2) / 2 + rr.uniform(-2, 2)
+            d.line([(x1, y1), (xm, ym), (x2, y2)], fill=(10, 8, 8, int(a * .9)), width=2)
+        for k in range(14):
+            ang = rr.uniform(0, math.pi * 2); r_ = rx * rr.uniform(.9, 1.15)
+            px, py = cx + math.cos(ang) * r_, cy + math.sin(ang) * r_ * (ry / max(rx, 1)) - 2
+            sz = rr.uniform(2, 5) * (.4 + g); d.rectangle([px - sz, py - sz, px + sz, py + sz * .8], fill=(110, 100, 92, a))
+        return img.filter(ImageFilter.GaussianBlur(.5)), cx, cy
+    if kind == "debris":     # pebbles and slabs lifting off the ground around a charging fighter
+        import random as _r
+        n = fx["frame"]; w, h = 170, 170
+        img = Image.new("RGBA", (w, h), (0, 0, 0, 0)); d = ImageDraw.Draw(img)
+        rr = _r.Random(23); a = max(0, 255 - n * 20)
+        for k in range(18):
+            x0 = rr.uniform(-72, 72); sp = rr.uniform(5, 13); sz = rr.uniform(2, 6); sway = rr.uniform(-1.2, 1.2)
+            x = w / 2 + x0 + sway * n; y = h - 8 - sp * n * (1 - n / 24.0)
+            col = (96, 88, 80, a) if k % 3 else tuple(acc[:3]) + (a,)
+            d.polygon([(x - sz, y), (x, y - sz), (x + sz, y + sz * .4), (x - sz * .3, y + sz)], fill=col)
+        return img.filter(ImageFilter.GaussianBlur(.4)), w // 2, h - 8
     if kind == "arrowdown":  # electric arrow falling point-first
         w, h = 22, 72
         img = Image.new("RGBA", (w * SS, h * SS), (0, 0, 0, 0)); d = ImageDraw.Draw(img); cx = w * SS // 2
@@ -3673,85 +3807,10 @@ def render_fx(fx, style, spec):
         g["Image"], g["ImageDraw"], g["ImageFilter"] = saved
     return img, int(round(ax * FX_SCALE)), int(round(ay * FX_SCALE))
 
-# Movesets (spec "moveset"): a fighter's own animation for the shared special-move states.
-# Frame counts, timings and hit frames stay the same as the archetype's, so the state code
-# (and the game balance) is unchanged; only the poses and the striking limb differ.
-RISING_UPPER = pose(head=(6, 122), neck=(6, 108), hip=(2, 68), shr=(12, 104), elbr=(22, 120), handr=(24, 142),
-                    shl=(-6, 104), elbl=(-14, 90), handl=(-8, 78), kneer=(18, 52), footr=(10, 32), kneel=(-6, 36), footl=(-12, 8))
-TUCK = pose(head=(4, 112), neck=(4, 98), hip=(0, 66), shr=(10, 94), elbr=(16, 82), handr=(14, 70), shl=(-6, 94), elbl=(2, 80), handl=(6, 70),
-            kneer=(16, 56), footr=(6, 42), kneel=(10, 52), footl=(0, 40))
-KNEE_STRIKE = pose(head=(4, 110), neck=(4, 96), hip=(0, 58), kneer=(20, 66), footr=(8, 44), kneel=(-8, 30), footl=(-14, 0))
-STEP_IN = pose(head=(10, 106), neck=(9, 94), hip=(4, 56), kneer=(16, 30), footr=(24, 0), kneel=(-10, 30), footl=(-20, 0))
-CROSS = dict(PUNCH_HARD, kneer=(18, 30), footr=(26, 0), kneel=(-12, 28), footl=(-24, 0))
-
-MOVESETS = {
-    "stunt": {   # Super Stuntz: a stuntman's fight choreography
-        1000: [(lerp_pose(STAND, CROUCH, 0.8), None), (lerp_pose(CROUCH, RISING_UPPER, 0.5), ("elbr", "handr")),
-               (RISING_UPPER, ("elbr", "handr")), (RISING_UPPER, ("elbr", "handr", "kneer")), (TUCK, None), (lerp_pose(CROUCH, STAND, 0.3), None)],
-        1100: [(STEP_IN, None), (dict(PUNCH, kneer=(14, 30), footr=(22, 0)), ("elbr", "handr")), (KNEE_STRIKE, ("kneer", "footr")),
-               (CROSS, ("elbr", "handr")), (lerp_pose(CROSS, STAND, 0.6), None)],
-        1200: [(lerp_pose(STAND, SLIDE, 0.5), None), (SLIDE, ("kneer", "footr")), (lerp_pose(SLIDE, CROUCH, 0.6), None), (lerp_pose(CROUCH, STAND, 0.5), None)],
-        3000: [(lerp_pose(STAND, CROUCH, 0.5), None), (dict(PUNCH, kneer=(14, 30), footr=(22, 0)), ("elbr", "handr")), (KNEE_STRIKE, ("kneer", "footr")),
-               (CROSS, ("elbr", "handr")), (KICK_HIGH, ("kneer", "footr")), (RISING_UPPER, ("elbr", "handr")), (TUCK, None), (lerp_pose(CROUCH, STAND, 0.4), None)],
-    },
-}
-
-def apply_moveset(table, name):
-    ms = MOVESETS.get(name)
-    if not ms:
-        return table
-    out = dict(table)
-    for no, frames in ms.items():
-        old = [f for f in table.get(no, [])]
-        if len(old) != len(frames) or any(f[0] is None for f in old):
-            raise ValueError(f"moveset {name}: action {no} needs {len(old)} pose frames")
-        out[no] = [(p, f[1], j, f[3]) + tuple(f[4:]) for (p, j), f in zip(frames, old)]
-    return out
-
-# Fighting stances (spec "stance"): reshape every frame so the fighter looks ready to fight.
-STANCE_ARMS = {   # side: (elbow, hand) relative to the shoulder
-    "guard": {"r": ((5, -17), (17, -5)), "l": ((8, -12), (20, 0))},
-}
-_REST = {"r": ((6, -18), (2, -32)), "l": ((-6, -18), (0, -32))}
-
-def apply_stance(table, stance):
-    """Fists up when the arms are at rest (blending out as an arm strikes), knees
-    bent when standing, and the body leaning into straight punches."""
-    arms = STANCE_ARMS.get(stance)
-    if not arms:
-        return table
-    def fix(p):
-        q = dict(p)
-        for sd in ("r", "l"):
-            sh, el, ha = q["sh" + sd], q["elb" + sd], q["hand" + sd]
-            rel_e = (el[0] - sh[0], el[1] - sh[1]); rel_h = (ha[0] - sh[0], ha[1] - sh[1])
-            re, rh = _REST[sd]; ge, gh = arms[sd]
-            dist = math.hypot(rel_h[0] - rh[0], rel_h[1] - rh[1]) + 0.5 * math.hypot(rel_e[0] - re[0], rel_e[1] - re[1])
-            w = max(0.0, 1.0 - dist / 22.0)
-            q["elb" + sd] = (el[0] + (ge[0] - re[0]) * w, el[1] + (ge[1] - re[1]) * w)
-            q["hand" + sd] = (ha[0] + (gh[0] - rh[0]) * w, ha[1] + (gh[1] - rh[1]) * w)
-        grounded = abs(q["footl"][1]) < 1 and abs(q["footr"][1]) < 1 and q["hip"][1] > 50
-        reach = q["handr"][0] - q["shr"][0]
-        lean = max(0.0, min(1.0, (reach - 22) / 20.0)) * 6 if q["handr"][1] > q["shr"][1] - 14 else 0.0
-        drop = 3.0 if grounded else 0.0
-        for k in ("head", "neck", "shl", "shr", "elbl", "elbr", "handl", "handr", "hip"):
-            x, y = q[k]
-            dx = lean if k in ("head", "neck", "shl", "shr", "elbl", "elbr", "handl", "handr") else lean * 0.3
-            q[k] = (x + dx, y - drop)
-        return q
-    out = {}
-    for no, frames in table.items():
-        out[no] = [((fix(fr[0]),) + tuple(fr[1:])) if fr[0] is not None else fr for fr in frames]
-    return out
-
 def build(spec, out_root, write_png_dump=False):
     cid = spec["id"]; arch = spec["archetype"]; style = spec["style"]
     d = os.path.join(out_root, cid); os.makedirs(d, exist_ok=True)
-    table = anims(arch, spec.get("finisher_style"))
-    if spec.get("moveset"):
-        table = apply_moveset(table, spec["moveset"])
-    if spec.get("stance"):
-        table = apply_stance(table, spec["stance"])
+    table = anims(arch, spec.get("finisher_style"), bool(spec["moves"]["special2"].get("multi")), spec["moves"].get("special4"))
     sprites, frame_index = [], {}
     rig, boxes, seen = None, None, {}
     if spec.get("rig"):

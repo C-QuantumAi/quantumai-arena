@@ -30,10 +30,10 @@ shadowoffset = 0
 draw.offset = 0,0
 
 [Velocity]
-walk.fwd = 2.2
-walk.back = -1.87
-run.fwd = 4.6, 0
-run.back = -4.14, -3.8
+walk.fwd = 2.6
+walk.back = -2.21
+run.fwd = 5.3, 0
+run.back = -4.77, -3.8
 jump.neu = 0, -8.8
 jump.back = -2.55, -8.8
 jump.fwd = 2.5, -8.8
@@ -2264,8 +2264,37 @@ trigger1 = AnimTime = 0 || Time >= 22
 value = 50
 ctrl = 1
 
-; ── Entrance: steps out of a turning key-glyph circle ──
+; ── Entrance: random of three ──
 [Statedef 190]
+type = S
+movetype = I
+physics = S
+ctrl = 0
+anim = 190
+velset = 0, 0
+
+[State 190, intro]
+type = AssertSpecial
+trigger1 = 1
+flag = Intro
+
+[State 190, pick 0]
+type = ChangeState
+trigger1 = Random % 3 = 0
+value = 1901
+
+[State 190, pick 1]
+type = ChangeState
+trigger1 = Random % 3 = 1
+value = 1902
+
+[State 190, pick 2]
+type = ChangeState
+trigger1 = 1
+value = 1903
+
+; ── Entrance (glyph): steps out of a turning key-glyph circle ──
+[Statedef 1901]
 type = S
 movetype = I
 physics = S
@@ -2273,7 +2302,7 @@ ctrl = 0
 anim = 188
 velset = 0, 0
 
-[State 190, intro]
+[State 1901, intro]
 type = AssertSpecial
 trigger1 = 1
 flag = Intro
@@ -2289,7 +2318,7 @@ trigger1 = Time < 34
 trans = addalpha
 alpha = floor(256 * (Time - 12) / 22) * (Time >= 12), 256 - floor(256 * (Time - 12) / 22) * (Time >= 12)
 
-[State 190, glyph]
+[State 1901, glyph]
 type = Explod
 trigger1 = Time = 0
 anim = 3181
@@ -2306,7 +2335,7 @@ time = 16
 add = 120, 110, 255
 mul = 256, 256, 256
 
-[State 190, sparks]
+[State 1901, sparks]
 type = Explod
 trigger1 = Time = 14
 anim = 3199
@@ -2325,6 +2354,147 @@ value = S5, 0
 type = PlaySnd
 trigger1 = Time = 12
 value = S5, 2
+
+[State 190, done]
+type = ChangeState
+trigger1 = AnimTime = 0 && (Anim = 190 || Anim = 186 || Anim = 188 || Anim = 193)
+value = 0
+
+; ── Entrance (digital): a scan beam builds him out of light ──
+[Statedef 1902]
+type = S
+movetype = I
+physics = S
+ctrl = 0
+anim = 188
+velset = 0, 0
+
+[State 1902, intro]
+type = AssertSpecial
+trigger1 = 1
+flag = Intro
+
+[State 190, fade in]
+type = Trans
+trigger1 = Time < 40
+trans = addalpha
+alpha = floor(256 * (Time - 4) / 36) * (Time >= 4), 256 - floor(256 * (Time - 4) / 36) * (Time >= 4)
+
+[State 1902, scan]
+type = Explod
+trigger1 = Time = 0
+anim = 3180
+postype = p1
+pos = 0, 0
+sprpriority = 4
+ownpal = 1
+removetime = -2
+trans = add
+[State 1902, pixels]
+type = Explod
+trigger1 = Time = 20
+anim = 3199
+postype = p1
+pos = 0, -10
+sprpriority = 4
+ownpal = 1
+removetime = -2
+trans = add
+[State 190, data glow]
+type = PalFX
+trigger1 = Time = 0
+time = 46
+add = 31, 28, 51
+sinadd = 38, 35, 63, 8
+
+[State 1902, ring]
+type = Explod
+trigger1 = Time = 40
+anim = 3198
+postype = p1
+pos = 0, 0
+sprpriority = -1
+ownpal = 1
+removetime = -2
+trans = add
+[State 190, sound 0]
+type = PlaySnd
+trigger1 = Time = 0
+value = S5, 0
+
+[State 190, sound 40]
+type = PlaySnd
+trigger1 = Time = 40
+value = S5, 1
+
+[State 190, done]
+type = ChangeState
+trigger1 = AnimTime = 0 && (Anim = 190 || Anim = 186 || Anim = 188 || Anim = 193)
+value = 0
+
+; ── Entrance (shadow): rises out of a pool of black smoke ──
+[Statedef 1903]
+type = S
+movetype = I
+physics = S
+ctrl = 0
+anim = 188
+velset = 0, 0
+
+[State 1903, intro]
+type = AssertSpecial
+trigger1 = 1
+flag = Intro
+
+[State 190, fade in]
+type = Trans
+trigger1 = Time < 50
+trans = addalpha
+alpha = floor(256 * (Time - 8) / 42) * (Time >= 8), 256 - floor(256 * (Time - 8) / 42) * (Time >= 8)
+
+[State 1903, smoke]
+type = Explod
+trigger1 = Time = 0
+anim = 3183
+postype = p1
+pos = 0, 0
+sprpriority = -1
+ownpal = 1
+
+removetime = 64
+[State 1903, smoke front]
+type = Explod
+trigger1 = Time = 0
+anim = 3183
+postype = p1
+pos = 0, 0
+sprpriority = 4
+ownpal = 1
+
+removetime = 40
+trans = addalpha
+alpha = 140, 256
+[State 190, dark]
+type = PalFX
+trigger1 = Time = 0
+time = 54
+mul = 70, 50, 70
+add = 0, 0, 0
+
+[State 1903, black fire]
+type = Explod
+trigger1 = Time = 24 || Time = 44
+anim = 3292
+postype = p1
+pos = 0, -50
+sprpriority = 4
+ownpal = 1
+removetime = -2
+scale = 1.5, 1.5
+[State 190, sound 0]
+type = PlaySnd
+trigger1 = Time = 0
+value = S20, 0
 
 [State 190, done]
 type = ChangeState

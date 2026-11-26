@@ -16,7 +16,7 @@ boundleft = -219
 boundright = 219
 boundhigh = -170
 boundlow = 0
-tension = 60
+tension = 90
 floortension = 0
 verticalfollow = .25
 ytensionenable = 1
@@ -26,9 +26,12 @@ overdrawhigh = 0
 overdrawlow = 0
 cuthigh = 0
 cutlow = 0
-; the camera zooms in when the fighters are close and out when they spread
+; Smash-style camera: it starts from the whole stage, zooms in as the fighters close in
+; and back out as they spread (the camera bounds stop it at the whole stage, 0.48)
 zoomout = 0.4
-zoomin = 0.55
+zoomin = 0.75
+startzoom = 0.48
+zoomindelay = 0
 zoomanchor = bottom
 
 [PlayerInfo]

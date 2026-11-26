@@ -94,7 +94,7 @@ movecamera = 0, 0
 
 [State 0, platform 900]
 type = Projectile
-trigger1 = var(20) = 0
+trigger1 = NumProjID(900) = 0
 projid = 900
 projanim = 100
 projremovetime = -1

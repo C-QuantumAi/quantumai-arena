@@ -30,10 +30,10 @@ shadowoffset = 0
 draw.offset = 0,0
 
 [Velocity]
-walk.fwd = 2.8
-walk.back = -2.38
-run.fwd = 6.0, 0
-run.back = -5.40, -3.8
+walk.fwd = 3.15
+walk.back = -2.68
+run.fwd = 6.7, 0
+run.back = -6.03, -3.8
 jump.neu = 0, -9.0
 jump.back = -2.55, -9.0
 jump.fwd = 2.5, -9.0
@@ -2804,8 +2804,37 @@ trigger1 = AnimTime = 0 || Time >= 22
 value = 50
 ctrl = 1
 
-; ── Entrance: dashes in and cuts the air ──
+; ── Entrance: random of three ──
 [Statedef 190]
+type = S
+movetype = I
+physics = S
+ctrl = 0
+anim = 190
+velset = 0, 0
+
+[State 190, intro]
+type = AssertSpecial
+trigger1 = 1
+flag = Intro
+
+[State 190, pick 0]
+type = ChangeState
+trigger1 = Random % 3 = 0
+value = 1901
+
+[State 190, pick 1]
+type = ChangeState
+trigger1 = Random % 3 = 1
+value = 1902
+
+[State 190, pick 2]
+type = ChangeState
+trigger1 = 1
+value = 1903
+
+; ── Entrance (blades): dashes in and cuts the air ──
+[Statedef 1901]
 type = S
 movetype = I
 physics = N
@@ -2813,7 +2842,7 @@ ctrl = 0
 anim = 194
 velset = 0, 0
 
-[State 190, intro]
+[State 1901, intro]
 type = AssertSpecial
 trigger1 = 1
 flag = Intro
@@ -2855,7 +2884,7 @@ trigger1 = Time = 12
 value = 190
 elem = 2
 
-[State 190, cross]
+[State 1901, cross]
 type = Explod
 trigger1 = Time = 12
 anim = 3200
@@ -2865,7 +2894,7 @@ sprpriority = 4
 ownpal = 1
 removetime = -2
 scale = 1.5, 1.5
-[State 190, spark]
+[State 1901, spark]
 type = Explod
 trigger1 = Time = 13
 anim = 3194
@@ -2884,6 +2913,153 @@ value = S5, 0
 type = PlaySnd
 trigger1 = Time = 12
 value = S5, 1
+
+[State 190, done]
+type = ChangeState
+trigger1 = AnimTime = 0 && (Anim = 190 || Anim = 186 || Anim = 188 || Anim = 193)
+value = 0
+
+; ── Entrance (lightning): a lightning bolt strikes and he crackles to life ──
+[Statedef 1902]
+type = S
+movetype = I
+physics = S
+ctrl = 0
+anim = 190
+velset = 0, 0
+
+[State 1902, intro]
+type = AssertSpecial
+trigger1 = 1
+flag = Intro
+
+[State 190, hidden]
+type = AssertSpecial
+trigger1 = Time < 9
+flag = Invisible
+
+[State 1902, bolt]
+type = Explod
+trigger1 = Time = 0
+anim = 3220
+postype = p1
+pos = 0, 0
+sprpriority = 4
+ownpal = 1
+removetime = -2
+
+[State 190, flash]
+type = PalFX
+trigger1 = Time = 8
+time = 12
+add = 200, 200, 90
+mul = 256, 256, 256
+
+[State 190, shake 8]
+type = EnvShake
+trigger1 = Time = 8
+time = 14
+ampl = 5
+freq = 60
+
+[State 1902, crackle]
+type = Explod
+trigger1 = Time = 9 || Time = 22 || Time = 36 || Time = 50
+anim = 3194
+postype = p1
+pos = 0, -47
+sprpriority = 4
+ownpal = 1
+removetime = -2
+
+[State 1902, crackle 2]
+type = Explod
+trigger1 = Time = 15 || Time = 30 || Time = 44
+anim = 3194
+postype = p1
+pos = -10, -31
+sprpriority = 4
+ownpal = 1
+removetime = -2
+scale = .7, .7
+[State 190, sound 0]
+type = PlaySnd
+trigger1 = Time = 0
+value = S5, 2
+
+[State 190, sound 9]
+type = PlaySnd
+trigger1 = Time = 9
+value = S5, 1
+
+[State 190, done]
+type = ChangeState
+trigger1 = AnimTime = 0 && (Anim = 190 || Anim = 186 || Anim = 188 || Anim = 193)
+value = 0
+
+; ── Entrance (shadow): rises out of a pool of black smoke ──
+[Statedef 1903]
+type = S
+movetype = I
+physics = S
+ctrl = 0
+anim = 188
+velset = 0, 0
+
+[State 1903, intro]
+type = AssertSpecial
+trigger1 = 1
+flag = Intro
+
+[State 190, fade in]
+type = Trans
+trigger1 = Time < 50
+trans = addalpha
+alpha = floor(256 * (Time - 8) / 42) * (Time >= 8), 256 - floor(256 * (Time - 8) / 42) * (Time >= 8)
+
+[State 1903, smoke]
+type = Explod
+trigger1 = Time = 0
+anim = 3183
+postype = p1
+pos = 0, 0
+sprpriority = -1
+ownpal = 1
+
+removetime = 64
+[State 1903, smoke front]
+type = Explod
+trigger1 = Time = 0
+anim = 3183
+postype = p1
+pos = 0, 0
+sprpriority = 4
+ownpal = 1
+
+removetime = 40
+trans = addalpha
+alpha = 140, 256
+[State 190, dark]
+type = PalFX
+trigger1 = Time = 0
+time = 54
+mul = 70, 50, 70
+add = 0, 0, 0
+
+[State 1903, black fire]
+type = Explod
+trigger1 = Time = 24 || Time = 44
+anim = 3292
+postype = p1
+pos = 0, -47
+sprpriority = 4
+ownpal = 1
+removetime = -2
+scale = 1.5, 1.5
+[State 190, sound 0]
+type = PlaySnd
+trigger1 = Time = 0
+value = S20, 0
 
 [State 190, done]
 type = ChangeState

@@ -39,15 +39,15 @@
   },
   "rig": "art/stuntz/rig.json",
   "stats": {
-    "life": 960,
-    "attack": 100,
-    "defence": 96,
+    "life": 1100,
+    "attack": 110,
+    "defence": 106,
     "back": 10,
     "front": 12,
     "height": 106,
-    "walk": 2.7,
-    "run": 5.8,
-    "jump": 8.8,
+    "walk": 3.25,
+    "run": 6.8,
+    "jump": 9.0,
     "airjumps": 1
   },
   "moves": {
@@ -68,6 +68,10 @@
     },
     "finisher": {
       "name": "Final Take"
+    },
+    "special4": {
+      "name": "Blast Wave",
+      "kind": "orb"
     }
   },
   "quotes": [
@@ -77,7 +81,5 @@
   ],
   "finisher_style": "stunt",
   "finisher_desc": "rush: a take full of pyrotechnics, then a diving stomp into the big explosion",
-  "theme": "stunt",
-  "stance": "guard",
-  "moveset": "stunt"
+  "theme": "stunt"
 }

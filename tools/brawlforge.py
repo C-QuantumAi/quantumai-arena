@@ -439,7 +439,7 @@ boundleft = {-cam}
 boundright = {cam}
 boundhigh = -170
 boundlow = 0
-tension = 60
+tension = 90
 floortension = 0
 verticalfollow = .25
 ytensionenable = 1
@@ -449,9 +449,12 @@ overdrawhigh = 0
 overdrawlow = 0
 cuthigh = 0
 cutlow = 0
-; the camera zooms in when the fighters are close and out when they spread
+; Smash-style camera: it starts from the whole stage, zooms in as the fighters close in
+; and back out as they spread (the camera bounds stop it at the whole stage, 0.48)
 zoomout = 0.4
-zoomin = 0.55
+zoomin = 0.75
+startzoom = 0.48
+zoomindelay = 0
 zoomanchor = bottom
 
 [PlayerInfo]
@@ -528,7 +531,7 @@ def platform_cns(i, p):
         vel = f"{_f(-rx * w)} * sin({_f(w)} * {T} + {_f(ph)}), {_f(r * w)} * cos({_f(w)} * {T} + {_f(ph)})"
     out.append(f"""[State 0, platform {pid}]
 type = Projectile
-trigger1 = var({20 + i}) = 0
+trigger1 = NumProjID({pid}) = 0
 projid = {pid}
 projanim = {anim}
 projremovetime = -1

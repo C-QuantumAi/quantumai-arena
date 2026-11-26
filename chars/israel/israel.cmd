@@ -89,6 +89,26 @@ command = ~D, DB, B, z
 time = 15
 
 [Command]
+name = "Searing Gaze"
+command = ~D, DF, F, a
+time = 15
+
+[Command]
+name = "Searing Gaze"
+command = ~D, DF, F, b
+time = 15
+
+[Command]
+name = "Searing Gaze"
+command = ~D, DF, F, c
+time = 15
+
+[Command]
+name = "m_s4"
+command = ~D, DF, w
+time = 15
+
+[Command]
 name = "throw"
 command = /$F, x+y
 time = 1
@@ -311,6 +331,14 @@ trigger1 = statetype != A && ctrl
 trigger2 = (stateno = [200,270] || stateno = [400,450]) && movecontact
 trigger3 = (stateno = 1000 || stateno = 1100 || stateno = 1200) && movehit
 
+[State -1, 1300]
+type = ChangeState
+value = 1300
+triggerall = command = "m_s4"
+triggerall = roundstate = 2
+trigger1 = statetype != A && ctrl
+trigger2 = (stateno = [200,270] || stateno = [400,450]) && movecontact
+
 [State -1, 1100]
 type = ChangeState
 value = 1100
@@ -396,6 +424,14 @@ map = "arena_assist_cd"
 value = 360
 triggerall = roundstate = 2 && TeamMode = Tag && NumPartner >= 1
 trigger1 = map(arena_assist_cd) <= 0 && partner, map(arena_assist) = 1
+
+[State -1, 1300]
+type = ChangeState
+value = 1300
+triggerall = command = "Searing Gaze"
+triggerall = roundstate = 2
+trigger1 = statetype != A && ctrl
+trigger2 = (stateno = [200,270] || stateno = [400,450]) && movecontact
 
 [State -1, 1200]
 type = ChangeState
@@ -674,6 +710,14 @@ triggerall = AILevel > 0
 triggerall = random < 3 * AILevel
 triggerall = roundstate = 2
 trigger1 = statetype != A && ctrl && p2bodydist x < 90
+
+[State -1, AI 1300]
+type = ChangeState
+value = 1300
+triggerall = AILevel > 0
+triggerall = random < 2 * AILevel
+triggerall = roundstate = 2
+trigger1 = statetype != A && ctrl && p2bodydist x > 90 && NumProjID(1300) = 0
 
 [State -1, AI 1200]
 type = ChangeState

@@ -39,15 +39,15 @@
   },
   "rig": "art/axis/rig.json",
   "stats": {
-    "life": 1000,
-    "attack": 100,
-    "defence": 100,
+    "life": 1130,
+    "attack": 112,
+    "defence": 110,
     "back": 12,
     "front": 14,
     "height": 100,
-    "walk": 2.4,
-    "run": 5.0,
-    "jump": 8.4,
+    "walk": 3.2,
+    "run": 6.6,
+    "jump": 8.9,
     "airjumps": 1
   },
   "moves": {
@@ -55,7 +55,8 @@
       "name": "Lattice Rise"
     },
     "special2": {
-      "name": "Vector Kick"
+      "name": "Vector Kick",
+      "multi": true
     },
     "super": {
       "name": "Full Audit"

@@ -356,5 +356,13 @@
  "wing_flap": 7,
  "arm_stretch": 1.15,
  "leg_stretch": 1.08,
- "plant_feet": true
+ "plant_feet": true,
+ "back_arm": {
+  "shift": [
+   110,
+   10
+  ],
+  "shade": 0.72,
+  "z": 2.5
+ }
 }

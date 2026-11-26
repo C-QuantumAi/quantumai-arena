@@ -30,10 +30,10 @@ shadowoffset = 0
 draw.offset = 0,0
 
 [Velocity]
-walk.fwd = 2.9
-walk.back = -2.46
-run.fwd = 6.2, 0
-run.back = -5.58, -3.8
+walk.fwd = 3.2
+walk.back = -2.72
+run.fwd = 6.8, 0
+run.back = -6.12, -3.8
 jump.neu = 0, -9.0
 jump.back = -2.55, -9.0
 jump.fwd = 2.5, -9.0
@@ -2844,7 +2844,7 @@ trigger1 = AnimTime = 0 || Time >= 22
 value = 50
 ctrl = 1
 
-; ── Entrance: a lightning bolt strikes and he crackles to life ──
+; ── Entrance: random of three ──
 [Statedef 190]
 type = S
 movetype = I
@@ -2858,12 +2858,41 @@ type = AssertSpecial
 trigger1 = 1
 flag = Intro
 
+[State 190, pick 0]
+type = ChangeState
+trigger1 = Random % 3 = 0
+value = 1901
+
+[State 190, pick 1]
+type = ChangeState
+trigger1 = Random % 3 = 1
+value = 1902
+
+[State 190, pick 2]
+type = ChangeState
+trigger1 = 1
+value = 1903
+
+; ── Entrance (lightning): a lightning bolt strikes and he crackles to life ──
+[Statedef 1901]
+type = S
+movetype = I
+physics = S
+ctrl = 0
+anim = 190
+velset = 0, 0
+
+[State 1901, intro]
+type = AssertSpecial
+trigger1 = 1
+flag = Intro
+
 [State 190, hidden]
 type = AssertSpecial
 trigger1 = Time < 9
 flag = Invisible
 
-[State 190, bolt]
+[State 1901, bolt]
 type = Explod
 trigger1 = Time = 0
 anim = 3220
@@ -2887,7 +2916,7 @@ time = 14
 ampl = 5
 freq = 60
 
-[State 190, crackle]
+[State 1901, crackle]
 type = Explod
 trigger1 = Time = 9 || Time = 22 || Time = 36 || Time = 50
 anim = 3194
@@ -2897,7 +2926,7 @@ sprpriority = 4
 ownpal = 1
 removetime = -2
 
-[State 190, crackle 2]
+[State 1901, crackle 2]
 type = Explod
 trigger1 = Time = 15 || Time = 30 || Time = 44
 anim = 3194
@@ -2915,6 +2944,175 @@ value = S5, 2
 [State 190, sound 9]
 type = PlaySnd
 trigger1 = Time = 9
+value = S5, 1
+
+[State 190, done]
+type = ChangeState
+trigger1 = AnimTime = 0 && (Anim = 190 || Anim = 186 || Anim = 188 || Anim = 193)
+value = 0
+
+; ── Entrance (stunt): leaps out of a pyrotechnic explosion ──
+[Statedef 1902]
+type = S
+movetype = I
+physics = N
+ctrl = 0
+anim = 187
+velset = 0, 0
+
+[State 1902, intro]
+type = AssertSpecial
+trigger1 = 1
+flag = Intro
+
+[State 190, back]
+type = PosAdd
+trigger1 = Time = 0
+x = -100
+
+[State 1902, blast]
+type = Explod
+trigger1 = Time = 0
+anim = 3184
+postype = p1
+pos = 0, 0
+sprpriority = -1
+ownpal = 1
+removetime = -2
+
+[State 190, leap]
+type = VelSet
+trigger1 = Time = 0
+x = 4.2
+y = -7
+
+[State 190, gravity]
+type = VelAdd
+trigger1 = Time > 0 && Anim = 187
+y = 0.55
+
+[State 190, shake 0]
+type = EnvShake
+trigger1 = Time = 0
+time = 20
+ampl = 6
+freq = 60
+
+[State 190, sound 0]
+type = PlaySnd
+trigger1 = Time = 0
+value = S5, 2
+
+[State 190, land pos]
+type = PosSet
+trigger1 = Anim = 187 && Time > 4 && Pos Y >= 0
+y = 0
+
+[State 190, land vel]
+type = VelSet
+trigger1 = Anim = 187 && Time > 4 && Pos Y >= 0
+x = 0
+y = 0
+
+[State 1902, dust]
+type = Explod
+trigger1 = Anim = 187 && Time > 4 && Pos Y >= 0
+anim = 3193
+postype = p1
+pos = 0, 0
+sprpriority = 4
+ownpal = 1
+removetime = -2
+scale = 1.8, 1.4
+[State 190, land]
+type = ChangeAnim
+trigger1 = Anim = 187 && Time > 4 && Pos Y >= 0
+value = 190
+
+[State 190, done]
+type = ChangeState
+trigger1 = AnimTime = 0 && (Anim = 190 || Anim = 186 || Anim = 188 || Anim = 193)
+value = 0
+
+; ── Entrance (blades): dashes in and cuts the air ──
+[Statedef 1903]
+type = S
+movetype = I
+physics = N
+ctrl = 0
+anim = 194
+velset = 0, 0
+
+[State 1903, intro]
+type = AssertSpecial
+trigger1 = 1
+flag = Intro
+
+[State 190, back]
+type = PosAdd
+trigger1 = Time = 0
+x = -110
+
+[State 190, hidden]
+type = AssertSpecial
+trigger1 = Time < 2
+flag = Invisible
+
+[State 190, dash]
+type = VelSet
+trigger1 = Time < 12
+x = 9.2
+
+[State 190, trail]
+type = AfterImage
+trigger1 = Time = 0
+time = 18
+length = 7
+timegap = 1
+framegap = 1
+paladd = 51, 48, 18
+palmul = .5, .5, .7
+trans = add
+
+[State 190, stop]
+type = VelSet
+trigger1 = Time = 12
+x = 0
+
+[State 190, land]
+type = ChangeAnim
+trigger1 = Time = 12
+value = 190
+elem = 2
+
+[State 1903, cross]
+type = Explod
+trigger1 = Time = 12
+anim = 3200
+postype = p1
+pos = 24, -45
+sprpriority = 4
+ownpal = 1
+removetime = -2
+scale = 1.5, 1.5
+[State 1903, spark]
+type = Explod
+trigger1 = Time = 13
+anim = 3194
+postype = p1
+pos = 24, -45
+sprpriority = 4
+ownpal = 1
+removetime = -2
+scale = 1.4, 1.4
+[State 190, sound 0]
+type = PlaySnd
+trigger1 = Time = 0
+value = S5, 0
+
+[State 190, sound 12]
+type = PlaySnd
+trigger1 = Time = 12
 value = S5, 1
 
 [State 190, done]

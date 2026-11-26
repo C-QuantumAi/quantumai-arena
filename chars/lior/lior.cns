@@ -30,10 +30,10 @@ shadowoffset = 0
 draw.offset = 0,0
 
 [Velocity]
-walk.fwd = 3.0
-walk.back = -2.55
-run.fwd = 6.4, 0
-run.back = -5.76, -3.8
+walk.fwd = 3.4
+walk.back = -2.89
+run.fwd = 7.2, 0
+run.back = -6.48, -3.8
 jump.neu = 0, -9.1
 jump.back = -2.55, -9.1
 jump.fwd = 2.5, -9.1
@@ -2244,7 +2244,7 @@ trigger1 = AnimTime = 0 || Time >= 22
 value = 50
 ctrl = 1
 
-; ── Entrance: a pillar of heavenly light strikes down ──
+; ── Entrance: random of three ──
 [Statedef 190]
 type = S
 movetype = I
@@ -2258,12 +2258,41 @@ type = AssertSpecial
 trigger1 = 1
 flag = Intro
 
+[State 190, pick 0]
+type = ChangeState
+trigger1 = Random % 3 = 0
+value = 1901
+
+[State 190, pick 1]
+type = ChangeState
+trigger1 = Random % 3 = 1
+value = 1902
+
+[State 190, pick 2]
+type = ChangeState
+trigger1 = 1
+value = 1903
+
+; ── Entrance (holy): a pillar of heavenly light strikes down ──
+[Statedef 1901]
+type = S
+movetype = I
+physics = S
+ctrl = 0
+anim = 190
+velset = 0, 0
+
+[State 1901, intro]
+type = AssertSpecial
+trigger1 = 1
+flag = Intro
+
 [State 190, hidden]
 type = AssertSpecial
 trigger1 = Time < 13
 flag = Invisible
 
-[State 190, beam]
+[State 1901, beam]
 type = Explod
 trigger1 = Time = 0
 anim = 3197
@@ -2273,7 +2302,7 @@ sprpriority = 4
 ownpal = 1
 removetime = -2
 trans = add
-[State 190, ring]
+[State 1901, ring]
 type = Explod
 trigger1 = Time = 12
 anim = 3198
@@ -2283,7 +2312,7 @@ sprpriority = -1
 ownpal = 1
 removetime = -2
 trans = add
-[State 190, light]
+[State 1901, light]
 type = Explod
 trigger1 = Time = 14 || Time = 30
 anim = 3199
@@ -2315,6 +2344,279 @@ value = S5, 2
 [State 190, done]
 type = ChangeState
 trigger1 = AnimTime = 0 && (Anim = 190 || Anim = 186 || Anim = 188 || Anim = 193)
+value = 0
+
+; ── Entrance (hero): flies down from the sky into a hero landing ──
+[Statedef 1902]
+type = S
+movetype = I
+physics = N
+ctrl = 0
+anim = 192
+velset = 0, 0
+
+[State 1902, intro]
+type = AssertSpecial
+trigger1 = 1
+flag = Intro
+
+[State 190, high]
+type = PosAdd
+trigger1 = Time = 0
+y = -260
+
+[State 190, fall]
+type = VelSet
+trigger1 = Anim = 192
+y = 13
+
+[State 190, cape]
+type = AfterImage
+trigger1 = Time = 0
+time = 15
+length = 4
+timegap = 2
+framegap = 2
+paladd = 51, 42, 24
+palmul = .5, .5, .7
+trans = add
+
+[State 190, land pos]
+type = PosSet
+trigger1 = Anim = 192 && Pos Y >= 0
+y = 0
+
+[State 190, land vel]
+type = VelSet
+trigger1 = Anim = 192 && Pos Y >= 0
+x = 0
+y = 0
+
+[State 1902, crater]
+type = Explod
+trigger1 = Anim = 192 && Pos Y >= 0
+anim = 3270
+postype = p1
+pos = 0, 0
+sprpriority = -3
+ownpal = 1
+
+removetime = 52
+[State 1902, rubble]
+type = Explod
+trigger1 = Anim = 192 && Pos Y >= 0
+anim = 3272
+postype = p1
+pos = 0, 0
+sprpriority = 4
+ownpal = 1
+
+removetime = 40
+[State 1902, quake]
+type = Explod
+trigger1 = Anim = 192 && Pos Y >= 0
+anim = 3230
+postype = p1
+pos = 0, 0
+sprpriority = -1
+ownpal = 1
+removetime = -2
+scale = 1.6, 1.3
+[State 1902, ring]
+type = Explod
+trigger1 = Anim = 192 && Pos Y >= 0
+anim = 3198
+postype = p1
+pos = 0, 0
+sprpriority = -1
+ownpal = 1
+removetime = -2
+trans = add
+scale = 1.4, 1.4
+[State 1902, dust]
+type = Explod
+trigger1 = Anim = 192 && Pos Y >= 0
+anim = 3193
+postype = p1
+pos = 0, 0
+sprpriority = 4
+ownpal = 1
+removetime = -2
+scale = 2.2, 1.6
+[State 190, land shake]
+type = EnvShake
+trigger1 = Anim = 192 && Pos Y >= 0
+time = 26
+ampl = 10
+
+[State 190, land sound]
+type = PlaySnd
+trigger1 = Anim = 192 && Pos Y >= 0
+value = S5, 2
+
+[State 190, land]
+type = ChangeAnim
+trigger1 = Anim = 192 && Pos Y >= 0
+value = 190
+
+[State 190, done]
+type = ChangeState
+trigger1 = AnimTime = 0 && (Anim = 190 || Anim = 186 || Anim = 188 || Anim = 193)
+value = 0
+
+; ── Entrance (aura): powers up in a rising aura with shaking ground and flying rubble ──
+[Statedef 1903]
+type = S
+movetype = I
+physics = S
+ctrl = 0
+anim = 191
+velset = 0, 0
+
+[State 1903, intro]
+type = AssertSpecial
+trigger1 = 1
+flag = Intro
+
+[State 1903, rubble]
+type = Explod
+trigger1 = Time = 4 || Time = 24 || Time = 44
+anim = 3272
+postype = p1
+pos = 0, 0
+sprpriority = 4
+ownpal = 1
+
+removetime = 40
+[State 1903, crack]
+type = Explod
+trigger1 = Time = 6 || Time = 30 || Time = 54
+anim = 3230
+postype = p1
+pos = 0, 0
+sprpriority = -1
+ownpal = 1
+removetime = -2
+scale = 1.2, 1
+[State 1903, aura back]
+type = Explod
+trigger1 = Time = 10
+anim = 3196
+postype = p1
+pos = 0, 0
+sprpriority = -1
+ownpal = 1
+
+trans = add
+bindtime = 100
+removetime = 100
+[State 1903, aura front]
+type = Explod
+trigger1 = Time = 10
+anim = 3196
+postype = p1
+pos = 0, 0
+sprpriority = 4
+ownpal = 1
+
+trans = addalpha
+alpha = 90, 256
+bindtime = 100
+removetime = 100
+[State 1903, ring]
+type = Explod
+trigger1 = Time = 10 || Time = 34 || Time = 58
+anim = 3198
+postype = p1
+pos = 0, 0
+sprpriority = -1
+ownpal = 1
+removetime = -2
+trans = add
+scale = 1.2, 1.2
+[State 190, glow]
+type = PalFX
+trigger1 = Time = 10
+time = 90
+add = 51, 42, 24
+sinadd = 51, 42, 24, 10
+
+[State 190, shake 0]
+type = EnvShake
+trigger1 = Time = 0
+time = 20
+ampl = 1
+freq = 60
+
+[State 190, shake 20]
+type = EnvShake
+trigger1 = Time = 20
+time = 28
+ampl = 2
+freq = 60
+
+[State 190, shake 48]
+type = EnvShake
+trigger1 = Time = 48
+time = 40
+ampl = 4
+freq = 70
+
+[State 190, pose]
+type = ChangeAnim
+trigger1 = Time = 60
+value = 190
+elem = 3
+
+[State 190, flash]
+type = PalFX
+trigger1 = Time = 62
+time = 14
+add = 230, 230, 230
+mul = 256, 256, 256
+
+[State 1903, burst]
+type = Explod
+trigger1 = Time = 62
+anim = 3192
+postype = p1
+pos = 0, -61
+sprpriority = 4
+ownpal = 1
+removetime = -2
+trans = add
+scale = 1.5, 1.5
+[State 1903, ring big]
+type = Explod
+trigger1 = Time = 62
+anim = 3198
+postype = p1
+pos = 0, 0
+sprpriority = -1
+ownpal = 1
+removetime = -2
+trans = add
+scale = 2, 2
+[State 190, shake 62]
+type = EnvShake
+trigger1 = Time = 62
+time = 20
+ampl = 8
+freq = 60
+
+[State 190, sound 0]
+type = PlaySnd
+trigger1 = Time = 0
+value = S20, 0
+
+[State 190, sound 62]
+type = PlaySnd
+trigger1 = Time = 62
+value = S5, 2
+
+[State 190, done]
+type = ChangeState
+trigger1 = Time >= 96
 value = 0
 
 ; ── Win poses (three, picked at random) ──

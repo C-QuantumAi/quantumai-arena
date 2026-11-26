@@ -145,8 +145,8 @@
     "back": 14,
     "front": 16,
     "height": 104,
-    "walk": 3.1,
-    "run": 6.6,
+    "walk": 3.5,
+    "run": 7.4,
     "jump": 9.2,
     "airjumps": 1
   },

@@ -39,15 +39,15 @@
   },
   "rig": "art/israel/rig.json",
   "stats": {
-    "life": 1080,
-    "attack": 112,
-    "defence": 110,
+    "life": 1160,
+    "attack": 116,
+    "defence": 118,
     "back": 15,
     "front": 17,
     "height": 108,
-    "walk": 2.1,
-    "run": 4.6,
-    "jump": 8.2,
+    "walk": 2.9,
+    "run": 5.9,
+    "jump": 8.5,
     "airjumps": 1,
     "scale": 1.02
   },
@@ -69,6 +69,10 @@
     },
     "finisher": {
       "name": "Walls of Jericho"
+    },
+    "special4": {
+      "name": "Searing Gaze",
+      "kind": "beam"
     }
   },
   "quotes": [

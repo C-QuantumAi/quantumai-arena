@@ -30,10 +30,10 @@ shadowoffset = 0
 draw.offset = 0,0
 
 [Velocity]
-walk.fwd = 2.0
-walk.back = -1.70
-run.fwd = 4.6, 0
-run.back = -4.14, -3.8
+walk.fwd = 2.4
+walk.back = -2.04
+run.fwd = 5.2, 0
+run.back = -4.68, -3.8
 jump.neu = 0, -8.0
 jump.back = -2.55, -8.0
 jump.fwd = 2.5, -8.0
@@ -2787,7 +2787,7 @@ trigger1 = AnimTime = 0 || Time >= 22
 value = 50
 ctrl = 1
 
-; ── Entrance: erupts from a column of hellfire ──
+; ── Entrance: random of three ──
 [Statedef 190]
 type = S
 movetype = I
@@ -2801,12 +2801,41 @@ type = AssertSpecial
 trigger1 = 1
 flag = Intro
 
+[State 190, pick 0]
+type = ChangeState
+trigger1 = Random % 3 = 0
+value = 1901
+
+[State 190, pick 1]
+type = ChangeState
+trigger1 = Random % 3 = 1
+value = 1902
+
+[State 190, pick 2]
+type = ChangeState
+trigger1 = 1
+value = 1903
+
+; ── Entrance (hellfire): erupts from a column of hellfire ──
+[Statedef 1901]
+type = S
+movetype = I
+physics = S
+ctrl = 0
+anim = 190
+velset = 0, 0
+
+[State 1901, intro]
+type = AssertSpecial
+trigger1 = 1
+flag = Intro
+
 [State 190, hidden]
 type = AssertSpecial
 trigger1 = Time < 14
 flag = Invisible
 
-[State 190, hellfire]
+[State 1901, hellfire]
 type = Explod
 trigger1 = Time = 0
 anim = 3182
@@ -2816,7 +2845,7 @@ sprpriority = 4
 ownpal = 1
 removetime = -2
 trans = add
-[State 190, embers]
+[State 1901, embers]
 type = Explod
 trigger1 = Time = 14 || Time = 26 || Time = 40
 anim = 3292
@@ -2849,6 +2878,156 @@ value = S20, 0
 type = PlaySnd
 trigger1 = Time = 14
 value = S5, 2
+
+[State 190, done]
+type = ChangeState
+trigger1 = AnimTime = 0 && (Anim = 190 || Anim = 186 || Anim = 188 || Anim = 193)
+value = 0
+
+; ── Entrance (shadow): rises out of a pool of black smoke ──
+[Statedef 1902]
+type = S
+movetype = I
+physics = S
+ctrl = 0
+anim = 188
+velset = 0, 0
+
+[State 1902, intro]
+type = AssertSpecial
+trigger1 = 1
+flag = Intro
+
+[State 190, fade in]
+type = Trans
+trigger1 = Time < 50
+trans = addalpha
+alpha = floor(256 * (Time - 8) / 42) * (Time >= 8), 256 - floor(256 * (Time - 8) / 42) * (Time >= 8)
+
+[State 1902, smoke]
+type = Explod
+trigger1 = Time = 0
+anim = 3183
+postype = p1
+pos = 0, 0
+sprpriority = -1
+ownpal = 1
+
+removetime = 64
+[State 1902, smoke front]
+type = Explod
+trigger1 = Time = 0
+anim = 3183
+postype = p1
+pos = 0, 0
+sprpriority = 4
+ownpal = 1
+
+removetime = 40
+trans = addalpha
+alpha = 140, 256
+[State 190, dark]
+type = PalFX
+trigger1 = Time = 0
+time = 54
+mul = 70, 50, 70
+add = 0, 0, 0
+
+[State 1902, black fire]
+type = Explod
+trigger1 = Time = 24 || Time = 44
+anim = 3292
+postype = p1
+pos = 0, -57
+sprpriority = 4
+ownpal = 1
+removetime = -2
+scale = 1.5, 1.5
+[State 190, sound 0]
+type = PlaySnd
+trigger1 = Time = 0
+value = S20, 0
+
+[State 190, done]
+type = ChangeState
+trigger1 = AnimTime = 0 && (Anim = 190 || Anim = 186 || Anim = 188 || Anim = 193)
+value = 0
+
+; ── Entrance (vault): marches in and slams the ground ──
+[Statedef 1903]
+type = S
+movetype = I
+physics = N
+ctrl = 0
+anim = 193
+velset = 0, 0
+
+[State 1903, intro]
+type = AssertSpecial
+trigger1 = 1
+flag = Intro
+
+[State 190, back]
+type = PosAdd
+trigger1 = Time = 0
+x = -50
+
+[State 190, march]
+type = VelSet
+trigger1 = AnimElemNo(0) <= 12
+x = 0.85
+
+[State 190, halt]
+type = VelSet
+trigger1 = AnimElemNo(0) > 12
+x = 0
+
+[State 1903, slam]
+type = Explod
+trigger1 = AnimElem = 14
+anim = 3230
+postype = p1
+pos = 28, 0
+sprpriority = -1
+ownpal = 1
+removetime = -2
+scale = 1.3, 1.2
+[State 1903, dust]
+type = Explod
+trigger1 = AnimElem = 14
+anim = 3193
+postype = p1
+pos = 28, 0
+sprpriority = 4
+ownpal = 1
+removetime = -2
+scale = 2, 1.5
+[State 1903, sparks]
+type = Explod
+trigger1 = AnimElem = 14
+anim = 3194
+postype = p1
+pos = 30, -28
+sprpriority = 4
+ownpal = 1
+removetime = -2
+scale = 1.5, 1.5
+[State 190, slam shake]
+type = EnvShake
+trigger1 = AnimElem = 14
+time = 24
+ampl = 8
+
+[State 190, slam sound]
+type = PlaySnd
+trigger1 = AnimElem = 14
+value = S5, 2
+
+[State 190, step shake]
+type = EnvShake
+trigger1 = AnimElemNo(0) <= 12 && AnimElemTime(AnimElemNo(0)) = 0 && AnimElemNo(0) % 3 = 1
+time = 4
+ampl = 2
 
 [State 190, done]
 type = ChangeState
