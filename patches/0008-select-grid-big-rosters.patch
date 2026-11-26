@@ -1,0 +1,339 @@
+diff --git a/src/arena_grid.go b/src/arena_grid.go
+new file mode 100644
+index 0000000..5f4eddf
+--- /dev/null
++++ b/src/arena_grid.go
+@@ -0,0 +1,211 @@
++package main
++
++// QuantumAI Arena: select-screen layout for rosters of any size.
++//
++// The fighter strip sits at the bottom of the 16:9 motif; the big portraits,
++// names and P1/P2 labels sit above it. The strip may therefore never grow
++// taller than arenaGridMaxH, or it climbs over them (this is what a batch of
++// hundreds of imported fighters used to do). Instead the cells shrink: the
++// largest cell size whose strip still holds the roster is used, and only when
++// even the smallest size is full do imports share cells (slots, Throw cycles).
++
++import (
++	"fmt"
++	"sort"
++	"strconv"
++	"strings"
++)
++
++const (
++	arenaBaseCell   = 27  // cell size the motif art is drawn for
++	arenaGridBottom = 238 // the strip's bottom edge is anchored here
++	arenaGridMaxH   = 93  // tallest strip: three full-size rows; portraits sit above it
++	arenaGridMargin = 12  // free space kept at each side of the screen
++	arenaGridWide   = 372 // widest strip at full cell size (12 cells), as before
++)
++
++type arenaGridLayout struct {
++	cell, gap  int     // cell size and spacing, in motif units
++	cols, rows int     // grid size
++	maxCols    int     // columns that fit at this size
++	maxRows    int     // rows that fit at this size
++	scale      float64 // cell / arenaBaseCell: applied to cell art, portraits, cursors
++}
++
++// Cell sizes from largest to smallest.
++// Each row count (3, 4, 5, 6, 7) uses the largest cell that keeps rows*(cell+gap) within arenaGridMaxH.
++var arenaCellSizes = [][2]int{{27, 4}, {20, 3}, {16, 2}, {13, 2}, {10, 2}}
++
++func arenaGridSize(cell, gap, w int) (maxCols, maxRows int) {
++	usable := w - 2*arenaGridMargin
++	if cell == arenaBaseCell && usable > arenaGridWide {
++		usable = arenaGridWide
++	}
++	maxCols = (usable + gap) / (cell + gap)
++	maxRows = arenaGridMaxH / (cell + gap)
++	if maxCols < 1 {
++		maxCols = 1
++	}
++	if maxRows < 1 {
++		maxRows = 1
++	}
++	return
++}
++
++// arenaGridCapacity is the number of cells the strip holds at its smallest cell size.
++func arenaGridCapacity(w int) int {
++	s := arenaCellSizes[len(arenaCellSizes)-1]
++	c, r := arenaGridSize(s[0], s[1], w)
++	return c * r
++}
++
++// arenaGridFor picks the layout for n cells in a motif w units wide.
++func arenaGridFor(n, w int) arenaGridLayout {
++	if n < 1 {
++		n = 1
++	}
++	var l arenaGridLayout
++	for i, s := range arenaCellSizes {
++		c, r := arenaGridSize(s[0], s[1], w)
++		l = arenaGridLayout{cell: s[0], gap: s[1], maxCols: c, maxRows: r}
++		if c*r >= n || i == len(arenaCellSizes)-1 {
++			break
++		}
++	}
++	l.cols = n
++	if l.cols > l.maxCols {
++		l.cols = l.maxCols
++	}
++	l.rows = (n + l.cols - 1) / l.cols
++	if l.rows > l.maxRows {
++		l.rows = l.maxRows
++	}
++	l.scale = float64(l.cell) / float64(arenaBaseCell)
++	return l
++}
++
++// arenaMotifWidth reads [Info] localcoord's width (320 for 4:3, 427 for 16:9).
++func arenaMotifWidth(lines []string) int {
++	w, sec := 320, ""
++	for _, l := range lines {
++		if s := arenaSection(l); s != "" {
++			sec = s
++			continue
++		}
++		if k, v, ok := arenaKeyVal(l); ok && sec == "info" && k == "localcoord" {
++			if f := strings.Split(v, ","); len(f) == 2 {
++				if n, err := strconv.Atoi(strings.TrimSpace(f[0])); err == nil && n > 0 {
++					w = n
++				}
++			}
++		}
++	}
++	return w
++}
++
++func arenaFmtF(v float64) string {
++	s := strconv.FormatFloat(v, 'f', 4, 64)
++	s = strings.TrimRight(strings.TrimRight(s, "0"), ".")
++	if s == "" || s == "-" {
++		return "0"
++	}
++	return s
++}
++
++// arenaGridSettings lists every motif value that depends on the layout.
++func arenaGridSettings(l arenaGridLayout, w int) map[string]map[string]string {
++	pitch := l.cell + l.gap
++	x := w/2 - (l.cols*pitch-l.gap)/2
++	top := arenaGridBottom - l.rows*pitch
++	sc := func(base float64) string {
++		v := arenaFmtF(base * l.scale)
++		return v + ", " + v
++	}
++	cur := sc(0.25)
++	return map[string]map[string]string{
++		"select info": {
++			"rows":                   strconv.Itoa(l.rows),
++			"columns":                strconv.Itoa(l.cols),
++			"pos":                    fmt.Sprintf("%d, %d", x, top),
++			"cell.size":              fmt.Sprintf("%d, %d", l.cell, l.cell),
++			"cell.spacing":           fmt.Sprintf("%d, %d", l.gap, l.gap),
++			"cell.bg.scale":          cur,
++			"cell.random.scale":      cur,
++			"cell.slot.scale":        cur,
++			"cell.slot.offset":       fmt.Sprintf("%s, %s", arenaFmtF(18*l.scale), arenaFmtF(-2*l.scale)),
++			"portrait.scale":         sc(1),
++			"p1.cursor.active.scale": cur,
++			"p1.cursor.done.scale":   cur,
++			"p2.cursor.active.scale": cur,
++			"p2.cursor.done.scale":   cur,
++			"p1.face.offset":         fmt.Sprintf("6, %d", top-142),
++			"p2.face.offset":         fmt.Sprintf("%d, %d", w-6, top-142),
++			"p1.name.offset":         fmt.Sprintf("10, %d", top-18),
++			"p2.name.offset":         fmt.Sprintf("%d, %d", w-10, top-18),
++		},
++		"selectbg p1lab": {"start": fmt.Sprintf("%d, %d", -(w/2 - 8), top-46)},
++		"selectbg p2lab": {"start": fmt.Sprintf("%d, %d", w/2-8, top-46)},
++		"selectbg tab":   {"start": fmt.Sprintf("0, %d", top-14)},
++	}
++}
++
++// arenaApplyMotif sets the given keys in a motif's lines. A key that is already
++// there is rewritten in place; a key that is missing (an older system.def) is
++// added at the end of its section. Reports whether anything changed.
++func arenaApplyMotif(lines []string, set map[string]map[string]string) ([]string, bool) {
++	out := make([]string, 0, len(lines)+32)
++	changed := false
++	sec := ""
++	seen := map[string]bool{}
++	flush := func() {
++		keys, ok := set[sec]
++		if !ok {
++			return
++		}
++		var missing []string
++		for k := range keys {
++			if !seen[k] {
++				missing = append(missing, k)
++			}
++		}
++		if len(missing) == 0 {
++			return
++		}
++		sort.Strings(missing)
++		// insert after the section's last non-blank line
++		at := len(out)
++		for at > 0 && strings.TrimSpace(out[at-1]) == "" {
++			at--
++		}
++		add := make([]string, 0, len(missing))
++		for _, k := range missing {
++			add = append(add, k+" = "+keys[k])
++		}
++		out = append(out[:at], append(add, out[at:]...)...)
++		changed = true
++	}
++	for _, l := range lines {
++		if s := arenaSection(l); s != "" {
++			flush()
++			sec = s
++			seen = map[string]bool{}
++			out = append(out, l)
++			continue
++		}
++		if keys, ok := set[sec]; ok {
++			if k, _, isKV := arenaKeyVal(l); isKV {
++				if v, want := keys[k]; want {
++					seen[k] = true
++					nl := k + " = " + v
++					if strings.TrimSpace(l) != nl {
++						l = nl
++						changed = true
++					}
++				}
++			}
++		}
++		out = append(out, l)
++	}
++	flush()
++	return out, changed
++}
+diff --git a/src/arena_import.go b/src/arena_import.go
+index 5a394ab..aa768ab 100644
+--- a/src/arena_import.go
++++ b/src/arena_import.go
+@@ -26,7 +26,6 @@ import (
+ )
+ 
+ const (
+-	arenaGridCells      = 30 // 10 x 3 select strip; imports beyond it share cells (slots)
+ 	arenaImportList     = "chars/arena-imports.txt"
+ 	arenaImportDir      = "import"
+ 	arenaMaxUnpacked    = 600 << 20 // 600 MB per character package
+@@ -946,7 +945,9 @@ func arenaRebuildSelect() {
+ 	var block []string
+ 	if len(list) > 0 {
+ 		block = append(block, arenaBlockStart)
+-		free := arenaGridCells - len(own) - len(randoms)
++		// cells the strip holds at its smallest cell size (arena_grid.go); imports
++		// beyond that share cells (slots)
++		free := arenaGridCapacity(arenaMotifWidth(arenaReadLines("data/arena/system.def"))) - len(own) - len(randoms)
+ 		if free < 1 {
+ 			free = 1
+ 		}
+@@ -1062,90 +1063,23 @@ func arenaRosterCount(lines []string) int {
+ 	return n
+ }
+ 
+-// arenaFitSelectGrid sizes the Arena select screen to the roster: a strip of
+-// up to 10 columns x 3 rows anchored to the bottom, with the portraits, names,
+-// P1/P2 labels and the FIGHTERS tab placed just above it.
++// arenaFitSelectGrid sizes the Arena select screen to the roster. The fighter
++// strip is anchored to the bottom and never taller than three full-size rows:
++// big rosters get smaller cells (and cell art, portraits and cursors scaled to
++// match), so the portraits, names, P1/P2 labels and FIGHTERS tab above it are
++// never covered. Layout rules: arena_grid.go.
+ func arenaFitSelectGrid() {
+ 	n := arenaRosterCount(arenaReadLines(arenaSelectPath()))
+-	cols := n
+-	if cols > 12 { // QuantumAI Arena: up to 12 cells per row in the 16:9 motif
+-		cols = 12
+-	}
+-	if cols < 1 {
+-		cols = 1
+-	}
+-	rows := (n + cols - 1) / cols
+-	if rows > 3 {
+-		rows = 3
+-	}
+-	if rows < 1 {
+-		rows = 1
+-	}
+ 	motifPath := "data/arena/system.def"
+ 	lines := arenaReadLines(motifPath)
+ 	if lines == nil {
+ 		return
+ 	}
+-	// the motif's width (320 for 4:3, 427 for 16:9); everything is laid out from it
+-	w := 320
+-	{
+-		sec := ""
+-		for _, l := range lines {
+-			if s := arenaSection(l); s != "" {
+-				sec = s
+-				continue
+-			}
+-			if k, v, ok := arenaKeyVal(l); ok && sec == "info" && k == "localcoord" {
+-				if f := strings.Split(v, ","); len(f) == 2 {
+-					if n, err := strconv.Atoi(strings.TrimSpace(f[0])); err == nil && n > 0 {
+-						w = n
+-					}
+-				}
+-			}
+-		}
+-	}
+-	const cell, gap = 27, 4
+-	x := w/2 - (cols*(cell+gap)-gap)/2
+-	top := 238 - rows*(cell+gap)
+-	set := map[string]map[string]string{
+-		"select info": {
+-			"rows":           fmt.Sprintf("%d", rows),
+-			"columns":        fmt.Sprintf("%d", cols),
+-			"pos":            fmt.Sprintf("%d, %d", x, top),
+-			"p1.face.offset": fmt.Sprintf("6, %d", top-142),
+-			"p2.face.offset": fmt.Sprintf("%d, %d", w-6, top-142),
+-			"p1.name.offset": fmt.Sprintf("10, %d", top-18),
+-			"p2.name.offset": fmt.Sprintf("%d, %d", w-10, top-18),
+-		},
+-		"selectbg p1lab": {"start": fmt.Sprintf("%d, %d", -(w/2 - 8), top-46)},
+-		"selectbg p2lab": {"start": fmt.Sprintf("%d, %d", w/2-8, top-46)},
+-		"selectbg tab":   {"start": fmt.Sprintf("0, %d", top-14)},
+-	}
+-	sec := ""
+-	changed := false
+-	for i, l := range lines {
+-		if s := arenaSection(l); s != "" {
+-			sec = s
+-			continue
+-		}
+-		keys, ok := set[sec]
+-		if !ok {
+-			continue
+-		}
+-		k, _, isKV := arenaKeyVal(l)
+-		v, want := keys[k]
+-		if !isKV || !want {
+-			continue
+-		}
+-		nl := k + " = " + v
+-		if strings.TrimSpace(l) != nl {
+-			lines[i] = nl
+-			changed = true
+-		}
+-	}
++	w := arenaMotifWidth(lines)
++	out, changed := arenaApplyMotif(lines, arenaGridSettings(arenaGridFor(n, w), w))
+ 	if changed {
+ 		arenaBackup(motifPath)
+-		os.WriteFile(motifPath, []byte(strings.Join(lines, "\n")), 0o644)
++		os.WriteFile(motifPath, []byte(strings.Join(out, "\n")), 0o644)
+ 	}
+ }
+ 

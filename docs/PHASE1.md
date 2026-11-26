@@ -83,6 +83,7 @@ Arcade and 2v2, and nothing crashes.
 - The drop-in importer (patch 0003) was tested here with Kung Fu Man as a stock zip, a copy with broken file-name case and 9,999 life, a stage-only zip and a malicious zip-slip archive. All behaved as designed. RAR unpacking was tested against libarchive's RAR test corpus (RAR 2.9/4/5, solid, split archives, Unicode names; encrypted and corrupt archives are reported, never crash). Whole-build import was tested with a mock MUGEN compilation: a screenpack-specific select.def, grouped, loose and nested fighters, duplicate folder names, files shared from data/ and sound/, root-relative stage paths. A 400-fighter / 60-stage build was imported as a .zip and again as a folder, and survived a simulated game update. Real community characters vary a lot. Some use features the importer can't adjust, and the log will show those.
 - Imported fighters don't get Arena's one-button Throw (their own throw inputs still work). On the select screen, Throw cycles slot cells.
 - Large imports were tested with 427 packages: all installed with the window responsive, and the game starts in under 6 s here.
+- Select strip for big rosters (patch 0008): the layout rules are unit-tested for 1 to 5,000 fighters (strip never above the portrait band, never off screen, shared-cell grouping fits), but the rendered screen has **not** been checked in-engine with a 1,500-fighter import yet. Do that on Windows/macOS before release: all portraits and names visible, cells readable, Throw cycles a shared cell.
 
 ## Known cosmetic issues
 

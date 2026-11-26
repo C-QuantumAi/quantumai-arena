@@ -173,7 +173,7 @@ On import, Arena adjusts each character to fit:
 - fixes file names whose upper/lower case doesn't match, which breaks many Windows-made characters on macOS;
 - resets extreme life, attack and defence to Arena's standard, and sets power to 3 bars (the originals are kept as `*.orig`);
 - builds a pause-menu command list if the character has none;
-- grows the select grid to 10×3. When there are more imports than free cells, they share cells (alphabetical "slot" cells marked with a **+** badge), and the **Throw** button cycles a cell's fighters. There is no roster limit; 427 fighters were tested.
+- fits the select strip to the roster. It stays at the bottom, never taller than three full-size rows, so the big portraits, names and labels above it are never covered. Up to 36 fighters use full-size cells; bigger rosters get smaller cells (and smaller portraits and cursors), up to 219 imported fighters one per cell (231 cells in all). Beyond that, imports share cells (alphabetical "slot" cells marked with a **+** badge) and the **Throw** button cycles a cell's fighters: about 7 per cell for 1,500 imports. There is no roster limit.
 
 **Whole MUGEN / Ikemen game builds** (compilations such as "Mega" or "HD Remix" collections) can be dropped in as one folder, `.zip` or `.rar`. Arena reads the build's own roster, the `select.def` its screenpack uses, and imports exactly the fighters and stages listed there. Alternate `.def` files, helpers and leftovers the build's author left out are skipped. Each fighter gets its own folder in `chars/`:
 - a fighter's folder is moved as a whole, including alternate versions in subfolders;
