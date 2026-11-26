@@ -152,7 +152,7 @@ local function pickOpponent(match, beaten)
 			end
 			anim(pk.frame[k == i and 1 or 0], x, y, CELL / 128)
 		end
-		put(pk.hint, 'Arrows: choose   ·   Confirm: fight   ·   Esc: quit Arcade', W / 2, y0 - 7, .26, 150, 170, 200)
+		put(pk.hint, 'Arrows: choose   ·   Confirm: fight   ·   Esc or B/Circle: quit Arcade', W / 2, y0 - 7, .26, 150, 170, 200)
 		refresh()
 		-- input
 		if esc() or getInput(-1, motif.option_info.menu.cancel.key) then
@@ -226,7 +226,7 @@ local function pickStage(match, opp)
 			anim(s2 and pk.stagePrev[s2.preview] or pk.stageRand, x, yy, CW_ / 672)
 			anim(pk.frame[k == i and 1 or 0], x, yy, CW_ / 128, CH_ / 128)
 		end
-		put(pk.hint, 'Arrows: choose   ·   Confirm: fight   ·   Esc: back to opponents', W / 2, 236, .26, 150, 170, 200)
+		put(pk.hint, 'Arrows: choose   ·   Confirm: fight   ·   Esc or B/Circle: back to opponents', W / 2, 236, .26, 150, 170, 200)
 		refresh()
 		if esc() or getInput(-1, motif.option_info.menu.cancel.key) then
 			esc(false)

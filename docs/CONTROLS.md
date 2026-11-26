@@ -53,6 +53,8 @@ Players 3 and 4 have no keyboard keys by default and are expected to use control
 
 ### Controllers — detected automatically
 
+**In menus:** A / Cross confirms and **B / Circle goes back** (leave a menu, deselect a fighter or option). The View / Share / Create button also goes back. On the keyboard, Esc goes back as before.
+
 Plug in or pair a controller (USB or Bluetooth) and the game works out what it is, sets it up for that player, and shows a notice at the bottom of the screen, e.g. *"P1: DualSense (Bluetooth) connected · PlayStation layout set"*. It works on the title screen, in menus and mid-match.
 
 The layout is by **button position**, so it feels the same on every pad. Only the names change:
