@@ -432,3 +432,12 @@ bgclearcolor = 4, 7, 13
 ; replaces the engine default f-4x6.fnt (an Elecbyte non-commercial font we do not ship)
 credits.font = Open_Sans.def, 0, 0, 234, 244, 255, 255, 8
 start.timer.font = Open_Sans.def, 0, -1, 234, 244, 255, 255, 8
+
+
+[Infobox Text]
+Welcome to QuantumAI Arena! (%s - %s)
+
+* Built on the Ikemen GO engine (MIT licence).
+* Source code: https://github.com/C-QuantumAi/quantumai-arena
+* Bug reports: https://github.com/C-QuantumAi/quantumai-arena/issues
+* Site: https://quantumai.computer
