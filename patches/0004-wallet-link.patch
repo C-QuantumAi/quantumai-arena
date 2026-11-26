@@ -1,0 +1,2172 @@
+diff --git a/src/arena_chain.go b/src/arena_chain.go
+new file mode 100644
+--- /dev/null
++++ b/src/arena_chain.go
+@@ -0,0 +1,1130 @@
++package main
++
++// QuantumAI Arena (patch 0004): the wallet link.
++//
++// The Vault (data/arena/vault.lua) calls arenaWalletOpen(), which starts a small
++// web server on this computer (127.0.0.1, random port, random session token)
++// and opens data/arena/web/link.html in the player's browser. There the
++// player's own wallet extension (Cardano CIP-30: Eternl, Lace, Yoroi, Typhon,
++// VESPR, Begin…; Ethereum: MetaMask, Rabby, Coinbase Wallet…) signs a one-time
++// message. The game verifies the signature itself (arena_chain_crypto.go), so a
++// wallet can only be linked by whoever controls it. No keys, seed phrases or
++// funds ever pass through the game.
++//
++// After linking, the game reads the wallet's public holdings (Koios for
++// Cardano, any Ethereum JSON-RPC endpoint for ERC-721 / ERC-1155), works out
++// the $QAI holder tier, the Arena edition skins owned (NFTs under the Arena
++// skins policy) and lets the player turn their own NFTs into skins (an import
++// receipt from the Arena Shop for the QAI fee is checked with Ed25519).
++// Everything lives in data/arena/chain.json (settings) and
++// save/arena_wallet.json (this player's link and holdings).
++
++import (
++	"bytes"
++	"crypto/ed25519"
++	"crypto/rand"
++	"encoding/hex"
++	"encoding/json"
++	"errors"
++	"fmt"
++	"io"
++	"math/big"
++	"net"
++	"net/http"
++	"os"
++	"os/exec"
++	"path/filepath"
++	"regexp"
++	"runtime"
++	"sort"
++	"strings"
++	"sync"
++	"time"
++
++	lua "github.com/yuin/gopher-lua"
++)
++
++// ── settings: data/arena/chain.json ──
++
++type arenaNetCfg struct {
++	Koios          string `json:"koios"`
++	QAIPolicy      string `json:"qai_policy"`
++	QAIName        string `json:"qai_name"` // hex
++	QAIDecimals    int    `json:"qai_decimals"`
++	SkinsPolicy    string `json:"skins_policy"`
++	ShopURL        string `json:"shop_url"`
++	ReceiptPubKey  string `json:"receipt_pubkey"` // Ed25519, hex
++	Explorer       string `json:"explorer"`
++	EthRPC         string `json:"eth_rpc"`
++	EthChainID     int    `json:"eth_chain_id"`
++	EthChainName   string `json:"eth_chain_name"`
++	ImportFeeQAI   string `json:"import_fee_qai"`
++}
++
++type arenaTier struct {
++	Name   string  `json:"name"`
++	MinQAI float64 `json:"min_qai"`
++	Skin   int     `json:"skin"`
++	Perk   string  `json:"perk"`
++}
++
++type arenaEdition struct {
++	ID   string `json:"id"`
++	Name string `json:"name"`
++	Skin int    `json:"skin"`
++}
++
++type arenaChainConfig struct {
++	Network     string                 `json:"network"`
++	Networks    map[string]arenaNetCfg `json:"networks"`
++	IPFSGateway string                 `json:"ipfs_gateway"`
++	Tiers       []arenaTier            `json:"holder_tiers"`
++	Editions    []arenaEdition         `json:"editions"`
++	Fighters    []string               `json:"fighters"`
++}
++
++var (
++	arenaCfgOnce sync.Once
++	arenaCfg     arenaChainConfig
++)
++
++func arenaChainCfg() *arenaChainConfig {
++	arenaCfgOnce.Do(func() {
++		arenaCfg = arenaChainConfig{Network: "preprod", IPFSGateway: "https://ipfs.io/ipfs/"}
++		if b, err := os.ReadFile("data/arena/chain.json"); err == nil {
++			if err := json.Unmarshal(b, &arenaCfg); err != nil {
++				arenaChainLog("chain.json: %v", err)
++			}
++		}
++		if !strings.HasSuffix(arenaCfg.IPFSGateway, "/") {
++			arenaCfg.IPFSGateway += "/"
++		}
++		sort.Slice(arenaCfg.Tiers, func(i, j int) bool { return arenaCfg.Tiers[i].MinQAI < arenaCfg.Tiers[j].MinQAI })
++	})
++	return &arenaCfg
++}
++
++func (c *arenaChainConfig) net() arenaNetCfg { return c.Networks[c.Network] }
++
++func arenaChainLog(f string, a ...interface{}) {
++	line := time.Now().Format("2006-01-02 15:04:05 ") + fmt.Sprintf(f, a...) + "\n"
++	os.MkdirAll("save", 0o755)
++	if fh, err := os.OpenFile("save/arena_wallet.log", os.O_CREATE|os.O_APPEND|os.O_WRONLY, 0o644); err == nil {
++		fh.WriteString(line)
++		fh.Close()
++	}
++}
++
++// ── this player's wallet state: save/arena_wallet.json ──
++
++type arenaEditionOwned struct {
++	Fighter string `json:"fighter"`
++	Edition string `json:"edition"`
++	Asset   string `json:"asset"`
++}
++
++type arenaNft struct {
++	ID       string `json:"id"` // ada:<policy>.<namehex> | eth:<contract>:<tokenId>
++	Chain    string `json:"chain"`
++	Name     string `json:"name"`
++	Image    string `json:"image"` // original URI
++	Display  string `json:"display,omitempty"`
++	Imported bool   `json:"imported,omitempty"`
++}
++
++type arenaImported struct {
++	ID      string `json:"id"`
++	Chain   string `json:"chain"`
++	Name    string `json:"name"`
++	PNG     string `json:"png"`
++	SFF     string `json:"sff"`
++	Color1  [3]int `json:"color1"`
++	Color2  [3]int `json:"color2"`
++	Receipt string `json:"receipt_tx"`
++	Owned   bool   `json:"owned"` // still in a linked wallet at the last refresh
++}
++
++type arenaWalletSave struct {
++	Network       string              `json:"network"`
++	CardanoStake  string              `json:"cardano_stake,omitempty"`
++	CardanoAddr   string              `json:"cardano_address,omitempty"`
++	CardanoWallet string              `json:"cardano_wallet,omitempty"`
++	CardanoAt     string              `json:"cardano_linked_at,omitempty"`
++	EthAddr       string              `json:"eth_address,omitempty"`
++	EthAt         string              `json:"eth_linked_at,omitempty"`
++	QAI           string              `json:"qai"`
++	QAINum        float64             `json:"qai_num"`
++	Editions      []arenaEditionOwned `json:"editions"`
++	RefreshedAt   string              `json:"refreshed_at,omitempty"`
++	Imported      []arenaImported     `json:"imported"`
++}
++
++type arenaWalletRuntime struct {
++	mu       sync.Mutex
++	save     arenaWalletSave
++	nfts     []arenaNft // this session's view of the wallets' other NFTs
++	busy     string
++	message  string
++	errText  string
++	token    string
++	nonce    string
++	url      string
++	listener net.Listener
++	version  int
++}
++
++var arenaWallet = &arenaWalletRuntime{}
++
++func arenaWalletLoad() {
++	w := arenaWallet
++	w.mu.Lock()
++	defer w.mu.Unlock()
++	b, err := os.ReadFile("save/arena_wallet.json")
++	if err == nil {
++		json.Unmarshal(b, &w.save)
++	}
++	if w.save.Network != arenaChainCfg().Network { // switched preprod ↔ mainnet: links don't carry over
++		w.save = arenaWalletSave{Network: arenaChainCfg().Network, Imported: w.save.Imported}
++	}
++}
++
++func (w *arenaWalletRuntime) persistLocked() {
++	w.version++
++	b, _ := json.MarshalIndent(w.save, "", "  ")
++	os.MkdirAll("save", 0o755)
++	tmp := "save/arena_wallet.json.tmp"
++	if os.WriteFile(tmp, b, 0o644) == nil {
++		os.Rename(tmp, "save/arena_wallet.json")
++	}
++}
++
++func (w *arenaWalletRuntime) setStatus(busy, msg, errText string) {
++	w.mu.Lock()
++	w.busy, w.message, w.errText = busy, msg, errText
++	w.version++
++	w.mu.Unlock()
++	if errText != "" {
++		arenaChainLog("error: %s", errText)
++	}
++}
++
++func randHex(n int) string {
++	b := make([]byte, n)
++	rand.Read(b)
++	return hex.EncodeToString(b)
++}
++
++func (w *arenaWalletRuntime) linkMessage(chain string) string {
++	return fmt.Sprintf("QuantumAI Arena — link this wallet to the game on this computer.\n\n"+
++		"This only proves you own the wallet. It is not a transaction and costs nothing.\n\n"+
++		"Chain: %s\nNetwork: %s\nNonce: %s", chain, arenaChainCfg().Network, w.nonce)
++}
++
++// ── holder tier ──
++
++func arenaTierFor(qai float64) (arenaTier, bool) {
++	var best arenaTier
++	found := false
++	for _, t := range arenaChainCfg().Tiers {
++		if qai >= t.MinQAI && t.MinQAI > 0 {
++			best, found = t, true
++		}
++	}
++	return best, found
++}
++
++// ── Cardano reads (Koios) ──
++
++func koiosPost(path string, body interface{}, out interface{}) error {
++	base := strings.TrimRight(arenaChainCfg().net().Koios, "/")
++	if base == "" {
++		return errors.New("no Koios endpoint in chain.json")
++	}
++	b, _ := json.Marshal(body)
++	req, _ := http.NewRequest("POST", base+path, bytes.NewReader(b))
++	req.Header.Set("Content-Type", "application/json")
++	req.Header.Set("Accept", "application/json")
++	resp, err := arenaHTTP.Do(req)
++	if err != nil {
++		return fmt.Errorf("can't reach the Cardano API (%v)", err)
++	}
++	defer resp.Body.Close()
++	data, _ := io.ReadAll(io.LimitReader(resp.Body, 32<<20))
++	if resp.StatusCode != 200 {
++		return fmt.Errorf("Cardano API %s: HTTP %d %s", path, resp.StatusCode, strings.TrimSpace(string(data[:min(len(data), 200)])))
++	}
++	return json.Unmarshal(data, out)
++}
++
++type koiosAsset struct {
++	PolicyID  string      `json:"policy_id"`
++	AssetName string      `json:"asset_name"`
++	Decimals  json.Number `json:"decimals"`
++	Quantity  string      `json:"quantity"`
++}
++
++func hexToText(h string) string {
++	b, err := hexDecode(h)
++	if err != nil {
++		return h
++	}
++	return string(b)
++}
++
++var arenaEditionRe = regexp.MustCompile(`^ARENA-([a-z0-9]+)-([a-z0-9]+)-[0-9]+$`)
++
++func arenaFormatAmount(q *big.Int, decimals int) (string, float64) {
++	f := new(big.Float).SetInt(q)
++	if decimals > 0 {
++		f.Quo(f, new(big.Float).SetInt(new(big.Int).Exp(big.NewInt(10), big.NewInt(int64(decimals)), nil)))
++	}
++	v, _ := f.Float64()
++	s := f.Text('f', decimals)
++	if strings.Contains(s, ".") {
++		s = strings.TrimRight(strings.TrimRight(s, "0"), ".")
++	}
++	return s, v
++}
++
++// cardanoRefresh reads the linked stake account's assets.
++func cardanoRefresh(stake string) (qai string, qaiNum float64, eds []arenaEditionOwned, nfts []arenaNft, err error) {
++	cfg := arenaChainCfg()
++	nc := cfg.net()
++	var assets []koiosAsset
++	if strings.HasPrefix(stake, "stake") {
++		err = koiosPost("/account_assets", map[string]interface{}{"_stake_addresses": []string{stake}}, &assets)
++	} else {
++		err = koiosPost("/address_assets", map[string]interface{}{"_addresses": []string{stake}}, &assets)
++	}
++	if err != nil {
++		return
++	}
++	total := new(big.Int)
++	dec := nc.QAIDecimals
++	var nftList [][2]string
++	for _, a := range assets {
++		q, ok := new(big.Int).SetString(a.Quantity, 10)
++		if !ok || q.Sign() <= 0 {
++			continue
++		}
++		switch {
++		case nc.QAIPolicy != "" && a.PolicyID == nc.QAIPolicy && strings.EqualFold(a.AssetName, nc.QAIName):
++			total.Add(total, q)
++			if d, e := a.Decimals.Int64(); e == nil && d > 0 {
++				dec = int(d)
++			}
++		case nc.SkinsPolicy != "" && a.PolicyID == nc.SkinsPolicy:
++			if m := arenaEditionRe.FindStringSubmatch(hexToText(a.AssetName)); m != nil {
++				eds = append(eds, arenaEditionOwned{Fighter: m[1], Edition: m[2], Asset: hexToText(a.AssetName)})
++			}
++		case q.Cmp(big.NewInt(1)) == 0 && !strings.HasPrefix(a.AssetName, "000643b0"): // an NFT (not a CIP-68 reference token)
++			nftList = append(nftList, [2]string{a.PolicyID, a.AssetName})
++		}
++	}
++	qai, qaiNum = arenaFormatAmount(total, dec)
++	nfts = cardanoNftDetails(nftList)
++	return
++}
++
++// cardanoNftDetails looks up names and images (CIP-25 mint metadata or CIP-68 datum).
++func cardanoNftDetails(list [][2]string) []arenaNft {
++	const maxNfts = 120
++	if len(list) > maxNfts {
++		list = list[:maxNfts]
++	}
++	var out []arenaNft
++	for start := 0; start < len(list); start += 40 {
++		chunk := list[start:min(start+40, len(list))]
++		body := map[string]interface{}{"_asset_list": chunk}
++		var infos []map[string]interface{}
++		if err := koiosPost("/asset_info", body, &infos); err != nil {
++			arenaChainLog("asset_info: %v", err)
++			for _, a := range chunk {
++				out = append(out, arenaNft{ID: "ada:" + a[0] + "." + a[1], Chain: "cardano", Name: cip68Name(a[1])})
++			}
++			continue
++		}
++		for _, in := range infos {
++			pol, _ := in["policy_id"].(string)
++			nameHex, _ := in["asset_name"].(string)
++			n := arenaNft{ID: "ada:" + pol + "." + nameHex, Chain: "cardano", Name: cip68Name(nameHex)}
++			if md := cip25Meta(in["minting_tx_metadata"], pol, nameHex); md != nil {
++				n.Name = firstString(md["name"], n.Name)
++				n.Image = joinStr(md["image"])
++			}
++			if n.Image == "" {
++				if md := cip68Meta(in["cip68_metadata"]); md != nil {
++					n.Name = firstString(md["name"], n.Name)
++					n.Image = joinStr(md["image"])
++				}
++			}
++			if n.Image != "" {
++				n.Display = arenaMediaURL(n.Image)
++			}
++			out = append(out, n)
++		}
++	}
++	return out
++}
++
++func cip68Name(nameHex string) string {
++	for _, p := range []string{"000de140", "0014df10", "001bc280"} {
++		if strings.HasPrefix(nameHex, p) {
++			return hexToText(nameHex[8:])
++		}
++	}
++	return hexToText(nameHex)
++}
++
++func joinStr(v interface{}) string {
++	switch x := v.(type) {
++	case string:
++		return x
++	case []interface{}:
++		var sb strings.Builder
++		for _, s := range x {
++			if t, ok := s.(string); ok {
++				sb.WriteString(t)
++			}
++		}
++		return sb.String()
++	}
++	return ""
++}
++
++func firstString(v interface{}, def string) string {
++	if s := joinStr(v); s != "" {
++		return s
++	}
++	return def
++}
++
++// cip25Meta finds {name, image, …} for one asset in its minting metadata (label 721).
++func cip25Meta(md interface{}, policy, nameHex string) map[string]interface{} {
++	var lbl interface{}
++	switch m := md.(type) {
++	case map[string]interface{}:
++		lbl = m["721"]
++	case []interface{}: // [{key: "721", json: {...}}]
++		for _, e := range m {
++			if em, ok := e.(map[string]interface{}); ok && fmt.Sprint(em["key"]) == "721" {
++				lbl = em["json"]
++			}
++		}
++	}
++	l, ok := lbl.(map[string]interface{})
++	if !ok {
++		return nil
++	}
++	pm, ok := l[policy].(map[string]interface{})
++	if !ok {
++		return nil
++	}
++	for _, k := range []string{hexToText(nameHex), nameHex, "0x" + nameHex} {
++		if a, ok := pm[k].(map[string]interface{}); ok {
++			return a
++		}
++	}
++	return nil
++}
++
++// cip68Meta reads the name/image fields from a CIP-68 (222) datum as Koios returns it.
++func cip68Meta(md interface{}) map[string]interface{} {
++	m, ok := md.(map[string]interface{})
++	if !ok {
++		return nil
++	}
++	d, ok := m["222"].(map[string]interface{})
++	if !ok {
++		return nil
++	}
++	fields, _ := d["fields"].([]interface{})
++	if len(fields) == 0 {
++		return nil
++	}
++	f0, _ := fields[0].(map[string]interface{})
++	entries, _ := f0["map"].([]interface{})
++	out := map[string]interface{}{}
++	var val func(v interface{}) interface{}
++	val = func(v interface{}) interface{} {
++		vm, _ := v.(map[string]interface{})
++		if b, ok := vm["bytes"].(string); ok {
++			return hexToText(b)
++		}
++		if l, ok := vm["list"].([]interface{}); ok {
++			var parts []interface{}
++			for _, x := range l {
++				parts = append(parts, val(x))
++			}
++			return parts
++		}
++		return nil
++	}
++	for _, e := range entries {
++		em, _ := e.(map[string]interface{})
++		k := val(em["k"])
++		if ks, ok := k.(string); ok {
++			out[ks] = val(em["v"])
++		}
++	}
++	return out
++}
++
++// ── Ethereum reads (JSON-RPC eth_call) ──
++
++func ethCall(to, data string) ([]byte, error) {
++	rpc := arenaChainCfg().net().EthRPC
++	if rpc == "" {
++		return nil, errors.New("no Ethereum RPC endpoint in chain.json")
++	}
++	body, _ := json.Marshal(map[string]interface{}{
++		"jsonrpc": "2.0", "id": 1, "method": "eth_call",
++		"params": []interface{}{map[string]string{"to": to, "data": data}, "latest"},
++	})
++	resp, err := arenaHTTP.Post(rpc, "application/json", bytes.NewReader(body))
++	if err != nil {
++		return nil, fmt.Errorf("can't reach the Ethereum RPC (%v)", err)
++	}
++	defer resp.Body.Close()
++	var r struct {
++		Result string `json:"result"`
++		Error  *struct {
++			Message string `json:"message"`
++		} `json:"error"`
++	}
++	if err := json.NewDecoder(io.LimitReader(resp.Body, 4<<20)).Decode(&r); err != nil {
++		return nil, err
++	}
++	if r.Error != nil {
++		return nil, errors.New(r.Error.Message)
++	}
++	return hexDecode(r.Result)
++}
++
++func abiUint(v *big.Int) string { return fmt.Sprintf("%064x", v) }
++
++func abiString(b []byte) (string, error) {
++	if len(b) < 64 {
++		return "", errors.New("bad ABI string")
++	}
++	off := new(big.Int).SetBytes(b[:32]).Int64()
++	if off < 0 || off+32 > int64(len(b)) {
++		return "", errors.New("bad ABI string")
++	}
++	n := new(big.Int).SetBytes(b[off : off+32]).Int64()
++	if n < 0 || off+32+n > int64(len(b)) {
++		return "", errors.New("bad ABI string")
++	}
++	return string(b[off+32 : off+32+n]), nil
++}
++
++// ethNftCheck confirms the owner holds contract/tokenId (ERC-721 ownerOf, else
++// ERC-1155 balanceOf) and returns its metadata name and image.
++func ethNftCheck(owner, contract, tokenID string) (arenaNft, error) {
++	contract = strings.ToLower(strings.TrimSpace(contract))
++	if !regexp.MustCompile(`^0x[0-9a-f]{40}$`).MatchString(contract) {
++		return arenaNft{}, errors.New("the contract address must look like 0x followed by 40 hex characters")
++	}
++	id, ok := new(big.Int).SetString(strings.TrimSpace(tokenID), 0)
++	if !ok || id.Sign() < 0 {
++		return arenaNft{}, errors.New("the token ID must be a number")
++	}
++	n := arenaNft{ID: "eth:" + contract + ":" + id.String(), Chain: "ethereum", Name: "Token #" + id.String()}
++	is1155 := false
++	if res, err := ethCall(contract, "0x6352211e"+abiUint(id)); err == nil && len(res) >= 32 {
++		holder := "0x" + hex.EncodeToString(res[12:32])
++		if holder != strings.ToLower(owner) {
++			return n, fmt.Errorf("token #%s belongs to %s, not to the linked wallet", id, holder)
++		}
++	} else {
++		addr := new(big.Int)
++		addr.SetString(strings.TrimPrefix(strings.ToLower(owner), "0x"), 16)
++		res, err2 := ethCall(contract, "0x00fdd58e"+abiUint(addr)+abiUint(id))
++		if err2 != nil || len(res) < 32 {
++			if err != nil {
++				return n, fmt.Errorf("could not read that token (%v)", err)
++			}
++			return n, errors.New("that contract is not an ERC-721 or ERC-1155 NFT")
++		}
++		if new(big.Int).SetBytes(res[:32]).Sign() == 0 {
++			return n, errors.New("the linked wallet does not hold that token")
++		}
++		is1155 = true
++	}
++	var uri string
++	if !is1155 {
++		if res, err := ethCall(contract, "0xc87b56dd"+abiUint(id)); err == nil {
++			uri, _ = abiString(res)
++		}
++	}
++	if uri == "" {
++		if res, err := ethCall(contract, "0x0e89341c"+abiUint(id)); err == nil {
++			uri, _ = abiString(res)
++			uri = strings.ReplaceAll(uri, "{id}", fmt.Sprintf("%064x", id))
++		}
++	}
++	if uri != "" {
++		if data, _, err := arenaFetch(uri); err == nil {
++			var md map[string]interface{}
++			if json.Unmarshal(data, &md) == nil {
++				n.Name = firstString(md["name"], n.Name)
++				n.Image = firstString(md["image"], firstString(md["image_url"], ""))
++				if n.Image == "" {
++					if svg, ok := md["image_data"].(string); ok && svg != "" {
++						n.Image = "data:image/svg+xml," + svg
++					}
++				}
++			}
++		}
++	}
++	if n.Image != "" {
++		n.Display = arenaMediaURL(n.Image)
++	}
++	return n, nil
++}
++
++// ── import receipts (the QAI fee, issued by the Arena Shop) ──
++
++type arenaReceipt struct {
++	Network string `json:"network"`
++	Stake   string `json:"stake"`
++	NFT     string `json:"nft"`
++	Tx      string `json:"tx"`
++	Sig     string `json:"sig"`
++}
++
++func (r arenaReceipt) message() string {
++	return "arena-import|" + r.Network + "|" + r.Stake + "|" + r.NFT + "|" + r.Tx
++}
++
++func arenaVerifyReceipt(r arenaReceipt, stake, nftID string) error {
++	nc := arenaChainCfg().net()
++	if nc.ImportFeeQAI == "" || nc.ImportFeeQAI == "0" {
++		return nil // no fee on this network
++	}
++	pub, err := hexDecode(nc.ReceiptPubKey)
++	if err != nil || len(pub) != ed25519.PublicKeySize {
++		return errors.New("chain.json has no receipt_pubkey for this network")
++	}
++	sig, err := hexDecode(r.Sig)
++	if err != nil || !ed25519.Verify(pub, []byte(r.message()), sig) {
++		return errors.New("the import receipt is not signed by the Arena Shop")
++	}
++	if r.Network != arenaChainCfg().Network || r.Stake != stake || r.NFT != nftID {
++		return errors.New("the import receipt is for a different wallet or NFT")
++	}
++	return nil
++}
++
++func nftSlug(id string) string {
++	s := regexp.MustCompile(`[^a-zA-Z0-9]+`).ReplaceAllString(id, "_")
++	if len(s) > 80 {
++		s = s[:40] + "_" + hex.EncodeToString(blake2b([]byte(id), 8))
++	}
++	return s
++}
++
++// ── background jobs ──
++
++func arenaWalletRefreshAsync() {
++	w := arenaWallet
++	w.mu.Lock()
++	stake, eth := w.save.CardanoStake, w.save.EthAddr
++	if w.busy != "" {
++		w.mu.Unlock()
++		return
++	}
++	if stake == "" && eth == "" {
++		w.mu.Unlock()
++		return
++	}
++	w.busy = "Reading your wallet…"
++	w.errText = ""
++	w.version++
++	w.mu.Unlock()
++	go func() {
++		var (
++			qai   string
++			qn    float64
++			eds   []arenaEditionOwned
++			nfts  []arenaNft
++			err   error
++			owned = map[string]bool{}
++		)
++		if stake != "" {
++			qai, qn, eds, nfts, err = cardanoRefresh(stake)
++			for _, n := range nfts {
++				owned[n.ID] = true
++			}
++		}
++		// imported Ethereum NFTs: still held?
++		w.mu.Lock()
++		imported := append([]arenaImported{}, w.save.Imported...)
++		w.mu.Unlock()
++		if eth != "" {
++			for _, im := range imported {
++				if im.Chain == "ethereum" {
++					parts := strings.Split(strings.TrimPrefix(im.ID, "eth:"), ":")
++					if len(parts) == 2 {
++						if _, e := ethNftCheck(eth, parts[0], parts[1]); e == nil {
++							owned[im.ID] = true
++						} else {
++							arenaChainLog("re-check %s: %v", im.ID, e)
++						}
++					}
++				}
++			}
++		}
++		w.mu.Lock()
++		defer w.mu.Unlock()
++		w.busy = ""
++		w.version++
++		if err != nil {
++			w.errText = err.Error()
++			arenaChainLog("refresh: %v", err)
++			return
++		}
++		for i := range w.save.Imported {
++			id := w.save.Imported[i].ID
++			w.save.Imported[i].Owned = owned[id]
++		}
++		if stake != "" {
++			w.save.QAI, w.save.QAINum, w.save.Editions = qai, qn, eds
++			var keep []arenaNft
++			for _, n := range w.nfts {
++				if n.Chain == "ethereum" {
++					keep = append(keep, n)
++				}
++			}
++			w.nfts = append(nfts, keep...)
++			w.message = fmt.Sprintf("%s QAI · %d edition skin(s) · %d other NFT(s)", qai, len(eds), len(nfts))
++		} else {
++			w.message = "Ethereum NFTs re-checked."
++		}
++		w.save.RefreshedAt = time.Now().UTC().Format(time.RFC3339)
++		w.markImportedLocked()
++		w.persistLocked()
++	}()
++}
++
++func (w *arenaWalletRuntime) markImportedLocked() {
++	for i := range w.nfts {
++		w.nfts[i].Imported = false
++		for _, im := range w.save.Imported {
++			if im.ID == w.nfts[i].ID {
++				w.nfts[i].Imported = true
++			}
++		}
++	}
++}
++
++// ── the link page server ──
++
++func arenaOpenBrowser(u string) {
++	var cmd *exec.Cmd
++	switch runtime.GOOS {
++	case "windows":
++		cmd = exec.Command("rundll32", "url.dll,FileProtocolHandler", u)
++	case "darwin":
++		cmd = exec.Command("open", u)
++	default:
++		cmd = exec.Command("xdg-open", u)
++	}
++	if err := cmd.Start(); err != nil {
++		arenaChainLog("open browser: %v", err)
++	}
++}
++
++func arenaWalletServe() (string, error) {
++	w := arenaWallet
++	w.mu.Lock()
++	defer w.mu.Unlock()
++	if w.listener != nil {
++		return w.url, nil
++	}
++	ln, err := net.Listen("tcp", "127.0.0.1:0")
++	if err != nil {
++		return "", err
++	}
++	w.listener = ln
++	w.token = randHex(16)
++	w.nonce = randHex(12)
++	port := ln.Addr().(*net.TCPAddr).Port
++	w.url = fmt.Sprintf("http://localhost:%d/?s=%s", port, w.token)
++	mux := http.NewServeMux()
++	mux.HandleFunc("/", arenaPageHandler)
++	mux.HandleFunc("/api/", arenaAPIHandler)
++	srv := &http.Server{Handler: arenaGuard(port, mux), ReadHeaderTimeout: 10 * time.Second}
++	go srv.Serve(ln)
++	arenaChainLog("link page on %s", strings.Split(w.url, "?")[0])
++	return w.url, nil
++}
++
++// arenaGuard: only this computer's browser, only this port's hostnames (no DNS rebinding),
++// and the API needs the session token.
++func arenaGuard(port int, next http.Handler) http.Handler {
++	hosts := map[string]bool{fmt.Sprintf("localhost:%d", port): true, fmt.Sprintf("127.0.0.1:%d", port): true}
++	return http.HandlerFunc(func(rw http.ResponseWriter, r *http.Request) {
++		if !hosts[r.Host] {
++			http.Error(rw, "forbidden", http.StatusForbidden)
++			return
++		}
++		rw.Header().Set("Cache-Control", "no-store")
++		rw.Header().Set("X-Frame-Options", "DENY")
++		rw.Header().Set("Referrer-Policy", "no-referrer")
++		if strings.HasPrefix(r.URL.Path, "/api/") {
++			arenaWallet.mu.Lock()
++			tok := arenaWallet.token
++			arenaWallet.mu.Unlock()
++			if r.Header.Get("X-Arena-Session") != tok {
++				http.Error(rw, "bad session", http.StatusForbidden)
++				return
++			}
++		}
++		next.ServeHTTP(rw, r)
++	})
++}
++
++func arenaPageHandler(rw http.ResponseWriter, r *http.Request) {
++	p := strings.TrimPrefix(filepath.Clean("/"+r.URL.Path), "/")
++	if p == "" {
++		p = "link.html"
++	}
++	full := filepath.Join("data", "arena", "web", p)
++	if !strings.HasPrefix(full, filepath.Join("data", "arena", "web")) {
++		http.NotFound(rw, r)
++		return
++	}
++	http.ServeFile(rw, r, full)
++}
++
++func writeJSON(rw http.ResponseWriter, code int, v interface{}) {
++	rw.Header().Set("Content-Type", "application/json")
++	rw.WriteHeader(code)
++	json.NewEncoder(rw).Encode(v)
++}
++
++func (w *arenaWalletRuntime) publicStateLocked() map[string]interface{} {
++	cfg := arenaChainCfg()
++	nc := cfg.net()
++	tier, has := arenaTierFor(w.save.QAINum)
++	st := map[string]interface{}{
++		"network": cfg.Network, "cardano_stake": w.save.CardanoStake, "cardano_address": w.save.CardanoAddr,
++		"cardano_wallet": w.save.CardanoWallet, "eth_address": w.save.EthAddr, "qai": w.save.QAI,
++		"editions": w.save.Editions, "imported": w.save.Imported, "nfts": w.nfts, "refreshed_at": w.save.RefreshedAt,
++		"busy": w.busy, "message": w.message, "error": w.errText, "tiers": cfg.Tiers, "catalog_editions": cfg.Editions,
++		"fighters": cfg.Fighters, "shop_url": nc.ShopURL, "explorer": nc.Explorer, "import_fee_qai": nc.ImportFeeQAI,
++		"eth_chain_id": nc.EthChainID, "eth_chain_name": nc.EthChainName, "qai_policy": nc.QAIPolicy,
++	}
++	if has {
++		st["tier"] = tier
++	}
++	if st["imported"] == nil {
++		st["imported"] = []arenaImported{}
++	}
++	return st
++}
++
++func arenaAPIHandler(rw http.ResponseWriter, r *http.Request) {
++	w := arenaWallet
++	var body map[string]string
++	if r.Method == "POST" {
++		if err := json.NewDecoder(io.LimitReader(r.Body, 1<<20)).Decode(&body); err != nil {
++			writeJSON(rw, 400, map[string]string{"error": "bad request"})
++			return
++		}
++	}
++	fail := func(err error) {
++		writeJSON(rw, 400, map[string]string{"error": err.Error()})
++	}
++	state := func() {
++		w.mu.Lock()
++		st := w.publicStateLocked()
++		w.mu.Unlock()
++		writeJSON(rw, 200, st)
++	}
++	switch r.URL.Path {
++	case "/api/session":
++		w.mu.Lock()
++		st := w.publicStateLocked()
++		st["cardano_message"] = w.linkMessage("Cardano")
++		st["eth_message"] = w.linkMessage("Ethereum")
++		w.mu.Unlock()
++		writeJSON(rw, 200, st)
++	case "/api/state":
++		state()
++	case "/api/cardano":
++		w.mu.Lock()
++		msg := w.linkMessage("Cardano")
++		w.mu.Unlock()
++		addr, err := verifyCIP8(body["signature"], body["key"], []byte(msg))
++		if err != nil {
++			fail(err)
++			return
++		}
++		netOK := (addr.Network == 1) == (arenaChainCfg().Network == "mainnet")
++		if !netOK {
++			fail(fmt.Errorf("this wallet is on the wrong network: the game is set to %s", arenaChainCfg().Network))
++			return
++		}
++		stake := addr.stakeAddr()
++		if stake == "" {
++			stake = addr.bech32()
++		}
++		disp := addr.bech32()
++		if a2, err := cardanoAddrFromString(body["display_address"]); err == nil && a2.stakeAddr() == stake {
++			disp = a2.bech32()
++		}
++		w.mu.Lock()
++		w.save.CardanoStake, w.save.CardanoAddr = stake, disp
++		w.save.CardanoWallet = body["wallet"]
++		w.save.CardanoAt = time.Now().UTC().Format(time.RFC3339)
++		w.nonce = randHex(12) // one signature per nonce
++		w.message = "Cardano wallet linked."
++		w.persistLocked()
++		w.mu.Unlock()
++		arenaChainLog("linked Cardano %s (%s)", stake, body["wallet"])
++		arenaWalletRefreshAsync()
++		state()
++	case "/api/eth":
++		w.mu.Lock()
++		msg := w.linkMessage("Ethereum")
++		w.mu.Unlock()
++		got, err := ethRecoverAddress([]byte(msg), body["signature"])
++		if err != nil {
++			fail(err)
++			return
++		}
++		if !strings.EqualFold(got, body["address"]) {
++			fail(errors.New("the signature was made by a different Ethereum address"))
++			return
++		}
++		w.mu.Lock()
++		w.save.EthAddr = got
++		w.save.EthAt = time.Now().UTC().Format(time.RFC3339)
++		w.nonce = randHex(12)
++		w.message = "Ethereum wallet linked."
++		w.persistLocked()
++		w.mu.Unlock()
++		arenaChainLog("linked Ethereum %s", got)
++		state()
++	case "/api/refresh":
++		arenaWalletRefreshAsync()
++		state()
++	case "/api/unlink":
++		w.mu.Lock()
++		switch body["chain"] {
++		case "ethereum":
++			w.save.EthAddr, w.save.EthAt = "", ""
++		default:
++			w.save.CardanoStake, w.save.CardanoAddr, w.save.CardanoWallet, w.save.CardanoAt = "", "", "", ""
++			w.save.QAI, w.save.QAINum, w.save.Editions = "", 0, nil
++		}
++		w.nfts = nil
++		w.persistLocked()
++		w.mu.Unlock()
++		state()
++	case "/api/eth-nft":
++		w.mu.Lock()
++		owner := w.save.EthAddr
++		w.mu.Unlock()
++		if owner == "" {
++			fail(errors.New("link an Ethereum wallet first"))
++			return
++		}
++		n, err := ethNftCheck(owner, body["contract"], body["token_id"])
++		if err != nil {
++			fail(err)
++			return
++		}
++		w.mu.Lock()
++		found := false
++		for i := range w.nfts {
++			if w.nfts[i].ID == n.ID {
++				w.nfts[i], found = n, true
++			}
++		}
++		if !found {
++			w.nfts = append(w.nfts, n)
++		}
++		w.markImportedLocked()
++		w.version++
++		w.mu.Unlock()
++		state()
++	case "/api/import":
++		var rc arenaReceipt
++		json.Unmarshal([]byte(body["receipt"]), &rc)
++		id := body["nft"]
++		w.mu.Lock()
++		stake := w.save.CardanoStake
++		var nft *arenaNft
++		for i := range w.nfts {
++			if w.nfts[i].ID == id {
++				c := w.nfts[i]
++				nft = &c
++			}
++		}
++		w.mu.Unlock()
++		if nft == nil {
++			fail(errors.New("that NFT is not in a linked wallet"))
++			return
++		}
++		if nft.Image == "" {
++			fail(errors.New("that NFT has no image in its metadata"))
++			return
++		}
++		if err := arenaVerifyReceipt(rc, stake, id); err != nil {
++			fail(err)
++			return
++		}
++		pngPath, sffPath, c1, c2, err := arenaSaveNftSkin(nftSlug(id), nft.Image)
++		if err != nil {
++			fail(err)
++			return
++		}
++		w.mu.Lock()
++		im := arenaImported{ID: id, Chain: nft.Chain, Name: nft.Name, PNG: pngPath, SFF: sffPath, Color1: c1, Color2: c2, Receipt: rc.Tx, Owned: true}
++		replaced := false
++		for i := range w.save.Imported {
++			if w.save.Imported[i].ID == id {
++				w.save.Imported[i], replaced = im, true
++			}
++		}
++		if !replaced {
++			w.save.Imported = append(w.save.Imported, im)
++		}
++		w.markImportedLocked()
++		w.message = "Imported " + nft.Name + " as a skin. Equip it in the Vault."
++		w.persistLocked()
++		w.mu.Unlock()
++		arenaChainLog("imported NFT skin %s (%s)", id, nft.Name)
++		state()
++	default:
++		http.NotFound(rw, r)
++	}
++}
++
++// ── Lua API ──
++
++func arenaRegisterChainLua(l *lua.LState) {
++	arenaWalletLoad()
++	luaRegister(l, "arenaWalletOpen", func(l *lua.LState) int {
++		/*Start the wallet link page and open it in the browser.
++		@function arenaWalletOpen
++		@tparam[opt] boolean open false to only start it (no browser).
++		@treturn string url The page address (or "" and an error message).*/
++		u, err := arenaWalletServe()
++		if err != nil {
++			l.Push(lua.LString(""))
++			l.Push(lua.LString(err.Error()))
++			return 2
++		}
++		if nilArg(l, 1) || boolArg(l, 1) {
++			arenaOpenBrowser(u)
++		}
++		l.Push(lua.LString(u))
++		return 1
++	})
++	luaRegister(l, "arenaWalletRefresh", func(*lua.LState) int {
++		arenaWalletRefreshAsync()
++		return 0
++	})
++	luaRegister(l, "arenaWalletRemoveNft", func(l *lua.LState) int {
++		id := strArg(l, 1)
++		w := arenaWallet
++		w.mu.Lock()
++		var keep []arenaImported
++		for _, im := range w.save.Imported {
++			if im.ID != id {
++				keep = append(keep, im)
++			}
++		}
++		w.save.Imported = keep
++		w.markImportedLocked()
++		w.persistLocked()
++		w.mu.Unlock()
++		return 0
++	})
++	luaRegister(l, "arenaWalletState", func(l *lua.LState) int {
++		/*This player's wallet link, holdings and NFT skins.
++		@function arenaWalletState
++		@treturn table {version, network, linked, stake, address, eth, qai, qaiNum, tier = {name, min_qai, skin, perk} | nil,
++		  editions = {{fighter, edition}}, imported = {{id, name, png, sff, r, g, b, r2, g2, b2}}, busy, message, error, url,
++		  catalog = {{id, name, skin}}, tiers = {{name, min_qai, skin, perk}}}*/
++		w := arenaWallet
++		cfg := arenaChainCfg()
++		w.mu.Lock()
++		defer w.mu.Unlock()
++		t := l.NewTable()
++		set := func(k string, v lua.LValue) { t.RawSetString(k, v) }
++		set("version", lua.LNumber(w.version))
++		set("network", lua.LString(cfg.Network))
++		set("linked", lua.LBool(w.save.CardanoStake != ""))
++		set("stake", lua.LString(w.save.CardanoStake))
++		set("address", lua.LString(w.save.CardanoAddr))
++		set("wallet", lua.LString(w.save.CardanoWallet))
++		set("eth", lua.LString(w.save.EthAddr))
++		set("qai", lua.LString(w.save.QAI))
++		set("qaiNum", lua.LNumber(w.save.QAINum))
++		set("busy", lua.LString(w.busy))
++		set("message", lua.LString(w.message))
++		set("error", lua.LString(w.errText))
++		set("url", lua.LString(w.url))
++		set("refreshed", lua.LString(w.save.RefreshedAt))
++		tierTable := func(tr arenaTier) *lua.LTable {
++			tt := l.NewTable()
++			tt.RawSetString("name", lua.LString(tr.Name))
++			tt.RawSetString("min_qai", lua.LNumber(tr.MinQAI))
++			tt.RawSetString("skin", lua.LNumber(tr.Skin))
++			tt.RawSetString("perk", lua.LString(tr.Perk))
++			return tt
++		}
++		if tr, ok := arenaTierFor(w.save.QAINum); ok && w.save.CardanoStake != "" {
++			set("tier", tierTable(tr))
++		}
++		tiers := l.NewTable()
++		for _, tr := range cfg.Tiers {
++			tiers.Append(tierTable(tr))
++		}
++		set("tiers", tiers)
++		cat := l.NewTable()
++		for _, e := range cfg.Editions {
++			et := l.NewTable()
++			et.RawSetString("id", lua.LString(e.ID))
++			et.RawSetString("name", lua.LString(e.Name))
++			et.RawSetString("skin", lua.LNumber(e.Skin))
++			cat.Append(et)
++		}
++		set("catalog", cat)
++		eds := l.NewTable()
++		if w.save.CardanoStake != "" {
++			for _, e := range w.save.Editions {
++				et := l.NewTable()
++				et.RawSetString("fighter", lua.LString(e.Fighter))
++				et.RawSetString("edition", lua.LString(e.Edition))
++				et.RawSetString("asset", lua.LString(e.Asset))
++				eds.Append(et)
++			}
++		}
++		set("editions", eds)
++		imp := l.NewTable()
++		for _, im := range w.save.Imported {
++			it := l.NewTable()
++			it.RawSetString("id", lua.LString(im.ID))
++			it.RawSetString("chain", lua.LString(im.Chain))
++			it.RawSetString("name", lua.LString(im.Name))
++			it.RawSetString("png", lua.LString(im.PNG))
++			it.RawSetString("sff", lua.LString(im.SFF))
++			linkedChain := (im.Chain == "cardano" && w.save.CardanoStake != "") || (im.Chain == "ethereum" && w.save.EthAddr != "")
++			it.RawSetString("owned", lua.LBool(im.Owned && linkedChain))
++			for i, k := range []string{"r", "g", "b"} {
++				it.RawSetString(k, lua.LNumber(im.Color1[i]))
++				it.RawSetString(k+"2", lua.LNumber(im.Color2[i]))
++			}
++			imp.Append(it)
++		}
++		set("imported", imp)
++		l.Push(t)
++		return 1
++	})
++}
+diff --git a/src/arena_chain_crypto.go b/src/arena_chain_crypto.go
+new file mode 100644
+--- /dev/null
++++ b/src/arena_chain_crypto.go
+@@ -0,0 +1,763 @@
++package main
++
++// QuantumAI Arena (patch 0004): the cryptography the wallet link needs, using
++// only the Go standard library — a small CBOR codec, BLAKE2b-224, Keccak-256,
++// bech32, Ed25519 COSE_Sign1 verification (CIP-8 / CIP-30 signData) and
++// secp256k1 public-key recovery (Ethereum personal_sign, EIP-191).
++
++import (
++	"bytes"
++	"crypto/ed25519"
++	"encoding/binary"
++	"errors"
++	"fmt"
++	"math/big"
++	"math/bits"
++	"strings"
++)
++
++// ── CBOR (RFC 8949) — decoding to Go values, enough for COSE / Cardano ──
++
++type cborPair struct{ K, V interface{} }
++type cborMap []cborPair
++type cborTag struct {
++	Num uint64
++	Val interface{}
++}
++
++func (m cborMap) get(key interface{}) (interface{}, bool) {
++	for _, p := range m {
++		if cborKeyEq(p.K, key) {
++			return p.V, true
++		}
++	}
++	return nil, false
++}
++
++func cborKeyEq(a, b interface{}) bool {
++	switch x := a.(type) {
++	case int64:
++		if y, ok := b.(int); ok {
++			return x == int64(y)
++		}
++		y, ok := b.(int64)
++		return ok && x == y
++	case string:
++		y, ok := b.(string)
++		return ok && x == y
++	}
++	return false
++}
++
++type cborReader struct {
++	b   []byte
++	pos int
++	dep int
++}
++
++func cborDecode(b []byte) (interface{}, error) {
++	r := &cborReader{b: b}
++	v, err := r.item()
++	if err != nil {
++		return nil, err
++	}
++	return v, nil
++}
++
++func (r *cborReader) byte1() (byte, error) {
++	if r.pos >= len(r.b) {
++		return 0, errors.New("cbor: unexpected end")
++	}
++	c := r.b[r.pos]
++	r.pos++
++	return c, nil
++}
++
++func (r *cborReader) arg(info byte) (uint64, bool, error) {
++	switch {
++	case info < 24:
++		return uint64(info), false, nil
++	case info == 31:
++		return 0, true, nil // indefinite length
++	case info > 27:
++		return 0, false, errors.New("cbor: bad additional info")
++	}
++	n := 1 << (info - 24)
++	if r.pos+n > len(r.b) {
++		return 0, false, errors.New("cbor: unexpected end")
++	}
++	var v uint64
++	for i := 0; i < n; i++ {
++		v = v<<8 | uint64(r.b[r.pos+i])
++	}
++	r.pos += n
++	return v, false, nil
++}
++
++func (r *cborReader) item() (interface{}, error) {
++	r.dep++
++	defer func() { r.dep-- }()
++	if r.dep > 64 {
++		return nil, errors.New("cbor: too deep")
++	}
++	c, err := r.byte1()
++	if err != nil {
++		return nil, err
++	}
++	major, info := c>>5, c&31
++	if major == 7 {
++		switch info {
++		case 20:
++			return false, nil
++		case 21:
++			return true, nil
++		case 22, 23:
++			return nil, nil
++		case 25, 26, 27:
++			n := 1 << (info - 24)
++			r.pos += n
++			if r.pos > len(r.b) {
++				return nil, errors.New("cbor: unexpected end")
++			}
++			return float64(0), nil // floats are not used by anything we read
++		}
++		return nil, errors.New("cbor: unsupported simple value")
++	}
++	v, indef, err := r.arg(info)
++	if err != nil {
++		return nil, err
++	}
++	switch major {
++	case 0:
++		return int64(v), nil
++	case 1:
++		return -1 - int64(v), nil
++	case 2, 3:
++		var out []byte
++		if indef {
++			for {
++				if r.pos < len(r.b) && r.b[r.pos] == 0xff {
++					r.pos++
++					break
++				}
++				chunk, err := r.item()
++				if err != nil {
++					return nil, err
++				}
++				switch ch := chunk.(type) {
++				case []byte:
++					out = append(out, ch...)
++				case string:
++					out = append(out, ch...)
++				default:
++					return nil, errors.New("cbor: bad chunk")
++				}
++			}
++		} else {
++			if v > uint64(len(r.b)-r.pos) {
++				return nil, errors.New("cbor: string too long")
++			}
++			out = append([]byte{}, r.b[r.pos:r.pos+int(v)]...)
++			r.pos += int(v)
++		}
++		if major == 3 {
++			return string(out), nil
++		}
++		return out, nil
++	case 4:
++		var arr []interface{}
++		for i := uint64(0); indef || i < v; i++ {
++			if indef && r.pos < len(r.b) && r.b[r.pos] == 0xff {
++				r.pos++
++				break
++			}
++			if !indef && i > uint64(len(r.b)) {
++				return nil, errors.New("cbor: array too long")
++			}
++			x, err := r.item()
++			if err != nil {
++				return nil, err
++			}
++			arr = append(arr, x)
++		}
++		return arr, nil
++	case 5:
++		var m cborMap
++		for i := uint64(0); indef || i < v; i++ {
++			if indef && r.pos < len(r.b) && r.b[r.pos] == 0xff {
++				r.pos++
++				break
++			}
++			if !indef && i > uint64(len(r.b)) {
++				return nil, errors.New("cbor: map too long")
++			}
++			k, err := r.item()
++			if err != nil {
++				return nil, err
++			}
++			x, err := r.item()
++			if err != nil {
++				return nil, err
++			}
++			m = append(m, cborPair{k, x})
++		}
++		return m, nil
++	case 6:
++		x, err := r.item()
++		if err != nil {
++			return nil, err
++		}
++		return cborTag{v, x}, nil
++	}
++	return nil, errors.New("cbor: bad major type")
++}
++
++func cborHead(major byte, n uint64) []byte {
++	switch {
++	case n < 24:
++		return []byte{major<<5 | byte(n)}
++	case n < 1<<8:
++		return []byte{major<<5 | 24, byte(n)}
++	case n < 1<<16:
++		return []byte{major<<5 | 25, byte(n >> 8), byte(n)}
++	case n < 1<<32:
++		b := []byte{major<<5 | 26, 0, 0, 0, 0}
++		binary.BigEndian.PutUint32(b[1:], uint32(n))
++		return b
++	}
++	b := []byte{major<<5 | 27, 0, 0, 0, 0, 0, 0, 0, 0}
++	binary.BigEndian.PutUint64(b[1:], n)
++	return b
++}
++
++func cborBytes(b []byte) []byte { return append(cborHead(2, uint64(len(b))), b...) }
++func cborText(s string) []byte  { return append(cborHead(3, uint64(len(s))), s...) }
++
++// ── BLAKE2b (RFC 7693) ──
++
++var b2IV = [8]uint64{
++	0x6a09e667f3bcc908, 0xbb67ae8584caa73b, 0x3c6ef372fe94f82b, 0xa54ff53a5f1d36f1,
++	0x510e527fade682d1, 0x9b05688c2b3e6c1f, 0x1f83d9abfb41bd6b, 0x5be0cd19137e2179,
++}
++var b2Sigma = [12][16]byte{
++	{0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15},
++	{14, 10, 4, 8, 9, 15, 13, 6, 1, 12, 0, 2, 11, 7, 5, 3},
++	{11, 8, 12, 0, 5, 2, 15, 13, 10, 14, 3, 6, 7, 1, 9, 4},
++	{7, 9, 3, 1, 13, 12, 11, 14, 2, 6, 5, 10, 4, 0, 15, 8},
++	{9, 0, 5, 7, 2, 4, 10, 15, 14, 1, 11, 12, 6, 8, 3, 13},
++	{2, 12, 6, 10, 0, 11, 8, 3, 4, 13, 7, 5, 15, 14, 1, 9},
++	{12, 5, 1, 15, 14, 13, 4, 10, 0, 7, 6, 3, 9, 2, 8, 11},
++	{13, 11, 7, 14, 12, 1, 3, 9, 5, 0, 15, 4, 8, 6, 2, 10},
++	{6, 15, 14, 9, 11, 3, 0, 8, 12, 2, 13, 7, 1, 4, 10, 5},
++	{10, 2, 8, 4, 7, 6, 1, 5, 15, 11, 9, 14, 3, 12, 13, 0},
++	{0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15},
++	{14, 10, 4, 8, 9, 15, 13, 6, 1, 12, 0, 2, 11, 7, 5, 3},
++}
++
++func blake2b(data []byte, outLen int) []byte {
++	h := b2IV
++	h[0] ^= 0x01010000 ^ uint64(outLen)
++	var t uint64
++	compress := func(block []byte, last bool) {
++		var m [16]uint64
++		for i := range m {
++			m[i] = binary.LittleEndian.Uint64(block[i*8:])
++		}
++		v := [16]uint64{}
++		copy(v[:8], h[:])
++		copy(v[8:], b2IV[:])
++		v[12] ^= t
++		if last {
++			v[14] = ^v[14]
++		}
++		g := func(a, b, c, d int, x, y uint64) {
++			v[a] = v[a] + v[b] + x
++			v[d] = bits.RotateLeft64(v[d]^v[a], -32)
++			v[c] = v[c] + v[d]
++			v[b] = bits.RotateLeft64(v[b]^v[c], -24)
++			v[a] = v[a] + v[b] + y
++			v[d] = bits.RotateLeft64(v[d]^v[a], -16)
++			v[c] = v[c] + v[d]
++			v[b] = bits.RotateLeft64(v[b]^v[c], -63)
++		}
++		for r := 0; r < 12; r++ {
++			s := &b2Sigma[r]
++			g(0, 4, 8, 12, m[s[0]], m[s[1]])
++			g(1, 5, 9, 13, m[s[2]], m[s[3]])
++			g(2, 6, 10, 14, m[s[4]], m[s[5]])
++			g(3, 7, 11, 15, m[s[6]], m[s[7]])
++			g(0, 5, 10, 15, m[s[8]], m[s[9]])
++			g(1, 6, 11, 12, m[s[10]], m[s[11]])
++			g(2, 7, 8, 13, m[s[12]], m[s[13]])
++			g(3, 4, 9, 14, m[s[14]], m[s[15]])
++		}
++		for i := 0; i < 8; i++ {
++			h[i] ^= v[i] ^ v[i+8]
++		}
++	}
++	for len(data) > 128 {
++		t += 128
++		compress(data[:128], false)
++		data = data[128:]
++	}
++	var last [128]byte
++	copy(last[:], data)
++	t += uint64(len(data))
++	compress(last[:], true)
++	out := make([]byte, 64)
++	for i := 0; i < 8; i++ {
++		binary.LittleEndian.PutUint64(out[i*8:], h[i])
++	}
++	return out[:outLen]
++}
++
++// ── Keccak-256 (the Ethereum variant, original padding) ──
++
++var keccakRC = [24]uint64{
++	0x0000000000000001, 0x0000000000008082, 0x800000000000808A, 0x8000000080008000,
++	0x000000000000808B, 0x0000000080000001, 0x8000000080008081, 0x8000000000008009,
++	0x000000000000008A, 0x0000000000000088, 0x0000000080008009, 0x000000008000000A,
++	0x000000008000808B, 0x800000000000008B, 0x8000000000008089, 0x8000000000008003,
++	0x8000000000008002, 0x8000000000000080, 0x000000000000800A, 0x800000008000000A,
++	0x8000000080008081, 0x8000000000008080, 0x0000000080000001, 0x8000000080008008,
++}
++var keccakRot = [25]int{0, 1, 62, 28, 27, 36, 44, 6, 55, 20, 3, 10, 43, 25, 39, 41, 45, 15, 21, 8, 18, 2, 61, 56, 14}
++
++func keccakF(a *[25]uint64) {
++	for round := 0; round < 24; round++ {
++		var c [5]uint64
++		for x := 0; x < 5; x++ {
++			c[x] = a[x] ^ a[x+5] ^ a[x+10] ^ a[x+15] ^ a[x+20]
++		}
++		for x := 0; x < 5; x++ {
++			d := c[(x+4)%5] ^ bits.RotateLeft64(c[(x+1)%5], 1)
++			for y := 0; y < 25; y += 5 {
++				a[x+y] ^= d
++			}
++		}
++		var b [25]uint64
++		for x := 0; x < 5; x++ {
++			for y := 0; y < 5; y++ {
++				b[y+5*((2*x+3*y)%5)] = bits.RotateLeft64(a[x+5*y], keccakRot[x+5*y])
++			}
++		}
++		for x := 0; x < 5; x++ {
++			for y := 0; y < 25; y += 5 {
++				a[x+y] = b[x+y] ^ (^b[(x+1)%5+y] & b[(x+2)%5+y])
++			}
++		}
++		a[0] ^= keccakRC[round]
++	}
++}
++
++func keccak256(data []byte) []byte {
++	const rate = 136
++	var a [25]uint64
++	msg := append([]byte{}, data...)
++	msg = append(msg, 0x01)
++	for len(msg)%rate != 0 {
++		msg = append(msg, 0)
++	}
++	msg[len(msg)-1] |= 0x80
++	for off := 0; off < len(msg); off += rate {
++		for i := 0; i < rate/8; i++ {
++			a[i] ^= binary.LittleEndian.Uint64(msg[off+i*8:])
++		}
++		keccakF(&a)
++	}
++	out := make([]byte, 32)
++	for i := 0; i < 4; i++ {
++		binary.LittleEndian.PutUint64(out[i*8:], a[i])
++	}
++	return out
++}
++
++// ── bech32 (BIP-173; Cardano uses it without the 90-character limit) ──
++
++const bech32Charset = "qpzry9x8gf2tvdw0s3jn54khce6mua7l"
++
++func bech32Polymod(values []byte) uint32 {
++	gen := [5]uint32{0x3b6a57b2, 0x26508e6d, 0x1ea119fa, 0x3d4233dd, 0x2a1462b3}
++	chk := uint32(1)
++	for _, v := range values {
++		b := chk >> 25
++		chk = (chk&0x1ffffff)<<5 ^ uint32(v)
++		for i := 0; i < 5; i++ {
++			if (b>>uint(i))&1 == 1 {
++				chk ^= gen[i]
++			}
++		}
++	}
++	return chk
++}
++
++func bech32HRPExpand(hrp string) []byte {
++	out := make([]byte, 0, len(hrp)*2+1)
++	for i := 0; i < len(hrp); i++ {
++		out = append(out, hrp[i]>>5)
++	}
++	out = append(out, 0)
++	for i := 0; i < len(hrp); i++ {
++		out = append(out, hrp[i]&31)
++	}
++	return out
++}
++
++func convertBits(data []byte, from, to uint, pad bool) ([]byte, error) {
++	acc, nbits := uint32(0), uint(0)
++	maxv := uint32(1)<<to - 1
++	var out []byte
++	for _, b := range data {
++		if uint32(b)>>from != 0 {
++			return nil, errors.New("bech32: bad data")
++		}
++		acc = acc<<from | uint32(b)
++		nbits += from
++		for nbits >= to {
++			nbits -= to
++			out = append(out, byte(acc>>nbits&maxv))
++		}
++	}
++	if pad {
++		if nbits > 0 {
++			out = append(out, byte(acc<<(to-nbits)&maxv))
++		}
++	} else if nbits >= from || acc<<(to-nbits)&maxv != 0 {
++		return nil, errors.New("bech32: bad padding")
++	}
++	return out, nil
++}
++
++func bech32Encode(hrp string, data []byte) string {
++	five, _ := convertBits(data, 8, 5, true)
++	values := append(bech32HRPExpand(hrp), five...)
++	pm := bech32Polymod(append(values, 0, 0, 0, 0, 0, 0)) ^ 1
++	var sb strings.Builder
++	sb.WriteString(hrp)
++	sb.WriteByte('1')
++	for _, v := range five {
++		sb.WriteByte(bech32Charset[v])
++	}
++	for i := 0; i < 6; i++ {
++		sb.WriteByte(bech32Charset[(pm>>uint(5*(5-i)))&31])
++	}
++	return sb.String()
++}
++
++func bech32Decode(s string) (string, []byte, error) {
++	s = strings.ToLower(strings.TrimSpace(s))
++	i := strings.LastIndexByte(s, '1')
++	if i < 1 || i+7 > len(s) {
++		return "", nil, errors.New("bech32: malformed")
++	}
++	hrp := s[:i]
++	var values []byte
++	for _, c := range s[i+1:] {
++		p := strings.IndexRune(bech32Charset, c)
++		if p < 0 {
++			return "", nil, errors.New("bech32: bad character")
++		}
++		values = append(values, byte(p))
++	}
++	if bech32Polymod(append(bech32HRPExpand(hrp), values...)) != 1 {
++		return "", nil, errors.New("bech32: bad checksum")
++	}
++	data, err := convertBits(values[:len(values)-6], 5, 8, false)
++	return hrp, data, err
++}
++
++// ── Cardano addresses ──
++
++type cardanoAddr struct {
++	Raw      []byte
++	Type     byte // header high nibble
++	Network  byte // 1 mainnet, 0 testnets
++	Payment  []byte
++	Stake    []byte
++	PayKey   bool // payment credential is a key hash
++	StakeKey bool
++}
++
++func parseCardanoAddr(raw []byte) (*cardanoAddr, error) {
++	if len(raw) < 29 {
++		return nil, errors.New("address too short")
++	}
++	a := &cardanoAddr{Raw: raw, Type: raw[0] >> 4, Network: raw[0] & 15}
++	switch a.Type {
++	case 0, 1, 2, 3:
++		if len(raw) != 57 {
++			return nil, errors.New("bad base address")
++		}
++		a.Payment, a.Stake = raw[1:29], raw[29:57]
++		a.PayKey = a.Type == 0 || a.Type == 2
++		a.StakeKey = a.Type == 0 || a.Type == 1
++	case 6, 7:
++		a.Payment = raw[1:29]
++		a.PayKey = a.Type == 6
++	case 14, 15:
++		a.Stake = raw[1:29]
++		a.StakeKey = a.Type == 14
++	default:
++		return nil, fmt.Errorf("address type %d is not supported", a.Type)
++	}
++	return a, nil
++}
++
++func (a *cardanoAddr) bech32() string {
++	hrp := "addr"
++	if a.Type >= 14 {
++		hrp = "stake"
++	}
++	if a.Network == 0 {
++		hrp += "_test"
++	}
++	return bech32Encode(hrp, a.Raw)
++}
++
++// stakeAddr is the reward address holding this wallet's whole balance ("" if the address has none)
++func (a *cardanoAddr) stakeAddr() string {
++	if a.Stake == nil {
++		return ""
++	}
++	if a.Type >= 14 {
++		return a.bech32()
++	}
++	hdr := byte(0xe0)
++	if !a.StakeKey {
++		hdr = 0xf0
++	}
++	raw := append([]byte{hdr | a.Network}, a.Stake...)
++	r, _ := parseCardanoAddr(raw)
++	return r.bech32()
++}
++
++func cardanoAddrFromString(s string) (*cardanoAddr, error) {
++	s = strings.TrimSpace(s)
++	if strings.HasPrefix(s, "addr") || strings.HasPrefix(s, "stake") {
++		_, data, err := bech32Decode(s)
++		if err != nil {
++			return nil, err
++		}
++		return parseCardanoAddr(data)
++	}
++	raw, err := hexDecode(s)
++	if err != nil {
++		return nil, errors.New("address is neither bech32 nor hex")
++	}
++	return parseCardanoAddr(raw)
++}
++
++func hexDecode(s string) ([]byte, error) {
++	s = strings.TrimPrefix(strings.TrimSpace(s), "0x")
++	if len(s)%2 != 0 {
++		return nil, errors.New("odd hex length")
++	}
++	out := make([]byte, len(s)/2)
++	for i := 0; i < len(out); i++ {
++		var v byte
++		for j := 0; j < 2; j++ {
++			c := s[i*2+j]
++			switch {
++			case c >= '0' && c <= '9':
++				v = v<<4 | (c - '0')
++			case c >= 'a' && c <= 'f':
++				v = v<<4 | (c - 'a' + 10)
++			case c >= 'A' && c <= 'F':
++				v = v<<4 | (c - 'A' + 10)
++			default:
++				return nil, errors.New("bad hex")
++			}
++		}
++		out[i] = v
++	}
++	return out, nil
++}
++
++// ── CIP-8 / CIP-30 signData verification ──
++
++// verifyCIP8 checks a CIP-30 signData result (COSE_Sign1 + COSE_Key, hex) for the
++// expected message and returns the address it was signed for. The signing key
++// must be the address's payment key or stake key.
++func verifyCIP8(sigHex, keyHex string, message []byte) (*cardanoAddr, error) {
++	sigRaw, err := hexDecode(sigHex)
++	if err != nil {
++		return nil, errors.New("signature is not hex")
++	}
++	keyRaw, err := hexDecode(keyHex)
++	if err != nil {
++		return nil, errors.New("key is not hex")
++	}
++	v, err := cborDecode(sigRaw)
++	if err != nil {
++		return nil, err
++	}
++	if t, ok := v.(cborTag); ok {
++		v = t.Val
++	}
++	arr, ok := v.([]interface{})
++	if !ok || len(arr) != 4 {
++		return nil, errors.New("not a COSE_Sign1 message")
++	}
++	protRaw, ok1 := arr[0].([]byte)
++	unprot, _ := arr[1].(cborMap)
++	payload, ok3 := arr[2].([]byte)
++	sig, ok4 := arr[3].([]byte)
++	if !ok1 || !ok3 || !ok4 || len(sig) != ed25519.SignatureSize {
++		return nil, errors.New("malformed COSE_Sign1 message")
++	}
++	pv, err := cborDecode(protRaw)
++	if err != nil {
++		return nil, err
++	}
++	prot, ok := pv.(cborMap)
++	if !ok {
++		return nil, errors.New("malformed protected header")
++	}
++	if alg, ok := prot.get(1); !ok || !cborKeyEq(alg, -8) {
++		return nil, errors.New("signature algorithm is not EdDSA")
++	}
++	addrV, _ := prot.get("address")
++	addrRaw, ok := addrV.([]byte)
++	if !ok {
++		return nil, errors.New("signed message carries no address")
++	}
++	// the payload must be our message (or its BLAKE2b-224 hash when "hashed" is set)
++	hashed := false
++	if h, ok := unprot.get("hashed"); ok {
++		hashed, _ = h.(bool)
++	}
++	want := message
++	if hashed {
++		want = blake2b(message, 28)
++	}
++	if !bytes.Equal(payload, want) {
++		return nil, errors.New("the wallet signed a different message")
++	}
++	kv, err := cborDecode(keyRaw)
++	if err != nil {
++		return nil, err
++	}
++	km, ok := kv.(cborMap)
++	if !ok {
++		return nil, errors.New("malformed COSE_Key")
++	}
++	xV, _ := km.get(-2)
++	pub, ok := xV.([]byte)
++	if !ok || len(pub) != ed25519.PublicKeySize {
++		return nil, errors.New("COSE_Key has no Ed25519 public key")
++	}
++	toSign := []byte{0x84}
++	toSign = append(toSign, cborText("Signature1")...)
++	toSign = append(toSign, cborBytes(protRaw)...)
++	toSign = append(toSign, cborBytes(nil)...)
++	toSign = append(toSign, cborBytes(payload)...)
++	if !ed25519.Verify(ed25519.PublicKey(pub), toSign, sig) {
++		return nil, errors.New("signature does not verify")
++	}
++	addr, err := parseCardanoAddr(addrRaw)
++	if err != nil {
++		return nil, err
++	}
++	kh := blake2b(pub, 28)
++	if !(addr.PayKey && bytes.Equal(kh, addr.Payment)) && !(addr.StakeKey && bytes.Equal(kh, addr.Stake)) {
++		return nil, errors.New("the signing key does not belong to the address")
++	}
++	return addr, nil
++}
++
++// ── secp256k1 recovery (Ethereum personal_sign / EIP-191) ──
++
++var (
++	secpP, _  = new(big.Int).SetString("fffffffffffffffffffffffffffffffffffffffffffffffffffffffefffffc2f", 16)
++	secpN, _  = new(big.Int).SetString("fffffffffffffffffffffffffffffffebaaedce6af48a03bbfd25e8cd0364141", 16)
++	secpGx, _ = new(big.Int).SetString("79be667ef9dcbbac55a06295ce870b07029bfcdb2dce28d959f2815b16f81798", 16)
++	secpGy, _ = new(big.Int).SetString("483ada7726a3c4655da4fbfc0e1108a8fd17b448a68554199c47d08ffb10d4b8", 16)
++)
++
++type ecPoint struct{ x, y *big.Int } // nil x = point at infinity
++
++func ecAdd(a, b ecPoint) ecPoint {
++	if a.x == nil {
++		return b
++	}
++	if b.x == nil {
++		return a
++	}
++	p := secpP
++	var l *big.Int
++	if a.x.Cmp(b.x) == 0 {
++		if new(big.Int).Mod(new(big.Int).Add(a.y, b.y), p).Sign() == 0 {
++			return ecPoint{}
++		}
++		num := new(big.Int).Mul(big.NewInt(3), new(big.Int).Mul(a.x, a.x))
++		den := new(big.Int).ModInverse(new(big.Int).Mul(big.NewInt(2), a.y), p)
++		l = new(big.Int).Mod(new(big.Int).Mul(num, den), p)
++	} else {
++		num := new(big.Int).Sub(b.y, a.y)
++		den := new(big.Int).ModInverse(new(big.Int).Mod(new(big.Int).Sub(b.x, a.x), p), p)
++		l = new(big.Int).Mod(new(big.Int).Mul(num, den), p)
++	}
++	x := new(big.Int).Mod(new(big.Int).Sub(new(big.Int).Sub(new(big.Int).Mul(l, l), a.x), b.x), p)
++	y := new(big.Int).Mod(new(big.Int).Sub(new(big.Int).Mul(l, new(big.Int).Sub(a.x, x)), a.y), p)
++	return ecPoint{x, y}
++}
++
++func ecMul(k *big.Int, pt ecPoint) ecPoint {
++	r := ecPoint{}
++	for i := k.BitLen() - 1; i >= 0; i-- {
++		r = ecAdd(r, r)
++		if k.Bit(i) == 1 {
++			r = ecAdd(r, pt)
++		}
++	}
++	return r
++}
++
++// ethPersonalHash is keccak256("\x19Ethereum Signed Message:\n" + len + message)
++func ethPersonalHash(msg []byte) []byte {
++	return keccak256(append([]byte(fmt.Sprintf("\x19Ethereum Signed Message:\n%d", len(msg))), msg...))
++}
++
++// ethRecoverAddress returns the 0x address that produced a 65-byte personal_sign signature.
++func ethRecoverAddress(msg []byte, sigHex string) (string, error) {
++	sig, err := hexDecode(sigHex)
++	if err != nil || len(sig) != 65 {
++		return "", errors.New("signature must be 65 bytes of hex")
++	}
++	r := new(big.Int).SetBytes(sig[:32])
++	s := new(big.Int).SetBytes(sig[32:64])
++	v := sig[64]
++	if v >= 27 {
++		v -= 27
++	}
++	if v > 1 || r.Sign() == 0 || s.Sign() == 0 || r.Cmp(secpN) >= 0 || s.Cmp(secpN) >= 0 {
++		return "", errors.New("invalid signature values")
++	}
++	// R from r and the y parity
++	p := secpP
++	y2 := new(big.Int).Add(new(big.Int).Exp(r, big.NewInt(3), p), big.NewInt(7))
++	y := new(big.Int).Exp(y2, new(big.Int).Rsh(new(big.Int).Add(p, big.NewInt(1)), 2), p)
++	if new(big.Int).Exp(y, big.NewInt(2), p).Cmp(new(big.Int).Mod(y2, p)) != 0 {
++		return "", errors.New("invalid signature point")
++	}
++	if y.Bit(0) != uint(v) {
++		y.Sub(p, y)
++	}
++	R := ecPoint{new(big.Int).Set(r), y}
++	e := new(big.Int).SetBytes(ethPersonalHash(msg))
++	rInv := new(big.Int).ModInverse(r, secpN)
++	// Q = r^-1 (sR - eG)
++	sR := ecMul(s, R)
++	eG := ecMul(new(big.Int).Mod(e, secpN), ecPoint{secpGx, secpGy})
++	if eG.x != nil {
++		eG.y = new(big.Int).Sub(p, eG.y)
++	}
++	Q := ecMul(rInv, ecAdd(sR, eG))
++	if Q.x == nil {
++		return "", errors.New("invalid signature")
++	}
++	pub := make([]byte, 64)
++	Q.x.FillBytes(pub[:32])
++	Q.y.FillBytes(pub[32:])
++	return "0x" + fmt.Sprintf("%x", keccak256(pub)[12:]), nil
++}
+diff --git a/src/arena_chain_media.go b/src/arena_chain_media.go
+new file mode 100644
+--- /dev/null
++++ b/src/arena_chain_media.go
+@@ -0,0 +1,253 @@
++package main
++
++// QuantumAI Arena (patch 0004): turning an NFT's image into an in-game skin —
++// fetching it (ipfs://, ar://, https://, data:), decoding PNG / JPEG / GIF /
++// WebP, a square emblem PNG + one-sprite SFF for the Vault, and the colour
++// scheme the fighter is tinted with.
++
++import (
++	"bytes"
++	"encoding/base64"
++	"encoding/binary"
++	"errors"
++	"fmt"
++	"image"
++	stddraw "image/draw"
++	_ "image/gif"
++	_ "image/jpeg"
++	"image/png"
++	"io"
++	"math"
++	"net/http"
++	"net/url"
++	"os"
++	"sort"
++	"strings"
++	"time"
++
++	xdraw "golang.org/x/image/draw"
++	_ "golang.org/x/image/webp"
++)
++
++const arenaMaxMedia = 12 << 20
++
++var arenaHTTP = &http.Client{Timeout: 25 * time.Second}
++
++// arenaMediaURL resolves the URI schemes NFTs use to something fetchable.
++func arenaMediaURL(u string) string {
++	u = strings.TrimSpace(u)
++	switch {
++	case strings.HasPrefix(u, "ipfs://ipfs/"):
++		return arenaChainCfg().IPFSGateway + strings.TrimPrefix(u, "ipfs://ipfs/")
++	case strings.HasPrefix(u, "ipfs://"):
++		return arenaChainCfg().IPFSGateway + strings.TrimPrefix(u, "ipfs://")
++	case strings.HasPrefix(u, "ar://"):
++		return "https://arweave.net/" + strings.TrimPrefix(u, "ar://")
++	case strings.HasPrefix(u, "Qm") && len(u) == 46, strings.HasPrefix(u, "bafy"):
++		return arenaChainCfg().IPFSGateway + u // a bare CID
++	}
++	return u
++}
++
++// arenaFetch downloads a URL (or decodes a data: URI), at most 12 MB.
++func arenaFetch(raw string) ([]byte, string, error) {
++	u := arenaMediaURL(raw)
++	if strings.HasPrefix(u, "data:") {
++		comma := strings.IndexByte(u, ',')
++		if comma < 0 {
++			return nil, "", errors.New("bad data: URI")
++		}
++		meta, data := u[5:comma], u[comma+1:]
++		mime := strings.Split(meta, ";")[0]
++		if strings.HasSuffix(meta, ";base64") {
++			b, err := base64.StdEncoding.DecodeString(data)
++			if err != nil {
++				b, err = base64.RawStdEncoding.DecodeString(data)
++			}
++			return b, mime, err
++		}
++		s, err := url.PathUnescape(data)
++		return []byte(s), mime, err
++	}
++	pu, err := url.Parse(u)
++	if err != nil || (pu.Scheme != "https" && pu.Scheme != "http") {
++		return nil, "", fmt.Errorf("unsupported link: %s", raw)
++	}
++	resp, err := arenaHTTP.Get(u)
++	if err != nil {
++		return nil, "", err
++	}
++	defer resp.Body.Close()
++	if resp.StatusCode != 200 {
++		return nil, "", fmt.Errorf("%s: HTTP %d", pu.Host, resp.StatusCode)
++	}
++	b, err := io.ReadAll(io.LimitReader(resp.Body, arenaMaxMedia+1))
++	if err != nil {
++		return nil, "", err
++	}
++	if len(b) > arenaMaxMedia {
++		return nil, "", errors.New("image is larger than 12 MB")
++	}
++	return b, resp.Header.Get("Content-Type"), nil
++}
++
++// arenaDecodeImage decodes PNG / JPEG / GIF (first frame) / WebP.
++func arenaDecodeImage(b []byte, mime string) (image.Image, error) {
++	img, _, err := image.Decode(bytes.NewReader(b))
++	if err == nil {
++		return img, nil
++	}
++	head := strings.ToLower(string(b[:min(len(b), 256)]))
++	if strings.Contains(mime, "svg") || strings.Contains(head, "<svg") {
++		return nil, errors.New("this NFT's image is an SVG drawing; only PNG, JPEG, GIF and WebP images can be used as skins for now")
++	}
++	if strings.Contains(mime, "video") || strings.Contains(mime, "html") {
++		return nil, fmt.Errorf("this NFT's media is %s, not a picture", mime)
++	}
++	return nil, errors.New("the NFT's image could not be read (unsupported format)")
++}
++
++// arenaEmblem fits the image into a square of size px (transparent margins).
++func arenaEmblem(img image.Image, px int) *image.NRGBA {
++	b := img.Bounds()
++	w, h := b.Dx(), b.Dy()
++	scale := float64(px) / float64(max(w, h))
++	dw, dh := max(1, int(float64(w)*scale+.5)), max(1, int(float64(h)*scale+.5))
++	out := image.NewNRGBA(image.Rect(0, 0, px, px))
++	dst := image.Rect((px-dw)/2, (px-dh)/2, (px-dw)/2+dw, (px-dh)/2+dh)
++	xdraw.CatmullRom.Scale(out, dst, img, b, stddraw.Over, nil)
++	return out
++}
++
++// arenaPalette picks the image's two most prominent colours, weighting
++// saturated, mid-bright pixels (so a grey background doesn't win).
++func arenaPalette(img *image.NRGBA) (a, b [3]int) {
++	type bin struct {
++		w       float64
++		r, g, b float64
++	}
++	bins := make([]bin, 24)
++	var gr, gg, gb, gw float64
++	for i := 0; i+3 < len(img.Pix); i += 4 {
++		al := float64(img.Pix[i+3]) / 255
++		if al < .5 {
++			continue
++		}
++		r, g, bl := float64(img.Pix[i])/255, float64(img.Pix[i+1])/255, float64(img.Pix[i+2])/255
++		mx, mn := math.Max(r, math.Max(g, bl)), math.Min(r, math.Min(g, bl))
++		gr, gg, gb, gw = gr+r, gg+g, gb+bl, gw+1
++		sat := 0.0
++		if mx > 0 {
++			sat = (mx - mn) / mx
++		}
++		if sat < .18 || mx < .15 {
++			continue
++		}
++		var hue float64
++		switch {
++		case mx == r:
++			hue = math.Mod((g-bl)/(mx-mn), 6)
++		case mx == g:
++			hue = (bl-r)/(mx-mn) + 2
++		default:
++			hue = (r-g)/(mx-mn) + 4
++		}
++		if hue < 0 {
++			hue += 6
++		}
++		k := int(hue/6*24) % 24
++		w := sat * (1 - math.Abs(mx-.65))
++		bins[k].w += w
++		bins[k].r += r * w
++		bins[k].g += g * w
++		bins[k].b += bl * w
++	}
++	idx := make([]int, 24)
++	for i := range idx {
++		idx[i] = i
++	}
++	sort.Slice(idx, func(i, j int) bool { return bins[idx[i]].w > bins[idx[j]].w })
++	col := func(bn bin) [3]int {
++		return [3]int{int(bn.r / bn.w * 255), int(bn.g / bn.w * 255), int(bn.b / bn.w * 255)}
++	}
++	if bins[idx[0]].w <= 0 { // a black-and-white picture: use its average tone
++		if gw == 0 {
++			return [3]int{200, 200, 200}, [3]int{120, 120, 120}
++		}
++		v := [3]int{int(gr / gw * 255), int(gg / gw * 255), int(gb / gw * 255)}
++		return v, v
++	}
++	a = col(bins[idx[0]])
++	b = a
++	for _, i := range idx[1:] { // second colour: a clearly different hue
++		d := (i - idx[0] + 24) % 24
++		if bins[i].w > bins[idx[0]].w*.12 && d >= 4 && d <= 20 {
++			b = col(bins[i])
++			break
++		}
++	}
++	return a, b
++}
++
++// arenaWriteEmblemSFF writes a one-sprite SFF v2 (PNG32, group 0 number 0).
++func arenaWriteEmblemSFF(path string, img *image.NRGBA) error {
++	var pngBuf bytes.Buffer
++	if err := png.Encode(&pngBuf, img); err != nil {
++		return err
++	}
++	pngData := pngBuf.Bytes()
++	const hdrSize = 512
++	sprOff := hdrSize
++	palOff := sprOff + 28
++	ldataOff := palOff + 16
++	var ldata bytes.Buffer
++	for i := 0; i < 256; i++ { // a grey palette node (required, unused by PNG32)
++		ldata.Write([]byte{byte(i), byte(i), byte(i), 255})
++	}
++	sprData := ldata.Len()
++	binary.Write(&ldata, binary.LittleEndian, uint32(len(pngData)))
++	ldata.Write(pngData)
++	var f bytes.Buffer
++	f.WriteString("ElecbyteSpr\x00")
++	f.Write([]byte{1, 0, 0, 2})
++	le := func(v ...interface{}) {
++		for _, x := range v {
++			binary.Write(&f, binary.LittleEndian, x)
++		}
++	}
++	le(uint32(0), uint32(0), uint32(0), uint32(0), uint32(0))
++	le(uint32(sprOff), uint32(1), uint32(palOff), uint32(1))
++	le(uint32(ldataOff), uint32(ldata.Len()), uint32(0), uint32(0))
++	f.Write(make([]byte, hdrSize-f.Len()))
++	w, h := img.Bounds().Dx(), img.Bounds().Dy()
++	le(uint16(0), uint16(0), uint16(w), uint16(h), int16(0), int16(0), uint16(0), uint8(12), uint8(32),
++		uint32(sprData), uint32(len(pngData)+4), uint16(0), uint16(0))
++	le(uint16(1), uint16(1), uint16(256), uint16(0), uint32(0), uint32(1024))
++	f.Write(ldata.Bytes())
++	return os.WriteFile(path, f.Bytes(), 0o644)
++}
++
++// arenaSaveNftSkin fetches an NFT image and writes save/nft/<slug>.png + .sff.
++func arenaSaveNftSkin(slug, imageURI string) (pngPath, sffPath string, c1, c2 [3]int, err error) {
++	data, mime, err := arenaFetch(imageURI)
++	if err != nil {
++		return "", "", c1, c2, err
++	}
++	img, err := arenaDecodeImage(data, mime)
++	if err != nil {
++		return "", "", c1, c2, err
++	}
++	em := arenaEmblem(img, 160)
++	c1, c2 = arenaPalette(em)
++	if err = os.MkdirAll("save/nft", 0o755); err != nil {
++		return
++	}
++	pngPath, sffPath = "save/nft/"+slug+".png", "save/nft/"+slug+".sff"
++	var buf bytes.Buffer
++	png.Encode(&buf, em)
++	if err = os.WriteFile(pngPath, buf.Bytes(), 0o644); err != nil {
++		return
++	}
++	err = arenaWriteEmblemSFF(sffPath, em)
++	return
++}
+diff --git a/src/script.go b/src/script.go
+--- a/src/script.go
++++ b/src/script.go
+@@ -4016,6 +4016,7 @@
+ 		l.Push(list)
+ 		return 1
+ 	})
++	arenaRegisterChainLua(l) // QuantumAI Arena (patch 0004): wallet link
+ 	luaRegister(l, "getKey", func(*lua.LState) int {
+ 		/*Query or compare the last pressed key.
+ 		@function getKey

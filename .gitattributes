@@ -1,0 +1,13 @@
+# patches must stay byte-exact (LF) or git apply fails on Windows
+*.patch -text
+# binary game assets
+*.sff binary
+*.snd binary
+*.glb binary
+*.png binary
+*.bat text eol=crlf
+*.ico binary
+*.jpg binary
+*.ttf binary
+*.bmp binary
+*.iss text eol=crlf

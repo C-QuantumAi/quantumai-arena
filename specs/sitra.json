@@ -1,0 +1,82 @@
+{
+  "id": "sitra",
+  "name": "The Sitra Achra",
+  "displayname": "THE SITRA ACHRA",
+  "author": "QuantumAI",
+  "archetype": "zoner",
+  "bio": "\"The Other Side\": a crowned, three-headed shadow grown from the dead branches of the world. It keeps its distance, hurls embers of black fire, and when it has fed on enough it calls a pillar of fire down on whoever is left.",
+  "style": {
+    "body": [
+      34,
+      30,
+      32,
+      255
+    ],
+    "trim": [
+      70,
+      60,
+      58,
+      255
+    ],
+    "skin": [
+      90,
+      86,
+      86,
+      255
+    ],
+    "accent": [
+      255,
+      110,
+      40,
+      255
+    ],
+    "build": "heavy"
+  },
+  "art": {
+    "portrait": "art/sitra/portrait.png",
+    "face": "art/sitra/face.png",
+    "source": "art/sitra/source.jpg"
+  },
+  "rig": "art/sitra/rig.json",
+  "stats": {
+    "life": 1120,
+    "attack": 114,
+    "defence": 112,
+    "back": 16,
+    "front": 18,
+    "height": 124,
+    "walk": 1.9,
+    "run": 4.2,
+    "jump": 7.8,
+    "airjumps": 1,
+    "scale": 1.0
+  },
+  "moves": {
+    "special1": {
+      "name": "Black Ember"
+    },
+    "special2": {
+      "name": "Thorn Lash"
+    },
+    "super": {
+      "name": "Three Crowns"
+    },
+    "special3": {
+      "name": "Other Side"
+    },
+    "combo": {
+      "name": "Withering"
+    },
+    "finisher": {
+      "name": "Pillar of Black Fire"
+    }
+  },
+  "quotes": [
+    "Every light casts me.",
+    "Three crowns. One hunger.",
+    "You came this far just to kneel."
+  ],
+  "finisher_style": "light_pillar",
+  "finisher_desc": "a pillar of black fire called down on the opponent",
+  "theme": "shadow"
+}

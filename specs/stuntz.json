@@ -1,0 +1,83 @@
+{
+  "id": "stuntz",
+  "name": "Super Stuntz",
+  "displayname": "SUPER STUNTZ",
+  "author": "QuantumAI",
+  "archetype": "rushdown",
+  "bio": "A stuntman who never once used a double. Super Stuntz is all momentum: a three-hit dash, a slide under fire, a high fall that turns into an uppercut, and a final take nobody walks away from.",
+  "style": {
+    "body": [
+      40,
+      46,
+      62,
+      255
+    ],
+    "trim": [
+      150,
+      32,
+      40,
+      255
+    ],
+    "skin": [
+      204,
+      156,
+      122,
+      255
+    ],
+    "accent": [
+      255,
+      96,
+      70,
+      255
+    ],
+    "build": "heavy"
+  },
+  "art": {
+    "portrait": "art/stuntz/portrait.png",
+    "face": "art/stuntz/face.png",
+    "source": "art/stuntz/source.jpg"
+  },
+  "rig": "art/stuntz/rig.json",
+  "stats": {
+    "life": 960,
+    "attack": 100,
+    "defence": 96,
+    "back": 10,
+    "front": 12,
+    "height": 106,
+    "walk": 2.7,
+    "run": 5.8,
+    "jump": 8.8,
+    "airjumps": 1
+  },
+  "moves": {
+    "special1": {
+      "name": "High Fall"
+    },
+    "special2": {
+      "name": "Triple Take"
+    },
+    "super": {
+      "name": "Stunt Double"
+    },
+    "special3": {
+      "name": "Power Slide"
+    },
+    "combo": {
+      "name": "Cue the Explosion"
+    },
+    "finisher": {
+      "name": "Final Take"
+    }
+  },
+  "quotes": [
+    "That's a wrap.",
+    "No doubles. No retakes.",
+    "Again! From the top!"
+  ],
+  "finisher_style": "stunt",
+  "finisher_desc": "rush: a take full of pyrotechnics, then a diving stomp into the big explosion",
+  "theme": "stunt",
+  "stance": "guard",
+  "moveset": "stunt"
+}
