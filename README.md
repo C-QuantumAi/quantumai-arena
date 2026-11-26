@@ -1,7 +1,7 @@
 # QuantumAI Arena
 
-A free-to-play fighting game for the QuantumAI ($QAI) community, built on the
-open-source **Ikemen GO** engine (MIT). Windows and macOS downloads; plays
+A free-to-play fighting game for the QuantumAI ($QAI) community.
+**Inspired by Ikemen GO - QuantumAI Arena.** Windows and macOS downloads; plays
 offline; online rooms arrive in Phase 2.
 
 **Phase 1 (this repo):** engine fork + Arena screenpack + six original

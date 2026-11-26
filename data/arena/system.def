@@ -435,9 +435,8 @@ start.timer.font = Open_Sans.def, 0, -1, 234, 244, 255, 255, 8
 
 
 [Infobox Text]
-Welcome to QuantumAI Arena! (%s - %s)
+Inspired by Ikemen GO - QuantumAI Arena (%s - %s)
 
-* Built on the Ikemen GO engine (MIT licence).
 * Source code: https://github.com/C-QuantumAi/quantumai-arena
 * Bug reports: https://github.com/C-QuantumAi/quantumai-arena/issues
 * Site: https://quantumai.computer
