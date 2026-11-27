@@ -14,6 +14,7 @@ localcoord = 427, 240
 [Files]
 spr = system.sff
 snd = system.snd
+logo.storyboard = logo.def
 select = select.def
 fight = fight.def
 font0 = Open_Sans.def
