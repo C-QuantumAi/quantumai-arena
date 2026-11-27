@@ -739,6 +739,23 @@ end)
 -- ── The Vault (QAI Credits, skins) and Story Tower helpers: data/arena/vault.lua ──
 function arena.notify(msg) table.insert(toast.queue, msg) end
 do
+	-- Startup logo: pick the sharpest of its sizes for this screen (arenaScreenSize comes from engine patch 0009;
+	-- without it, or without the sized files, the plain logo.def plays)
+	local origStoryboard = main and main.f_storyboard
+	if origStoryboard and type(arenaScreenSize) == 'function' then
+		main.f_storyboard = function(path, ...)
+			if type(path) == 'string' and path:match('logo%.def$') then
+				local ok, _, h = pcall(arenaScreenSize)
+				if ok and type(h) == 'number' and h > 0 then
+					local tier = h <= 800 and '720' or (h <= 1200 and '1080' or (h <= 1700 and '1440' or '2160'))
+					local sized = (path:gsub('logo%.def$', 'logo_' .. tier .. '.def'))
+					local f = io.open(sized, 'r')
+					if f then f:close() path = sized end
+				end
+			end
+			return origStoryboard(path, ...)
+		end
+	end
 	local tf, terr = loadfile('data/arena/training.lua')   -- Training overlay: inputs, frame data, combo
 	if tf then
 		local ok, t = pcall(tf, arena)

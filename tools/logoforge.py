@@ -10,7 +10,9 @@ sys.path.insert(0, os.path.dirname(__file__))
 from charforge import write_sffv2
 
 SRC, OUT = "art/logo/qai-logo.jpg", "data/arena/logo.sff"
-H_PX = 800          # sprite height in pixels; the storyboard draws it at scale .25 (4 px per unit) = 200 units tall
+H_PX = 800          # sprite height of the fallback logo.sff (drawn at scale .25 = 200 units tall)
+# one logo per screen-height tier (the logo is drawn 200 of the 240 screen units tall, i.e. 5/6 of the screen height)
+TIERS = {"720": 600, "1080": 900, "1440": 1200, "2160": 1800}
 
 def main():
     im = Image.open(SRC).convert("RGB")
@@ -24,9 +26,17 @@ def main():
     box = (max(0, x0 - pad), max(0, y0 - pad), min(im.width, x1 + pad), min(im.height, y1 + pad))
     img = Image.fromarray(np.clip(a, 0, 255).astype(np.uint8)).crop(box)
     w = round(img.width * H_PX / img.height)
-    img = img.resize((w, H_PX), Image.LANCZOS).convert("RGBA")
-    write_sffv2(OUT, [(0, 0, img, w // 2, H_PX // 2)])   # axis at the centre
-    print(f"{OUT}: {w}x{H_PX}")
+    src = img.convert("RGBA")
+    def make(path, hpx):
+        wpx = round(src.width * hpx / src.height)
+        write_sffv2(path, [(0, 0, src.resize((wpx, hpx), Image.LANCZOS), wpx // 2, hpx // 2)])   # axis at the centre
+        print(f"{path}: {wpx}x{hpx}")
+    make(OUT, H_PX)
+    for name, hpx in TIERS.items():
+        make(f"data/arena/logo_{name}.sff", hpx)
+        d = open("data/arena/logo.def").read()
+        d = d.replace("spr = logo.sff", f"spr = logo_{name}.sff").replace("layer0.scale = .25, .25", f"layer0.scale = {200 / hpx:.5f}, {200 / hpx:.5f}")
+        open(f"data/arena/logo_{name}.def", "w").write(d)
 
 if __name__ == "__main__":
     main()

@@ -51,7 +51,7 @@
  end
 --- /dev/null
 +++ b/src/arena_uipad.go
-@@ -0,0 +1,50 @@
+@@ -0,0 +1,61 @@
 +package main
 +
 +// QuantumAI Arena (patch 0009): B / Circle goes back on a controller.
@@ -85,6 +85,17 @@
 +}
 +
 +func arenaRegisterPadLua(l *lua.LState) {
++	// arenaScreenSize() -> width, height in pixels of the game window (the monitor, in fullscreen).
++	// Used by the startup logo to pick the sharpest of its sizes.
++	luaRegister(l, "arenaScreenSize", func(l *lua.LState) int {
++		w, h := int32(0), int32(0)
++		if sys.window != nil {
++			w, h = sys.window.GetDrawablePixelSize()
++		}
++		l.Push(lua.LNumber(w))
++		l.Push(lua.LNumber(h))
++		return 2
++	})
 +	// arenaPadBack(player) -> bool. player is 1-based, or -1 for any player.
 +	luaRegister(l, "arenaPadBack", func(l *lua.LState) int {
 +		pn := int(l.OptNumber(1, -1))
