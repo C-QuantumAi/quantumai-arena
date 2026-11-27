@@ -165,3 +165,7 @@ Every fighter has a one-button **Throw** (default Space / LB) at close range. Th
 - **Debug keys are off.** Ikemen's developer hotkeys (Space refills life, F1–F12 and others) are disabled in the shipped `save/config.ini`, so Space can serve as Throw. Developers can re-enable them with `[Debug] AllowDebugKeys = 1` and `AllowDebugMode = 1`.
 - **Stick + D-pad** (patch 0001) and **controller detection** (patch 0002) are small engine patches in `patches/`, which the release workflow applies to the pinned Ikemen GO commit. On an unpatched engine those rows show N/A or have no effect, and everything else still works.
 - To reset everything, delete `save/config.ini` and copy it from a fresh download. You can also use **Reset to Arena Layout**.
+
+## Training mode overlay
+
+Training mode shows, over the stage: **inputs** (bottom left, numpad notation: 6 = forward, 4 = back, 2 = down, 8 = up, with the buttons held and how many frames), **frame data** for Player 1's last move (contact frame, frames until Player 1 can act, and +/- frame advantage on hit or block), and the **combo** readout (hits, damage, best combo). Press **F9** to cycle: everything, inputs only, frame data only, off.

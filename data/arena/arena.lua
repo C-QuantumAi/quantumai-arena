@@ -739,6 +739,13 @@ end)
 -- ── The Vault (QAI Credits, skins) and Story Tower helpers: data/arena/vault.lua ──
 function arena.notify(msg) table.insert(toast.queue, msg) end
 do
+	local tf, terr = loadfile('data/arena/training.lua')   -- Training overlay: inputs, frame data, combo
+	if tf then
+		local ok, t = pcall(tf, arena)
+		if ok then arena.training = t else print('training.lua: ' .. tostring(t)) end
+	else
+		print('training.lua: ' .. tostring(terr))
+	end
 	local bf, berr = loadfile('data/arena/brawl.lua')
 	if bf then
 		local ok, b = pcall(bf, arena)
