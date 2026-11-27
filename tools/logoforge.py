@@ -14,7 +14,7 @@ H_PX = 800          # sprite height in pixels; the storyboard draws it at scale 
 
 def main():
     im = Image.open(SRC).convert("RGB")
-    a = np.asarray(im).astype(np.int16)
+    a = np.asarray(im).astype(np.int32)
     # JPEG noise: pull the near-black background to true black so it blends with the black screen
     a = np.clip(a - 10, 0, 255) * 255 // 245
     lum = a.max(axis=2)
