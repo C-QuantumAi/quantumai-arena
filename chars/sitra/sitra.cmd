@@ -89,6 +89,36 @@ command = ~D, DB, B, z
 time = 15
 
 [Command]
+name = "ex1"
+command = ~D, DF, F, x+y
+time = 18
+
+[Command]
+name = "ex1"
+command = ~D, DF, F, y+z
+time = 18
+
+[Command]
+name = "ex2"
+command = ~D, DB, B, a+b
+time = 18
+
+[Command]
+name = "ex3"
+command = ~D, DB, B, x+y
+time = 18
+
+[Command]
+name = "ex4"
+command = ~D, DF, F, a+b
+time = 18
+
+[Command]
+name = "m_ex"
+command = w+a
+time = 1
+
+[Command]
 name = "throw"
 command = /$F, x+y
 time = 1

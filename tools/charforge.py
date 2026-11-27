@@ -501,6 +501,7 @@ def anims(arch, fstyle=None, multi2=False, s4=None):
     A[3230] = [FX("quake", 2, frame=i) for i in range(9)]
     A[3270] = [FX("crater", 4 if i < 8 else 5, frame=i) for i in range(12)]
     A[3272] = [FX("debris", 3, frame=i) for i in range(10)]
+    A[3274] = [FX("finish", 3 if i < 16 else 4, frame=i) for i in range(21)]
     A[3240] = [FX("arrowdown", 4, clsn1=(-9, -34, 9, 34), clsn2=(-9, -34, 9, 34))]
     A[3250] = [FX("pillar", 3, clsn1=(-24, -250, 24, 0), clsn2=(-24, -250, 24, 0), frame=i) for i in range(4)]
     if fstyle in ("light_pillar", "arrow_rain"):
@@ -651,6 +652,12 @@ def write_cmd(path, spec):
     if m.get("special4"):
         for k in "abc": cmd(m["special4"]["name"], f"~D, DF, F, {k}")
         cmd("m_s4", "~D, DF, w", 15)
+    # EX specials: the same motion with two buttons (costs half a bar); modern controls: Special + Light Kick
+    cmd("ex1", "~D, DF, F, x+y", 18); cmd("ex1", "~D, DF, F, y+z", 18)
+    cmd("ex2", "~D, DB, B, a+b", 18) if arch != "grappler" else cmd("ex2", "~F, DF, D, DB, B, a+b", 24)
+    cmd("ex3", "~D, DB, B, x+y", 18)
+    cmd("ex4", "~D, DF, F, a+b", 18)
+    cmd("m_ex", "w+a", 1)
     cmd("throw", "/$F, x+y", 1); cmd("throw", "/$B, x+y", 1); cmd("throw", "d", 1)   # d = Throw button
     cmd("recovery", "x+y", 1)
     for k in "xyzabc": cmd(k, k, 1)
@@ -2166,6 +2173,76 @@ lag = .3
 endlag = .1
 
 [State 3110, final shake]""")
+    # 5. EX specials (half a bar): enhanced damage, flash, mini pause and zoom; AI uses them with a full bar
+    for st, n in ((1000, 1), (1200, 3), (1100, 2), (1300, 4)):
+        if f"[Statedef {st}]" not in text: continue
+        block = f"""[State {st}, EX check]
+type = VarSet
+trigger1 = Time = 0
+var(24) = (power >= 500) && (command = "ex{n}" || command = "m_ex" || (AILevel > 0 && power >= 1500 && random < 260))
+
+[State {st}, EX pay]
+type = PowerAdd
+trigger1 = Time = 0 && var(24) = 1
+value = -500
+
+[State {st}, EX pause]
+type = SuperPause
+trigger1 = Time = 0 && var(24) = 1
+time = 9
+anim = -1
+sound = S20, 0
+movetime = 0
+darken = 0
+p2defmul = 1
+poweradd = 0
+unhittable = 0
+
+[State {st}, EX flash]
+type = PalFX
+trigger1 = Time = 0 && var(24) = 1
+time = 18
+add = {acc[0] // 2}, {acc[1] // 2}, {acc[2] // 2}
+sinadd = {acc[0] // 3}, {acc[1] // 3}, {acc[2] // 3}, 6
+trans = none
+
+[State {st}, EX burst]
+type = Explod
+trigger1 = Time = 0 && var(24) = 1
+anim = 3192
+postype = p1
+pos = 0, -{spec['stats']['height'] // 2}
+sprpriority = 6
+ownpal = 1
+scale = 1.4, 1.4
+
+[State {st}, EX ring]
+type = Explod
+trigger1 = Time = 0 && var(24) = 1
+anim = 3198
+postype = p1
+pos = 0, 0
+sprpriority = -2
+ownpal = 1
+scale = 1.3, 1
+
+[State {st}, EX zoom]
+type = Zoom
+trigger1 = Time = 0 && var(24) = 1
+pos = ScreenPos X - 160, -30
+scale = 1.14
+time = 14
+lag = .3
+endlag = .2
+"""
+        text = _insert_after_header(text, st, block)
+    # 6. heavier hit-stop on heavy hits (weight)
+    def heavy(m):
+        blk = m.group(0)
+        if "animtype = Hard" in blk and "sparkno = -1" not in blk:
+            blk = re.sub(r"pausetime = (\d+), (\d+)", lambda q: f"pausetime = {int(q.group(1)) + (3 if int(q.group(1)) else 0)}, {int(q.group(2)) + 2}", blk, count=1)
+        return blk
+    text = re.sub(r"type = HitDef\n(?:[^\[]*?)(?=\n\[|\Z)", heavy, text, flags=re.S)
     # 4. dust: dashes, landings, knockdowns (runs every frame, outside custom states)
     text += """
 ; ── Effects (charforge): dust on dash, backdash, landing and knockdown ──
@@ -3064,9 +3141,40 @@ type = AttackMulSet
 trigger1 = var(20) = 1
 value = ifelse(var(22) = 1, 1.35, 1.12)
 
+[State -3, EX damage]
+type = AttackMulSet
+trigger1 = var(24) = 1 && var(20) = 0
+value = 1.35
+
+[State -3, EX off]
+type = VarSet
+trigger1 = var(24) = 1 && !(stateno = [1000, 1399]) && !(stateno = [3000, 3199])
+var(24) = 0
+
+[State -3, FINISH HIM prompt]
+type = Explod
+trigger1 = RoundState = 2 && Alive && var(25) = 0 && power >= 3000 && EnemyNear, Alive && EnemyNear, Life > 0 && EnemyNear, Life <= EnemyNear, LifeMax / 5
+anim = 3274
+postype = p2
+pos = 0, -150
+bindtime = 60
+removetime = 62
+sprpriority = 9
+ontop = 1
+
+[State -3, FINISH HIM once]
+type = VarSet
+trigger1 = RoundState = 2 && Alive && var(25) = 0 && power >= 3000 && EnemyNear, Alive && EnemyNear, Life > 0 && EnemyNear, Life <= EnemyNear, LifeMax / 5
+var(25) = 1
+
+[State -3, FINISH HIM reset]
+type = VarSet
+trigger1 = RoundState < 2
+var(25) = 0
+
 [State -3, normal damage]
 type = AttackMulSet
-trigger1 = var(20) = 0 && RoundState <= 2
+trigger1 = var(20) = 0 && var(24) = 0 && RoundState <= 2
 value = 1
 
 [State -3, rage aura]
@@ -3691,6 +3799,32 @@ def _render_fx_units(fx, style, spec):
             col = (96, 88, 80, a) if k % 3 else tuple(acc[:3]) + (a,)
             d.polygon([(x - sz, y), (x, y - sz), (x + sz, y + sz * .4), (x - sz * .3, y + sz)], fill=col)
         return img.filter(ImageFilter.GaussianBlur(.4)), w // 2, h - 8
+    if kind == "finish":     # "FINISH HIM!" prompt: pops in, pulses, fades
+        from PIL import ImageFont
+        import PIL.ImageDraw as RD
+        Image_, Filter_ = _PImage, _PFilter
+        n = fx["frame"]; w, h = 1300, 300
+        a = min(1.0, n / 3.0) if n < 16 else max(0.0, 1.0 - (n - 15) / 5.0)
+        sc = (1.35 - 0.35 * min(1.0, n / 4.0)) + 0.05 * math.sin(n * 1.2)
+        font = ImageFont.truetype("/usr/share/fonts/truetype/google-fonts/Poppins-Bold.ttf", int(150 * sc))
+        txt = "FINISH HIM!"
+        base = Image_.new("RGBA", (w, h), (0, 0, 0, 0)); d = RD.Draw(base)
+        bb = d.textbbox((0, 0), txt, font=font); tw, th = bb[2] - bb[0], bb[3] - bb[1]
+        x0, y0 = (w - tw) // 2 - bb[0], (h - th) // 2 - bb[1]
+        glow = Image_.new("RGBA", (w, h), (0, 0, 0, 0)); gd = RD.Draw(glow)
+        gd.text((x0, y0), txt, font=font, fill=(255, 40, 20, 255), stroke_width=14, stroke_fill=(255, 40, 20, 255))
+        glow = glow.filter(Filter_.GaussianBlur(14))
+        base.alpha_composite(glow)
+        d.text((x0, y0), txt, font=font, fill=(20, 4, 4, 255), stroke_width=12, stroke_fill=(20, 4, 4, 255))
+        grad = Image_.new("RGBA", (w, h), (0, 0, 0, 0)); gp = grad.load()
+        for yy in range(h):
+            t = min(1.0, max(0.0, (yy - y0) / max(th, 1)))
+            col = (255, int(236 - 170 * t), int(120 - 100 * t), 255)
+            for xx in range(w): gp[xx, yy] = col
+        mask = Image_.new("L", (w, h), 0); RD.Draw(mask).text((x0, y0), txt, font=font, fill=255)
+        base.paste(grad, (0, 0), mask)
+        r, g, b, al = base.split(); al = al.point(lambda v: int(v * a)); base = Image_.merge("RGBA", (r, g, b, al))
+        return base, (w / 2) / FX_SCALE, (h / 2) / FX_SCALE
     if kind == "arrowdown":  # electric arrow falling point-first
         w, h = 22, 72
         img = Image.new("RGBA", (w * SS, h * SS), (0, 0, 0, 0)); d = ImageDraw.Draw(img); cx = w * SS // 2
