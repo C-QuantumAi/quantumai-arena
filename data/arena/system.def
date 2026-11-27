@@ -143,16 +143,20 @@ cell.slot.next.key = d
 ; cell portraits: scaled with the cells by the importer (1, 1 at full size)
 portrait.scale = 1, 1
 p1.cursor.startcell = 0, 0
+p1.cursor.active.anim = 8100
 p1.cursor.active.spr = 10, 1
 p1.cursor.active.scale = .25, .25
+p1.cursor.done.anim = 8102
 p1.cursor.done.spr = 10, 1
 p1.cursor.done.scale = .25, .25
 p1.cursor.move.snd = 100, 0
 p1.cursor.done.snd = 100, 1
 p1.random.move.snd = 100, 0
 p2.cursor.startcell = 0, 3
+p2.cursor.active.anim = 8101
 p2.cursor.active.spr = 10, 2
 p2.cursor.active.scale = .25, .25
+p2.cursor.done.anim = 8103
 p2.cursor.done.spr = 10, 2
 p2.cursor.done.scale = .25, .25
 p2.cursor.move.snd = 100, 0
@@ -433,6 +437,29 @@ bgclearcolor = 4, 7, 13
 credits.font = Open_Sans.def, 0, 0, 234, 244, 255, 255, 8
 start.timer.font = Open_Sans.def, 0, -1, 234, 244, 255, 255, 8
 
+
+; ── Select cursors: a slow pulse while choosing, a quick flash when confirmed (scale is relative to cursor.*.scale) ──
+[Begin Action 8100]
+10,1, 0,0, 6, , , 1.00,1.00
+10,1, 0,0, 6, , , 1.04,1.04
+10,1, 0,0, 6, , , 1.08,1.08
+10,1, 0,0, 6, , , 1.04,1.04
+
+[Begin Action 8101]
+10,2, 0,0, 6, , , 1.00,1.00
+10,2, 0,0, 6, , , 1.04,1.04
+10,2, 0,0, 6, , , 1.08,1.08
+10,2, 0,0, 6, , , 1.04,1.04
+
+[Begin Action 8102]
+10,1, 0,0, 2, , , 1.30,1.30
+10,1, 0,0, 2, , , 1.15,1.15
+10,1, 0,0, -1, , , 1.00,1.00
+
+[Begin Action 8103]
+10,2, 0,0, 2, , , 1.30,1.30
+10,2, 0,0, 2, , , 1.15,1.15
+10,2, 0,0, -1, , , 1.00,1.00
 
 [Infobox Text]
 Inspired by Ikemen GO - QuantumAI Arena (%s - %s)
