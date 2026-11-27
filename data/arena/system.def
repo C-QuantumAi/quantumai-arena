@@ -187,6 +187,8 @@ title.text.survival = Survival
 title.text.training = Training Mode
 title.text.watch = Watch Mode
 teammenu.move.wrapping = 1
+; the engine ships Tag hidden (blank label); our fighters, HUD and Throw+Special switch support it
+teammenu.itemname.tag = Tag
 p1.teammenu.pos = 14, 52
 p2.teammenu.pos = 369, 52
 p1.teammenu.item.font = Cinzel_Bold.def, 0, 1, 196, 200, 210, 255, 10
