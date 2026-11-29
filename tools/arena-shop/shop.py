@@ -52,6 +52,9 @@ import traceback
 from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 from urllib.parse import urlparse
 
+# The real $QAI token (Cardano mainnet). Fingerprint asset1nylmp38l5uq2szj6kguellahjvpsj6a7uhwxzs
+MAINNET_QAI_POLICY = "354a6c0acd846b195768ead31c92693ad26d82ba013e7df5d9777081"
+MAINNET_QAI_NAME = "514149"
 HERE = os.path.dirname(os.path.abspath(__file__))
 ROOT = os.path.abspath(os.path.join(HERE, "..", ".."))
 CHAIN_JSON = os.path.join(ROOT, "data", "arena", "chain.json")
@@ -178,6 +181,8 @@ class Shop:
         if not cfg.get("treasury_address"):
             raise SystemExit("Set treasury_address in shop.json (the wallet that receives QAI).")
         self.treasury = P.Address.from_primitive(cfg["treasury_address"])
+        if self.net == "mainnet" and (self.ncfg.get("qai_policy") != MAINNET_QAI_POLICY or self.ncfg.get("qai_name", "514149").lower() != MAINNET_QAI_NAME):
+            raise SystemExit("chain.json mainnet qai_policy/qai_name is not the real QAI token (%s.%s). Refusing to sell against another token." % (MAINNET_QAI_POLICY, MAINNET_QAI_NAME))
         if not self.ncfg.get("qai_policy"):
             raise SystemExit("data/arena/chain.json has no qai_policy for %s (preprod: run `shop.py test-qai`)." % self.net)
         self.qai_policy = P.ScriptHash(bytes.fromhex(self.ncfg["qai_policy"]))
@@ -189,7 +194,7 @@ class Shop:
             from pricefeed import PriceFeed
             # the market price is always the real (mainnet) QAI's, also while testing on preprod
             mn = self.chain["networks"].get("mainnet", self.ncfg)
-            asset = mn["qai_policy"] + mn.get("qai_name", "514149")
+            asset = MAINNET_QAI_POLICY + MAINNET_QAI_NAME
             self.feed = PriceFeed(self.cfg.get("pricing", {}), asset, log=lambda m: print(m, flush=True))
         self.images = {}
         ip = os.path.join(HERE, "editions", "images.json")
@@ -573,7 +578,7 @@ def cmd_price(cfg, args):
     from pricefeed import PriceFeed, to_qai
     nets = chain_cfg()["networks"]
     nc = nets.get("mainnet", nets[cfg["network"]])
-    feed = PriceFeed(cfg.get("pricing", {}), nc["qai_policy"] + nc.get("qai_name", "514149"))
+    feed = PriceFeed(cfg.get("pricing", {}), MAINNET_QAI_POLICY + MAINNET_QAI_NAME)
     ok = feed.refresh()
     st = feed.status()
     print(json.dumps(st, indent=2))

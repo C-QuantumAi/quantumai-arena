@@ -2,7 +2,7 @@ diff --git a/src/arena_chain.go b/src/arena_chain.go
 new file mode 100644
 --- /dev/null
 +++ b/src/arena_chain.go
-@@ -0,0 +1,1130 @@
+@@ -0,0 +1,1147 @@
 +package main
 +
 +// QuantumAI Arena (patch 0004): the wallet link.
@@ -88,6 +88,16 @@ new file mode 100644
 +	Fighters    []string               `json:"fighters"`
 +}
 +
++// The real $QAI token on Cardano mainnet. On mainnet the game ignores whatever
++// chain.json says and counts only this exact policy id + asset name, so a
++// mistyped or edited config can't point the holder checks at another token.
++// Fingerprint (CIP-14): asset1nylmp38l5uq2szj6kguellahjvpsj6a7uhwxzs
++const (
++	arenaQAIPolicy      = "354a6c0acd846b195768ead31c92693ad26d82ba013e7df5d9777081"
++	arenaQAIName        = "514149"
++	arenaQAIFingerprint = "asset1nylmp38l5uq2szj6kguellahjvpsj6a7uhwxzs"
++)
++
 +var (
 +	arenaCfgOnce sync.Once
 +	arenaCfg     arenaChainConfig
@@ -105,6 +115,13 @@ new file mode 100644
 +			arenaCfg.IPFSGateway += "/"
 +		}
 +		sort.Slice(arenaCfg.Tiers, func(i, j int) bool { return arenaCfg.Tiers[i].MinQAI < arenaCfg.Tiers[j].MinQAI })
++		if nc, ok := arenaCfg.Networks["mainnet"]; ok {
++			if nc.QAIPolicy != arenaQAIPolicy || !strings.EqualFold(nc.QAIName, arenaQAIName) {
++				arenaChainLog("chain.json: the mainnet QAI token is pinned to %s.%s; ignoring %s.%s", arenaQAIPolicy, arenaQAIName, nc.QAIPolicy, nc.QAIName)
++			}
++			nc.QAIPolicy, nc.QAIName = arenaQAIPolicy, arenaQAIName
++			arenaCfg.Networks["mainnet"] = nc
++		}
 +	})
 +	return &arenaCfg
 +}
@@ -819,7 +836,7 @@ new file mode 100644
 +		"editions": w.save.Editions, "imported": w.save.Imported, "nfts": w.nfts, "refreshed_at": w.save.RefreshedAt,
 +		"busy": w.busy, "message": w.message, "error": w.errText, "tiers": cfg.Tiers, "catalog_editions": cfg.Editions,
 +		"fighters": cfg.Fighters, "shop_url": nc.ShopURL, "explorer": nc.Explorer, "import_fee_qai": nc.ImportFeeQAI,
-+		"eth_chain_id": nc.EthChainID, "eth_chain_name": nc.EthChainName, "qai_policy": nc.QAIPolicy,
++		"eth_chain_id": nc.EthChainID, "eth_chain_name": nc.EthChainName, "qai_policy": nc.QAIPolicy, "qai_name": nc.QAIName, "qai_fingerprint": arenaQAIFingerprint,
 +	}
 +	if has {
 +		st["tier"] = tier

@@ -201,6 +201,7 @@ function renderCardano() {
       <b>Wallet</b><span>${esc(S.cardano_wallet || 'Cardano')}</span>
       <b>Address</b><span class="mono" title="${esc(S.cardano_address)}">${esc(short(S.cardano_address, 16, 8))}</span>
       <b>$QAI</b><span>${S.qai !== '' && S.qai != null ? esc(S.qai) : '…'}</span>
+      <b>Token</b><span class="mono" title="Policy ${esc(S.qai_policy || '')} · asset name ${esc(S.qai_name || '')}">${S.qai_policy ? 'QAI · ' + esc(short(S.qai_policy, 8, 6)) : '—'}${S.network === 'mainnet' && S.qai_fingerprint ? ' · ' + esc(short(S.qai_fingerprint, 10, 6)) : ''}</span>
       <b>Holder tier</b><span>${tier}${S.tier ? ' · ' + esc(S.tier.perk) : ''}</span>
       <b>Editions</b><span>${(S.editions || []).length}</span>
     </div>

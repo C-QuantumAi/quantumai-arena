@@ -138,6 +138,17 @@ minting editions; supplies are capped by the shop. If you'd rather freeze the
 collection later, mint the remainder and switch to a time-locked policy for any
 new editions.
 
+## The QAI token is pinned
+
+The game counts only the real $QAI token on Cardano mainnet: policy
+`354a6c0acd846b195768ead31c92693ad26d82ba013e7df5d9777081`, asset name `514149`
+("QAI"), fingerprint `asset1nylmp38l5uq2szj6kguellahjvpsj6a7uhwxzs`. These are fixed in
+the engine patch (`arenaQAIPolicy`) and in `shop.py`; on mainnet a different `qai_policy`
+in `chain.json` is ignored (and logged), and the shop refuses to start. The wallet page
+shows the policy and fingerprint so players can compare them with Cardanoscan.
+Preprod still uses a test token from `chain.json`. Run `python3 tools/check_qai_pin.py`
+before a release.
+
 ## How it's built
 
 - **Engine patch 0004** (`patches/0004-wallet-link.patch`) adds `src/arena_chain*.go`:
