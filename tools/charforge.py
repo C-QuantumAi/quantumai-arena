@@ -1333,7 +1333,23 @@ air.velocity = -2, -4
 air.fall = {0 if beam else 1}
 projshadow = 0
 
-[State 1300, end]
+{"" if not beam else f"""[State 1300, eye flare]
+type = Explod
+trigger1 = AnimElem = 3
+anim = 3192
+postype = p1
+pos = 18, -{round(H * 0.8)}
+sprpriority = 6
+ontop = 1
+
+[State 1300, eye flash]
+type = PalFX
+trigger1 = AnimElem = 3
+time = 8
+add = 30, 30, 30
+mul = 256, 256, 256
+
+"""}[State 1300, end]
 type = ChangeState
 trigger1 = AnimTime = 0
 value = 0
@@ -3516,6 +3532,8 @@ def _render_fx_units(fx, style, spec):
         w, h = 310, 48
         img = Image.new("RGBA", (w, h), (0, 0, 0, 0)); d = ImageDraw.Draw(img)
         wob = 3 if kind == "beam2" else 0
+        bc = spec["moves"].get("special4", {}).get("color")   # optional beam colour (eye lasers)
+        if bc: acc = tuple(bc) + (255,)
         d.rounded_rectangle([0, 2 + wob, w - 1, h - 3 - wob], radius=20, fill=acc[:3] + (120,))
         d.rounded_rectangle([0, 10 + wob, w - 1, h - 11 - wob], radius=12, fill=acc)
         d.rounded_rectangle([0, 18, w - 1, h - 19], radius=6, fill=(240, 250, 255, 255))

@@ -71,8 +71,13 @@
       "name": "Walls of Jericho"
     },
     "special4": {
-      "name": "Searing Gaze",
-      "kind": "beam"
+      "name": "Heaven's Gaze",
+      "kind": "beam",
+      "color": [
+        40,
+        140,
+        255
+      ]
     }
   },
   "quotes": [

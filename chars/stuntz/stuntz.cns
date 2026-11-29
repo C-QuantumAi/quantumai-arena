@@ -1289,7 +1289,7 @@ value = 0
 ctrl = 1
 
 
-; ── Special 4: Blast Wave (a fast ki-style blast) ─────────────────────
+; ── Special 4: Hot Take (a beam from the eyes) ─────────────────────
 [Statedef 1300]
 type = S
 movetype = A
@@ -1364,31 +1364,47 @@ endlag = .2
 type = Projectile
 trigger1 = AnimElem = 3
 projid = 1300
-projanim = 1250
+projanim = 1350
 projhitanim = 3192
 projremanim = 3192
 projpriority = 1
-offset = 34, -64
-velocity = 5.2, 0
-projremovetime = 120
-projhits = 1
-projmisstime = 0
+offset = 26, -85
+velocity = 0, 0
+projremovetime = 16
+projhits = 3
+projmisstime = 5
 attr = S, SP
-damage = 68, 4
+damage = 26, 4
 animtype = Medium
 guardflag = MA
 hitflag = MAF
 priority = 4, Hit
-pausetime = 0, 12
+pausetime = 0, 6
 sparkxy = 0, 0
 hitsound = S5, 1
 guardsound = S6, 0
 ground.type = High
-ground.hittime = 18
-ground.velocity = -6
+ground.hittime = 12
+ground.velocity = -2
 air.velocity = -2, -4
-air.fall = 1
+air.fall = 0
 projshadow = 0
+
+[State 1300, eye flare]
+type = Explod
+trigger1 = AnimElem = 3
+anim = 3192
+postype = p1
+pos = 18, -85
+sprpriority = 6
+ontop = 1
+
+[State 1300, eye flash]
+type = PalFX
+trigger1 = AnimElem = 3
+time = 8
+add = 30, 30, 30
+mul = 256, 256, 256
 
 [State 1300, end]
 type = ChangeState

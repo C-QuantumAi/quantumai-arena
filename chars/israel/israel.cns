@@ -1278,7 +1278,7 @@ value = 0
 ctrl = 1
 
 
-; ── Special 4: Searing Gaze (a beam from the eyes) ─────────────────────
+; ── Special 4: Heaven's Gaze (a beam from the eyes) ─────────────────────
 [Statedef 1300]
 type = S
 movetype = A
@@ -1378,6 +1378,22 @@ ground.velocity = -2
 air.velocity = -2, -4
 air.fall = 0
 projshadow = 0
+
+[State 1300, eye flare]
+type = Explod
+trigger1 = AnimElem = 3
+anim = 3192
+postype = p1
+pos = 18, -86
+sprpriority = 6
+ontop = 1
+
+[State 1300, eye flash]
+type = PalFX
+trigger1 = AnimElem = 3
+time = 8
+add = 30, 30, 30
+mul = 256, 256, 256
 
 [State 1300, end]
 type = ChangeState

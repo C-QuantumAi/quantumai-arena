@@ -89,17 +89,17 @@ command = ~D, DB, B, z
 time = 15
 
 [Command]
-name = "Blast Wave"
+name = "Hot Take"
 command = ~D, DF, F, a
 time = 15
 
 [Command]
-name = "Blast Wave"
+name = "Hot Take"
 command = ~D, DF, F, b
 time = 15
 
 [Command]
-name = "Blast Wave"
+name = "Hot Take"
 command = ~D, DF, F, c
 time = 15
 
@@ -458,7 +458,7 @@ trigger1 = map(arena_assist_cd) <= 0 && partner, map(arena_assist) = 1
 [State -1, 1300]
 type = ChangeState
 value = 1300
-triggerall = command = "Blast Wave"
+triggerall = command = "Hot Take"
 triggerall = roundstate = 2
 trigger1 = statetype != A && ctrl
 trigger2 = (stateno = [200,270] || stateno = [400,450]) && movecontact

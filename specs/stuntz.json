@@ -70,8 +70,13 @@
       "name": "Final Take"
     },
     "special4": {
-      "name": "Blast Wave",
-      "kind": "orb"
+      "name": "Hot Take",
+      "kind": "beam",
+      "color": [
+        255,
+        140,
+        20
+      ]
     }
   },
   "quotes": [
