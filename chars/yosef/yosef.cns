@@ -2948,6 +2948,11 @@ type = AssertSpecial
 trigger1 = 1
 flag = Intro
 
+[State 190, rival The Sitra Achra]
+type = ChangeState
+trigger1 = P2Name = "The Sitra Achra" && Random % 2 = 0
+value = 1904
+
 [State 190, pick 0]
 type = ChangeState
 trigger1 = Random % 3 = 0
@@ -3199,6 +3204,55 @@ ampl = 2
 [State 190, done]
 type = ChangeState
 trigger1 = AnimTime = 0 && (Anim = 190 || Anim = 186 || Anim = 188 || Anim = 193)
+value = 0
+
+; ── Rival stare-down (only when facing a rival) ──
+[Statedef 1904]
+type = S
+movetype = I
+physics = S
+ctrl = 0
+anim = 0
+velset = 0, 0
+
+[State 1904, intro]
+type = AssertSpecial
+trigger1 = 1
+flag = Intro
+
+[State 1904, banner]
+type = Explod
+trigger1 = Time = 4 && TeamSide = 1
+anim = 3276
+postype = p1
+pos = 0, -170
+removetime = 49
+sprpriority = 9
+ontop = 1
+
+[State 1904, stare zoom]
+type = Zoom
+trigger1 = Time = 6
+scale = 1.12
+time = 34
+
+[State 1904, tension]
+type = PalFX
+trigger1 = Time = 20
+time = 18
+add = 40, 40, 60
+mul = 256, 256, 256
+
+[State 1904, rumble]
+type = EnvShake
+trigger1 = Time = 24
+time = 14
+ampl = 2
+freq = 60
+
+[State 1904, done]
+type = ChangeState
+trigger1 = Time >= 52
 value = 0
 
 ; ── Win poses (three, picked at random) ──

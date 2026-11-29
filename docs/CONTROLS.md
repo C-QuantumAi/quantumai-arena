@@ -169,3 +169,8 @@ Every fighter has a one-button **Throw** (default Space / LB) at close range. Th
 ## Training mode overlay
 
 Training mode shows, over the stage: **inputs** (bottom left, numpad notation: 6 = forward, 4 = back, 2 = down, 8 = up, with the buttons held and how many frames), **frame data** for Player 1's last move (contact frame, frames until Player 1 can act, and +/- frame advantage on hit or block), and the **combo** readout (hits, damage, best combo). Press **F9** to cycle: everything, inputs only, frame data only, off.
+
+## Time Attack and rival intros
+
+- **Time Attack** is in the Extras menu next to Survival: clear the ladder as fast as you can (6 matches by default).
+- **Rival intros**: some pairs have a stare-down before the round (a "RIVAL MATCH" banner, slow zoom and a tremor) about half the time they meet: Lior vs The Satan, Yosef vs The Sitra Achra, AXIS vs Cipher, Israel vs Super Stuntz, Volt vs Bulwark, Rossella vs The Satan.
