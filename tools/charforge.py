@@ -502,6 +502,7 @@ def anims(arch, fstyle=None, multi2=False, s4=None):
     A[3270] = [FX("crater", 4 if i < 8 else 5, frame=i) for i in range(12)]
     A[3272] = [FX("debris", 3, frame=i) for i in range(10)]
     A[3274] = [FX("finish", 3 if i < 16 else 4, frame=i) for i in range(21)]
+    A[3276] = [FX("rival", 3 if i < 40 else 4, frame=i) for i in range(48)]
     A[3240] = [FX("arrowdown", 4, clsn1=(-9, -34, 9, 34), clsn2=(-9, -34, 9, 34))]
     A[3250] = [FX("pillar", 3, clsn1=(-24, -250, 24, 0), clsn2=(-24, -250, 24, 0), frame=i) for i in range(4)]
     if fstyle in ("light_pillar", "arrow_rain"):
@@ -2565,6 +2566,15 @@ ALT_THEMES = {   # fighter id: three entrances (the first is the signature one);
     "yosef": ["lion", "blades", "vault"],
 }
 
+RIVALS = {   # fighter id -> in-game names of the fighters it has a rival intro against
+    "lior": ["The Satan"], "satan": ["Lior ben Iftah", "Rossella"],
+    "yosef": ["The Sitra Achra"], "sitra": ["Yosef ben Ephraim"],
+    "axis": ["Cipher"], "cipher": ["AXIS"],
+    "israel": ["Super Stuntz"], "stuntz": ["Israel"],
+    "volt": ["Bulwark"], "bulwark": ["Volt"],
+    "rossella": ["The Satan"],
+}
+
 def entrance_state(spec, H, ex):
     """State 190 picks one of three entrance states (1901-1903) at random; imported/unknown fighters get their single theme."""
     themes = spec.get("themes") or ALT_THEMES.get(spec.get("id"), [spec.get("theme", "holy")])
@@ -2584,10 +2594,64 @@ trigger1 = 1
 flag = Intro
 
 """
+    rv = [n for n in RIVALS.get(spec.get("id"), [])]
+    for n in rv:
+        out += f'[State 190, rival {n}]\ntype = ChangeState\ntrigger1 = P2Name = "{n}" && Random % 2 = 0\nvalue = 1904\n\n'
     for i, th in enumerate(themes):
         out += f"[State 190, pick {i}]\ntype = ChangeState\ntrigger1 = {'Random % 3 = ' + str(i) if i < 2 else '1'}\nvalue = {1901 + i}\n\n"
     for i, th in enumerate(themes):
         out += _entrance_body(spec, H, ex, th, 1901 + i)
+    if rv:
+        out += """; ── Rival stare-down (only when facing a rival) ──
+[Statedef 1904]
+type = S
+movetype = I
+physics = S
+ctrl = 0
+anim = 0
+velset = 0, 0
+
+[State 1904, intro]
+type = AssertSpecial
+trigger1 = 1
+flag = Intro
+
+[State 1904, banner]
+type = Explod
+trigger1 = Time = 4 && TeamSide = 1
+anim = 3276
+postype = p1
+pos = 0, -170
+removetime = 49
+sprpriority = 9
+ontop = 1
+
+[State 1904, stare zoom]
+type = Zoom
+trigger1 = Time = 6
+scale = 1.12
+time = 34
+
+[State 1904, tension]
+type = PalFX
+trigger1 = Time = 20
+time = 18
+add = 40, 40, 60
+mul = 256, 256, 256
+
+[State 1904, rumble]
+type = EnvShake
+trigger1 = Time = 24
+time = 14
+ampl = 2
+freq = 60
+
+[State 1904, done]
+type = ChangeState
+trigger1 = Time >= 52
+value = 0
+
+"""
     return out
 
 def _entrance_body(spec, H, ex, th, st):
@@ -3823,6 +3887,26 @@ def _render_fx_units(fx, style, spec):
             for xx in range(w): gp[xx, yy] = col
         mask = Image_.new("L", (w, h), 0); RD.Draw(mask).text((x0, y0), txt, font=font, fill=255)
         base.paste(grad, (0, 0), mask)
+        r, g, b, al = base.split(); al = al.point(lambda v: int(v * a)); base = Image_.merge("RGBA", (r, g, b, al))
+        return base, (w / 2) / FX_SCALE, (h / 2) / FX_SCALE
+    if kind == "rival":      # "RIVAL MATCH" banner: slides in, holds, fades
+        from PIL import ImageFont
+        import PIL.ImageDraw as RD
+        Image_, Filter_ = _PImage, _PFilter
+        n = fx["frame"]; w, h = 1300, 260
+        a = min(1.0, n / 6.0) if n < 40 else max(0.0, 1.0 - (n - 39) / 8.0)
+        slide = int(max(0.0, 1.0 - n / 10.0) ** 2 * 260)
+        font = ImageFont.truetype("/usr/share/fonts/truetype/google-fonts/Poppins-Bold.ttf", 110)
+        txt = "RIVAL MATCH"
+        base = Image_.new("RGBA", (w, h), (0, 0, 0, 0)); d = RD.Draw(base)
+        bb = d.textbbox((0, 0), txt, font=font); tw, th = bb[2] - bb[0], bb[3] - bb[1]
+        x0, y0 = (w - tw) // 2 - bb[0] - slide, (h - th) // 2 - bb[1]
+        col = tuple(style["accent"][:3])
+        glow = Image_.new("RGBA", (w, h), (0, 0, 0, 0)); gd = RD.Draw(glow)
+        gd.text((x0, y0), txt, font=font, fill=col + (255,), stroke_width=12, stroke_fill=col + (255,))
+        base.alpha_composite(glow.filter(Filter_.GaussianBlur(12)))
+        d.text((x0, y0), txt, font=font, fill=(14, 14, 24, 255), stroke_width=10, stroke_fill=(14, 14, 24, 255))
+        d.text((x0, y0), txt, font=font, fill=(250, 246, 236, 255))
         r, g, b, al = base.split(); al = al.point(lambda v: int(v * a)); base = Image_.merge("RGBA", (r, g, b, al))
         return base, (w / 2) / FX_SCALE, (h / 2) / FX_SCALE
     if kind == "arrowdown":  # electric arrow falling point-first
