@@ -146,6 +146,10 @@ The game counts only the real $QAI token on Cardano mainnet: policy
 the engine patch (`arenaQAIPolicy`) and in `shop.py`; on mainnet a different `qai_policy`
 in `chain.json` is ignored (and logged), and the shop refuses to start. The wallet page
 shows the policy and fingerprint so players can compare them with Cardanoscan.
+About the token itself: $QAI has a fixed supply of 1,000,000,000, no decimals
+(1 QAI is the smallest unit and can't be divided) and it can't be burned. Every price,
+tier and fee in the game is therefore a whole number of QAI (`qai_decimals` is `0`), and
+QAI paid to the Arena Shop goes to the treasury address instead of being destroyed.
 Preprod still uses a test token from `chain.json`. Run `python3 tools/check_qai_pin.py`
 before a release.
 
