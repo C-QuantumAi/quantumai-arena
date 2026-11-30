@@ -16,6 +16,7 @@ func TestLayoutInvariants(t *testing.T) {
 	for _, w := range []int{320, 427} {
 		capacity := arenaGridCapacity(w)
 		prevCell := 1 << 30
+		prevMega := false
 		for n := 1; n <= 5000; n++ {
 			l := arenaGridFor(n, w)
 			p := pitchOf(l)
@@ -28,12 +29,24 @@ func TestLayoutInvariants(t *testing.T) {
 				t.Fatalf("w=%d n=%d: strip %d..%d is off the %d-wide screen", w, n, x, x+gridW, w)
 			}
 			top := arenaGridBottom - l.rows*p
-			if top < portraitBandTop {
+			if l.mega {
+				gridH := l.rows*p - l.gap
+				if l.top < arenaMegaTop || l.top+gridH > arenaMegaBottom {
+					t.Fatalf("w=%d n=%d: big grid %d..%d is outside the screen area %d..%d", w, n, l.top, l.top+gridH, arenaMegaTop, arenaMegaBottom)
+				}
+				if x < arenaMegaSide || x+gridW > w-arenaMegaSide {
+					t.Fatalf("w=%d n=%d: big grid %d..%d covers the portrait columns", w, n, x, x+gridW)
+				}
+			} else if top < portraitBandTop {
 				t.Fatalf("w=%d n=%d: strip top %d covers the portraits (limit %d), %dx%d cells of %d", w, n, top, portraitBandTop, l.cols, l.rows, l.cell)
 			}
 			if n <= capacity && l.cols*l.rows < n {
 				t.Fatalf("w=%d n=%d: only %d cells for %d fighters", w, n, l.cols*l.rows, n)
 			}
+			if l.mega != prevMega {
+				prevCell = 1 << 30
+			}
+			prevMega = l.mega
 			if l.cell > prevCell {
 				t.Fatalf("w=%d n=%d: cell grew from %d to %d as the roster grew", w, n, prevCell, l.cell)
 			}
@@ -192,4 +205,32 @@ func TestPrintTable(t *testing.T) {
 		l := arenaGridFor(n, 427)
 		t.Logf("%4d cells: %2dx%d, cell %2d (art x%.2f), strip top y=%d", n, l.cols, l.rows, l.cell, l.scale, arenaGridBottom-l.rows*pitchOf(l))
 	}
+}
+
+// The big grid starts above 68 fighters on 16:9 only, and holds 400+ without slot sharing.
+func TestMegaGrid(t *testing.T) {
+	if l := arenaGridFor(arenaMegaFrom, 427); l.mega {
+		t.Errorf("n=%d should still use the strip", arenaMegaFrom)
+	}
+	if l := arenaGridFor(arenaMegaFrom+1, 427); !l.mega {
+		t.Errorf("n=%d should use the big grid", arenaMegaFrom+1)
+	}
+	for _, n := range []int{69, 130, 400, 450} {
+		l := arenaGridFor(n, 427)
+		if !l.mega || l.cols*l.rows < n {
+			t.Errorf("n=%d: mega=%v %dx%d cells of %d", n, l.mega, l.cols, l.rows, l.cell)
+		}
+	}
+	if l := arenaGridFor(400, 427); l.cell < 9 {
+		t.Errorf("400 fighters should get cells of at least 9 units, got %d", l.cell)
+	}
+	if c := arenaGridCapacity(427); c < 600 {
+		t.Errorf("big grid capacity %d, want at least 600", c)
+	}
+	for n := 1; n <= 3000; n += 7 {
+		if arenaGridFor(n, 320).mega {
+			t.Fatalf("4:3 must keep the strip (n=%d)", n)
+		}
+	}
+	t.Logf("400 fighters: %+v", arenaGridFor(400, 427))
 }
