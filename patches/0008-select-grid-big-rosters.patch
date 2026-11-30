@@ -3,7 +3,7 @@ new file mode 100644
 index 0000000..5f4eddf
 --- /dev/null
 +++ b/src/arena_grid.go
-@@ -0,0 +1,282 @@
+@@ -0,0 +1,212 @@
 +package main
 +
 +// QuantumAI Arena: select-screen layout for rosters of any size.
@@ -28,15 +28,6 @@ index 0000000..5f4eddf
 +	arenaGridMaxH   = 93  // tallest strip: three full-size rows; portraits sit above it
 +	arenaGridMargin = 12  // free space kept at each side of the screen
 +	arenaGridWide   = 372 // widest strip at full cell size (12 cells), as before
-+
-+	// Big-roster layout (16:9 only): a tall grid in the middle of the screen, a portrait column on each side,
-+	// like a MUGEN select screen. Used once the roster outgrows the strip.
-+	arenaMegaMinW    = 400 // motif width needed for it (427 for 16:9); 4:3 keeps the strip
-+	arenaMegaFrom    = 68  // roster size above which the big grid is used (what a 4-row strip of 20-unit cells holds)
-+	arenaMegaTop     = 42  // grid area: below the title / stage line ...
-+	arenaMegaBottom  = 236 // ... down to the bottom edge
-+	arenaMegaSide    = 100 // width kept free on each side for the portraits
-+	arenaMegaPortion = 0.75
 +)
 +
 +type arenaGridLayout struct {
@@ -45,30 +36,12 @@ index 0000000..5f4eddf
 +	maxCols    int     // columns that fit at this size
 +	maxRows    int     // rows that fit at this size
 +	scale      float64 // cell / arenaBaseCell: applied to cell art, portraits, cursors
-+	mega       bool    // big-grid layout (grid in the middle, portraits at the sides)
-+	top        int     // y of the grid's top edge
 +}
 +
-+// Cell sizes of the big grid, largest first (spacing 1).
-+var arenaMegaSizes = []int{16, 14, 12, 10, 9, 8, 7}
-+
-+func arenaMegaSize(cell, w int) (maxCols, maxRows int) {
-+	gw := w - 2*arenaMegaSide
-+	gh := arenaMegaBottom - arenaMegaTop
-+	maxCols = (gw + 1) / (cell + 1)
-+	maxRows = (gh + 1) / (cell + 1)
-+	if maxCols < 1 {
-+		maxCols = 1
-+	}
-+	if maxRows < 1 {
-+		maxRows = 1
-+	}
-+	return
-+}
-+
-+// Cell sizes from largest to smallest.
++// Cell sizes from largest to smallest. The last two (8 and 7 units) are what 400+ fighters need: at 16:9 the strip is
++// 50 cells wide, so 7-unit cells hold 550 in the same three-row-high band. Our look stays: strip below, portraits above.
 +// Each row count (3, 4, 5, 6, 7) uses the largest cell that keeps rows*(cell+gap) within arenaGridMaxH.
-+var arenaCellSizes = [][2]int{{27, 4}, {20, 3}, {16, 2}, {13, 2}, {10, 2}}
++var arenaCellSizes = [][2]int{{27, 4}, {20, 3}, {16, 2}, {13, 2}, {10, 2}, {8, 1}, {7, 1}}
 +
 +func arenaGridSize(cell, gap, w int) (maxCols, maxRows int) {
 +	usable := w - 2*arenaGridMargin
@@ -86,12 +59,8 @@ index 0000000..5f4eddf
 +	return
 +}
 +
-+// arenaGridCapacity is the number of cells the select screen holds at its smallest cell size.
++// arenaGridCapacity is the number of cells the strip holds at its smallest cell size.
 +func arenaGridCapacity(w int) int {
-+	if w >= arenaMegaMinW {
-+		c, r := arenaMegaSize(arenaMegaSizes[len(arenaMegaSizes)-1], w)
-+		return c * r
-+	}
 +	s := arenaCellSizes[len(arenaCellSizes)-1]
 +	c, r := arenaGridSize(s[0], s[1], w)
 +	return c * r
@@ -101,28 +70,6 @@ index 0000000..5f4eddf
 +func arenaGridFor(n, w int) arenaGridLayout {
 +	if n < 1 {
 +		n = 1
-+	}
-+	if w >= arenaMegaMinW && n > arenaMegaFrom {
-+		var m arenaGridLayout
-+		for i, cell := range arenaMegaSizes {
-+			c, r := arenaMegaSize(cell, w)
-+			m = arenaGridLayout{cell: cell, gap: 1, maxCols: c, maxRows: r, mega: true}
-+			if c*r >= n || i == len(arenaMegaSizes)-1 {
-+				break
-+			}
-+		}
-+		m.cols = m.maxCols
-+		if n < m.cols {
-+			m.cols = n
-+		}
-+		m.rows = (n + m.cols - 1) / m.cols
-+		if m.rows > m.maxRows {
-+			m.rows = m.maxRows
-+		}
-+		m.scale = float64(m.cell) / float64(arenaBaseCell)
-+		gridH := m.rows*(m.cell+1) - 1
-+		m.top = arenaMegaTop + (arenaMegaBottom-arenaMegaTop-gridH)/2
-+		return m
 +	}
 +	var l arenaGridLayout
 +	for i, s := range arenaCellSizes {
@@ -141,7 +88,6 @@ index 0000000..5f4eddf
 +		l.rows = l.maxRows
 +	}
 +	l.scale = float64(l.cell) / float64(arenaBaseCell)
-+	l.top = arenaGridBottom - l.rows*(l.cell+l.gap)
 +	return l
 +}
 +
@@ -177,26 +123,12 @@ index 0000000..5f4eddf
 +func arenaGridSettings(l arenaGridLayout, w int) map[string]map[string]string {
 +	pitch := l.cell + l.gap
 +	x := w/2 - (l.cols*pitch-l.gap)/2
-+	if l.mega {
-+		x = w/2 - (l.cols*pitch-l.gap)/2
-+	}
-+	top := l.top
++	top := arenaGridBottom - l.rows*pitch
 +	sc := func(base float64) string {
 +		v := arenaFmtF(base * l.scale)
 +		return v + ", " + v
 +	}
 +	cur := sc(0.25)
-+	// portraits, names, labels and the FIGHTERS tab: above the strip, or in a column on each side of the big grid
-+	faceY, nameY, labY, tabY := top-142, top-18, top-46, top-14
-+	face := "1, 1"
-+	if l.mega {
-+		const f = arenaMegaPortion
-+		faceY = arenaMegaTop - 2
-+		nameY = faceY + int((189-65)*f)
-+		labY = faceY + int((161-65)*f)
-+		tabY = -80 // the tab is for the strip; hide it above the screen
-+		face = arenaFmtF(f) + ", " + arenaFmtF(f)
-+	}
 +	return map[string]map[string]string{
 +		"select info": {
 +			"rows":                   strconv.Itoa(l.rows),
@@ -213,16 +145,14 @@ index 0000000..5f4eddf
 +			"p1.cursor.done.scale":   cur,
 +			"p2.cursor.active.scale": cur,
 +			"p2.cursor.done.scale":   cur,
-+			"p1.face.offset":         fmt.Sprintf("6, %d", faceY),
-+			"p2.face.offset":         fmt.Sprintf("%d, %d", w-6, faceY),
-+			"p1.face.scale":          face,
-+			"p2.face.scale":          face,
-+			"p1.name.offset":         fmt.Sprintf("10, %d", nameY),
-+			"p2.name.offset":         fmt.Sprintf("%d, %d", w-10, nameY),
++			"p1.face.offset":         fmt.Sprintf("6, %d", top-142),
++			"p2.face.offset":         fmt.Sprintf("%d, %d", w-6, top-142),
++			"p1.name.offset":         fmt.Sprintf("10, %d", top-18),
++			"p2.name.offset":         fmt.Sprintf("%d, %d", w-10, top-18),
 +		},
-+		"selectbg p1lab": {"start": fmt.Sprintf("%d, %d", -(w/2 - 8), labY)},
-+		"selectbg p2lab": {"start": fmt.Sprintf("%d, %d", w/2-8, labY)},
-+		"selectbg tab":   {"start": fmt.Sprintf("0, %d", tabY)},
++		"selectbg p1lab": {"start": fmt.Sprintf("%d, %d", -(w/2 - 8), top-46)},
++		"selectbg p2lab": {"start": fmt.Sprintf("%d, %d", w/2-8, top-46)},
++		"selectbg tab":   {"start": fmt.Sprintf("0, %d", top-14)},
 +	}
 +}
 +

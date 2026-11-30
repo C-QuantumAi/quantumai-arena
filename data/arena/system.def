@@ -121,10 +121,8 @@ layerno = 0
 ; "P1 / NAME" over the portraits, a FIGHTERS tab on the strip. Grid size and every
 ; position that depends on it are rewritten by the importer (arenaFitSelectGrid)
 ; when fighters are added (patch 0008): the strip is anchored to the bottom and never taller
-; than three full-size rows. Big rosters get smaller cells (27 > 20 > 16 > 13 > 10 units), and the
+; than three full-size rows. Big rosters get smaller cells (27 > 20 > 16 > 13 > 10 > 8 > 7 units), and the
 ; cell art, portrait.scale and cursors shrink with them; past the smallest size, imports share cells.
-; Above 68 fighters (16:9) the importer switches to a big grid in the middle of the screen with the portraits
-; in a column on each side (cells 16 > 7 units); it also rewrites p1/p2.face.scale and the label positions then.
 fadein.time = 10
 fadeout.time = 10
 rows = 1
