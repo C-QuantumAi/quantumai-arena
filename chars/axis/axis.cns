@@ -73,6 +73,8 @@ down.friction.threshold = .05
 victory1 = "Every move was logged. You can read it later."
 victory2 = "Approval denied."
 victory3 = "Nothing left this device. Not even you."
+victory4 = "AXIS - Genesis Edition. The first of its kind, and it shows."
+victory5 = "AXIS - Quantum Edition. Every outcome collapsed in my favour."
 
 ;----------------------------------------------------------------------------
 ; Normals — the four-frame rhythm: wind-up, hit frame (Clsn1 from the AIR), recovery
@@ -1363,9 +1365,9 @@ endlag = .2
 type = Projectile
 trigger1 = AnimElem = 3
 projid = 1200
-projanim = 1250
-projhitanim = 3192
-projremanim = 3192
+projanim = ifelse(map(arena_skin) = 8, 3305, ifelse(map(arena_skin) = 9, 3325, 1250))
+projhitanim = ifelse(map(arena_skin) = 8, 3301, ifelse(map(arena_skin) = 9, 3321, 3192))
+projremanim = ifelse(map(arena_skin) = 8, 3301, ifelse(map(arena_skin) = 9, 3321, 3192))
 projpriority = 1
 offset = 34, -60
 velocity = 3.4, 0
@@ -2966,6 +2968,16 @@ type = AssertSpecial
 trigger1 = 1
 flag = Intro
 
+[State 190, edition 8]
+type = ChangeState
+trigger1 = map(arena_skin) = 8
+value = 1905
+
+[State 190, edition 9]
+type = ChangeState
+trigger1 = map(arena_skin) = 9
+value = 1906
+
 [State 190, rival Cipher]
 type = ChangeState
 trigger1 = P2Name = "Cipher" && Random % 2 = 0
@@ -3203,6 +3215,316 @@ type = ChangeState
 trigger1 = AnimTime = 0 && (Anim = 190 || Anim = 186 || Anim = 188 || Anim = 193)
 value = 0
 
+; ── Entrance (Genesis Edition: gold dust): powers up in a rising aura with shaking ground and flying rubble ──
+[Statedef 1905]
+type = S
+movetype = I
+physics = S
+ctrl = 0
+anim = 191
+velset = 0, 0
+
+[State 1905, intro]
+type = AssertSpecial
+trigger1 = 1
+flag = Intro
+
+[State 1905, rubble]
+type = Explod
+trigger1 = Time = 4 || Time = 24 || Time = 44
+anim = 3303
+postype = p1
+pos = 0, 0
+sprpriority = 4
+ownpal = 1
+
+removetime = 40
+[State 1905, crack]
+type = Explod
+trigger1 = Time = 6 || Time = 30 || Time = 54
+anim = 3230
+postype = p1
+pos = 0, 0
+sprpriority = -1
+ownpal = 1
+removetime = -2
+scale = 1.2, 1
+[State 1905, aura back]
+type = Explod
+trigger1 = Time = 10
+anim = 3300
+postype = p1
+pos = 0, 0
+sprpriority = -1
+ownpal = 1
+
+trans = add
+bindtime = 100
+removetime = 100
+[State 1905, aura front]
+type = Explod
+trigger1 = Time = 10
+anim = 3300
+postype = p1
+pos = 0, 0
+sprpriority = 4
+ownpal = 1
+
+trans = addalpha
+alpha = 90, 256
+bindtime = 100
+removetime = 100
+[State 1905, ring]
+type = Explod
+trigger1 = Time = 10 || Time = 34 || Time = 58
+anim = 3302
+postype = p1
+pos = 0, 0
+sprpriority = -1
+ownpal = 1
+removetime = -2
+trans = add
+scale = 1.2, 1.2
+[State 190, glow]
+type = PalFX
+trigger1 = Time = 10
+time = 90
+add = 51, 41, 14
+sinadd = 51, 41, 14, 10
+
+[State 190, shake 0]
+type = EnvShake
+trigger1 = Time = 0
+time = 20
+ampl = 1
+freq = 60
+
+[State 190, shake 20]
+type = EnvShake
+trigger1 = Time = 20
+time = 28
+ampl = 2
+freq = 60
+
+[State 190, shake 48]
+type = EnvShake
+trigger1 = Time = 48
+time = 40
+ampl = 4
+freq = 70
+
+[State 190, pose]
+type = ChangeAnim
+trigger1 = Time = 60
+value = 190
+elem = 3
+
+[State 190, flash]
+type = PalFX
+trigger1 = Time = 62
+time = 14
+add = 230, 230, 230
+mul = 256, 256, 256
+
+[State 1905, burst]
+type = Explod
+trigger1 = Time = 62
+anim = 3301
+postype = p1
+pos = 0, -57
+sprpriority = 4
+ownpal = 1
+removetime = -2
+trans = add
+scale = 1.5, 1.5
+[State 1905, ring big]
+type = Explod
+trigger1 = Time = 62
+anim = 3302
+postype = p1
+pos = 0, 0
+sprpriority = -1
+ownpal = 1
+removetime = -2
+trans = add
+scale = 2, 2
+[State 190, shake 62]
+type = EnvShake
+trigger1 = Time = 62
+time = 20
+ampl = 8
+freq = 60
+
+[State 190, sound 0]
+type = PlaySnd
+trigger1 = Time = 0
+value = S20, 0
+
+[State 190, sound 62]
+type = PlaySnd
+trigger1 = Time = 62
+value = S5, 2
+
+[State 190, done]
+type = ChangeState
+trigger1 = Time >= 96
+value = 0
+
+; ── Entrance (Quantum Edition: blue lightning): powers up in a rising aura with shaking ground and flying rubble ──
+[Statedef 1906]
+type = S
+movetype = I
+physics = S
+ctrl = 0
+anim = 191
+velset = 0, 0
+
+[State 1906, intro]
+type = AssertSpecial
+trigger1 = 1
+flag = Intro
+
+[State 1906, rubble]
+type = Explod
+trigger1 = Time = 4 || Time = 24 || Time = 44
+anim = 3323
+postype = p1
+pos = 0, 0
+sprpriority = 4
+ownpal = 1
+
+removetime = 40
+[State 1906, crack]
+type = Explod
+trigger1 = Time = 6 || Time = 30 || Time = 54
+anim = 3230
+postype = p1
+pos = 0, 0
+sprpriority = -1
+ownpal = 1
+removetime = -2
+scale = 1.2, 1
+[State 1906, aura back]
+type = Explod
+trigger1 = Time = 10
+anim = 3320
+postype = p1
+pos = 0, 0
+sprpriority = -1
+ownpal = 1
+
+trans = add
+bindtime = 100
+removetime = 100
+[State 1906, aura front]
+type = Explod
+trigger1 = Time = 10
+anim = 3320
+postype = p1
+pos = 0, 0
+sprpriority = 4
+ownpal = 1
+
+trans = addalpha
+alpha = 90, 256
+bindtime = 100
+removetime = 100
+[State 1906, ring]
+type = Explod
+trigger1 = Time = 10 || Time = 34 || Time = 58
+anim = 3322
+postype = p1
+pos = 0, 0
+sprpriority = -1
+ownpal = 1
+removetime = -2
+trans = add
+scale = 1.2, 1.2
+[State 190, glow]
+type = PalFX
+trigger1 = Time = 10
+time = 90
+add = 18, 38, 51
+sinadd = 18, 38, 51, 10
+
+[State 190, shake 0]
+type = EnvShake
+trigger1 = Time = 0
+time = 20
+ampl = 1
+freq = 60
+
+[State 190, shake 20]
+type = EnvShake
+trigger1 = Time = 20
+time = 28
+ampl = 2
+freq = 60
+
+[State 190, shake 48]
+type = EnvShake
+trigger1 = Time = 48
+time = 40
+ampl = 4
+freq = 70
+
+[State 190, pose]
+type = ChangeAnim
+trigger1 = Time = 60
+value = 190
+elem = 3
+
+[State 190, flash]
+type = PalFX
+trigger1 = Time = 62
+time = 14
+add = 230, 230, 230
+mul = 256, 256, 256
+
+[State 1906, burst]
+type = Explod
+trigger1 = Time = 62
+anim = 3321
+postype = p1
+pos = 0, -57
+sprpriority = 4
+ownpal = 1
+removetime = -2
+trans = add
+scale = 1.5, 1.5
+[State 1906, ring big]
+type = Explod
+trigger1 = Time = 62
+anim = 3322
+postype = p1
+pos = 0, 0
+sprpriority = -1
+ownpal = 1
+removetime = -2
+trans = add
+scale = 2, 2
+[State 190, shake 62]
+type = EnvShake
+trigger1 = Time = 62
+time = 20
+ampl = 8
+freq = 60
+
+[State 190, sound 0]
+type = PlaySnd
+trigger1 = Time = 0
+value = S20, 0
+
+[State 190, sound 62]
+type = PlaySnd
+trigger1 = Time = 62
+value = S5, 2
+
+[State 190, done]
+type = ChangeState
+trigger1 = Time >= 96
+value = 0
+
 ; ── Rival stare-down (only when facing a rival) ──
 [Statedef 1904]
 type = S
@@ -3337,6 +3659,117 @@ sinadd = 0, 28, 36, 14
 type = PlaySnd
 trigger1 = Time = 6
 value = S20, 0
+
+[State 180, edition 8 motes]
+type = Explod
+trigger1 = map(arena_skin) = 8 && (Anim = 180 || Anim = 181 || Anim = 182) && Time % 14 = 4
+anim = 3303
+postype = p1
+pos = 0, -10
+sprpriority = 5
+ownpal = 1
+removetime = -2
+trans = add
+[State 180, edition 8 burst]
+type = Explod
+trigger1 = map(arena_skin) = 8 && Time = 12
+anim = 3301
+postype = p1
+pos = 0, -57
+sprpriority = 5
+ownpal = 1
+removetime = -2
+trans = add
+scale = 1.4, 1.4
+[State 180, edition 8 ring]
+type = Explod
+trigger1 = map(arena_skin) = 8 && (Time = 10 || Time = 40)
+anim = 3302
+postype = p1
+pos = 0, 0
+sprpriority = -1
+ownpal = 1
+removetime = -2
+trans = add
+[State 180, edition 8 aura]
+type = Explod
+trigger1 = map(arena_skin) = 8 && Time = 14
+anim = 3300
+postype = p1
+pos = 0, 0
+sprpriority = -1
+ownpal = 1
+
+trans = add
+bindtime = -1
+removetime = -1
+[State 190, edition 8 glow]
+type = PalFX
+trigger1 = map(arena_skin) = 8 && Time = 8
+time = -1
+add = 31, 25, 8
+sinadd = 42, 34, 11, 24
+
+[State 190, edition 8 quote]
+type = VictoryQuote
+trigger1 = map(arena_skin) = 8 && Time = 0
+value = 3
+
+[State 180, edition 9 motes]
+type = Explod
+trigger1 = map(arena_skin) = 9 && (Anim = 180 || Anim = 181 || Anim = 182) && Time % 14 = 4
+anim = 3323
+postype = p1
+pos = 0, -10
+sprpriority = 5
+ownpal = 1
+removetime = -2
+trans = add
+[State 180, edition 9 burst]
+type = Explod
+trigger1 = map(arena_skin) = 9 && Time = 12
+anim = 3321
+postype = p1
+pos = 0, -57
+sprpriority = 5
+ownpal = 1
+removetime = -2
+trans = add
+scale = 1.4, 1.4
+[State 180, edition 9 ring]
+type = Explod
+trigger1 = map(arena_skin) = 9 && (Time = 10 || Time = 40)
+anim = 3322
+postype = p1
+pos = 0, 0
+sprpriority = -1
+ownpal = 1
+removetime = -2
+trans = add
+[State 180, edition 9 aura]
+type = Explod
+trigger1 = map(arena_skin) = 9 && Time = 14
+anim = 3320
+postype = p1
+pos = 0, 0
+sprpriority = -1
+ownpal = 1
+
+trans = add
+bindtime = -1
+removetime = -1
+[State 190, edition 9 glow]
+type = PalFX
+trigger1 = map(arena_skin) = 9 && Time = 8
+time = -1
+add = 11, 23, 31
+sinadd = 15, 31, 42, 24
+
+[State 190, edition 9 quote]
+type = VictoryQuote
+trigger1 = map(arena_skin) = 9 && Time = 0
+value = 4
+
 
 ; ── Power Charge (hold LK+MK): fills the Quantum gauge, open to attack ──
 [Statedef 195]
@@ -3899,7 +4332,23 @@ var(25) = 0
 [State -3, normal damage]
 type = AttackMulSet
 trigger1 = var(20) = 0 && var(24) = 0 && RoundState <= 2
-value = 1
+value = ifelse((GameMode = "arcade" || GameMode = "training") && map(arena_skin) = 8, 1.03, ifelse((GameMode = "arcade" || GameMode = "training") && map(arena_skin) = 9, 1.05, 1))
+
+; Edition perk (Arcade and Training only, never in Versus): a little extra meter on the first hit of each move
+[State -3, edition meter]
+type = PowerAdd
+trigger1 = (GameMode = "arcade" || GameMode = "training") && (map(arena_skin) = 8 || map(arena_skin) = 9) && MoveHit = 1 && var(26) != StateNo
+value = ifelse(map(arena_skin) = 9, 30, 20)
+
+[State -3, edition meter lock]
+type = VarSet
+trigger1 = (GameMode = "arcade" || GameMode = "training") && (map(arena_skin) = 8 || map(arena_skin) = 9) && MoveHit = 1 && var(26) != StateNo
+var(26) = StateNo
+
+[State -3, edition meter reset]
+type = VarSet
+trigger1 = MoveType != A && var(26) != 0
+var(26) = 0
 
 [State -3, rage aura]
 type = PalFX
