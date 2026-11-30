@@ -1,0 +1,31 @@
+; Angel of Death — QuantumAI Arena (charforge)
+[Info]
+name = "Angel of Death"
+displayname = "ANGEL OF DEATH"
+versiondate = 11,17,2026
+mugenversion = 1.1
+author = "QuantumAI"
+pal.defaults = 1
+localcoord = 320,240
+portraitscale = .25
+
+[Files]
+cmd = angel.cmd
+cns = angel.cns
+st = angel.cns
+stcommon = common1.cns
+sprite = angel.sff
+anim = angel.air
+sound =
+movelist = movelist.dat
+pal1 =
+
+[Palette Keymap]
+x = 1
+y = 1
+z = 1
+a = 1
+b = 1
+c = 1
+
+[Arcade]

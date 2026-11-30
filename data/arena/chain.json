@@ -2,7 +2,7 @@
   "_about": "QuantumAI Arena on-chain settings. 'network' picks the block below. Run tools/arena-shop/shop.py setup to fill skins_policy / receipt_pubkey / qai_policy (preprod test token) for your shop.",
   "network": "preprod",
   "ipfs_gateway": "https://ipfs.io/ipfs/",
-  "fighters": ["axis", "bulwark", "cipher", "volt", "yosef", "lior", "israel", "stuntz", "rossella", "sitra", "satan", "nephilim"],
+  "fighters": ["axis", "bulwark", "cipher", "volt", "yosef", "lior", "israel", "stuntz", "rossella", "sitra", "satan", "nephilim", "angel"],
   "editions": [
     { "id": "genesis", "name": "Genesis Edition", "skin": 8 },
     { "id": "quantum", "name": "Quantum Edition", "skin": 9 }

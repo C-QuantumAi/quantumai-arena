@@ -243,6 +243,9 @@ class Rig:
                 m = m & ~sw_m & ~ge
                 hole = polys[n] & (alpha | sw_m | ge) & ~m & ~drop
                 prgb = inpaint(m, hole)
+                if c.get("robe_hole_dark") and hole.any():   # fire/glow beside a weapon must not tint the fill behind it
+                    g = prgb[hole].astype(np.float32); lum = g.mean(axis=1, keepdims=True)
+                    prgb[hole] = np.clip((g * 0.35 + lum * 0.65) * float(c["robe_hole_dark"]), 0, 255).astype(np.uint8)
                 m = main_pieces(m | hole)
                 if robe_rgb is None:
                     robe_rgb = prgb.copy()
