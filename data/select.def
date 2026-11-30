@@ -11,6 +11,7 @@ stuntz, stages/mempool.def, order=3
 rossella, stages/genesis.def, order=3
 sitra, stages/third-heights/third-heights.def, order=3
 satan, stages/vault.def, order=3
+nephilim, stages/ledger.def, order=3
 randomselect
 
 [ExtraStages]

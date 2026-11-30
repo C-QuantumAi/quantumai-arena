@@ -2599,7 +2599,7 @@ ENTRANCES = {   # theme: (description, animation)
 ALT_THEMES = {   # fighter id: three entrances (the first is the signature one); one is picked at random each round
     "axis": ["digital", "glyph", "lightning"], "bulwark": ["vault", "hero", "lightning"],
     "cipher": ["glyph", "digital", "shadow"], "israel": ["hero", "lion", "aura"],
-    "lior": ["holy", "hero", "aura"], "rossella": ["blades", "lightning", "shadow"],
+    "lior": ["holy", "hero", "aura"], "nephilim": ["vault", "aura", "shadow"], "rossella": ["blades", "lightning", "shadow"],
     "satan": ["hellfire", "shadow", "vault"], "sitra": ["shadow", "hellfire", "glyph"],
     "stuntz": ["aura", "stunt", "lightning"], "volt": ["lightning", "stunt", "blades"],
     "yosef": ["lion", "blades", "vault"],
@@ -2610,8 +2610,8 @@ RIVALS = {   # fighter id -> in-game names of the fighters it has a rival intro 
     "yosef": ["The Sitra Achra"], "sitra": ["Yosef ben Ephraim"],
     "axis": ["Cipher"], "cipher": ["AXIS"],
     "israel": ["Super Stuntz"], "stuntz": ["Israel"],
-    "volt": ["Bulwark"], "bulwark": ["Volt"],
-    "rossella": ["The Satan"],
+    "volt": ["Bulwark"], "bulwark": ["Volt", "Nephilim"],
+    "rossella": ["The Satan"], "nephilim": ["Bulwark"],
 }
 
 def entrance_state(spec, H, ex):

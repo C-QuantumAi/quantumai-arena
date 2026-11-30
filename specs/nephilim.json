@@ -1,0 +1,81 @@
+{
+  "id": "nephilim",
+  "name": "Nephilim",
+  "displayname": "NEPHILIM",
+  "author": "QuantumAI",
+  "archetype": "balanced",
+  "bio": "A fallen giant in ancient plate who wakes among ruined arches, carrying a runed greatsword older than the ruins. Heavy, patient and honest: wide sweeping cuts, a rune-fire super, and no wasted motion.",
+  "style": {
+    "body": [
+      92,
+      86,
+      80,
+      255
+    ],
+    "trim": [
+      40,
+      36,
+      34,
+      255
+    ],
+    "skin": [
+      186,
+      150,
+      120,
+      255
+    ],
+    "accent": [
+      214,
+      150,
+      60,
+      255
+    ],
+    "build": "heavy"
+  },
+  "art": {
+    "portrait": "art/nephilim/portrait.png",
+    "face": "art/nephilim/face.png",
+    "source": "art/nephilim/source.jpg"
+  },
+  "rig": "art/nephilim/rig.json",
+  "stats": {
+    "life": 1180,
+    "attack": 120,
+    "defence": 112,
+    "back": 16,
+    "front": 18,
+    "height": 125,
+    "walk": 2.5,
+    "run": 5.1,
+    "jump": 7.8,
+    "airjumps": 0,
+    "scale": 1.0
+  },
+  "moves": {
+    "special1": {
+      "name": "Rune Cleave"
+    },
+    "special2": {
+      "name": "Giant's Rise"
+    },
+    "super": {
+      "name": "Fallen Kingdom"
+    },
+    "special3": {
+      "name": "Titan Charge"
+    },
+    "combo": {
+      "name": "Ruin Chain"
+    },
+    "finisher": {
+      "name": "Last Judgement"
+    }
+  },
+  "quotes": [
+    "I was old when these walls were new.",
+    "Kneel. The stone remembers.",
+    "Rise again. I have time."
+  ],
+  "finisher_style": "plunge",
+  "theme": "vault"
+}

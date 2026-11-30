@@ -60,7 +60,7 @@ ROOT = os.path.abspath(os.path.join(HERE, "..", ".."))
 CHAIN_JSON = os.path.join(ROOT, "data", "arena", "chain.json")
 
 FIGHTER_NAMES = {"axis": "AXIS", "bulwark": "Bulwark", "cipher": "Cipher", "volt": "Volt",
-                 "yosef": "Yosef ben Ephraim", "lior": "Lior ben Iftah", "israel": "Israel", "stuntz": "Super Stuntz", "rossella": "Rossella", "sitra": "The Sitra Achra", "satan": "The Satan"}
+                 "yosef": "Yosef ben Ephraim", "lior": "Lior ben Iftah", "israel": "Israel", "stuntz": "Super Stuntz", "rossella": "Rossella", "sitra": "The Sitra Achra", "satan": "The Satan", "nephilim": "Nephilim"}
 
 # ── config / state ────────────────────────────────────────────────────────
 
