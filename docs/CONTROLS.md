@@ -174,3 +174,10 @@ Training mode shows, over the stage: **inputs** (bottom left, numpad notation: 6
 
 - **Time Attack** is in the Extras menu next to Survival: clear the ladder as fast as you can (6 matches by default).
 - **Rival intros**: some pairs have a stare-down before the round (a "RIVAL MATCH" banner, slow zoom and a tremor) about half the time they meet: Lior vs The Satan, Yosef vs The Sitra Achra, AXIS vs Cipher, Israel vs Super Stuntz, Volt vs Bulwark, Rossella vs The Satan.
+
+## Pause menu
+
+Esc (or Start) pauses a fight. **Continue**, **Restart Round** (this round again), **Restart Match** (the whole
+match from round 1), Controls (including **Reset to Arena Layout**), Command List, Character Change and Exit.
+**Reset to Arena Layout** is also in the title menu under Settings > Controls. It restores the keyboard and
+controller buttons, Stick + D-pad, Button Assist, Left+Right handling and the stick / trigger sensitivity.
