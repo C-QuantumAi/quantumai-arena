@@ -17,3 +17,4 @@ save/arena_wallet.json
 save/arena_wallet.log
 save/nft/
 tools/arena-shop/editions/
+__pycache__/
