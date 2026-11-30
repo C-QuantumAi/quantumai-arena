@@ -204,6 +204,7 @@ local function eachPlayer(fn)
 end
 
 local function prepareMatch()
+	vault.badgeFrames = 0
 	-- fighters controlled by a person wear their equipped skins
 	local human = {}
 	eachPlayer(function(i)
@@ -256,6 +257,108 @@ local function settleMatch()
 	end
 	vault.award(total, #parts > 0 and table.concat(parts, ', ') or 'match played')
 end
+
+-- ── badges: shown in the fight, on the select and Versus screens, and in the Vault ──
+-- Edition skins (8, 9) and $QAI holder skins (10, 11) get a labelled badge. Text only, drawn over whatever screen is up.
+vault.BADGES = {
+	[8]  = { 'GENESIS EDITION', 255, 205, 70 },
+	[9]  = { 'QUANTUM EDITION', 90, 190, 255 },
+	[10] = { 'QAI HOLDER', 110, 160, 255 },
+	[11] = { 'QAI WHALE', 150, 140, 255 },
+}
+local bd = {}
+local function badgeInit()
+	if bd.ready ~= nil then return bd.ready end
+	local ok, f = pcall(fontNew, 'Cinzel_Black.def', -1)
+	if not ok or not f then bd.ready = false return false end
+	local function mk(al)
+		local ti = textImgNew()
+		textImgSetFont(ti, f)
+		textImgSetLocalcoord(ti, arena.W or 427, 240)
+		textImgSetAlign(ti, al)
+		return ti
+	end
+	bd.l, bd.r, bd.c = mk(1), mk(-1), mk(0)
+	bd.ready = true
+	return true
+end
+
+local function drawBadge(skin, x, y, align, alpha, label)
+	local b = vault.BADGES[skin]
+	if not b or not badgeInit() then return end
+	local ti = align < 0 and bd.r or (align > 0 and bd.l or bd.c)
+	local a = math.floor(255 * (alpha or 1))
+	textImgSetText(ti, '[ ' .. (label or b[1]) .. ' ]')
+	textImgSetScale(ti, .34, .34)
+	textImgSetColor(ti, 8, 10, 18, a)
+	for _, o in ipairs({ { -1, 0 }, { 1, 0 }, { 0, -1 }, { 0, 1 } }) do
+		textImgSetPos(ti, x + o[1] * .7, y + o[2] * .7)
+		textImgDraw(ti)
+	end
+	textImgSetPos(ti, x, y)
+	textImgSetColor(ti, b[2], b[3], b[4], a)
+	textImgDraw(ti)
+end
+
+-- the holder tier of the linked wallet, if any
+local function walletTierSkin()
+	local w = vault.wallet()
+	if w and w.linked and type(w.tier) == 'table' then return tonumber(w.tier.skin) end
+end
+
+-- the skin this fighter would wear right now (only skins that have a badge)
+local function badgeSkinFor(name)
+	local f = fighterByName(name)
+	if not f then return 0 end
+	local sk = vault.equippedSkin(f.id)
+	if vault.BADGES[sk] and vault.skinAvailable(f.id, sk, nil) then return sk end
+	return 0
+end
+
+-- select screen and Versus screen (called from arena.lua while those screens are up)
+function vault.drawScreenBadges(tag)
+	local W = arena.W or 427
+	if tag == 'select' then
+		local sk = walletTierSkin()
+		if sk then drawBadge(sk, W - 8, 10, -1, 1) end
+	elseif tag == 'versus' then
+		local okm, mode = pcall(gameMode)
+		for side = 1, 2 do
+			if side == 1 or (okm and mode == 'versus') then
+				local ps = start and start.p and start.p[side]
+				local sel = ps and ps.t_selected and ps.t_selected[1]
+				if sel and sel.ref ~= nil then
+					local okn, nm = pcall(getCharName, sel.ref)
+					local sk = okn and badgeSkinFor(nm) or 0
+					if sk > 0 then drawBadge(sk, side == 1 and 8 or (W - 8), 226, side == 1 and 1 or -1, 1) end
+				end
+			end
+		end
+	end
+end
+
+-- in the fight: a badge under each life bar for the first seconds
+vault.badgeFrames = 9999
+hook.add('loop', 'arena.badges', function()
+	pcall(function()
+		vault.badgeFrames = vault.badgeFrames + 1
+		if vault.badgeFrames > 420 then return end
+		local W = arena.W or 427
+		local a = math.min(1, (420 - vault.badgeFrames) / 60)
+		for i = 1, 8 do
+			if player(i) then
+				local ok, sk = pcall(map, 'arena_skin')
+				sk = ok and tonumber(sk) or 0
+				if vault.BADGES[sk] then
+					local side = sideOf(i)
+					drawBadge(sk, side == 1 and 8 or (W - 8), 40, side == 1 and 1 or -1, a)
+				end
+			end
+		end
+		player(1)
+	end)
+	pcall(player, 1)
+end)
 
 hook.add('loop', 'arena.vault', function()
 	local ok, err = pcall(function()
@@ -417,6 +520,9 @@ function vault.screen()
 		clearColor(bg.bgclearcolor[1], bg.bgclearcolor[2], bg.bgclearcolor[3])
 		main.f_menuCommonDraw(t, item, cursorPosY, moveTxt, motif.option_info, bg, true)
 		if t[item] and t[item].nft then drawEmblem(t[item].nft) end
+		if t[item] and t[item].skin and vault.BADGES[t[item].skin] then drawBadge(t[item].skin, 8, 226, 1, 1) end
+		local wsk = walletTierSkin()
+		if wsk then drawBadge(wsk, (arena.W or 427) - 8, 226, -1, 1) end
 		if arena.tick then arena.tick() else arena.drawToast() end
 		refresh()
 		cursorPosY, moveTxt, item = main.f_menuCommonCalc(t, item, cursorPosY, moveTxt, motif.option_info, motif.option_info.cursor)

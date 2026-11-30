@@ -777,6 +777,31 @@ do
 	else
 		print('vault.lua: ' .. tostring(err))
 	end
+	-- Badges on the select and Versus screens: those loops live in start.lua, so tag them while they run and draw
+	-- the badges from a wrapped refresh() (once per frame). Any failure just means no badge.
+	if arena.vault and arena.vault.drawScreenBadges and type(start) == 'table' then
+		local function tagged(name, tag)
+			local orig = start[name]
+			if type(orig) ~= 'function' then return end
+			start[name] = function(...)
+				local prev = arena.screenTag
+				arena.screenTag = tag
+				local r = table.pack(pcall(orig, ...))
+				arena.screenTag = prev
+				if not r[1] then error(r[2], 0) end
+				return table.unpack(r, 2, r.n)
+			end
+		end
+		tagged('f_selectScreen', 'select')
+		tagged('f_selectVersus', 'versus')
+		local origRefresh = refresh
+		if type(origRefresh) == 'function' then
+			refresh = function(...)
+				if arena.screenTag then pcall(arena.vault.drawScreenBadges, arena.screenTag) end
+				return origRefresh(...)
+			end
+		end
+	end
 end
 
 return arena

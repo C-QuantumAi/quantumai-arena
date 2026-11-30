@@ -138,6 +138,18 @@ minting editions; supplies are capped by the shop. If you'd rather freeze the
 collection later, mint the remainder and switch to a time-locked policy for any
 new editions.
 
+## What the skins do besides colours
+
+| Skin | Extras |
+|---|---|
+| **Genesis Edition** | Gold-dust entrance, gold aura / burst / ring on the win pose, projectiles, beams and hit bursts in gold, its own victory quote, a gold badge. In Arcade and Training only: +3 % damage and a little extra meter on the first hit of each move. |
+| **Quantum Edition** | Blue-lightning entrance, blue win-pose effects and projectiles, its own victory quote, a blue badge. Arcade and Training only: +5 % damage and a little more meter. |
+| **Cardano Blue / Abyss** (holder tiers) | A "QAI HOLDER" / "QAI WHALE" badge: in the fight, on the Vault and select screens, and on the Versus screen. |
+
+The combat bonuses are switched off in Versus (and Brawl, Watch and every other mode), so a purchase never
+changes a fight between two people. They are small on purpose. Everything else is cosmetic. The victory quote
+only shows if the victory screen is on. The badges are plain text and may need nudging once seen in the engine.
+
 ## The QAI token is pinned
 
 The game counts only the real $QAI token on Cardano mainnet: policy

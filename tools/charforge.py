@@ -342,9 +342,16 @@ def limb_box(p, joints, pad=8, style=None):
 
 def breathe(t): return pose(head=(0, 112 + 2 * math.sin(t)), neck=(0, 98 + 1.5 * math.sin(t)), shl=(-8, 94 + math.sin(t)), shr=(8, 94 + math.sin(t)))
 
-def FX(kind, ticks, clsn1=None, clsn2=None, frame=0):
-    """A non-skeleton sprite frame (projectile, beam, banner…): (None, ticks, None, "", fxinfo)."""
-    return (None, ticks, None, "", dict(kind=kind, clsn1=clsn1, clsn2=clsn2, frame=frame))
+def FX(kind, ticks, clsn1=None, clsn2=None, frame=0, tint=None):
+    """A non-skeleton sprite frame (projectile, beam, banner…): (None, ticks, None, "", fxinfo). tint = (r, g, b) recolours it."""
+    return (None, ticks, None, "", dict(kind=kind, clsn1=clsn1, clsn2=clsn2, frame=frame, tint=tint))
+
+# Edition skins (Vault skin 8 Genesis, 9 Quantum) get recoloured effects: anim numbers base+0.. (3300 gold, 3320 blue)
+EDITION_FX = {8: (3300, (255, 205, 70)), 9: (3320, (90, 190, 255))}
+EDITION_QUOTE = {8: 3, 9: 4}
+def skinanim(base, off):
+    """CNS expression: the edition-coloured version of an effect anim, else the normal one."""
+    return f"ifelse(map(arena_skin) = 8, {3300 + off}, ifelse(map(arena_skin) = 9, {3320 + off}, {base}))"
 
 def anims(arch, fstyle=None, multi2=False, s4=None):
     """Return list of (action_no, frames) where frames = [(pose, ticks, clsn1 joints|None, flags)]"""
@@ -409,6 +416,17 @@ def anims(arch, fstyle=None, multi2=False, s4=None):
     A[3197] = [FX("warp", 2, frame=i) for i in range(12)]
     A[3198] = [FX("ring", 2, frame=i) for i in range(9)]
     A[3199] = [FX("motes", 3, frame=i) for i in range(8)]
+    for _sk, (_b, _col) in EDITION_FX.items():   # edition-coloured aura, burst, ring, motes, projectiles
+        A[_b] = [FX("aura", 3, frame=i, tint=_col) for i in range(8)]
+        A[_b + 1] = [FX("burst", 2, frame=i, tint=_col) for i in range(8)]
+        A[_b + 2] = [FX("ring", 2, frame=i, tint=_col) for i in range(9)]
+        A[_b + 3] = [FX("motes", 3, frame=i, tint=_col) for i in range(8)]
+        A[_b + 4] = [FX("orb", 4, clsn1=(-16, -16, 16, 16), clsn2=(-16, -16, 16, 16), tint=_col)]
+        A[_b + 5] = [FX("orb2", 4, clsn1=(-14, -14, 14, 14), clsn2=(-14, -14, 14, 14), tint=_col)]
+        if s4 and s4.get("kind") == "beam":
+            A[_b + 6] = [FX("beam", 2, clsn1=(-10, -16, 260, 16), clsn2=(-10, -16, 260, 16), tint=_col), FX("beam2", 2, clsn1=(-10, -16, 260, 16), clsn2=(-10, -16, 260, 16), tint=_col)]
+        if arch == "zoner":
+            A[_b + 7] = [FX("beam", 3, clsn1=(-10, -22, 300, 22), clsn2=(-10, -22, 300, 22), tint=_col), FX("beam2", 3, clsn1=(-10, -22, 300, 22), clsn2=(-10, -22, 300, 22), tint=_col)]
     # ── normals ──
     def strike(no, wind, hitp, rec, joints, ticks=(3, 2, 6, 5), dmgflag=""):
         A[no] = [(lerp_pose(STAND, wind, 0.6), ticks[0], None, ""), (lerp_pose(wind, hitp, 0.5), ticks[1], None, ""),
@@ -885,6 +903,8 @@ down.friction.threshold = .05
 victory1 = "{S['quotes'][0]}"
 victory2 = "{S['quotes'][1]}"
 victory3 = "{S['quotes'][2]}"
+victory4 = "{S['name']} - Genesis Edition. The first of its kind, and it shows."
+victory5 = "{S['name']} - Quantum Edition. Every outcome collapsed in my favour."
 
 ;----------------------------------------------------------------------------
 ; Normals — the four-frame rhythm: wind-up, hit frame (Clsn1 from the AIR), recovery
@@ -2134,6 +2154,9 @@ ctrl = 1
     text = "\n".join(o)
     text = add_effects(text, spec)
     text = add_systems(text, spec)
+    import re as _re
+    for n, off in ((1050, 4), (1250, 5), (1350, 6), (3105, 7), (3192, 1)):   # edition skins: recoloured projectiles and hit bursts
+        text = _re.sub(rf"(?m)^(proj(?:hit|rem)?anim) = {n}$", lambda m: f"{m.group(1)} = {skinanim(n, off)}", text)
     open(path, "w").write(text)
 
 # ── Effects layer: dust, accent sparks, afterimages, camera zoom ─────────
@@ -2610,6 +2633,8 @@ trigger1 = 1
 flag = Intro
 
 """
+    for sk, (b, col) in EDITION_FX.items():   # edition owners get their own entrance
+        out += f"[State 190, edition {sk}]\ntype = ChangeState\ntrigger1 = map(arena_skin) = {sk}\nvalue = {1904 + sk - 7}\n\n"
     rv = [n for n in RIVALS.get(spec.get("id"), [])]
     for n in rv:
         out += f'[State 190, rival {n}]\ntype = ChangeState\ntrigger1 = P2Name = "{n}" && Random % 2 = 0\nvalue = 1904\n\n'
@@ -2617,6 +2642,11 @@ flag = Intro
         out += f"[State 190, pick {i}]\ntype = ChangeState\ntrigger1 = {'Random % 3 = ' + str(i) if i < 2 else '1'}\nvalue = {1901 + i}\n\n"
     for i, th in enumerate(themes):
         out += _entrance_body(spec, H, ex, th, 1901 + i)
+    for sk, (b, col) in EDITION_FX.items():   # 1905 Genesis (gold dust), 1906 Quantum (blue lightning)
+        body = _entrance_body(spec, H, ex, "aura", 1904 + sk - 7, tint=col)
+        for old, off in (("anim = 3196", 0), ("anim = 3192", 1), ("anim = 3198", 2), ("anim = 3272", 3)):
+            body = body.replace(old, f"anim = {b + off}")
+        out += body.replace("(aura)", "(Genesis Edition: gold dust)" if sk == 8 else "(Quantum Edition: blue lightning)")
     if rv:
         out += """; ── Rival stare-down (only when facing a rival) ──
 [Statedef 1904]
@@ -2670,8 +2700,8 @@ value = 0
 """
     return out
 
-def _entrance_body(spec, H, ex, th, st):
-    acc = spec["style"]["accent"]
+def _entrance_body(spec, H, ex, th, st, tint=None):
+    acc = list(tint) if tint else spec["style"]["accent"]
     head = lambda anim, physics="S": f"""; ── Entrance ({th}): {ENTRANCES.get(th, '')} ──
 [Statedef {st}]
 type = S
@@ -2782,6 +2812,19 @@ flag = Intro
             + ex(st, "ring", "Time = 12", 3198, prio=-1, extra="trans = add") + ex(st, "light", "Time = 14 || Time = 30", 3199, pos="0, -10", prio=4, extra="trans = add")
             + flash(13, "200, 190, 140", 18) + shake(12, 14, 4) + snd(12, "S5, 2") + done)
 
+def edition_win(ex, H):
+    """Win-pose extras for edition skins (8 Genesis: gold dust and a gold glow, 9 Quantum: blue lightning) and their own win quote."""
+    out = ""
+    for sk, (b, col) in EDITION_FX.items():
+        c = f"map(arena_skin) = {sk}"
+        out += ex(180, f"edition {sk} motes", f"{c} && (Anim = 180 || Anim = 181 || Anim = 182) && Time % 14 = 4", b + 3, pos="0, -10", prio=5, extra="trans = add")
+        out += ex(180, f"edition {sk} burst", f"{c} && Time = 12", b + 1, pos=f"0, -{round(H * 0.6)}", prio=5, extra="trans = add\nscale = 1.4, 1.4")
+        out += ex(180, f"edition {sk} ring", f"{c} && (Time = 10 || Time = 40)", b + 2, prio=-1, extra="trans = add")
+        out += ex(180, f"edition {sk} aura", f"{c} && Time = 14", b, prio=-1, extra="trans = add\nbindtime = -1\nremovetime = -1")
+        out += _sc(f"edition {sk} glow", "PalFX", f"{c} && Time = 8", time=-1, add=f"{col[0] // 8}, {col[1] // 8}, {col[2] // 8}", sinadd=f"{col[0] // 6}, {col[1] // 6}, {col[2] // 6}, 24")
+        out += _sc(f"edition {sk} quote", "VictoryQuote", f"{c} && Time = 0", value=EDITION_QUOTE[sk])
+    return out
+
 def showcase_states(spec, H):
     """Entrances, win poses, Power Charge and Quantum Step (all fighters)."""
     acc = spec["style"]["accent"]
@@ -2829,6 +2872,7 @@ type = PlaySnd
 trigger1 = Time = 6
 value = S20, 0
 
+{edition_win(ex, H)}
 ; ── Power Charge (hold LK+MK): fills the Quantum gauge, open to attack ──
 [Statedef 195]
 type = S
@@ -3255,7 +3299,23 @@ var(25) = 0
 [State -3, normal damage]
 type = AttackMulSet
 trigger1 = var(20) = 0 && var(24) = 0 && RoundState <= 2
-value = 1
+value = ifelse((GameMode = "arcade" || GameMode = "training") && map(arena_skin) = 8, 1.03, ifelse((GameMode = "arcade" || GameMode = "training") && map(arena_skin) = 9, 1.05, 1))
+
+; Edition perk (Arcade and Training only, never in Versus): a little extra meter on the first hit of each move
+[State -3, edition meter]
+type = PowerAdd
+trigger1 = (GameMode = "arcade" || GameMode = "training") && (map(arena_skin) = 8 || map(arena_skin) = 9) && MoveHit = 1 && var(26) != StateNo
+value = ifelse(map(arena_skin) = 9, 30, 20)
+
+[State -3, edition meter lock]
+type = VarSet
+trigger1 = (GameMode = "arcade" || GameMode = "training") && (map(arena_skin) = 8 || map(arena_skin) = 9) && MoveHit = 1 && var(26) != StateNo
+var(26) = StateNo
+
+[State -3, edition meter reset]
+type = VarSet
+trigger1 = MoveType != A && var(26) != 0
+var(26) = 0
 
 [State -3, rage aura]
 type = PalFX
@@ -3494,6 +3554,8 @@ def _cutin(which, acc, spec):
 
 def _render_fx_units(fx, style, spec):
     """Effect sprites. Returns (image, axis_x, axis_y)."""
+    if fx.get("tint"):   # edition-coloured copy of an effect: generic look in the tint colour
+        style = dict(style, accent=list(fx["tint"]) + [255], fx=None); spec = dict(spec, theme="")
     acc = tuple(style["accent"]); kind = fx["kind"]
     look = style.get("fx")
     if kind in ("orb", "orb2") and look == "slash":
@@ -3533,7 +3595,7 @@ def _render_fx_units(fx, style, spec):
         img = Image.new("RGBA", (w, h), (0, 0, 0, 0)); d = ImageDraw.Draw(img)
         wob = 3 if kind == "beam2" else 0
         bc = spec["moves"].get("special4", {}).get("color")   # optional beam colour (eye lasers)
-        if bc: acc = tuple(bc) + (255,)
+        if bc and not fx.get("tint"): acc = tuple(bc) + (255,)
         d.rounded_rectangle([0, 2 + wob, w - 1, h - 3 - wob], radius=20, fill=acc[:3] + (120,))
         d.rounded_rectangle([0, 10 + wob, w - 1, h - 11 - wob], radius=12, fill=acc)
         d.rounded_rectangle([0, 18, w - 1, h - 19], radius=6, fill=(240, 250, 255, 255))
