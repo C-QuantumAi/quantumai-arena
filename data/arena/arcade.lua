@@ -54,6 +54,10 @@ local function pkInit()
 	for _, st in ipairs(STAGES) do pk.stagePrev[st.preview] = animNew(sff, '2,' .. st.preview .. ', 0,0, -1') end
 	pk.stageRand = animNew(sff, '2,99, 0,0, -1')
 	pk.line = txt(pk.small, 0)
+	if rectNew then
+		local okr, r = pcall(rectNew)
+		if okr and r then pk.rect = r rectSetLocalcoord(r, W, 240) end
+	end
 	pk.ready = true
 	return true
 end
@@ -88,34 +92,23 @@ local function charScale(f)
 	return (f.data.portraitscale or 1) * 320 / (f.data.localcoord or 320)
 end
 
-local CELL, GAP = 32, 4
--- Same strip as the main select screen (patch 0008): a band along the bottom at most
--- 93 units tall, cells shrinking 27 > 20 > 16 > 13 > 10 > 8 > 7 as the roster grows,
--- so a 400+ fighter import never covers the portraits.
-local SIZES = { {32, 4}, {27, 4}, {20, 3}, {16, 2}, {13, 2}, {10, 2}, {8, 1}, {7, 1} }
-local STRIP_W, STRIP_H = 408, 93
-local function grid(n)
-	local cols, rows
-	for _, s in ipairs(SIZES) do
-		CELL, GAP = s[1], s[2]
-		cols = math.max(1, math.min(n, math.floor((STRIP_W + GAP) / (CELL + GAP))))
-		rows = math.ceil(n / cols)
-		if rows * (CELL + GAP) <= STRIP_H then break end
-	end
-	-- spread the cards evenly over the rows (no half-empty last row when it can be avoided)
-	cols = math.min(cols, math.ceil(n / rows))
-	local x0 = W / 2 - (cols * (CELL + GAP) - GAP) / 2
-	local y0 = 236 - rows * (CELL + GAP)
-	return cols, rows, x0, y0
+-- the same strip as the select screen (data/arena/selstrip.lua reads [Select Info]),
+-- so the opponent pick looks and sits exactly like P1's pick
+local SS
+do
+	local f = loadfile and loadfile('data/arena/selstrip.lua')
+	local ok, m = pcall(f or function() end)
+	if ok and type(m) == 'table' then SS = m end
 end
 
 -- returns a roster entry, or nil to leave Arcade
 local function pickOpponent(match, beaten)
-	if not pkInit() then
+	if not pkInit() or not SS then
 		return roster[((match - 1) % #roster) + 1]
 	end
 	local n = #roster + 1               -- + Random
-	local cols, rows, x0, y0 = grid(n)
+	local L = SS.layout(n)
+	local CELL, y0 = L.cell, L.y0
 	local i = 1
 	for k, f in ipairs(roster) do
 		if not beaten[f.ref] and f.ref ~= p1ref then i = k break end
@@ -146,22 +139,32 @@ local function pickOpponent(match, beaten)
 			put(pk.name2, 'RANDOM', W - 8, y0 - 20, .5, 255, 200, 160)
 		end
 		put(pk.vs, 'VS', W / 2, 120, 1.2, 255, 150, 60)
-		-- the grid
+		-- the strip: same cells, size and place as the select screen
+		SS.keepVisible(L, i)
 		for k = 1, n do
-			local c, r = (k - 1) % cols, math.floor((k - 1) / cols)
-			local x, y = x0 + c * (CELL + GAP), y0 + r * (CELL + GAP)
-			local g = roster[k]
-			if g then
-				local face = charSprite(pk.faces, g, 0)
-				if face then
-					local s = charScale(g) * CELL / 25
-					anim(face, x, y, s)
+			local x, y = SS.cellXY(L, k)
+			if x then
+				local g = roster[k]
+				SS.cellBg(L, x, y)
+				if g then
+					if not SS.face(L, g.ref + 1, x, y) then
+						local face = charSprite(pk.faces, g, 0)
+						if face then anim(face, x, y, charScale(g) * CELL / 25) end
+					end
+					if beaten[g.ref] then anim(pk.dim, x, y, CELL / 128) end
+				elseif not SS.random(L, x, y) then
+					anim(pk.rand, x, y, CELL / 128)
 				end
-				if beaten[g.ref] then anim(pk.dim, x, y, CELL / 128) end
-			else
-				anim(pk.rand, x, y, CELL / 128)
+				anim(pk.frame[k == i and 1 or 0], x, y, CELL / 128)
 			end
-			anim(pk.frame[k == i and 1 or 0], x, y, CELL / 128)
+		end
+		if pk.rect then
+			SS.scrollbar(L, function(x, y, w, h, r, g, b)
+				rectSetColor(pk.rect, r, g, b)
+				rectSetWindow(pk.rect, x, y, x + w, y + h)
+				rectUpdate(pk.rect)
+				rectDraw(pk.rect, 0)
+			end)
 		end
 		put(pk.hint, 'Arrows: choose   ·   Enter or Cross/A: fight   ·   Esc or B/Circle: quit Arcade', W / 2, y0 - 7, .26, 150, 170, 200)
 		refresh()
@@ -184,11 +187,12 @@ local function pickOpponent(match, beaten)
 				return pick
 			end
 		else
-			local d = 0
-			if getInput(-1, {'R'}) then d = 1 elseif getInput(-1, {'L'}) then d = -1
-			elseif getInput(-1, {'D'}) then d = cols elseif getInput(-1, {'U'}) then d = -cols end
-			if d ~= 0 then
-				i = ((i - 1 + d) % n) + 1
+			local dir = nil
+			for _, k in ipairs({'R', 'L', 'D', 'U'}) do
+				if getInput(-1, {k}) then dir = k break end
+			end
+			if dir then
+				i = SS.move(L, i, dir)
 				snd(motif.option_info.cursor.move.snd)
 			end
 		end

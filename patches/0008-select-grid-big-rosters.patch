@@ -24,8 +24,8 @@ index 0000000..5f4eddf
 +
 +const (
 +	arenaBaseCell   = 27  // cell size the motif art is drawn for
-+	arenaGridBottom = 238 // the strip's bottom edge is anchored here
-+	arenaGridMaxH   = 93  // tallest strip: three full-size rows; portraits sit above it
++	arenaGridBottom = 228 // the strip's bottom edge: 12 units above the screen edge, so TVs and overscan never cut a row
++	arenaGridMaxH   = 83  // tallest strip (top at y 145); portraits, names and labels sit above it
 +	arenaGridMargin = 12  // free space kept at each side of the screen
 +	arenaGridWide   = 372 // widest strip at full cell size (12 cells), as before
 +)
@@ -39,7 +39,7 @@ index 0000000..5f4eddf
 +}
 +
 +// Cell sizes from largest to smallest. The last two (8 and 7 units) are what 400+ fighters need: at 16:9 the strip is
-+// 50 cells wide, so 7-unit cells hold 550 in the same three-row-high band. Our look stays: strip below, portraits above.
++// 50 cells wide, so 7-unit cells hold 500 (10 rows) in the same band. Our look stays: strip below, portraits above.
 +// Each row count (3, 4, 5, 6, 7) uses the largest cell that keeps rows*(cell+gap) within arenaGridMaxH.
 +var arenaCellSizes = [][2]int{{27, 4}, {20, 3}, {16, 2}, {13, 2}, {10, 2}, {8, 1}, {7, 1}}
 +

@@ -81,7 +81,7 @@ Everything is 16:9 and made for 1920×1080: menus and stages are 427×240 units 
 
 ## Arcade
 
-Pick your fighter on the select screen, then **choose every opponent yourself**: before each of the 6 matches a "Choose your opponent" screen shows the roster (Arena and imported fighters) with your fighter on the left and the highlighted opponent on the right. Fighters you've beaten are marked and can't be picked again; the Random card picks one you haven't beaten. Then **choose the stage** for that match (any of the six stages, or Random) on the "Choose the stage" screen; Esc there goes back to the opponent picker. Esc on the opponent picker leaves Arcade. The script is `data/arena/arcade.lua`; its sprites, stage previews (`art/stage-previews/`) and stage list come from `tools/arcadeforge.py`.
+Pick your fighter on the select screen, then **choose every opponent yourself**: before each of the 6 matches a "Choose your opponent" screen shows the roster (Arena and imported fighters) in the same strip as the select screen (same place, cell size and rows; `data/arena/selstrip.lua` reads them from `[Select Info]`) with your fighter on the left and the highlighted opponent on the right. Fighters you've beaten are marked and can't be picked again; the Random card picks one you haven't beaten. Then **choose the stage** for that match (any of the six stages, or Random) on the "Choose the stage" screen; Esc there goes back to the opponent picker. Esc on the opponent picker leaves Arcade. The script is `data/arena/arcade.lua`; its sprites, stage previews (`art/stage-previews/`) and stage list come from `tools/arcadeforge.py`.
 
 ## Story Tower and the Vault
 
@@ -103,7 +103,7 @@ Equipped skins are worn by the human-controlled side. The Vault also shows your 
 
 ## Brawl Room (4-player free-for-all)
 
-**Versus → Brawl Room.** Up to four fighters, everyone against everyone, with Smash-style rules:
+**Versus → Brawl Room.** Up to four fighters, everyone against everyone, with Smash-style rules. Fighters are picked on the select screen's strip (same as Arcade), with four player panels (portrait, name, Human / CPU / Off) above it; each player's pick is marked in their colour:
 
 - **No life bars.** Hits raise a fighter's **damage %**, and the higher it is, the farther the next hit launches them (past about 60 %, every hit launches).
 - **Stocks.** Fly past the sides or top of the screen, or fall off the island into the clouds, and you lose a stock; you respawn above the stage at 0 % with a moment of invincibility. The last fighter with stocks left wins.
@@ -213,6 +213,7 @@ data/arena/arena.lua  menu module (hexagon title menu, Controls, Arena defaults,
 data/arena/vault.lua  QAI Credits, the Vault screen, skins applied in matches
 data/arena/tower.lua  Story Tower chapters
 data/arena/brawl.lua  Brawl Room: setup, in-match display, results (+ brawl_match.lua)
+data/arena/selstrip.lua  the select screen's fighter strip, shared by Arcade's opponent pick and the Brawl Room
 stages/<brawl stage>/  the 12 Brawl Room stages, each with its stage character kit/ (platforms, hazard, items) — tools/brawlforge.py + brawlstages.py
 data/arena/chain.json on-chain settings (network, Koios, QAI policy, skins policy, tiers, editions)
 data/arena/web/    the wallet link page (served by the game on localhost)

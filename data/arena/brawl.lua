@@ -301,70 +301,36 @@ message = function(title, lines)
 	end
 end
 
--- ── players and fighters: the four player panels on top, the roster grid below ──
-local GRID_COLS, GRID_ROWS, GCELL, GPITCH, GY = 12, 3, 27, 31, 112
-local fsAnims = {}
-local fsBoost = {}
-
-local function fighterAnim(f)
-	if not f or not f.row then return nil end
-	local ch = main.t_selChars[f.row]
-	if not ch then return nil end
-	if fsAnims[f.row] then return fsAnims[f.row], ch end
-	if not fsBoost[f.row] then
-		fsBoost[f.row] = true
-		if f.ref ~= nil then pcall(main.f_preloadBoostChar, f.ref) end
-	end
-	if f.ref == nil then return nil end
-	if not ch.cell_data_ready then
-		if main.f_materializeCharCell then pcall(main.f_materializeCharCell, f.row) end
-		if not ch.cell_data_ready then return nil end
-	end
-	local params = motif.select_info.portrait
-	for _, v in ipairs(main.f_animSprLookups(params)) do
-		local a = animGetPreloadedCharData(ch.char_ref, v[1], v[2])
-		if a then
-			animSetLocalcoord(a, motif.info.localcoord[1], motif.info.localcoord[2])
-			animSetLayerno(a, 1)
-			fsAnims[f.row] = a
-			return a, ch
-		end
-	end
-	return nil
-end
-
--- a portrait inside a w x h box; the art is drawn for a 27-unit cell and scaled to fit
-local function drawFighter(f, x, y, w, h)
-	local a, ch = fighterAnim(f)
-	if not a then return false end
-	local k = (math.min(w, h) / GCELL) * ch.portraitscale * motif.info.localcoord[1] / ch.localcoord
-	animSetScale(a, k, k)
-	local o = motif.select_info.portrait.offset or { 0, 0 }
-	animSetPos(a, x + (o[1] or 0) * w / GCELL, y + (o[2] or 0) * h / GCELL)
-	animUpdate(a)
-	animDraw(a)
-	return true
+-- ── players and fighters: the select screen's strip at the bottom, four player
+-- panels (portrait, name, Human/CPU/Off) above it. The strip is the same one the
+-- P1 select screen and Arcade's opponent pick use (data/arena/selstrip.lua).
+local SS
+do
+	local f = loadfile and loadfile('data/arena/selstrip.lua')
+	local ok, m = pcall(f or function() end)
+	if ok and type(m) == 'table' then SS = m end
 end
 
 function brawl.fighterSelect()
 	if not HAS_ENGINE then return nil end
-	if not fsInit() then return 'next' end   -- no fonts: leave the settings to the menu
+	if not fsInit() or not SS then return 'next' end   -- no fonts: leave the settings to the menu
 	local c = brawl.cfg
 	local r = getRoster()
 	local n = #r
 	local snd = function(s) sndPlay(motif.Snd, s[1], s[2]) end
-	local bg = motif.optionbgdef
-	local focus, pl, gi, top = 'panels', 1, c.slots[1].fighter, 0
-	local function keepVisible()
-		local row = math.floor(gi / GRID_COLS)
-		if row < top then top = row elseif row >= top + GRID_ROWS then top = row - GRID_ROWS + 1 end
-		local maxTop = math.max(0, math.ceil((n + 1) / GRID_COLS) - GRID_ROWS)
-		top = math.max(0, math.min(top, maxTop))
-	end
-	keepVisible()
-	local PW, PH, PG = 96, 72, 6
-	local px0 = (arena.W - (4 * PW + 3 * PG)) / 2
-	local gx0 = (arena.W - (GRID_COLS * GPITCH - (GPITCH - GCELL))) / 2
+	local bg = motif.selectbgdef or motif.optionbgdef
+	local L = SS.layout(n + 1)                    -- fighters, then Random last (like the select screen)
+	local function toCell(f) return f == 0 and n + 1 or f end
+	local function toFighter(k) return k == n + 1 and 0 or k end
+	local focus, pl = 'panels', 1
+	local gk = toCell(c.slots[1].fighter)
+	SS.keepVisible(L, gk)
+	local W = arena.W
+	local PG, PX0, PY = 6, 8, 26
+	local PW = (W - 2 * PX0 - 3 * PG) / 4
+	local PH = math.max(60, L.y0 - 22 - PY)
+	local BW, BH = 112, 14                        -- MATCH SETTINGS button, top right
+	local BX, BY = W - PX0 - BW, 6
 	local function activeCount()
 		local k = 0
 		for i = 1, 4 do if c.slots[i].kind ~= 3 then k = k + 1 end end
@@ -376,88 +342,90 @@ function brawl.fighterSelect()
 	end
 	bgReset(bg.BGDef)
 	resetKey(); esc(false)
-	local frames = 0
 	while true do
-		frames = frames + 1
 		clearColor(bg.bgclearcolor[1], bg.bgclearcolor[2], bg.bgclearcolor[3])
 		bgDraw(bg.BGDef, 0)
-		say(FS.title, 'BRAWL ROOM  ·  PLAYERS & FIGHTERS', arena.W / 2, 17, .46)
+		say(FS.title, 'BRAWL  ·  CHOOSE YOUR FIGHTERS', W / 2, 17, .46)
+		-- MATCH SETTINGS
+		box(BX, BY, BW, BH, focus == 'next' and 40 or 22, focus == 'next' and 110 or 34, focus == 'next' and 170 or 54)
+		say(FS.c, 'MATCH SETTINGS  >', BX + BW / 2, BY + 2, .25)
+		if focus == 'next' then frameBox(BX - 1, BY - 1, BW + 2, BH + 2, 1.5, 255, 230, 120) end
 		-- the four players
 		for k = 1, 4 do
 			local s = c.slots[k]
-			local x, y = px0 + (k - 1) * (PW + PG), 28
+			local x, y = PX0 + (k - 1) * (PW + PG), PY
 			local col = COLORS[k]
 			local on = s.kind ~= 3
 			local here = (focus ~= 'next') and k == pl
-			box(x, y, PW, PH, 16, 20, 32)
-			box(x, y, PW, 13, on and col[1] or 70, on and col[2] or 74, on and col[3] or 84)
-			say(FS.c, 'P' .. k .. '   ' .. string.upper(KIND[s.kind]), x + PW / 2, y + 2, .27, 10, 12, 20)
+			box(x, y, PW, PH, 14, 18, 30)
 			if on then
-				local f = r[s.fighter]
-				box(x + 4, y + 17, 50, 50, 8, 10, 18)
 				if s.fighter == 0 then
-					say(FS.title, '?', x + 29, y + 28, .9, 200, 210, 235)
-				elseif not drawFighter(f, x + 4, y + 17, 50, 50) then
-					say(FS.c, '...', x + 29, y + 38, .3, 150, 170, 200)
+					say(FS.title, '?', x + PW / 2, y + PH / 2 - 10, 1.4, 200, 210, 235)
+				else
+					local f = r[s.fighter]
+					if not (f and f.row and SS.portrait(f.row, x + 2, y + 13, PW - 4, PH - 27, k % 2 == 0 and -1 or 1)) then
+						say(FS.c, '...', x + PW / 2, y + PH / 2, .3, 150, 170, 200)
+					end
 				end
-				local nm = s.fighter == 0 and 'RANDOM' or (f and f.name or '')
-				local lines = wrap(nm, 11)
-				for i = 1, math.min(3, #lines) do say(FS.l, lines[i], x + 58, y + 24 + (i - 1) * 9, .26) end
 			else
-				say(FS.c, 'NOT PLAYING', x + PW / 2, y + 36, .27, 110, 118, 140)
+				say(FS.c, 'NOT PLAYING', x + PW / 2, y + PH / 2 - 4, .27, 110, 118, 140)
+			end
+			-- player bar on top, name bar at the bottom
+			box(x, y, PW, 12, on and col[1] or 70, on and col[2] or 74, on and col[3] or 84)
+			say(FS.c, 'P' .. k .. '   ' .. string.upper(KIND[s.kind]), x + PW / 2, y + 1.5, .26, 10, 12, 20)
+			if on then
+				box(x, y + PH - 13, PW, 13, 8, 10, 18)
+				local f = r[s.fighter]
+				local nm = s.fighter == 0 and 'RANDOM' or (f and f.name or '')
+				if #nm > 18 then nm = nm:sub(1, 17) .. '.' end
+				say(FS.c, string.upper(nm), x + PW / 2, y + PH - 11.5, .26)
 			end
 			if here then
 				frameBox(x - 1, y - 1, PW + 2, PH + 2, 1.5, 255, 230, 120)
-				if focus == 'panels' then
-					say(FS.c, '<  Up/Down: Human / CPU / Off  >', arena.W / 2, 104 - 1, .22, 255, 230, 120)
+			end
+		end
+		-- what the cursor is on / what the panel does
+		local lineY = L.y0 - 16
+		if focus == 'grid' then
+			local f = r[toFighter(gk)]
+			local cc = COLORS[pl]
+			say(FS.c, 'P' .. pl .. '   ←   ' .. (gk == n + 1 and 'RANDOM' or string.upper(f and f.name or '')), W / 2, lineY, .3, cc[1], cc[2], cc[3])
+		elseif focus == 'panels' then
+			say(FS.c, '<  Up/Down: Human / CPU / Off  >', W / 2, lineY, .24, 255, 230, 120)
+		end
+		-- the strip
+		for k = 1, L.n do
+			local x, y = SS.cellXY(L, k)
+			if x then
+				if not SS.cellBg(L, x, y) then box(x, y, L.cell, L.cell, 10, 13, 22) end
+				local fi = toFighter(k)
+				if fi == 0 then
+					if not SS.random(L, x, y) then say(FS.title, '?', x + L.cell / 2, y + L.cell * .2, L.cell / 45, 200, 210, 235) end
+				else
+					local f = r[fi]
+					if f and f.row then SS.face(L, f.row, x, y) end
+				end
+				-- each player's pick: a coloured bar under the cell (side by side when shared)
+				local marks = {}
+				for p = 1, 4 do
+					if c.slots[p].kind ~= 3 and c.slots[p].fighter == fi then marks[#marks + 1] = p end
+				end
+				local bw = L.cell / math.max(1, #marks)
+				for m, p in ipairs(marks) do
+					local cc = COLORS[p]
+					box(x + (m - 1) * bw, y + L.cell - math.max(2, L.cell / 9), bw, math.max(2, L.cell / 9), cc[1], cc[2], cc[3])
+				end
+				if focus == 'grid' and k == gk then
+					local cc = COLORS[pl]
+					frameBox(x - 1, y - 1, L.cell + 2, L.cell + 2, math.max(1, L.cell / 18), cc[1], cc[2], cc[3])
 				end
 			end
 		end
-		-- the roster
-		local total = math.ceil((n + 1) / GRID_COLS)
-		say(FS.l, 'FIGHTERS  ' .. n, gx0, 103 + 1, .24, 150, 170, 200)
-		for row = 0, GRID_ROWS - 1 do
-			for col = 0, GRID_COLS - 1 do
-				local idx = (top + row) * GRID_COLS + col
-				if idx <= n then
-					local x, y = gx0 + col * GPITCH, GY + row * GPITCH
-					box(x, y, GCELL, GCELL, 10, 13, 22)
-					if idx == 0 then
-						say(FS.title, '?', x + GCELL / 2, y + 5, .6, 200, 210, 235)
-					else
-						drawFighter(r[idx], x, y, GCELL, GCELL)
-					end
-					for k = 1, 4 do
-						if c.slots[k].kind ~= 3 and c.slots[k].fighter == idx then
-							local cc = COLORS[k]
-							box(x, y + GCELL - 3, GCELL, 3, cc[1], cc[2], cc[3])
-						end
-					end
-					if focus == 'grid' and idx == gi then
-						frameBox(x - 1, y - 1, GCELL + 2, GCELL + 2, 1.5, 255, 255, 255)
-					end
-				end
-			end
-		end
-		if total > GRID_ROWS then
-			local barH = GRID_ROWS * GPITCH
-			box(gx0 + GRID_COLS * GPITCH + 1, GY, 2, barH, 30, 36, 54)
-			local th = math.max(6, barH * GRID_ROWS / total)
-			box(gx0 + GRID_COLS * GPITCH + 1, GY + (barH - th) * top / math.max(1, total - GRID_ROWS), 2, th, 150, 170, 200)
-		end
+		SS.scrollbar(L, box)
 		if focus == 'grid' then
-			local f = r[gi]
-			say(FS.c, (gi == 0 and 'RANDOM' or (f and f.name or '')) .. '   →   P' .. pl, arena.W / 2, 108 + GRID_ROWS * GPITCH + 2, .3, 255, 230, 120)
-		end
-		-- the way on
-		local bx, by, bw, bh = arena.W / 2 - 60, 214, 120, 14
-		box(bx, by, bw, bh, focus == 'next' and 40 or 22, focus == 'next' and 110 or 34, focus == 'next' and 170 or 54)
-		say(FS.c, 'MATCH SETTINGS  >', arena.W / 2, by + 2, .27)
-		if focus == 'next' then frameBox(bx - 1, by - 1, bw + 2, bh + 2, 1.5, 255, 230, 120) end
-		if focus == 'grid' then
-			say(FS.c, 'Arrows: choose   ·   Enter or Cross/A: pick for P' .. pl .. '   ·   Throw: next page   ·   Esc or B/Circle: back', arena.W / 2, 232, .22, 150, 170, 200)
+			say(FS.c, 'Arrows: choose   ·   Enter or Cross/A: pick for P' .. pl .. '   ·   Esc or B/Circle: back', W / 2, 231, .22, 150, 170, 200)
 		else
-			say(FS.c, 'Left/Right: player   ·   Up/Down: Human, CPU, Off   ·   Enter or Cross/A: choose fighter   ·   Esc or B/Circle: back', arena.W / 2, 232, .22, 150, 170, 200)
+			say(FS.c, 'Left/Right: player   ·   Up/Down: Human, CPU, Off   ·   Enter or Cross/A: choose fighter   ·   Esc or B/Circle: back', W / 2, 231, .22, 150, 170, 200)
 		end
 		bgDraw(bg.BGDef, 1)
 		refresh()
@@ -486,8 +454,8 @@ function brawl.fighterSelect()
 				snd(motif.option_info.cursor.move.snd)
 			elseif getInput(-1, motif.option_info.menu.done.key) and s.kind ~= 3 then
 				snd(motif.option_info.cursor.done.snd)
-				focus, gi = 'grid', s.fighter
-				keepVisible()
+				focus, gk = 'grid', toCell(s.fighter)
+				SS.keepVisible(L, gk)
 			end
 		elseif focus == 'next' then
 			if getInput(-1, {'L'}) then
@@ -503,27 +471,22 @@ function brawl.fighterSelect()
 					return 'next'
 				end
 			end
-		else -- the roster
-			local move = nil
-			if getInput(-1, {'R'}) then move = 1
-			elseif getInput(-1, {'L'}) then move = -1
-			elseif getInput(-1, {'D'}) then move = GRID_COLS
-			elseif getInput(-1, {'U'}) then move = -GRID_COLS
-			elseif getInput(-1, {'d'}) then move = GRID_COLS * GRID_ROWS end   -- Throw: next page
-			if move then
-				gi = gi + move
-				if gi > n then gi = (move == 1 or move == GRID_COLS * GRID_ROWS) and 0 or n end
-				if gi < 0 then gi = (move == -1) and n or 0 end
-				keepVisible()
+		else -- the strip
+			local dir = nil
+			for _, k in ipairs({'R', 'L', 'D', 'U'}) do
+				if getInput(-1, {k}) then dir = k break end
+			end
+			if dir then
+				gk = SS.move(L, gk, dir)
 				snd(motif.option_info.cursor.move.snd)
 			elseif getInput(-1, motif.option_info.menu.done.key) then
 				snd(motif.option_info.cursor.done.snd)
-				c.slots[pl].fighter = gi
+				c.slots[pl].fighter = toFighter(gk)
 				local nx = nextPlayer()
 				if nx then
 					pl = nx
-					gi = c.slots[pl].fighter
-					keepVisible()
+					gk = toCell(c.slots[pl].fighter)
+					SS.keepVisible(L, gk)
 				else
 					focus = 'next'
 				end

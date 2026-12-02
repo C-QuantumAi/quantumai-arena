@@ -7,7 +7,7 @@ import (
 	"testing"
 )
 
-const portraitBandTop = 145 // top of the strip at 3 full-size rows (238 - 3*31): portraits/names sit above it
+const portraitBandTop = 145 // top of the tallest strip (228 - 83): portraits/names sit above it
 
 func pitchOf(l arenaGridLayout) int { return l.cell + l.gap }
 
@@ -42,9 +42,9 @@ func TestLayoutInvariants(t *testing.T) {
 	}
 }
 
-// Full-size cells for small rosters, exactly as before (12 per row, up to 3 rows).
+// Full-size cells for small rosters (12 per row, up to 2 rows; a third row would reach below y 228).
 func TestSmallRostersUnchanged(t *testing.T) {
-	cases := []struct{ n, cols, rows int }{{1, 1, 1}, {11, 11, 1}, {12, 12, 1}, {13, 12, 2}, {24, 12, 2}, {36, 12, 3}}
+	cases := []struct{ n, cols, rows int }{{1, 1, 1}, {11, 11, 1}, {12, 12, 1}, {13, 12, 2}, {24, 12, 2}}
 	for _, c := range cases {
 		l := arenaGridFor(c.n, 427)
 		if l.cell != 27 || l.gap != 4 || l.cols != c.cols || l.rows != c.rows {
@@ -194,17 +194,17 @@ func TestPrintTable(t *testing.T) {
 	}
 }
 
-// 400+ fighters keep the same look (strip below, portraits above): 16:9 holds 400 in 8-unit cells and 550 in 7-unit cells.
+// 400+ fighters keep the same look (strip below, portraits above): 16:9 holds 500 in 7-unit cells.
 func TestFourHundredPlus(t *testing.T) {
-	for _, n := range []int{231, 400, 440, 500, 550} {
+	for _, n := range []int{231, 400, 440, 500} {
 		l := arenaGridFor(n, 427)
 		top := arenaGridBottom - l.rows*pitchOf(l)
 		if l.cols*l.rows < n || top < portraitBandTop {
 			t.Errorf("n=%d: %dx%d cells of %d, strip top %d", n, l.cols, l.rows, l.cell, top)
 		}
 	}
-	if c := arenaGridCapacity(427); c < 550 {
-		t.Errorf("capacity at 16:9 is %d, want at least 550", c)
+	if c := arenaGridCapacity(427); c < 500 {
+		t.Errorf("capacity at 16:9 is %d, want at least 500", c)
 	}
 	t.Logf("400 fighters: %+v", arenaGridFor(400, 427))
 }
