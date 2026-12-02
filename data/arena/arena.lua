@@ -786,10 +786,10 @@ do
 			start[name] = function(...)
 				local prev = arena.screenTag
 				arena.screenTag = tag
-				local r = table.pack(pcall(orig, ...))
+				local r = { pcall(orig, ...) }
 				arena.screenTag = prev
 				if not r[1] then error(r[2], 0) end
-				return table.unpack(r, 2, r.n)
+				return (table.unpack or unpack)(r, 2, math.max(#r, 2))
 			end
 		end
 		tagged('f_selectScreen', 'select')
