@@ -89,10 +89,21 @@ local function charScale(f)
 end
 
 local CELL, GAP = 32, 4
+-- Same strip as the main select screen (patch 0008): a band along the bottom at most
+-- 93 units tall, cells shrinking 27 > 20 > 16 > 13 > 10 > 8 > 7 as the roster grows,
+-- so a 400+ fighter import never covers the portraits.
+local SIZES = { {32, 4}, {27, 4}, {20, 3}, {16, 2}, {13, 2}, {10, 2}, {8, 1}, {7, 1} }
+local STRIP_W, STRIP_H = 408, 93
 local function grid(n)
-	CELL = (n > 11) and math.floor(408 / math.min(n, 14)) - GAP or 32   -- one row for up to 14 cards
-	local cols = math.min(n, 14)
-	local rows = math.ceil(n / cols)
+	local cols, rows
+	for _, s in ipairs(SIZES) do
+		CELL, GAP = s[1], s[2]
+		cols = math.max(1, math.min(n, math.floor((STRIP_W + GAP) / (CELL + GAP))))
+		rows = math.ceil(n / cols)
+		if rows * (CELL + GAP) <= STRIP_H then break end
+	end
+	-- spread the cards evenly over the rows (no half-empty last row when it can be avoided)
+	cols = math.min(cols, math.ceil(n / rows))
 	local x0 = W / 2 - (cols * (CELL + GAP) - GAP) / 2
 	local y0 = 236 - rows * (CELL + GAP)
 	return cols, rows, x0, y0
@@ -152,7 +163,7 @@ local function pickOpponent(match, beaten)
 			end
 			anim(pk.frame[k == i and 1 or 0], x, y, CELL / 128)
 		end
-		put(pk.hint, 'Arrows: choose   ·   Confirm: fight   ·   Esc or B/Circle: quit Arcade', W / 2, y0 - 7, .26, 150, 170, 200)
+		put(pk.hint, 'Arrows: choose   ·   Enter or Cross/A: fight   ·   Esc or B/Circle: quit Arcade', W / 2, y0 - 7, .26, 150, 170, 200)
 		refresh()
 		-- input
 		if esc() or getInput(-1, motif.option_info.menu.cancel.key) then
@@ -226,7 +237,7 @@ local function pickStage(match, opp)
 			anim(s2 and pk.stagePrev[s2.preview] or pk.stageRand, x, yy, CW_ / 672)
 			anim(pk.frame[k == i and 1 or 0], x, yy, CW_ / 128, CH_ / 128)
 		end
-		put(pk.hint, 'Arrows: choose   ·   Confirm: fight   ·   Esc or B/Circle: back to opponents', W / 2, 236, .26, 150, 170, 200)
+		put(pk.hint, 'Arrows: choose   ·   Enter or Cross/A: fight   ·   Esc or B/Circle: back to opponents', W / 2, 236, .26, 150, 170, 200)
 		refresh()
 		if esc() or getInput(-1, motif.option_info.menu.cancel.key) then
 			esc(false)

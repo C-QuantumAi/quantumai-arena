@@ -455,9 +455,9 @@ function brawl.fighterSelect()
 		say(FS.c, 'MATCH SETTINGS  >', arena.W / 2, by + 2, .27)
 		if focus == 'next' then frameBox(bx - 1, by - 1, bw + 2, bh + 2, 1.5, 255, 230, 120) end
 		if focus == 'grid' then
-			say(FS.c, 'Arrows: choose   ·   Confirm: pick for P' .. pl .. '   ·   Throw: next page   ·   Esc or B/Circle: back', arena.W / 2, 232, .22, 150, 170, 200)
+			say(FS.c, 'Arrows: choose   ·   Enter or Cross/A: pick for P' .. pl .. '   ·   Throw: next page   ·   Esc or B/Circle: back', arena.W / 2, 232, .22, 150, 170, 200)
 		else
-			say(FS.c, 'Left/Right: player   ·   Up/Down: Human, CPU, Off   ·   Confirm: choose fighter   ·   Esc or B/Circle: back', arena.W / 2, 232, .22, 150, 170, 200)
+			say(FS.c, 'Left/Right: player   ·   Up/Down: Human, CPU, Off   ·   Enter or Cross/A: choose fighter   ·   Esc or B/Circle: back', arena.W / 2, 232, .22, 150, 170, 200)
 		end
 		bgDraw(bg.BGDef, 1)
 		refresh()
@@ -578,7 +578,7 @@ function brawl.stageSelect(cur)
 			y = y + 3
 			for _, l in ipairs(wrap(st.hazard, 31)) do put(sel.line, l, PX, y, .27, 255, 170, 120) y = y + 9 end
 		end
-		put(sel.hint, 'Arrows: choose   ·   Confirm: select   ·   Esc or B/Circle: back', arena.W / 2, 232, .26, 150, 170, 200)
+		put(sel.hint, 'Arrows: choose   ·   Enter or Cross/A: select   ·   Esc or B/Circle: back', arena.W / 2, 232, .26, 150, 170, 200)
 		bgDraw(bg.BGDef, 1)
 		refresh()
 		-- input

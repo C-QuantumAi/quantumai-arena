@@ -2441,6 +2441,11 @@ type = ChangeState
 trigger1 = map(arena_skin) = 9
 value = 1906
 
+[State 190, rival Lior ben Iftah]
+type = ChangeState
+trigger1 = P2Name = "Lior ben Iftah" && Random % 2 = 0
+value = 1904
+
 [State 190, pick 0]
 type = ChangeState
 trigger1 = Random % 3 = 0
@@ -2525,13 +2530,13 @@ type = ChangeState
 trigger1 = AnimTime = 0 && (Anim = 190 || Anim = 186 || Anim = 188 || Anim = 193)
 value = 0
 
-; ── Entrance (shadow): rises out of a pool of black smoke ──
+; ── Entrance (hellfire): erupts from a column of hellfire ──
 [Statedef 1902]
 type = S
 movetype = I
 physics = S
 ctrl = 0
-anim = 188
+anim = 190
 velset = 0, 0
 
 [State 1902, intro]
@@ -2539,68 +2544,67 @@ type = AssertSpecial
 trigger1 = 1
 flag = Intro
 
-[State 190, fade in]
-type = Trans
-trigger1 = Time < 50
-trans = addalpha
-alpha = floor(256 * (Time - 8) / 42) * (Time >= 8), 256 - floor(256 * (Time - 8) / 42) * (Time >= 8)
+[State 190, hidden]
+type = AssertSpecial
+trigger1 = Time < 14
+flag = Invisible
 
-[State 1902, smoke]
+[State 1902, hellfire]
 type = Explod
 trigger1 = Time = 0
-anim = 3183
+anim = 3182
 postype = p1
 pos = 0, 0
-sprpriority = -1
-ownpal = 1
-
-removetime = 64
-[State 1902, smoke front]
-type = Explod
-trigger1 = Time = 0
-anim = 3183
-postype = p1
-pos = 0, 0
-sprpriority = 4
-ownpal = 1
-
-removetime = 40
-trans = addalpha
-alpha = 140, 256
-[State 190, dark]
-type = PalFX
-trigger1 = Time = 0
-time = 54
-mul = 70, 50, 70
-add = 0, 0, 0
-
-[State 1902, black fire]
-type = Explod
-trigger1 = Time = 24 || Time = 44
-anim = 3292
-postype = p1
-pos = 0, -57
 sprpriority = 4
 ownpal = 1
 removetime = -2
-scale = 1.5, 1.5
+trans = add
+[State 1902, embers]
+type = Explod
+trigger1 = Time = 14 || Time = 26 || Time = 40
+anim = 3292
+postype = p1
+pos = 0, -38
+sprpriority = 4
+ownpal = 1
+removetime = -2
+scale = 1.6, 1.6
+[State 190, molten]
+type = PalFX
+trigger1 = Time = 14
+time = 30
+add = 140, 50, 0
+mul = 256, 256, 256
+
+[State 190, shake 0]
+type = EnvShake
+trigger1 = Time = 0
+time = 34
+ampl = 3
+freq = 90
+
 [State 190, sound 0]
 type = PlaySnd
 trigger1 = Time = 0
 value = S20, 0
+
+[State 190, sound 14]
+type = PlaySnd
+trigger1 = Time = 14
+value = S5, 2
 
 [State 190, done]
 type = ChangeState
 trigger1 = AnimTime = 0 && (Anim = 190 || Anim = 186 || Anim = 188 || Anim = 193)
 value = 0
 
-; ── Entrance (shadow): rises out of a pool of black smoke ──
+; ── Entrance (aura): powers up in a rising aura with shaking ground and flying rubble ──
 [Statedef 1903]
 type = S
 movetype = I
 physics = S
 ctrl = 0
-anim = 188
+anim = 191
 velset = 0, 0
 
 [State 1903, intro]
@@ -2608,59 +2612,145 @@ type = AssertSpecial
 trigger1 = 1
 flag = Intro
 
-[State 190, fade in]
-type = Trans
-trigger1 = Time < 50
-trans = addalpha
-alpha = floor(256 * (Time - 8) / 42) * (Time >= 8), 256 - floor(256 * (Time - 8) / 42) * (Time >= 8)
-
-[State 1903, smoke]
+[State 1903, rubble]
 type = Explod
-trigger1 = Time = 0
-anim = 3183
-postype = p1
-pos = 0, 0
-sprpriority = -1
-ownpal = 1
-
-removetime = 64
-[State 1903, smoke front]
-type = Explod
-trigger1 = Time = 0
-anim = 3183
+trigger1 = Time = 4 || Time = 24 || Time = 44
+anim = 3272
 postype = p1
 pos = 0, 0
 sprpriority = 4
 ownpal = 1
 
 removetime = 40
-trans = addalpha
-alpha = 140, 256
-[State 190, dark]
-type = PalFX
-trigger1 = Time = 0
-time = 54
-mul = 70, 50, 70
-add = 0, 0, 0
-
-[State 1903, black fire]
+[State 1903, crack]
 type = Explod
-trigger1 = Time = 24 || Time = 44
-anim = 3292
+trigger1 = Time = 6 || Time = 30 || Time = 54
+anim = 3230
 postype = p1
-pos = 0, -57
+pos = 0, 0
+sprpriority = -1
+ownpal = 1
+removetime = -2
+scale = 1.2, 1
+[State 1903, aura back]
+type = Explod
+trigger1 = Time = 10
+anim = 3196
+postype = p1
+pos = 0, 0
+sprpriority = -1
+ownpal = 1
+
+trans = add
+bindtime = 100
+removetime = 100
+[State 1903, aura front]
+type = Explod
+trigger1 = Time = 10
+anim = 3196
+postype = p1
+pos = 0, 0
+sprpriority = 4
+ownpal = 1
+
+trans = addalpha
+alpha = 90, 256
+bindtime = 100
+removetime = 100
+[State 1903, ring]
+type = Explod
+trigger1 = Time = 10 || Time = 34 || Time = 58
+anim = 3198
+postype = p1
+pos = 0, 0
+sprpriority = -1
+ownpal = 1
+removetime = -2
+trans = add
+scale = 1.2, 1.2
+[State 190, glow]
+type = PalFX
+trigger1 = Time = 10
+time = 90
+add = 51, 24, 6
+sinadd = 51, 24, 6, 10
+
+[State 190, shake 0]
+type = EnvShake
+trigger1 = Time = 0
+time = 20
+ampl = 1
+freq = 60
+
+[State 190, shake 20]
+type = EnvShake
+trigger1 = Time = 20
+time = 28
+ampl = 2
+freq = 60
+
+[State 190, shake 48]
+type = EnvShake
+trigger1 = Time = 48
+time = 40
+ampl = 4
+freq = 70
+
+[State 190, pose]
+type = ChangeAnim
+trigger1 = Time = 60
+value = 190
+elem = 3
+
+[State 190, flash]
+type = PalFX
+trigger1 = Time = 62
+time = 14
+add = 230, 230, 230
+mul = 256, 256, 256
+
+[State 1903, burst]
+type = Explod
+trigger1 = Time = 62
+anim = 3192
+postype = p1
+pos = 0, -68
 sprpriority = 4
 ownpal = 1
 removetime = -2
+trans = add
 scale = 1.5, 1.5
+[State 1903, ring big]
+type = Explod
+trigger1 = Time = 62
+anim = 3198
+postype = p1
+pos = 0, 0
+sprpriority = -1
+ownpal = 1
+removetime = -2
+trans = add
+scale = 2, 2
+[State 190, shake 62]
+type = EnvShake
+trigger1 = Time = 62
+time = 20
+ampl = 8
+freq = 60
+
 [State 190, sound 0]
 type = PlaySnd
 trigger1 = Time = 0
 value = S20, 0
 
+[State 190, sound 62]
+type = PlaySnd
+trigger1 = Time = 62
+value = S5, 2
+
 [State 190, done]
 type = ChangeState
-trigger1 = AnimTime = 0 && (Anim = 190 || Anim = 186 || Anim = 188 || Anim = 193)
+trigger1 = Time >= 96
 value = 0
 
 ; ── Entrance (Genesis Edition: gold dust): powers up in a rising aura with shaking ground and flying rubble ──
@@ -2971,6 +3061,55 @@ value = S5, 2
 [State 190, done]
 type = ChangeState
 trigger1 = Time >= 96
+value = 0
+
+; ── Rival stare-down (only when facing a rival) ──
+[Statedef 1904]
+type = S
+movetype = I
+physics = S
+ctrl = 0
+anim = 0
+velset = 0, 0
+
+[State 1904, intro]
+type = AssertSpecial
+trigger1 = 1
+flag = Intro
+
+[State 1904, banner]
+type = Explod
+trigger1 = Time = 4 && TeamSide = 1
+anim = 3276
+postype = p1
+pos = 0, -170
+removetime = 49
+sprpriority = 9
+ontop = 1
+
+[State 1904, stare zoom]
+type = Zoom
+trigger1 = Time = 6
+scale = 1.12
+time = 34
+
+[State 1904, tension]
+type = PalFX
+trigger1 = Time = 20
+time = 18
+add = 40, 40, 60
+mul = 256, 256, 256
+
+[State 1904, rumble]
+type = EnvShake
+trigger1 = Time = 24
+time = 14
+ampl = 2
+freq = 60
+
+[State 1904, done]
+type = ChangeState
+trigger1 = Time >= 52
 value = 0
 
 ; ── Win poses (three, picked at random) ──

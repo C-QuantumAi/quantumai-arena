@@ -223,6 +223,10 @@ class Rig:
         torso = main_pieces(torso)
         fill_poly = (np.any([poly_mask(q) for q in (c["torso_fill"] if isinstance(c["torso_fill"][0][0], list) else [c["torso_fill"]])], axis=0)) if "torso_fill" in c else (cv2.morphologyEx(torso.astype(np.uint8), cv2.MORPH_CLOSE, np.ones((61, 61), np.uint8)) > 0)
         hole_t = fill_poly & ~torso & ~drop & ~legs_any
+        if c.get("hole_in_outline"):   # fill only inside the body's outline, never over the background
+            k = int(c["hole_in_outline"]) if c["hole_in_outline"] is not True else 61
+            hole_t &= cv2.morphologyEx((torso | front).astype(np.uint8), cv2.MORPH_CLOSE, np.ones((k, k), np.uint8)) > 0
+            hole_t &= alpha | front
         trgb = inpaint(torso, hole_t)
         tmask = torso | hole_t
         self.parts = {}
@@ -233,6 +237,7 @@ class Rig:
             self._make_sword(ms, W0, H)
 
         robe_rgb, robe_m = None, np.zeros_like(alpha)
+        robe_soft = None     # where the robe was filled behind a weapon (drawn see-through, like smoke)
         for n in order:
             bone = parts[n]["bone"]
             m = owner[n]
@@ -242,10 +247,18 @@ class Rig:
                 ge = dil(glow_erase, 3)
                 m = m & ~sw_m & ~ge
                 hole = polys[n] & (alpha | sw_m | ge) & ~m & ~drop
+                if c.get("hole_in_outline"):   # only fill inside the cloth's own outline (no slab where a blade stuck out)
+                    hull = cv2.morphologyEx(m.astype(np.uint8), cv2.MORPH_CLOSE, np.ones((int(c['hole_in_outline']) if c['hole_in_outline'] is not True else 61,) * 2, np.uint8)) > 0
+                    hole &= hull
+                if c.get("hole_rowspan"):      # fill only between the cloth's left and right edge on each row
+                    mm = m.astype(bool)
+                    hole &= np.maximum.accumulate(mm, axis=1) & np.maximum.accumulate(mm[:, ::-1], axis=1)[:, ::-1]
                 prgb = inpaint(m, hole)
                 if c.get("robe_hole_dark") and hole.any():   # fire/glow beside a weapon must not tint the fill behind it
                     g = prgb[hole].astype(np.float32); lum = g.mean(axis=1, keepdims=True)
                     prgb[hole] = np.clip((g * 0.35 + lum * 0.65) * float(c["robe_hole_dark"]), 0, 255).astype(np.uint8)
+                if c.get("robe_hole_alpha") is not None:
+                    robe_soft = hole if robe_soft is None else (robe_soft | hole)
                 m = main_pieces(m | hole)
                 if robe_rgb is None:
                     robe_rgb = prgb.copy()
@@ -257,6 +270,9 @@ class Rig:
                 ge = dil(glow_erase, 3)
                 m = m & ~sw_m & ~ge
                 hole = polys[n] & (alpha | sw_m | ge) & ~m & ~drop
+                if c.get("hole_in_outline"):
+                    hull = cv2.morphologyEx(m.astype(np.uint8), cv2.MORPH_CLOSE, np.ones((int(c['hole_in_outline']) if c['hole_in_outline'] is not True else 61,) * 2, np.uint8)) > 0
+                    hole &= hull
                 prgb = inpaint(m, hole)
                 m = main_pieces(m | hole)
                 prgb, m = self._extend_leg(prgb, m, n)
@@ -271,7 +287,15 @@ class Rig:
                         prgb, m = self._cap(prgb, m, limb, J[jn], 0.9 if bone.startswith("upper") else 1.0)
                 self._add_part(n, prgb, m, parts[n]["z"], rgba)
         if robe_rgb is not None:
-            self._finish_robe(rgba, robe_rgb, robe_m, c.get("robe_z", 2))
+            ra = rgba
+            if robe_soft is not None and robe_soft.any():
+                f = float(c["robe_hole_alpha"])
+                soft = cv2.GaussianBlur(robe_soft.astype(np.float32), (0, 0), 9)
+                ra = rgba.copy()
+                base = np.where(robe_soft, 255.0, ra[:, :, 3].astype(np.float32))
+                ra[:, :, 3] = np.clip(base * (1 - soft * (1 - f)), 0, 255).astype(np.uint8)
+                robe_m = robe_m & (ra[:, :, 3] > 6)
+            self._finish_robe(ra, robe_rgb, robe_m, c.get("robe_z", 2), ra is rgba)
         if c.get("back_arm") and "upper_f" in self.parts and "shoulder_b" not in J:
             self._make_back_arm(c["back_arm"])
 
@@ -294,9 +318,9 @@ class Rig:
             if jn + "_f" in J:
                 J[jn + "_b"] = (J[jn + "_f"][0] + dx, J[jn + "_f"][1] + dy)
 
-    def _finish_robe(self, rgba, rgb, m, z):
+    def _finish_robe(self, rgba, rgb, m, z, opaque_fill=True):
         self._bone_of["robe"] = "robe"
-        self._add_part("robe", rgb, m, z, rgba)
+        self._add_part("robe", rgb, m, z, rgba, opaque_fill)
 
     def _make_sword(self, ms, W0, H):
         """Paint a sword (for art that has none): blade from the guard along

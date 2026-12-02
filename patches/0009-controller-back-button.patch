@@ -1,57 +1,24 @@
---- a/src/script.go
-+++ b/src/script.go
-@@ -4018,6 +4018,7 @@
- 	})
- 	arenaRegisterChainLua(l) // QuantumAI Arena (patch 0004): wallet link
- 	arenaRegisterBrawlLua(l) // QuantumAI Arena (patch 0006): Brawl Room
-+	arenaRegisterPadLua(l)   // QuantumAI Arena (patch 0009): B / Circle = back on a controller
- 	luaRegister(l, "getKey", func(*lua.LState) int {
- 		/*Query or compare the last pressed key.
- 		@function getKey
---- a/src/system.go
-+++ b/src/system.go
-@@ -1407,6 +1407,8 @@
- 			return false
- 		}
- 		controllerKey := s.uiControllerKey(i)
-+		// QuantumAI Arena (patch 0009): a joystick's B / Circle goes back ("m"), it no longer confirms
-+		padBack := cl.Buffer.bb == 1 && arenaPadBack(i)
- 
- 		// True for raw controller axis tokens (LS_*, RS_*, LT/RT).
- 		// Used when a screenpack uses e.g. getInput(pn, "LS_Y+") directly.
-@@ -1461,7 +1463,7 @@
- 			case "a":
- 				trigger = ib.ab == 1
- 			case "b":
--				trigger = ib.bb == 1
-+				trigger = ib.bb == 1 && !padBack
- 			case "c":
- 				trigger = ib.cb == 1
- 			case "x":
-@@ -1477,7 +1479,7 @@
- 			case "w":
- 				trigger = ib.wb == 1
- 			case "m":
--				trigger = ib.mb == 1
-+				trigger = ib.mb == 1 || padBack
- 			}
- 			// Raw axis tokens (LS_*/RS_*/LT/RT) when used directly in Lua.
- 			// LS axis directions are handled above as D/U/B/F aliases.
+diff --git a/external/script/main.lua b/external/script/main.lua
+index 1863c22a..0cdefc15 100644
 --- a/external/script/main.lua
 +++ b/external/script/main.lua
-@@ -37,7 +37,8 @@
+@@ -37,7 +37,9 @@ function main.f_btnPalNo(p)
  	local s = 0
  	if commandGetState(p, '/s') then s = 6 end
  	for i, k in ipairs({'a', 'b', 'c', 'x', 'y', 'z'}) do
 -		if commandGetState(p, k) then return i + s end
-+		-- QuantumAI Arena (patch 0009): a controller's B / Circle goes back, it does not pick palette 2
-+		if commandGetState(p, k) and not (k == 'b' and arenaPadBack and arenaPadBack(p)) then return i + s end
++		-- QuantumAI Arena (patch 0009): on a controller B / Circle goes back and only A / Cross (or Start) picks
++		if commandGetState(p, k) and not (k == 'b' and arenaPadBack and arenaPadBack(p))
++			and not (arenaPadNoConfirm and arenaPadNoConfirm(p, k)) then return i + s end
  	end
  	return 0
  end
+diff --git a/src/arena_uipad.go b/src/arena_uipad.go
+new file mode 100644
+index 00000000..6556fcee
 --- /dev/null
 +++ b/src/arena_uipad.go
-@@ -0,0 +1,61 @@
+@@ -0,0 +1,91 @@
 +package main
 +
 +// QuantumAI Arena (patch 0009): B / Circle goes back on a controller.
@@ -62,26 +29,48 @@
 +// Medium Kick), B / Circle confirmed and nothing went back.
 +//
 +// In the UI only (uiRawInput and main.f_btnPalNo), a "b" that comes from a JOYSTICK
-+// is now treated as "m": confirm is A / Cross (and X, Y, RB, RT, Start), back is
-+// B / Circle. The keyboard is untouched (its "b" key still confirms and Esc goes
++// is now treated as "m": confirm is A / Cross (and Start), back is B / Circle.
++// X / Square, Y / Triangle, RB and RT no longer confirm on a pad. The keyboard is untouched (its "b" key still confirms and Esc goes
 +// back), and fights are untouched (commands read the buttons directly).
 +
 +import lua "github.com/yuin/gopher-lua"
 +
 +// arenaPadBack reports whether controller i (0-based, as in sys.commandLists) has
 +// its "b" button down on a joystick while the keyboard's "b" key is not.
-+func arenaPadBack(i int) bool {
++func arenaPadBack(i int) bool { return arenaPadOnly(i, 5) }
++
++// arenaPadOnly reports whether controller i (0-based, as in sys.commandLists) has
++// key slot k (index into the a..m key config: 4 = a, 5 = b, 6 = c, 7 = x, 8 = y,
++// 9 = z) down on a joystick while the same keyboard key is not.
++func arenaPadOnly(i, k int) bool {
 +	in := sys.uiControllerKey(i)
 +	if in < 0 || in >= len(sys.joystickConfig) || sys.joystickConfig[in].Joy < 0 {
 +		return false
 +	}
-+	if !GetJoystickState(sys.joystickConfig[in])[5] {
++	if !GetJoystickState(sys.joystickConfig[in])[k] {
 +		return false
 +	}
-+	if in < len(sys.keyConfig) && GetKeyboardState(sys.keyConfig[in])[5] {
++	if in < len(sys.keyConfig) && GetKeyboardState(sys.keyConfig[in])[k] {
 +		return false
 +	}
 +	return true
++}
++
++// arenaPadNoConfirm: on a controller only A / Cross (and Start) confirm in menus.
++// X / Square, Y / Triangle and the c / z slots (RT, RB) no longer pick menu items,
++// so PlayStation players confirm with Cross like every other PlayStation game.
++func arenaPadNoConfirm(i int, key string) bool {
++	switch key {
++	case "c":
++		return arenaPadOnly(i, 6)
++	case "x":
++		return arenaPadOnly(i, 7)
++	case "y":
++		return arenaPadOnly(i, 8)
++	case "z":
++		return arenaPadOnly(i, 9)
++	}
++	return false
 +}
 +
 +func arenaRegisterPadLua(l *lua.LState) {
@@ -97,6 +86,14 @@
 +		return 2
 +	})
 +	// arenaPadBack(player) -> bool. player is 1-based, or -1 for any player.
++	// arenaPadNoConfirm(player, key) -> bool: true when that face button comes from a
++	// controller and must not confirm (only A / Cross and Start confirm on a pad).
++	luaRegister(l, "arenaPadNoConfirm", func(l *lua.LState) int {
++		pn := int(numArg(l, 1))
++		key := strArg(l, 2)
++		l.Push(lua.LBool(pn >= 1 && pn <= len(sys.commandLists) && arenaPadNoConfirm(pn-1, key)))
++		return 1
++	})
 +	luaRegister(l, "arenaPadBack", func(l *lua.LState) int {
 +		pn := int(l.OptNumber(1, -1))
 +		if pn == -1 {
@@ -113,3 +110,58 @@
 +		return 1
 +	})
 +}
+diff --git a/src/script.go b/src/script.go
+index d83670db..29338b92 100644
+--- a/src/script.go
++++ b/src/script.go
+@@ -4018,6 +4018,7 @@ func systemScriptInit(l *lua.LState) {
+ 	})
+ 	arenaRegisterChainLua(l) // QuantumAI Arena (patch 0004): wallet link
+ 	arenaRegisterBrawlLua(l) // QuantumAI Arena (patch 0006): Brawl Room
++	arenaRegisterPadLua(l)   // QuantumAI Arena (patch 0009): B / Circle = back on a controller
+ 	luaRegister(l, "getKey", func(*lua.LState) int {
+ 		/*Query or compare the last pressed key.
+ 		@function getKey
+diff --git a/src/system.go b/src/system.go
+index 58f8dd84..1a7eeb26 100644
+--- a/src/system.go
++++ b/src/system.go
+@@ -1407,6 +1407,8 @@ func (s *System) uiRawInput(btns []string, controllerIdx int) bool {
+ 			return false
+ 		}
+ 		controllerKey := s.uiControllerKey(i)
++		// QuantumAI Arena (patch 0009): a joystick's B / Circle goes back ("m"), it no longer confirms
++		padBack := cl.Buffer.bb == 1 && arenaPadBack(i)
+ 
+ 		// True for raw controller axis tokens (LS_*, RS_*, LT/RT).
+ 		// Used when a screenpack uses e.g. getInput(pn, "LS_Y+") directly.
+@@ -1461,15 +1463,15 @@ func (s *System) uiRawInput(btns []string, controllerIdx int) bool {
+ 			case "a":
+ 				trigger = ib.ab == 1
+ 			case "b":
+-				trigger = ib.bb == 1
++				trigger = ib.bb == 1 && !padBack
+ 			case "c":
+-				trigger = ib.cb == 1
++				trigger = ib.cb == 1 && !arenaPadNoConfirm(i, "c")
+ 			case "x":
+-				trigger = ib.xb == 1
++				trigger = ib.xb == 1 && !arenaPadNoConfirm(i, "x")
+ 			case "y":
+-				trigger = ib.yb == 1
++				trigger = ib.yb == 1 && !arenaPadNoConfirm(i, "y")
+ 			case "z":
+-				trigger = ib.zb == 1
++				trigger = ib.zb == 1 && !arenaPadNoConfirm(i, "z")
+ 			case "s":
+ 				trigger = ib.sb == 1
+ 			case "d":
+@@ -1477,7 +1479,7 @@ func (s *System) uiRawInput(btns []string, controllerIdx int) bool {
+ 			case "w":
+ 				trigger = ib.wb == 1
+ 			case "m":
+-				trigger = ib.mb == 1
++				trigger = ib.mb == 1 || padBack
+ 			}
+ 			// Raw axis tokens (LS_*/RS_*/LT/RT) when used directly in Lua.
+ 			// LS axis directions are handled above as D/U/B/F aliases.
