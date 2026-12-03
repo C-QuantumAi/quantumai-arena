@@ -318,8 +318,14 @@ function brawl.fighterSelect()
 	local r = getRoster()
 	local n = #r
 	local snd = function(s) sndPlay(motif.Snd, s[1], s[2]) end
-	-- the options background: the select screen's own one carries P1/P2 and FIGHTERS labels
+	-- fighter select: the select screen's own background picture (system.sff 0,1), drawn
+	-- without the select screen's P1/P2 and FIGHTERS labels
 	local bg = motif.optionbgdef or motif.selectbgdef
+	local selBg
+	do
+		local ok, s = pcall(sffNew, 'data/arena/system.sff')
+		if ok and s then selBg = animNew(s, '0,1, 0,0, -1') end
+	end
 	local L = SS.layout(n + 1)                    -- fighters, then Random last (like the select screen)
 	local function toCell(f) return f == 0 and n + 1 or f end
 	local function toFighter(k) return k == n + 1 and 0 or k end
@@ -345,7 +351,7 @@ function brawl.fighterSelect()
 	resetKey(); esc(false)
 	while true do
 		clearColor(bg.bgclearcolor[1], bg.bgclearcolor[2], bg.bgclearcolor[3])
-		bgDraw(bg.BGDef, 0)
+		if selBg then anim(selBg, 0, 0, .25) else bgDraw(bg.BGDef, 0) end
 		say(FS.title, 'BRAWL  ·  CHOOSE YOUR FIGHTERS', (W - BW) / 2, 17, .38)
 		-- MATCH SETTINGS
 		box(BX, BY, BW, BH, focus == 'next' and 40 or 22, focus == 'next' and 110 or 34, focus == 'next' and 170 or 54)

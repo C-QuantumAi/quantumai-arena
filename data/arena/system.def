@@ -90,22 +90,12 @@ footer.version.offset = 421, 237
 spr = system.sff
 bgclearcolor = 4, 7, 13
 
+; main menu: the neon street painting (art/menus-hd/title.jpg, shown at its own resolution)
 [TitleBG 1]
 type = normal
 spriteno = 0, 0
-scalestart = .25, .25
-start = -213, 0
-layerno = 0
-
-[TitleBG embers]
-type = normal
-spriteno = 3, 0
-scalestart = .25, .25
-start = -213, 0
-tile = 0, 1
-velocity = 0, -.35
-trans = add
-mask = 1
+scalestart = 0.165761, 0.165761
+start = -213.5, 0
 layerno = 0
 
 [TitleBG logo]
@@ -372,11 +362,12 @@ keymenu.boxbg.alpha = 0, 200
 spr = system.sff
 bgclearcolor = 4, 7, 13
 
+; every other menu and settings screen: the temple machine room (art/menus-hd/menus.jpg)
 [OptionBG 1]
 type = normal
 spriteno = 0, 3
-scalestart = .25, .25
-start = -213, 0
+scalestart = 0.165761, 0.165761
+start = -213.5, 0
 layerno = 0
 
 [Pause Menu]
