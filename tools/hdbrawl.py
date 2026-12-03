@@ -9,9 +9,10 @@ is drawn behind them: the painting, at its own resolution, plus animation made f
 the painting itself (its own lights breathing and flickering, lightning, twinkling
 stars) and drifting particles (embers, rain, dust, leaves, sparkles).
 
-The Brawl camera zooms between 0.4 and 0.75. The painting uses a very small delta, so
-the engine barely scales it with the zoom (stage.go: zoom = z + (1 - z)(1 - delta)):
-it always fills the screen and is never stretched much past its own size.
+The Brawl camera zooms between 0.4 and 0.75. Every layer sets a small zoomdelta, so the
+engine barely scales it with the zoom (stage.go: zoom = z + (1 - z)(1 - zoomdelta); the
+default zoomdelta is 1, which would shrink it with the camera): the painting always fills
+the screen and is never stretched much past its own size.
 
   python3 tools/hdbrawl.py              # every stage that has a painting, + the select previews
   python3 tools/hdbrawl.py citadel      # one stage (previews are only rebuilt for a full run)
@@ -23,8 +24,10 @@ sys.path.insert(0, os.path.dirname(__file__))
 import hdstageforge as H
 
 ROOT = H.ROOT
-UNITS_H = 268                 # the painting's height in units (the screen is 240: a little room to scroll)
-DX, DY = 0.04, 0.02           # parallax: tiny, so the zoom hardly scales the painting
+UNITS_H = 280                 # the painting's height in units (the screen is 240: room for scrolling and the zoom)
+DX, DY = 0.04, 0.02           # parallax: tiny
+ZD = 0.04                     # zoomdelta: the engine's default (1) scales a BG fully with the camera zoom,
+                              # so at the Brawl zoom (0.4-0.75) the painting shrank; 0.04 keeps it ~full size
 
 def painting_path(sid):
     return os.path.join(ROOT, "art", "brawl-hd", sid + ".jpg")
@@ -153,7 +156,7 @@ def apply(st, folder_dir):
     sprites, bgs, actions = [], [], []
     def bg(name, body, scale=1):
         s = round(SC * scale, 6)
-        bgs.append(f"[BG {name}]\n{body}start = 0, 120\ndelta = {DX}, {DY}\nscalestart = {s}, {s}\nmask = 1\nlayerno = 0\n")
+        bgs.append(f"[BG {name}]\n{body}start = 0, 122\ndelta = {DX}, {DY}\nzoomdelta = {ZD}, {ZD}\nscalestart = {s}, {s}\nmask = 1\nlayerno = 0\n")
     sprites.append((0, 0, img.convert("RGBA"), ax, ay))
     bg("painting", "type = normal\nspriteno = 0, 0\n")
     no = 100
@@ -186,7 +189,7 @@ def apply(st, folder_dir):
     for name, tex, vel, d, alpha in sp["drift"]:
         sprites.append((g, 0, tex, tex.width // 2, tex.height // 2))
         add = "trans = add\n" + (f"alpha = {alpha},256\n" if alpha < 255 else "") if "steam" not in name and "mist" not in name else ""
-        bgs.append(f"[BG {name}]\ntype = normal\nspriteno = {g}, 0\nstart = 0, 120\ndelta = {d}, {d}\nscalestart = {SC}, {SC}\nmask = 1\nlayerno = 0\ntile = 1,1\nvelocity = {vel[0]}, {vel[1]}\n{add}")
+        bgs.append(f"[BG {name}]\ntype = normal\nspriteno = {g}, 0\nstart = 0, 122\ndelta = {d}, {d}\nzoomdelta = {ZD}, {ZD}\nscalestart = {SC}, {SC}\nmask = 1\nlayerno = 0\ntile = 1,1\nvelocity = {vel[0]}, {vel[1]}\n{add}")
         g += 1
     H.write_sffv2(os.path.join(folder_dir, fold + ".sff"), sprites)
     dpath = os.path.join(folder_dir, fold + ".def")

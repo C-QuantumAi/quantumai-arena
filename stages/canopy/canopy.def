@@ -75,39 +75,44 @@ debugbg = 0
 bgclearcolor = 51, 61, 42
 
 
+
 [BG painting]
 type = normal
 spriteno = 0, 0
-start = 0, 120
+start = 0, 122
 delta = 0.04, 0.02
-scalestart = 0.18637, 0.18637
+zoomdelta = 0.04, 0.04
+scalestart = 0.194715, 0.194715
 mask = 1
 layerno = 0
 
 [BG sunrays]
 type = anim
 actionno = 100
-start = 0, 120
+start = 0, 122
 delta = 0.04, 0.02
-scalestart = 0.37274, 0.37274
+zoomdelta = 0.04, 0.04
+scalestart = 0.38943, 0.38943
 mask = 1
 layerno = 0
 
 [BG coins]
 type = anim
 actionno = 101
-start = 0, 120
+start = 0, 122
 delta = 0.04, 0.02
-scalestart = 0.18637, 0.18637
+zoomdelta = 0.04, 0.04
+scalestart = 0.194715, 0.194715
 mask = 1
 layerno = 0
 
 [BG pollen]
 type = normal
 spriteno = 1, 0
-start = 0, 120
+start = 0, 122
 delta = 0.06, 0.06
-scalestart = 0.18637, 0.18637
+zoomdelta = 0.04, 0.04
+scalestart = 0.194715, 0.194715
 mask = 1
 layerno = 0
 tile = 1,1
@@ -118,9 +123,10 @@ alpha = 200,256
 [BG leaves]
 type = normal
 spriteno = 2, 0
-start = 0, 120
+start = 0, 122
 delta = 0.08, 0.08
-scalestart = 0.18637, 0.18637
+zoomdelta = 0.04, 0.04
+scalestart = 0.194715, 0.194715
 mask = 1
 layerno = 0
 tile = 1,1

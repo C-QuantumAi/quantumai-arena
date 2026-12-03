@@ -75,57 +75,64 @@ debugbg = 0
 bgclearcolor = 43, 49, 61
 
 
+
 [BG painting]
 type = normal
 spriteno = 0, 0
-start = 0, 120
+start = 0, 122
 delta = 0.04, 0.02
-scalestart = 0.18637, 0.18637
+zoomdelta = 0.04, 0.04
+scalestart = 0.194715, 0.194715
 mask = 1
 layerno = 0
 
 [BG thrusters]
 type = anim
 actionno = 100
-start = 0, 120
+start = 0, 122
 delta = 0.04, 0.02
-scalestart = 0.37274, 0.37274
+zoomdelta = 0.04, 0.04
+scalestart = 0.38943, 0.38943
 mask = 1
 layerno = 0
 
 [BG lights]
 type = anim
 actionno = 101
-start = 0, 120
+start = 0, 122
 delta = 0.04, 0.02
-scalestart = 0.18637, 0.18637
+zoomdelta = 0.04, 0.04
+scalestart = 0.194715, 0.194715
 mask = 1
 layerno = 0
 
 [BG sparks]
 type = anim
 actionno = 102
-start = 0, 120
+start = 0, 122
 delta = 0.04, 0.02
-scalestart = 0.18637, 0.18637
+zoomdelta = 0.04, 0.04
+scalestart = 0.194715, 0.194715
 mask = 1
 layerno = 0
 
 [BG twinkle]
 type = anim
 actionno = 103
-start = 0, 120
+start = 0, 122
 delta = 0.04, 0.02
-scalestart = 0.18637, 0.18637
+zoomdelta = 0.04, 0.04
+scalestart = 0.194715, 0.194715
 mask = 1
 layerno = 0
 
 [BG stars]
 type = normal
 spriteno = 1, 0
-start = 0, 120
+start = 0, 122
 delta = 0.05, 0.05
-scalestart = 0.18637, 0.18637
+zoomdelta = 0.04, 0.04
+scalestart = 0.194715, 0.194715
 mask = 1
 layerno = 0
 tile = 1,1
