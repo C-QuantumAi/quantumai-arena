@@ -75,7 +75,6 @@ debugbg = 0
 bgclearcolor = 37, 33, 50
 
 
-
 [BG painting]
 type = normal
 spriteno = 0, 0

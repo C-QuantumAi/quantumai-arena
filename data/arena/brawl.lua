@@ -351,7 +351,7 @@ function brawl.fighterSelect()
 	resetKey(); esc(false)
 	while true do
 		clearColor(bg.bgclearcolor[1], bg.bgclearcolor[2], bg.bgclearcolor[3])
-		if selBg then anim(selBg, 0, 0, .25) else bgDraw(bg.BGDef, 0) end
+		if selBg then anim(selBg, 0, 0, 427 / 2576) else bgDraw(bg.BGDef, 0) end
 		say(FS.title, 'BRAWL  ·  CHOOSE YOUR FIGHTERS', (W - BW) / 2, 17, .38)
 		-- MATCH SETTINGS
 		box(BX, BY, BW, BH, focus == 'next' and 40 or 22, focus == 'next' and 110 or 34, focus == 'next' and 170 or 54)

@@ -111,10 +111,10 @@ def build_system(out_dir):
     new = uiforge.sprites()
     keys = {(g, n) for g, n, *_ in new}
     spr = [x for x in spr if (x[0], x[1]) not in keys] + new
-    # HD painted menu backgrounds (art/menus-hd/): 0,0 main menu, 0,3 every other menu.
+    # HD painted menu backgrounds (art/menus-hd/): 0,0 main menu, 0,1 fighter select, 0,3 every other menu.
     # Kept at their own resolution; system.def shows them with scalestart = 427 / width.
     root = os.path.join(os.path.dirname(os.path.abspath(__file__)), "..")
-    for n, name in ((0, "title.jpg"), (3, "menus.jpg")):
+    for n, name in ((0, "title.jpg"), (1, "select.jpg"), (3, "menus.jpg")):
         pth = os.path.join(root, "art", "menus-hd", name)
         if os.path.exists(pth):
             spr = [x for x in spr if (x[0], x[1]) != (0, n)] + [(0, n, Image.open(pth).convert("RGBA"), 0, 0)]

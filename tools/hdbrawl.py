@@ -202,6 +202,47 @@ def apply(st, folder_dir):
     kb = os.path.getsize(os.path.join(folder_dir, fold + ".sff")) // 1024
     print(f"{sid}: HD backdrop, {len(sprites)} sprites, {kb} KB")
 
+_LUT = {}
+def _lut(sid):
+    """the painting's own colour for every brightness: average colour of its pixels at that
+    brightness (a gradient map), so objects recoloured with it sit in the picture's palette"""
+    if sid in _LUT: return _LUT[sid]
+    a = np.asarray(Image.open(painting_path(sid)).convert("RGB").resize((640, 358))).reshape(-1, 3).astype(np.float32)
+    lum = a @ np.array([0.299, 0.587, 0.114], np.float32)
+    order = np.argsort(lum)
+    a, lum = a[order], lum[order]
+    lut = np.zeros((256, 3), np.float32)
+    # spread the picture's brightness range over 0..255 (objects keep their own light and shade)
+    q = np.linspace(0, len(a) - 1, 33).astype(int)
+    ctr = np.array([a[q[i]:q[i + 1] + 1].mean(0) for i in range(32)])
+    for v in range(256):
+        f = v / 255 * 31
+        i = min(30, int(f)); w = f - i
+        lut[v] = ctr[i] * (1 - w) + ctr[i + 1] * w
+    _LUT[sid] = lut
+    return lut
+
+TINT = 0.68        # how far objects move to the painting's colours (the rest keeps their own detail)
+
+def tinter(st):
+    lut = _lut(st["id"])
+    def f(img):
+        im = img.convert("RGBA")
+        x = np.asarray(im).astype(np.float32)
+        rgb = x[..., :3]
+        lum = np.clip(rgb @ np.array([0.299, 0.587, 0.114], np.float32), 0, 255).astype(np.int32)
+        mapped = lut[lum]
+        # keep the object's own shading: scale the mapped colour by its relative brightness
+        out = rgb * (1 - TINT) + mapped * TINT
+        x[..., :3] = np.clip(out, 0, 255)
+        return Image.fromarray(x.astype(np.uint8), "RGBA")
+    return f
+
+def tint_sprites(st, spr):
+    """kit sprites (platforms, hazards, items, effects) recoloured to the painting"""
+    f = tinter(st)
+    return [(g, n, f(img), ax, ay) for g, n, img, ax, ay in spr]
+
 def preview_layers(st):
     """for brawlforge.preview: the painting filling the preview's view (the camera never shows past it)"""
     import brawlforge as BF

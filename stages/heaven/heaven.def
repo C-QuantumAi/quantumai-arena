@@ -1,0 +1,159 @@
+; Heaven's Gates — QuantumAI Arena stage (tools/hdstageforge.py from art/stages-hd/heaven.jpg)
+; The painting is shown at its own resolution; everything that moves is drawn from it.
+[Info]
+name = "Heaven's Gates"
+displayname = "Heaven's Gates"
+versiondate = 12,02,2026
+mugenversion = 1.1
+author = "QuantumAI"
+
+[Camera]
+startx = 0
+starty = 0
+boundleft = -115
+boundright = 115
+boundhigh = -25
+boundlow = 0
+tension = 50
+floortension = 0
+verticalfollow = .2
+overdrawhigh = 0
+overdrawlow = 0
+cuthigh = 0
+cutlow = 0
+zoomout = 1
+zoomin = 1
+
+[PlayerInfo]
+p1startx = -95
+p1starty = 0
+p1facing = 1
+p2startx = 95
+p2starty = 0
+p2facing = -1
+leftbound = -1000
+rightbound = 1000
+
+[Scaling]
+topz = 0
+botz = 50
+topscale = 1
+botscale = 1.2
+
+[Bound]
+screenleft = 15
+screenright = 15
+
+[StageInfo]
+zoffset = 205
+zoffsetlink =
+autoturn = 1
+resetBG = 1
+localcoord = 427, 240
+xscale = 1
+yscale = 1
+
+[Shadow]
+intensity = 110
+color = 0,0,0
+yscale = .3
+fade.range = 0, 0
+
+[Reflection]
+intensity = 30
+
+[Music]
+bgmusic =
+bgmvolume = 100
+
+[BGdef]
+spr = heaven.sff
+debugbg = 0
+
+[BG painting]
+type = normal
+spriteno = 0, 0
+start = 0, 205
+delta = 0.17, 0.3
+scalestart = 0.182197, 0.182197
+mask = 1
+layerno = 0
+
+[BG rays]
+type = anim
+actionno = 100
+start = 0, 205
+delta = 0.17, 0.3
+scalestart = 0.364394, 0.364394
+mask = 1
+layerno = 0
+
+[BG gold]
+type = anim
+actionno = 101
+start = 0, 205
+delta = 0.17, 0.3
+scalestart = 0.364394, 0.364394
+mask = 1
+layerno = 0
+
+[BG sparkles]
+type = normal
+spriteno = 1, 0
+start = 0, 205
+delta = 0.75, 0.5
+scalestart = 0.182197, 0.182197
+mask = 1
+layerno = 0
+tile = 1,1
+velocity = 0.04, -0.3
+trans = add
+alpha = 230,256
+
+[BG mist]
+type = normal
+spriteno = 2, 0
+start = 0, 205
+delta = 0.7, 0.5
+scalestart = 0.182197, 0.182197
+mask = 1
+layerno = 0
+tile = 1,1
+velocity = 0.12, 0
+trans = add
+
+[Begin Action 100]
+100,0, 0,0, 9, , AS0D256
+100,0, 0,0, 9, , AS2D256
+100,0, 0,0, 9, , AS8D256
+100,0, 0,0, 9, , AS16D256
+100,0, 0,0, 9, , AS27D256
+100,0, 0,0, 9, , AS38D256
+100,0, 0,0, 9, , AS46D256
+100,0, 0,0, 9, , AS52D256
+100,0, 0,0, 9, , AS55D256
+100,0, 0,0, 9, , AS52D256
+100,0, 0,0, 9, , AS46D256
+100,0, 0,0, 9, , AS38D256
+100,0, 0,0, 9, , AS27D256
+100,0, 0,0, 9, , AS16D256
+100,0, 0,0, 9, , AS8D256
+100,0, 0,0, 9, , AS2D256
+
+[Begin Action 101]
+101,0, 0,0, 4, , AS0D256
+101,0, 0,0, 4, , AS2D256
+101,0, 0,0, 4, , AS10D256
+101,0, 0,0, 4, , AS21D256
+101,0, 0,0, 4, , AS34D256
+101,0, 0,0, 4, , AS48D256
+101,0, 0,0, 4, , AS59D256
+101,0, 0,0, 4, , AS67D256
+101,0, 0,0, 4, , AS70D256
+101,0, 0,0, 4, , AS67D256
+101,0, 0,0, 4, , AS59D256
+101,0, 0,0, 4, , AS48D256
+101,0, 0,0, 4, , AS35D256
+101,0, 0,0, 4, , AS21D256
+101,0, 0,0, 4, , AS10D256
+101,0, 0,0, 4, , AS2D256

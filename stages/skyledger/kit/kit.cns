@@ -53,6 +53,7 @@ movetype = I
 anim = 0
 ctrl = 0
 velset = 0, 0
+sprpriority = -20
 
 [State 0, idle]
 type = Null
@@ -113,7 +114,7 @@ platform = 1
 platformwidth = -363, 363
 platformheight = 0, 60
 platformfence = 0
-sprpriority = -3
+sprpriority = -23
 
 [State 0, platform 900 built]
 type = VarSet
@@ -142,7 +143,7 @@ platform = 1
 platformwidth = -128, 128
 platformheight = 0, 12
 platformfence = 0
-sprpriority = -3
+sprpriority = -23
 
 [State 0, platform 901 built]
 type = VarSet
@@ -171,7 +172,7 @@ platform = 1
 platformwidth = -128, 128
 platformheight = 0, 12
 platformfence = 0
-sprpriority = -3
+sprpriority = -23
 
 [State 0, platform 902 built]
 type = VarSet
@@ -200,7 +201,7 @@ platform = 1
 platformwidth = -136, 136
 platformheight = 0, 12
 platformfence = 0
-sprpriority = -3
+sprpriority = -23
 
 [State 0, platform 903 built]
 type = VarSet
@@ -301,6 +302,7 @@ movetype = I
 anim = 201
 ctrl = 0
 velset = 0, 0
+sprpriority = -20
 
 [State 5010, fall]
 type = VelAdd
@@ -457,7 +459,7 @@ pos = 0, -8
 bindtime = 1
 removetime = -2
 ownpal = 1
-sprpriority = 5
+sprpriority = -15
 ignorehitpause = 1
 
 [State 5010, picked up]
@@ -477,6 +479,7 @@ movetype = I
 anim = 202
 ctrl = 0
 velset = 0, 0
+sprpriority = -20
 
 [State 5020, fall]
 type = VelAdd
@@ -633,7 +636,7 @@ pos = 0, -8
 bindtime = 1
 removetime = -2
 ownpal = 1
-sprpriority = 5
+sprpriority = -15
 ignorehitpause = 1
 
 [State 5020, picked up]
@@ -653,6 +656,7 @@ movetype = I
 anim = 203
 ctrl = 0
 velset = 0, 0
+sprpriority = -20
 
 [State 5030, fall]
 type = VelAdd
@@ -809,7 +813,7 @@ pos = 0, -8
 bindtime = 1
 removetime = -2
 ownpal = 1
-sprpriority = 5
+sprpriority = -15
 ignorehitpause = 1
 
 [State 5030, picked up]
@@ -829,6 +833,7 @@ movetype = I
 anim = 204
 ctrl = 0
 velset = 0, 0
+sprpriority = -20
 
 [State 5040, fall]
 type = VelAdd
@@ -985,7 +990,7 @@ pos = 0, -8
 bindtime = 1
 removetime = -2
 ownpal = 1
-sprpriority = 5
+sprpriority = -15
 ignorehitpause = 1
 
 [State 5040, picked up]

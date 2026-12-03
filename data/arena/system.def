@@ -79,7 +79,7 @@ cancel.snd = 100, 2
 footer.title.text = QuantumAI Arena
 footer.title.font = Open_Sans.def, 0, 1, 120, 150, 190, 255, 8
 footer.title.offset = 6, 237
-footer.info.text = Phase 1 preview  ·  free to play  ·  offline
+footer.info.text = Beta Mode  ·  free to play  ·  offline
 footer.info.font = Open_Sans.def, 0, 0, 120, 150, 190, 255, 8
 footer.info.offset = 213, 237
 footer.version.text = $QAI
@@ -193,11 +193,12 @@ p2.teammenu.item.active.font = Cinzel_Bold.def, 0, 1, 255, 170, 90, 255, 10
 spr = system.sff
 bgclearcolor = 8, 8, 10
 
+; fighter select (every mode): the QuantumAI train station (art/menus-hd/select.jpg)
 [SelectBG 1]
 type = normal
 spriteno = 0, 1
-scalestart = .25, .25
-start = -213, 0
+scalestart = 0.165761, 0.165761
+start = -213.5, 0
 layerno = 0
 
 [SelectBG p1lab]

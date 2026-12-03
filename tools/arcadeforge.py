@@ -16,6 +16,7 @@ STAGES = [
     ("mempool", "Mempool Station", "stages/mempool.def", "Trains of pending blocks roar through the station."),
     ("genesis", "Genesis Eruption", "stages/genesis.def", "A volcano erupts under a lightning storm: the world being made."),
     ("third-heights", "The Temple", "stages/third-heights/third-heights.def", "The Temple courtyard, as the fire on the altar rises like a lion."),
+    ("heaven", "Heaven's Gates", "stages/heaven/heaven.def", "The gates of heaven above the clouds, two angels standing guard."),
 ]
 import os, sys
 from PIL import Image, ImageDraw, ImageFilter, ImageFont

@@ -224,12 +224,26 @@ def spec_horizon(img, a):
         drift=[("dust", particles(2576, 1438, 90, (255, 200, 150), 9, 0.8, 2.0), (-0.3, 0.05), 0.9, 160)],
     )
 
+def spec_heaven(img, a):
+    H, W = a.shape[:2]
+    rays = mask_white(a, 0.93, 0.2) * region((H, W), (0.2, 0.0, 0.8, 0.75))
+    gold = mask_fire(a, 0.7) * region((H, W), (0.25, 0.05, 0.75, 0.8))
+    return dict(
+        title="Heaven's Gates", gy=1240, floor=None, refl=30,
+        pulses=[("rays", overlay(img, rays, blur=24, gain=1.0), 140, 0, 55),
+                ("gold", overlay(img, gold, blur=8, gain=1.2), 70, 0, 70)],
+        flashes=[],
+        drift=[("sparkles", particles(2576, 1438, 140, (255, 240, 200), 12, 0.8, 2.2), (0.04, -0.3), 0.75, 230),
+               ("mist", smoke(2576, 1438, 13, col=(255, 245, 240), amax=22), (0.12, 0), 0.7, 255)],
+    )
+
 STAGES = [
     # id, painting, .def path (relative to stages/), spec, arcade blurb
     ("ledger", "ledger.jpg", "ledger.def", spec_ledger, "A web of chains and glowing blocks, the whole network awake."),
     ("genesis", "genesis.jpg", "genesis.def", spec_genesis, "A volcano erupts under a lightning storm, the world being made."),
     ("third-heights", "third-heights.jpg", "third-heights/third-heights.def", spec_temple, "The Temple courtyard, as the fire on the altar rises like a lion."),
     ("vault", "vault.jpg", "vault.def", spec_gates, "The gates below the world stand open. Hellfire behind them."),
+    ("heaven", "heaven.jpg", "heaven/heaven.def", spec_heaven, "The gates of heaven above the clouds, two angels standing guard."),
     ("rooftop", "rooftop.jpg", "rooftop.def", spec_horizon, "On the edge of a black hole, stars falling into the light."),
 ]
 

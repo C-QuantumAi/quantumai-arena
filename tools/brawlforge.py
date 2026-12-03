@@ -28,7 +28,7 @@ The item art is shared: item_image() draws it for both.
 Stage coordinates: x = 0 is the middle, y = 0 is the pit floor (290 units below
 the camera's rest line); surfaces are negative (most main floors are y = -96).
 """
-import math, os, random, sys
+import math, os, random, re, sys
 from PIL import Image, ImageDraw, ImageFilter
 sys.path.insert(0, os.path.dirname(__file__))
 from charforge import write_sffv2
@@ -269,6 +269,7 @@ movetype = I
 anim = {200 + kind}
 ctrl = 0
 velset = 0, 0
+sprpriority = 0
 
 [State {st}, fall]
 type = VelAdd
@@ -971,6 +972,7 @@ movetype = I
 anim = 0
 ctrl = 0
 velset = 0, 0
+sprpriority = 0
 
 [State 0, idle]
 type = Null
@@ -1116,7 +1118,14 @@ def preview(st, layers):
     canvas = HD.new(BS.CW, BS.CH)
     for img, delta, extra in layers:
         canvas.alpha_composite(img)
+    tint = None
+    try:
+        import hdbrawl
+        if hdbrawl.has(st): tint = hdbrawl.tinter(st)
+    except ImportError:
+        pass
     def put(img, x, y, ax, ay):
+        if tint: img = tint(img)
         canvas.alpha_composite(img, (int(HD.px(BS.C(x)) - ax), int(HD.px(BS.R(y)) - ay)))
     for p in st["platforms"]:
         img, ax, ay = p["art"](p["hw"])
@@ -1205,9 +1214,19 @@ def build(out_root, data_dir=None, only=None):
         except ImportError:
             pass
         spr, air = kit_art(st)
+        try:                       # objects take the colours and tone of the HD painting
+            import hdbrawl
+            if hdbrawl.has(st):
+                spr = hdbrawl.tint_sprites(st, spr)
+        except ImportError:
+            pass
         write_sffv2(os.path.join(kd, "kit.sff"), spr)
         open(os.path.join(kd, "kit.air"), "w").write(air)
-        open(os.path.join(kd, "kit.cns"), "w").write(KIT_CONST + "\n" + kit_cns(st))
+        # every stage object (platforms, hazards, items, their effects) is drawn behind the
+        # fighters: fighters go as low as sprpriority -10 (lying down, falling), so the kit
+        # keeps its own order but below -10
+        cns = re.sub(r"(sprpriority\s*=\s*)(-?\d+)", lambda m: m.group(1) + str(int(m.group(2)) - 20), kit_cns(st))
+        open(os.path.join(kd, "kit.cns"), "w").write(KIT_CONST + "\n" + cns)
         open(os.path.join(kd, "kit.cmd"), "w").write("; the stage character has no commands\n[Statedef -1]\n")
         open(os.path.join(kd, "kit.def"), "w").write(KIT_DEF.format(name=st["name"]))
         if data_dir:

@@ -22,6 +22,7 @@ stages/rooftop.def
 stages/mempool.def
 stages/genesis.def
 stages/third-heights/third-heights.def
+stages/heaven/heaven.def
 
 [Options]
 arcade.maxmatches = 4,0,0,0,0,0,0,0,0,0

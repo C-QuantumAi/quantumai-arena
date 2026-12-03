@@ -152,8 +152,9 @@ It runs on **Cardano preprod** (testnet) until the shop goes live. Setup, the sh
 | **Mempool Station** | trains of pending blocks roaring through a station (procedural, `tools/stageforge.py`) |
 | **Genesis Eruption** (`genesis.def`) | a volcano under a lightning storm: lava glows, lightning strikes in flashes, embers and ash |
 | **The Temple** (`third-heights/`) | the Temple courtyard as the altar fire rises like a lion: the flames flicker, embers rise |
+| **Heaven's Gates** (`heaven/`) | the gates of heaven above the clouds: light rays and gold glow pulse, sparkles rise, mist drifts |
 
-Five stages are painted HD scenes (`art/stages-hd/`) turned into stages by `tools/hdstageforge.py`: the painting is the backdrop, shown no larger than its own resolution (5.5 px per unit, so at 1080p it is slightly reduced, never stretched), and everything that moves is made from the painting itself: additive copies of its own glowing areas that breathe, flicker or flash, plus embers, ash, smoke, data rain and, where the painting has no ground, a glass floor with reflections. The file names stayed the same, so fighters' home stages, the Tower and saved settings still work.
+Six stages are painted HD scenes (`art/stages-hd/`) turned into stages by `tools/hdstageforge.py`: the painting is the backdrop, shown no larger than its own resolution (5.5 px per unit, so at 1080p it is slightly reduced, never stretched), and everything that moves is made from the painting itself: additive copies of its own glowing areas that breathe, flicker or flash, plus embers, ash, smoke, data rain and, where the painting has no ground, a glass floor with reflections. The file names stayed the same, so fighters' home stages, the Tower and saved settings still work.
 
 **Effects:**
 - camera zoom on supers and finishers;
