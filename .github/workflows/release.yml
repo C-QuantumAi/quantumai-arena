@@ -107,8 +107,12 @@ jobs:
             git make diffutils mingw-w64-ucrt-x86_64-pkg-config mingw-w64-ucrt-x86_64-toolchain
             mingw-w64-ucrt-x86_64-bzip2 mingw-w64-ucrt-x86_64-nasm mingw-w64-ucrt-x86_64-tools
             mingw-w64-ucrt-x86_64-SDL2 mingw-w64-ucrt-x86_64-libxmp
+            mingw-w64-ucrt-x86_64-vulkan-headers mingw-w64-ucrt-x86_64-vulkan-loader
 
       - name: Prepare Vulkan SDK
+        # LunarG's server is sometimes down; on Windows the MSYS2 vulkan-headers / vulkan-loader
+        # packages (installed above) provide the same headers and loader, so don't fail there.
+        continue-on-error: ${{ matrix.cfg.name == 'windows' }}
         uses: humbletim/setup-vulkan-sdk@v1.2.1
         with:
           vulkan-query-version: 1.4.304.1
