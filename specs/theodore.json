@@ -35,7 +35,7 @@
   "art": {
     "portrait": "art/theodore/portrait.png",
     "face": "art/theodore/face.png",
-    "source": "art/theodore/source.jpg"
+    "source": "art/theodore/source-side.jpg"
   },
   "rig": "art/theodore/rig.json",
   "stats": {

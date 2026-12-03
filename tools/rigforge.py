@@ -228,6 +228,19 @@ class Rig:
             hole_t &= cv2.morphologyEx((torso | front).astype(np.uint8), cv2.MORPH_CLOSE, np.ones((k, k), np.uint8)) > 0
             hole_t &= alpha | front
         trgb = inpaint(torso, hole_t)
+        if c.get("fill_texture") and hole_t.any():
+            # patterned clothing (camouflage): fill the hole with a real patch of the fabric,
+            # tiled, matched to the surrounding brightness, instead of a smooth smear
+            x0, y0, x1, y1 = c["fill_texture"]
+            tex = rgba[y0:y1, x0:x1, :3].astype(np.float32)
+            th, tw = tex.shape[:2]
+            ys, xs = np.nonzero(hole_t)
+            patch = tex[(ys - ys.min()) % th, (xs - xs.min()) % tw]
+            smooth = trgb[ys, xs].astype(np.float32)
+            lum = lambda v: v @ np.array([0.299, 0.587, 0.114], np.float32)
+            k = (lum(smooth) / max(1.0, float(lum(tex.reshape(-1, 3)).mean())))[:, None]
+            trgb = trgb.copy()
+            trgb[ys, xs] = np.clip(patch * np.clip(k, 0.6, 1.2), 0, 255).astype(np.uint8)
         tmask = torso | hole_t
         self.parts = {}
         self._add_part("torso", trgb, tmask, c.get("torso_z", 3), rgba)
@@ -298,6 +311,8 @@ class Rig:
             self._finish_robe(ra, robe_rgb, robe_m, c.get("robe_z", 2), ra is rgba)
         if c.get("back_arm") and "upper_f" in self.parts and "shoulder_b" not in J:
             self._make_back_arm(c["back_arm"])
+        if c.get("back_leg") and "thigh_f" in self.parts and "thigh_b" not in self.parts:
+            self._make_back_leg(c["back_leg"])
 
     def _make_back_arm(self, cfg):
         """Art that shows one arm (the near one): copy it as the far arm, a little darker and
@@ -315,6 +330,25 @@ class Rig:
             self.parts[b] = dict(img=im, off=(src["off"][0] + dx * self.ws, src["off"][1] + dy * self.ws), z=z + (0.1 if b == "fore_b" else 0), bone=b)
             self._bone_of[b] = b
         for jn in ("shoulder", "elbow", "wrist"):
+            if jn + "_f" in J:
+                J[jn + "_b"] = (J[jn + "_f"][0] + dx, J[jn + "_f"][1] + dy)
+
+    def _make_back_leg(self, cfg):
+        """Profile art where the far leg is hidden behind the near one: copy the near leg
+        (thigh and shin) as the far leg, a little darker and offset, behind it."""
+        J = self.J
+        dx, dy = cfg.get("shift", [-30, 0]); shade = cfg.get("shade", 0.72); z = cfg.get("z", 1)
+        for a, b in (("thigh_f", "thigh_b"), ("shin_f", "shin_b")):
+            if a not in self.parts:
+                continue
+            src = self.parts[a]
+            px = np.array(src["img"].copy()).astype(np.float32)
+            px[:, :, :3] *= shade
+            im = Image.fromarray(np.clip(px, 0, 255).astype(np.uint8), "RGBA")
+            self.parts[b] = dict(img=im, off=(src["off"][0] + dx * self.ws, src["off"][1] + dy * self.ws),
+                                 z=z + (0.5 if b == "shin_b" else 0), bone=b)
+            self._bone_of[b] = b
+        for jn in ("hip", "knee", "foot"):
             if jn + "_f" in J:
                 J[jn + "_b"] = (J[jn + "_f"][0] + dx, J[jn + "_f"][1] + dy)
 
