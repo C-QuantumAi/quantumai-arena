@@ -38,6 +38,7 @@ vault.FIGHTERS = {
 	{ id = 'satan', name = 'The Satan' },
 	{ id = 'nephilim', name = 'Nephilim' },
 	{ id = 'angel', name = 'Angel of Death' },
+	{ id = 'theodore', name = 'General Theodore' },
 }
 -- skin ids match charforge SKINS (1 Shadow, 2 Gold, 3 Crimson, 4 Frost, 5 Ember, 6 Holo,
 -- 7 NFT colours, 8 Genesis Edition, 9 Quantum Edition, 10 Cardano Blue, 11 Abyss)

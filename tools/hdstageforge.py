@@ -237,12 +237,27 @@ def spec_heaven(img, a):
                ("mist", smoke(2576, 1438, 13, col=(255, 245, 240), amax=22), (0.12, 0), 0.7, 255)],
     )
 
+def spec_mempool(img, a):
+    H, W = a.shape[:2]
+    signs = mask_cyan(a, 0.55) * region((H, W), (0.0, 0.0, 1.0, 0.3))
+    lights = mask_white(a, 0.88, 0.3) * region((H, W), (0.0, 0.25, 1.0, 0.62))
+    return dict(
+        title="Mempool Station", gy=1160, floor=None, refl=35,
+        pulses=[("signs", overlay(img, signs, blur=10, gain=1.3), 60, 20, 170),
+                ("lights", overlay(img, lights, blur=14, gain=1.2), 11, 40, 150),
+                ("network", overlay(img, mask_cyan(a, 0.6) * region((H, W), (0.5, 0.6, 0.85, 0.9)), blur=6, gain=1.4), 40, 0, 150)],
+        flashes=[],
+        drift=[("rain", datarain(2576, 1341, (90, 255, 160), 41), (0, 0.4), 0.6, 120),
+               ("dust", particles(2576, 1341, 70, (170, 230, 255), 42, 0.8, 1.8), (0.1, -0.05), 0.8, 150)],
+    )
+
 STAGES = [
     # id, painting, .def path (relative to stages/), spec, arcade blurb
     ("ledger", "ledger.jpg", "ledger.def", spec_ledger, "A web of chains and glowing blocks, the whole network awake."),
     ("genesis", "genesis.jpg", "genesis.def", spec_genesis, "A volcano erupts under a lightning storm, the world being made."),
     ("third-heights", "third-heights.jpg", "third-heights/third-heights.def", spec_temple, "The Temple courtyard, as the fire on the altar rises like a lion."),
     ("vault", "vault.jpg", "vault.def", spec_gates, "The gates below the world stand open. Hellfire behind them."),
+    ("mempool", "mempool.jpg", "mempool.def", spec_mempool, "A QuantumAI subway station: the blockchain hub, late night on the local track."),
     ("heaven", "heaven.jpg", "heaven/heaven.def", spec_heaven, "The gates of heaven above the clouds, two angels standing guard."),
     ("rooftop", "rooftop.jpg", "rooftop.def", spec_horizon, "On the edge of a black hole, stars falling into the light."),
 ]
@@ -343,6 +358,9 @@ def build(only=None):
     for sid, src, defpath, spec_fn, blurb in STAGES:
         if only and sid not in only: continue
         img = Image.open(os.path.join(ROOT, "art", "stages-hd", src)).convert("RGB")
+        global PX, SC
+        PX = img.size[1] / 262      # the painting's height is the view plus a little camera travel
+        SC = round(1 / PX, 6)
         W, H = img.size
         a = arr(img)
         sp = spec_fn(img, a)

@@ -13,7 +13,7 @@ STAGES = [
     ("vault", "Gates of Gehenna", "stages/vault.def", "The gates below the world stand open. Hellfire behind them."),
     ("ledger", "On the Ledger", "stages/ledger.def", "A web of chains and glowing blocks, the whole network awake."),
     ("rooftop", "Event Horizon", "stages/rooftop.def", "On the edge of a black hole, stars falling into the light."),
-    ("mempool", "Mempool Station", "stages/mempool.def", "Trains of pending blocks roar through the station."),
+    ("mempool", "Mempool Station", "stages/mempool.def", "A QuantumAI subway station: the blockchain hub, late night on the local track."),
     ("genesis", "Genesis Eruption", "stages/genesis.def", "A volcano erupts under a lightning storm: the world being made."),
     ("third-heights", "The Temple", "stages/third-heights/third-heights.def", "The Temple courtyard, as the fire on the altar rises like a lion."),
     ("heaven", "Heaven's Gates", "stages/heaven/heaven.def", "The gates of heaven above the clouds, two angels standing guard."),

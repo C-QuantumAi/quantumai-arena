@@ -173,7 +173,7 @@ Training mode shows, over the stage: **inputs** (bottom left, numpad notation: 6
 ## Time Attack and rival intros
 
 - **Time Attack** is in the Extras menu next to Survival: clear the ladder as fast as you can (6 matches by default).
-- **Rival intros**: some pairs have a stare-down before the round (a "RIVAL MATCH" banner, slow zoom and a tremor) about half the time they meet: Lior vs The Satan, Yosef vs The Sitra Achra, AXIS vs Cipher, Israel vs Super Stuntz, Volt vs Bulwark, Nephilim vs Bulwark, Angel of Death vs Lior, Rossella vs The Satan.
+- **Rival intros**: some pairs have a stare-down before the round (a "RIVAL MATCH" banner, slow zoom and a tremor) about half the time they meet: Lior vs The Satan, Yosef vs The Sitra Achra, AXIS vs Cipher, Israel vs Super Stuntz, Volt vs Bulwark, Nephilim vs Bulwark, Angel of Death vs Lior, General Theodore vs Nephilim, Rossella vs The Satan.
 
 ## Pause menu
 

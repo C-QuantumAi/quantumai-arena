@@ -2965,6 +2965,11 @@ type = ChangeState
 trigger1 = P2Name = "Bulwark" && Random % 2 = 0
 value = 1904
 
+[State 190, rival General Theodore]
+type = ChangeState
+trigger1 = P2Name = "General Theodore" && Random % 2 = 0
+value = 1904
+
 [State 190, pick 0]
 type = ChangeState
 trigger1 = Random % 3 = 0

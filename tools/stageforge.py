@@ -245,10 +245,8 @@ def genesis(seed):
             [("stars2", far, (.15, .35), "tile = 1,1\nvelocity = -.08, 0")])
 
 # The Vault, On the Ledger, Rooftop and Genesis Block were replaced by HD painted stages
-# (tools/hdstageforge.py, same file names); only Mempool Station is still built here.
-STAGES = [
-    ("mempool", "Mempool Station", mempool, 4, 40),
-]
+# (tools/hdstageforge.py, same file names).
+STAGES = []    # Mempool Station is now an HD painted stage too (tools/hdstageforge.py)
 
 HEAD = """; {title} — QuantumAI Arena stage (stageforge: layered, animated)
 [Info]

@@ -13,6 +13,7 @@ sitra, stages/third-heights/third-heights.def, order=3
 satan, stages/vault.def, order=3
 nephilim, stages/ledger.def, order=3
 angel, stages/third-heights/third-heights.def, order=3
+theodore, stages/mempool.def, order=3
 randomselect
 
 [ExtraStages]

@@ -1,27 +1,28 @@
-; Mempool Station — QuantumAI Arena stage (stageforge: layered, animated)
+; Mempool Station — QuantumAI Arena stage (tools/hdstageforge.py from art/stages-hd/mempool.jpg)
+; The painting is shown at its own resolution; everything that moves is drawn from it.
 [Info]
 name = "Mempool Station"
 displayname = "Mempool Station"
-versiondate = 11,18,2026
+versiondate = 12,02,2026
 mugenversion = 1.1
 author = "QuantumAI"
 
 [Camera]
 startx = 0
 starty = 0
-boundleft = -160
-boundright = 160
-boundhigh = -40
+boundleft = -115
+boundright = 115
+boundhigh = -25
 boundlow = 0
 tension = 50
 floortension = 0
 verticalfollow = .2
 overdrawhigh = 0
 overdrawlow = 0
-cuthigh = 35
+cuthigh = 0
 cutlow = 0
-zoomout = .85
-zoomin = .85
+zoomout = 1
+zoomin = 1
 
 [PlayerInfo]
 p1startx = -95
@@ -44,7 +45,7 @@ screenleft = 15
 screenright = 15
 
 [StageInfo]
-zoffset = 200
+zoffset = 205
 zoffsetlink =
 autoturn = 1
 resetBG = 1
@@ -53,13 +54,13 @@ xscale = 1
 yscale = 1
 
 [Shadow]
-intensity = 96
+intensity = 110
 color = 0,0,0
 yscale = .3
 fade.range = 0, 0
 
 [Reflection]
-intensity = 22
+intensity = 35
 
 [Music]
 bgmusic =
@@ -69,63 +70,118 @@ bgmvolume = 100
 spr = mempool.sff
 debugbg = 0
 
-[BG sky]
+[BG painting]
 type = normal
 spriteno = 0, 0
-start = 0, 0
-delta = 0.25, 0.6
-scalestart = 0.222222, 0.222222
+start = 0, 205
+delta = 0.17, 0.3
+scalestart = 0.195377, 0.195377
 mask = 1
 layerno = 0
 
-[BG far]
-type = normal
-spriteno = 1, 0
-start = 0, 0
-delta = 0.5, 0.8
-scalestart = 0.222222, 0.222222
-mask = 1
-layerno = 0
-
-[BG train]
-type = normal
-spriteno = 2, 0
-start = 0, 0
-delta = 0.5, 0.8
-scalestart = 0.222222, 0.222222
-mask = 1
-tile = 1,0
-tilespacing = 900, 0
-velocity = -7, 0
-layerno = 0
-
-[BG mid]
-type = normal
-spriteno = 3, 0
-start = 0, 0
-delta = 0.8, 0.95
-scalestart = 0.222222, 0.222222
-mask = 1
-layerno = 0
-
-[BG board]
+[BG signs]
 type = anim
 actionno = 100
-start = 0, 0
-delta = 0.8, 0.95
-scalestart = 0.222222, 0.222222
+start = 0, 205
+delta = 0.17, 0.3
+scalestart = 0.390754, 0.390754
 mask = 1
 layerno = 0
 
-[BG floor]
-type = normal
-spriteno = 4, 0
-start = 0, 0
-delta = 1, 1
-scalestart = 0.222222, 0.222222
+[BG lights]
+type = anim
+actionno = 101
+start = 0, 205
+delta = 0.17, 0.3
+scalestart = 0.390754, 0.390754
 mask = 1
 layerno = 0
+
+[BG network]
+type = anim
+actionno = 102
+start = 0, 205
+delta = 0.17, 0.3
+scalestart = 0.195377, 0.195377
+mask = 1
+layerno = 0
+
+[BG rain]
+type = normal
+spriteno = 1, 0
+start = 0, 205
+delta = 0.6, 0.5
+scalestart = 0.195377, 0.195377
+mask = 1
+layerno = 0
+tile = 1,1
+velocity = 0, 0.4
+trans = add
+alpha = 120,256
+
+[BG dust]
+type = normal
+spriteno = 2, 0
+start = 0, 205
+delta = 0.8, 0.5
+scalestart = 0.195377, 0.195377
+mask = 1
+layerno = 0
+tile = 1,1
+velocity = 0.1, -0.05
+trans = add
+alpha = 150,256
 
 [Begin Action 100]
-100,0, 0,0, 30
-100,1, 0,0, 30
+100,0, 0,0, 4, , AS20D256
+100,0, 0,0, 4, , AS25D256
+100,0, 0,0, 4, , AS41D256
+100,0, 0,0, 4, , AS66D256
+100,0, 0,0, 4, , AS94D256
+100,0, 0,0, 4, , AS123D256
+100,0, 0,0, 4, , AS148D256
+100,0, 0,0, 4, , AS164D256
+100,0, 0,0, 4, , AS170D256
+100,0, 0,0, 4, , AS164D256
+100,0, 0,0, 4, , AS148D256
+100,0, 0,0, 4, , AS123D256
+100,0, 0,0, 4, , AS95D256
+100,0, 0,0, 4, , AS66D256
+100,0, 0,0, 4, , AS41D256
+100,0, 0,0, 4, , AS25D256
+
+[Begin Action 101]
+101,0, 0,0, 1, , AS40D256
+101,0, 0,0, 1, , AS44D256
+101,0, 0,0, 1, , AS56D256
+101,0, 0,0, 1, , AS73D256
+101,0, 0,0, 1, , AS95D256
+101,0, 0,0, 1, , AS116D256
+101,0, 0,0, 1, , AS133D256
+101,0, 0,0, 1, , AS145D256
+101,0, 0,0, 1, , AS150D256
+101,0, 0,0, 1, , AS145D256
+101,0, 0,0, 1, , AS133D256
+101,0, 0,0, 1, , AS116D256
+101,0, 0,0, 1, , AS95D256
+101,0, 0,0, 1, , AS73D256
+101,0, 0,0, 1, , AS56D256
+101,0, 0,0, 1, , AS44D256
+
+[Begin Action 102]
+102,0, 0,0, 2, , AS0D256
+102,0, 0,0, 2, , AS5D256
+102,0, 0,0, 2, , AS21D256
+102,0, 0,0, 2, , AS46D256
+102,0, 0,0, 2, , AS74D256
+102,0, 0,0, 2, , AS103D256
+102,0, 0,0, 2, , AS128D256
+102,0, 0,0, 2, , AS144D256
+102,0, 0,0, 2, , AS150D256
+102,0, 0,0, 2, , AS144D256
+102,0, 0,0, 2, , AS128D256
+102,0, 0,0, 2, , AS103D256
+102,0, 0,0, 2, , AS75D256
+102,0, 0,0, 2, , AS46D256
+102,0, 0,0, 2, , AS21D256
+102,0, 0,0, 2, , AS5D256

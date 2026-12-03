@@ -33,6 +33,7 @@ Yosef ben Ephraim is the strongest, fastest and most durable fighter in the game
 | **Bulwark** | grappler | Deadbolt (QCF+P), Vault Slam — command grab (HCB+K), Firewall Rush — charge through projectiles (QCB+P) | Lockdown | Total Lockout — unblockable quake grab |
 | **Nephilim** | balanced, greatsword | Rune Cleave (QCF+P), Giant's Rise (QCB+K), Titan Charge (QCB+P) | Fallen Kingdom | Last Judgement — launch and plunging blade |
 | **Angel of Death** | zoner, flaming greatsword | Soul Flame — projectile (QCF+P), Reaper's Dive (QCB+K), Wing Veil — teleport (QCB+P) | Eyes of the Abyss | Final Reckoning — pillar of hellfire |
+| **General Theodore** | grappler, super-soldier martial artist | Iron Palm Strike (QCF+P), Judo Suplex — command throw (half circle), Breach Tackle — shoulder charge | Super Soldier Protocol | Rules of Engagement — unblockable grab, slams that quake the ground |
 | **Cipher** | zoner | Key Shard — projectile (QCF+P), Handshake Kick (QCB+K), Encrypt — teleport (QCB+P) | Replay Attack | Zero-Knowledge Storm — arrow rain |
 | **Volt** | rushdown | Spike (QCF+P), Triple Fill — 3-hit dash (QCB+K), Short Circuit — low slide (QCB+P) | Market Open | Liquidation — lightning rush |
 | **Yosef ben Ephraim** | balanced, sword | Rising Blade (QCF+P), Iron Heel (QCB+K), Blade Wave — sword-wave projectile (QCB+P) | Wrath of the Judges | Last Stand of Ephraim — launch and plunging blade |
@@ -43,7 +44,7 @@ Yosef ben Ephraim is the strongest, fastest and most durable fighter in the game
 | **The Sitra Achra** | zoner, three-headed demon | Black Ember — projectile (QCF+P), Thorn Lash (QCB+K), Other Side — teleport (QCB+P) | Three Crowns | Pillar of Black Fire |
 | **The Satan** | grappler, demon | Hellrise (QCF+P), Brimstone Grip — command grab (HCB+K), Burning Charge — charge through projectiles (QCB+P) | Fallen Crown | Abyssal Descent — slams that split the ground and loose hellfire |
 
-**All thirteen fighters are painted HD fighters.** Their in-fight sprites come from their artwork, not the stick-figure renderer. `tools/rigforge.py` cuts each image (`art/<id>/cutout.png`) into parts along the polygons in `art/<id>/rig.json`: torso and head, upper arms, forearms, legs, and the weapons with the hands that hold them. The weapons are AXIS's twin electric daggers, Bulwark's hammer and shield, Cipher's bow and shield, Volt's spear, Yosef's sword, Lior's wings and sword of light, and Nephilim's runed greatsword. Israel and Super Stuntz fight bare-handed, and their capes are rigged like Lior's wings: they follow the body and lift on jumps. Blades the art didn't fully show are painted to match: AXIS's daggers, Volt's upper spearhead and Lior's sword. It fills what was hidden behind the arms and sword, then poses the parts for every animation frame:
+**All fourteen fighters are painted HD fighters.** Their in-fight sprites come from their artwork, not the stick-figure renderer. `tools/rigforge.py` cuts each image (`art/<id>/cutout.png`) into parts along the polygons in `art/<id>/rig.json`: torso and head, upper arms, forearms, legs, and the weapons with the hands that hold them. The weapons are AXIS's twin electric daggers, Bulwark's hammer and shield, Cipher's bow and shield, Volt's spear, Yosef's sword, Lior's wings and sword of light, and Nephilim's runed greatsword. Israel and Super Stuntz fight bare-handed, and their capes are rigged like Lior's wings: they follow the body and lift on jumps. Blades the art didn't fully show are painted to match: AXIS's daggers, Volt's upper spearhead and Lior's sword. It fills what was hidden behind the arms and sword, then poses the parts for every animation frame:
 - feet stay planted (leg IK);
 - both hands stay on the hilt (arm IK);
 - the sword angle follows the move (thrust, rising cut, overhead).
@@ -149,12 +150,12 @@ It runs on **Cardano preprod** (testnet) until the shop goes live. Setup, the sh
 | **Gates of Gehenna** (`vault.def`) | carved gates open on hellfire: the rift and the lava breathe, embers rise, smoke drifts |
 | **On the Ledger** (`ledger.def`) | a web of chains and glowing blocks: block cores pulse, chains shimmer, data rain, sparks, glass floor |
 | **Event Horizon** (`rooftop.def`) | a black hole's accretion disc glows and the jets flare, stars twinkle, dust drifts, glass floor |
-| **Mempool Station** | trains of pending blocks roaring through a station (procedural, `tools/stageforge.py`) |
+| **Mempool Station** (`mempool.def`) | a QuantumAI subway station: neon signs and lights flicker, the network map glows, data rain falls |
 | **Genesis Eruption** (`genesis.def`) | a volcano under a lightning storm: lava glows, lightning strikes in flashes, embers and ash |
 | **The Temple** (`third-heights/`) | the Temple courtyard as the altar fire rises like a lion: the flames flicker, embers rise |
 | **Heaven's Gates** (`heaven/`) | the gates of heaven above the clouds: light rays and gold glow pulse, sparkles rise, mist drifts |
 
-Six stages are painted HD scenes (`art/stages-hd/`) turned into stages by `tools/hdstageforge.py`: the painting is the backdrop, shown no larger than its own resolution (5.5 px per unit, so at 1080p it is slightly reduced, never stretched), and everything that moves is made from the painting itself: additive copies of its own glowing areas that breathe, flicker or flash, plus embers, ash, smoke, data rain and, where the painting has no ground, a glass floor with reflections. The file names stayed the same, so fighters' home stages, the Tower and saved settings still work.
+All seven stages are painted HD scenes (`art/stages-hd/`) turned into stages by `tools/hdstageforge.py`: the painting is the backdrop, shown no larger than its own resolution (5.5 px per unit, so at 1080p it is slightly reduced, never stretched), and everything that moves is made from the painting itself: additive copies of its own glowing areas that breathe, flicker or flash, plus embers, ash, smoke, data rain and, where the painting has no ground, a glass floor with reflections. The file names stayed the same, so fighters' home stages, the Tower and saved settings still work.
 
 **Effects:**
 - camera zoom on supers and finishers;

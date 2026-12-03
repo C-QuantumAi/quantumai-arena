@@ -3,7 +3,7 @@ return {
 	{ id = "vault", name = "Gates of Gehenna", def = "stages/vault.def", preview = 0, blurb = "The gates below the world stand open. Hellfire behind them." },
 	{ id = "ledger", name = "On the Ledger", def = "stages/ledger.def", preview = 1, blurb = "A web of chains and glowing blocks, the whole network awake." },
 	{ id = "rooftop", name = "Event Horizon", def = "stages/rooftop.def", preview = 2, blurb = "On the edge of a black hole, stars falling into the light." },
-	{ id = "mempool", name = "Mempool Station", def = "stages/mempool.def", preview = 3, blurb = "Trains of pending blocks roar through the station." },
+	{ id = "mempool", name = "Mempool Station", def = "stages/mempool.def", preview = 3, blurb = "A QuantumAI subway station: the blockchain hub, late night on the local track." },
 	{ id = "genesis", name = "Genesis Eruption", def = "stages/genesis.def", preview = 4, blurb = "A volcano erupts under a lightning storm: the world being made." },
 	{ id = "third-heights", name = "The Temple", def = "stages/third-heights/third-heights.def", preview = 5, blurb = "The Temple courtyard, as the fire on the altar rises like a lion." },
 	{ id = "heaven", name = "Heaven's Gates", def = "stages/heaven/heaven.def", preview = 6, blurb = "The gates of heaven above the clouds, two angels standing guard." },

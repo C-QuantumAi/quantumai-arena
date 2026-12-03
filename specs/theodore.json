@@ -1,0 +1,82 @@
+{
+  "id": "theodore",
+  "name": "General Theodore",
+  "displayname": "GENERAL THEODORE",
+  "author": "QuantumAI",
+  "archetype": "grappler",
+  "bio": "A decorated general and the army's only successful super-soldier. Enhanced strength and speed, trained in every hand-to-hand art the service teaches: strikes from krav maga and karate, judo throws, wrestling takedowns. He tackles through anything and throws what he catches.",
+  "style": {
+    "body": [
+      120,
+      116,
+      84,
+      255
+    ],
+    "trim": [
+      150,
+      128,
+      90,
+      255
+    ],
+    "skin": [
+      92,
+      62,
+      44,
+      255
+    ],
+    "accent": [
+      120,
+      200,
+      90,
+      255
+    ],
+    "build": "heavy"
+  },
+  "art": {
+    "portrait": "art/theodore/portrait.png",
+    "face": "art/theodore/face.png",
+    "source": "art/theodore/source.jpg"
+  },
+  "rig": "art/theodore/rig.json",
+  "stats": {
+    "life": 1150,
+    "attack": 124,
+    "defence": 114,
+    "back": 15,
+    "front": 17,
+    "height": 118,
+    "walk": 3.3,
+    "run": 6.7,
+    "jump": 8.6,
+    "airjumps": 1,
+    "scale": 1.0
+  },
+  "moves": {
+    "special1": {
+      "name": "Iron Palm Strike"
+    },
+    "special2": {
+      "name": "Judo Suplex"
+    },
+    "super": {
+      "name": "Super Soldier Protocol"
+    },
+    "special3": {
+      "name": "Breach Tackle"
+    },
+    "combo": {
+      "name": "Close Quarters Combat"
+    },
+    "finisher": {
+      "name": "Rules of Engagement"
+    }
+  },
+  "quotes": [
+    "Stand down. That's an order.",
+    "Twenty years of training. You had twenty seconds.",
+    "Enhanced? No. Prepared."
+  ],
+  "finisher_style": "quake",
+  "theme": "hero",
+  "finisher_desc": "unblockable grab: a judo throw, wrestling slams that quake the ground, then the final suplex"
+}
