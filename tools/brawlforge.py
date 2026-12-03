@@ -1197,6 +1197,13 @@ def build(out_root, data_dir=None, only=None):
         layers, clear = st["bg"]()
         write_sffv2(os.path.join(d, st["folder"] + ".sff"), [(i, 0, img, HD.px(BS.AX), HD.px(BS.AY)) for i, (img, _, _) in enumerate(layers)])
         open(os.path.join(d, st["folder"] + ".def"), "w").write(stage_def(st, layers, clear))
+        try:                       # an HD painting in art/brawl-hd/ replaces the drawn background
+            import hdbrawl
+            if hdbrawl.has(st):
+                hdbrawl.apply(st, d)
+                layers = hdbrawl.preview_layers(st)
+        except ImportError:
+            pass
         spr, air = kit_art(st)
         write_sffv2(os.path.join(kd, "kit.sff"), spr)
         open(os.path.join(kd, "kit.air"), "w").write(air)

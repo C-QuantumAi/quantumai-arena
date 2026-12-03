@@ -1,4 +1,4 @@
-; Canopy Rig — QuantumAI Arena Brawl Room stage (tools/brawlforge.py, tools/brawlstages.py)
+; Canopy Rig — QuantumAI Arena Brawl Room stage (tools/brawlforge.py, tools/brawlstages.py; HD backdrop tools/hdbrawl.py from art/brawl-hd/canopy.jpg)
 ; A jungle research deck at sunset. Two platforms rise and sink.
 ; Platforms, hazard and items come from the attached stage character kit/ (engine patch 0006).
 [Info]
@@ -72,44 +72,94 @@ bgmvolume = 100
 [BGdef]
 spr = canopy.sff
 debugbg = 0
-bgclearcolor = 36, 10, 44
+bgclearcolor = 51, 61, 42
 
-[BG layer 0]
+
+[BG painting]
 type = normal
 spriteno = 0, 0
-start = 0, 0
-delta = 0.05, 0.1
-tile = 1, 0
+start = 0, 120
+delta = 0.04, 0.02
+scalestart = 0.18637, 0.18637
 mask = 1
-scalestart = 0.222222, 0.222222
+layerno = 0
 
+[BG sunrays]
+type = anim
+actionno = 100
+start = 0, 120
+delta = 0.04, 0.02
+scalestart = 0.37274, 0.37274
+mask = 1
+layerno = 0
 
-[BG layer 1]
+[BG coins]
+type = anim
+actionno = 101
+start = 0, 120
+delta = 0.04, 0.02
+scalestart = 0.18637, 0.18637
+mask = 1
+layerno = 0
+
+[BG pollen]
 type = normal
 spriteno = 1, 0
-start = 0, 0
-delta = 0.3, 0.35
-tile = 1, 0
+start = 0, 120
+delta = 0.06, 0.06
+scalestart = 0.18637, 0.18637
 mask = 1
-scalestart = 0.222222, 0.222222
+layerno = 0
+tile = 1,1
+velocity = 0.08, 0.12
+trans = add
+alpha = 200,256
 
-
-[BG layer 2]
+[BG leaves]
 type = normal
 spriteno = 2, 0
-start = 0, 0
-delta = 0.55, 0.6
-tile = 1, 0
+start = 0, 120
+delta = 0.08, 0.08
+scalestart = 0.18637, 0.18637
 mask = 1
-scalestart = 0.222222, 0.222222
+layerno = 0
+tile = 1,1
+velocity = 0.22, 0.35
+trans = add
+alpha = 230,256
 
+[Begin Action 100]
+100,0, 0,0, 10, , AS10D256
+100,0, 0,0, 10, , AS13D256
+100,0, 0,0, 10, , AS23D256
+100,0, 0,0, 10, , AS37D256
+100,0, 0,0, 10, , AS54D256
+100,0, 0,0, 10, , AS72D256
+100,0, 0,0, 10, , AS86D256
+100,0, 0,0, 10, , AS96D256
+100,0, 0,0, 10, , AS100D256
+100,0, 0,0, 10, , AS96D256
+100,0, 0,0, 10, , AS86D256
+100,0, 0,0, 10, , AS72D256
+100,0, 0,0, 10, , AS55D256
+100,0, 0,0, 10, , AS37D256
+100,0, 0,0, 10, , AS23D256
+100,0, 0,0, 10, , AS13D256
 
-[BG layer 3]
-type = normal
-spriteno = 3, 0
-start = 0, 0
-delta = 0.8, 0.85
-tile = 1, 0
-mask = 1
-scalestart = 0.222222, 0.222222
-
+[Begin Action 101]
+101,0, 0,0, 2, , AS0D256
+101,0, 0,0, 2, , AS6D256
+101,0, 0,0, 2, , AS23D256
+101,0, 0,0, 2, , AS49D256
+101,0, 0,0, 2, , AS79D256
+101,0, 0,0, 2, , AS110D256
+101,0, 0,0, 2, , AS136D256
+101,0, 0,0, 2, , AS153D256
+101,0, 0,0, 2, , AS160D256
+101,0, 0,0, 2, , AS153D256
+101,0, 0,0, 2, , AS136D256
+101,0, 0,0, 2, , AS110D256
+101,0, 0,0, 2, , AS80D256
+101,0, 0,0, 2, , AS49D256
+101,0, 0,0, 2, , AS23D256
+101,0, 0,0, 2, , AS6D256

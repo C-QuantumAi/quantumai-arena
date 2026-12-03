@@ -1,4 +1,4 @@
-; Sky Ledger — QuantumAI Arena Brawl Room stage (tools/brawlforge.py, tools/brawlstages.py)
+; Sky Ledger — QuantumAI Arena Brawl Room stage (tools/brawlforge.py, tools/brawlstages.py; HD backdrop tools/hdbrawl.py from art/brawl-hd/skyledger.jpg)
 ; A floating island above a sea of clouds. Two side pads and a drifting top pad.
 ; Platforms, hazard and items come from the attached stage character kit/ (engine patch 0006).
 [Info]
@@ -72,44 +72,77 @@ bgmvolume = 100
 [BGdef]
 spr = skyledger.sff
 debugbg = 0
-bgclearcolor = 8, 10, 28
+bgclearcolor = 19, 22, 34
 
-[BG layer 0]
+
+[BG painting]
 type = normal
 spriteno = 0, 0
-start = 0, 0
-delta = 0.05, 0.15
-tile = 1, 0
+start = 0, 120
+delta = 0.04, 0.02
+scalestart = 0.18637, 0.18637
 mask = 1
-scalestart = 0.222222, 0.222222
+layerno = 0
 
+[BG nebula]
+type = anim
+actionno = 100
+start = 0, 120
+delta = 0.04, 0.02
+scalestart = 0.37274, 0.37274
+mask = 1
+layerno = 0
 
-[BG layer 1]
+[BG twinkle]
+type = anim
+actionno = 101
+start = 0, 120
+delta = 0.04, 0.02
+scalestart = 0.18637, 0.18637
+mask = 1
+layerno = 0
+
+[BG dust]
 type = normal
 spriteno = 1, 0
-start = 0, 0
-delta = 0.2, 0.3
-tile = 1, 0
+start = 0, 120
+delta = 0.06, 0.06
+scalestart = 0.18637, 0.18637
 mask = 1
-scalestart = 0.222222, 0.222222
+layerno = 0
+tile = 1,1
+velocity = -0.12, 0.03
+trans = add
+alpha = 150,256
 
+[Begin Action 100]
+100,0, 0,0, 9, , AS10D256
+100,0, 0,0, 9, , AS13D256
+100,0, 0,0, 9, , AS24D256
+100,0, 0,0, 9, , AS40D256
+100,0, 0,0, 9, , AS59D256
+100,0, 0,0, 9, , AS79D256
+100,0, 0,0, 9, , AS95D256
+100,0, 0,0, 9, , AS106D256
+100,0, 0,0, 9, , AS110D256
+100,0, 0,0, 9, , AS106D256
+100,0, 0,0, 9, , AS95D256
+100,0, 0,0, 9, , AS79D256
+100,0, 0,0, 9, , AS60D256
+100,0, 0,0, 9, , AS40D256
+100,0, 0,0, 9, , AS24D256
+100,0, 0,0, 9, , AS13D256
 
-[BG layer 2]
-type = normal
-spriteno = 2, 0
-start = 0, 0
-delta = 0.35, 0.45
-tile = 1, 0
-mask = 1
-scalestart = 0.222222, 0.222222
-velocity = -0.12, 0
-
-[BG layer 3]
-type = normal
-spriteno = 3, 0
-start = 0, 0
-delta = 0.7, 0.8
-tile = 1, 0
-mask = 1
-scalestart = 0.222222, 0.222222
-velocity = -0.25, 0
+[Begin Action 101]
+101,0, 0,0, 9, , AS0D256
+101,0, 0,0, 9, , AS120D256
+101,0, 0,0, 9, , AS255D256
+101,0, 0,0, 9, , AS120D256
+101,1, 0,0, 9, , AS0D256
+101,1, 0,0, 9, , AS120D256
+101,1, 0,0, 9, , AS255D256
+101,1, 0,0, 9, , AS120D256
+101,2, 0,0, 9, , AS0D256
+101,2, 0,0, 9, , AS120D256
+101,2, 0,0, 9, , AS255D256
+101,2, 0,0, 9, , AS120D256

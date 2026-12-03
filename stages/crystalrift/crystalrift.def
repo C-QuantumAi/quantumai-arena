@@ -1,4 +1,4 @@
-; Crystal Rift — QuantumAI Arena Brawl Room stage (tools/brawlforge.py, tools/brawlstages.py)
+; Crystal Rift — QuantumAI Arena Brawl Room stage (tools/brawlforge.py, tools/brawlstages.py; HD backdrop tools/hdbrawl.py from art/brawl-hd/crystalrift.jpg)
 ; A crystal cavern where three shards orbit above the floor.
 ; Platforms, hazard and items come from the attached stage character kit/ (engine patch 0006).
 [Info]
@@ -72,46 +72,115 @@ bgmvolume = 100
 [BGdef]
 spr = crystalrift.sff
 debugbg = 0
-bgclearcolor = 6, 6, 20
+bgclearcolor = 37, 27, 52
 
-[BG layer 0]
+
+[BG painting]
 type = normal
 spriteno = 0, 0
-start = 0, 0
-delta = 0.05, 0.1
-tile = 1, 0
+start = 0, 120
+delta = 0.04, 0.02
+scalestart = 0.18637, 0.18637
 mask = 1
-scalestart = 0.222222, 0.222222
+layerno = 0
 
+[BG crystals]
+type = anim
+actionno = 100
+start = 0, 120
+delta = 0.04, 0.02
+scalestart = 0.37274, 0.37274
+mask = 1
+layerno = 0
 
-[BG layer 1]
+[BG shafts]
+type = anim
+actionno = 101
+start = 0, 120
+delta = 0.04, 0.02
+scalestart = 0.37274, 0.37274
+mask = 1
+layerno = 0
+
+[BG twinkle]
+type = anim
+actionno = 102
+start = 0, 120
+delta = 0.04, 0.02
+scalestart = 0.18637, 0.18637
+mask = 1
+layerno = 0
+
+[BG sparkles]
 type = normal
 spriteno = 1, 0
-start = 0, 0
-delta = 0.25, 0.3
-tile = 1, 0
+start = 0, 120
+delta = 0.06, 0.06
+scalestart = 0.18637, 0.18637
 mask = 1
-scalestart = 0.222222, 0.222222
+layerno = 0
+tile = 1,1
+velocity = 0.03, -0.18
+trans = add
+alpha = 230,256
 
-
-[BG layer 2]
+[BG mist]
 type = normal
 spriteno = 2, 0
-start = 0, 0
-delta = 0.55, 0.6
-tile = 1, 0
+start = 0, 120
+delta = 0.06, 0.06
+scalestart = 0.18637, 0.18637
 mask = 1
-scalestart = 0.222222, 0.222222
+layerno = 0
+tile = 1,1
+velocity = 0.1, 0
 
+[Begin Action 100]
+100,0, 0,0, 6, , AS20D256
+100,0, 0,0, 6, , AS25D256
+100,0, 0,0, 6, , AS41D256
+100,0, 0,0, 6, , AS66D256
+100,0, 0,0, 6, , AS94D256
+100,0, 0,0, 6, , AS123D256
+100,0, 0,0, 6, , AS148D256
+100,0, 0,0, 6, , AS164D256
+100,0, 0,0, 6, , AS170D256
+100,0, 0,0, 6, , AS164D256
+100,0, 0,0, 6, , AS148D256
+100,0, 0,0, 6, , AS123D256
+100,0, 0,0, 6, , AS95D256
+100,0, 0,0, 6, , AS66D256
+100,0, 0,0, 6, , AS41D256
+100,0, 0,0, 6, , AS25D256
 
-[BG layer 3]
-type = normal
-spriteno = 3, 0
-start = 0, 0
-delta = 0.8, 0.85
-tile = 1, 0
-mask = 1
-scalestart = 0.222222, 0.222222
-velocity = 0, -0.15
-tile = 1, 1
-trans = add
+[Begin Action 101]
+101,0, 0,0, 9, , AS0D256
+101,0, 0,0, 9, , AS3D256
+101,0, 0,0, 9, , AS14D256
+101,0, 0,0, 9, , AS30D256
+101,0, 0,0, 9, , AS49D256
+101,0, 0,0, 9, , AS69D256
+101,0, 0,0, 9, , AS85D256
+101,0, 0,0, 9, , AS96D256
+101,0, 0,0, 9, , AS100D256
+101,0, 0,0, 9, , AS96D256
+101,0, 0,0, 9, , AS85D256
+101,0, 0,0, 9, , AS69D256
+101,0, 0,0, 9, , AS50D256
+101,0, 0,0, 9, , AS30D256
+101,0, 0,0, 9, , AS14D256
+101,0, 0,0, 9, , AS3D256
+
+[Begin Action 102]
+102,0, 0,0, 9, , AS0D256
+102,0, 0,0, 9, , AS120D256
+102,0, 0,0, 9, , AS255D256
+102,0, 0,0, 9, , AS120D256
+102,1, 0,0, 9, , AS0D256
+102,1, 0,0, 9, , AS120D256
+102,1, 0,0, 9, , AS255D256
+102,1, 0,0, 9, , AS120D256
+102,2, 0,0, 9, , AS0D256
+102,2, 0,0, 9, , AS120D256
+102,2, 0,0, 9, , AS255D256
+102,2, 0,0, 9, , AS120D256

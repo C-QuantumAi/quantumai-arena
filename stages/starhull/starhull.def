@@ -1,4 +1,4 @@
-; Starhull — QuantumAI Arena Brawl Room stage (tools/brawlforge.py, tools/brawlstages.py)
+; Starhull — QuantumAI Arena Brawl Room stage (tools/brawlforge.py, tools/brawlstages.py; HD backdrop tools/hdbrawl.py from art/brawl-hd/starhull.jpg)
 ; The hull of a cruiser racing through deep space, with a dorsal deck and two fins.
 ; Platforms, hazard and items come from the attached stage character kit/ (engine patch 0006).
 [Info]
@@ -72,44 +72,143 @@ bgmvolume = 100
 [BGdef]
 spr = starhull.sff
 debugbg = 0
-bgclearcolor = 2, 2, 10
+bgclearcolor = 43, 49, 61
 
-[BG layer 0]
+
+[BG painting]
 type = normal
 spriteno = 0, 0
-start = 0, 0
-delta = 0.02, 0.05
-tile = 1, 0
+start = 0, 120
+delta = 0.04, 0.02
+scalestart = 0.18637, 0.18637
 mask = 1
-scalestart = 0.222222, 0.222222
+layerno = 0
 
+[BG thrusters]
+type = anim
+actionno = 100
+start = 0, 120
+delta = 0.04, 0.02
+scalestart = 0.37274, 0.37274
+mask = 1
+layerno = 0
 
-[BG layer 1]
+[BG lights]
+type = anim
+actionno = 101
+start = 0, 120
+delta = 0.04, 0.02
+scalestart = 0.18637, 0.18637
+mask = 1
+layerno = 0
+
+[BG sparks]
+type = anim
+actionno = 102
+start = 0, 120
+delta = 0.04, 0.02
+scalestart = 0.18637, 0.18637
+mask = 1
+layerno = 0
+
+[BG twinkle]
+type = anim
+actionno = 103
+start = 0, 120
+delta = 0.04, 0.02
+scalestart = 0.18637, 0.18637
+mask = 1
+layerno = 0
+
+[BG stars]
 type = normal
 spriteno = 1, 0
-start = 0, 0
-delta = 0.1, 0.15
-tile = 1, 0
+start = 0, 120
+delta = 0.05, 0.05
+scalestart = 0.18637, 0.18637
 mask = 1
-scalestart = 0.222222, 0.222222
-velocity = -1.2, 0
+layerno = 0
+tile = 1,1
+velocity = -0.6, 0
+trans = add
+alpha = 180,256
 
-[BG layer 2]
-type = normal
-spriteno = 2, 0
-start = 0, 0
-delta = 0.3, 0.35
-tile = 1, 0
-mask = 1
-scalestart = 0.222222, 0.222222
-velocity = -5, 0
+[Begin Action 100]
+100,0, 0,0, 1, , AS50D256
+100,0, 0,0, 1, , AS55D256
+100,0, 0,0, 1, , AS71D256
+100,0, 0,0, 1, , AS96D256
+100,0, 0,0, 1, , AS124D256
+100,0, 0,0, 1, , AS153D256
+100,0, 0,0, 1, , AS178D256
+100,0, 0,0, 1, , AS194D256
+100,0, 0,0, 1, , AS200D256
+100,0, 0,0, 1, , AS194D256
+100,0, 0,0, 1, , AS178D256
+100,0, 0,0, 1, , AS153D256
+100,0, 0,0, 1, , AS125D256
+100,0, 0,0, 1, , AS96D256
+100,0, 0,0, 1, , AS71D256
+100,0, 0,0, 1, , AS55D256
 
-[BG layer 3]
-type = normal
-spriteno = 3, 0
-start = 0, 0
-delta = 0.5, 0.55
-tile = 1, 0
-mask = 1
-scalestart = 0.222222, 0.222222
-velocity = -3, 0
+[Begin Action 101]
+101,0, 0,0, 3, , AS0D256
+101,0, 0,0, 3, , AS5D256
+101,0, 0,0, 3, , AS21D256
+101,0, 0,0, 3, , AS46D256
+101,0, 0,0, 3, , AS74D256
+101,0, 0,0, 3, , AS103D256
+101,0, 0,0, 3, , AS128D256
+101,0, 0,0, 3, , AS144D256
+101,0, 0,0, 3, , AS150D256
+101,0, 0,0, 3, , AS144D256
+101,0, 0,0, 3, , AS128D256
+101,0, 0,0, 3, , AS103D256
+101,0, 0,0, 3, , AS75D256
+101,0, 0,0, 3, , AS46D256
+101,0, 0,0, 3, , AS21D256
+101,0, 0,0, 3, , AS5D256
+
+[Begin Action 102]
+102,0, 0,0, 79, , AS0D256
+102,0, 0,0, 3, , AS256D256
+102,0, 0,0, 2, , AS40D256
+102,0, 0,0, 2, , AS256D256
+102,0, 0,0, 3, , AS180D256
+102,0, 0,0, 4, , AS90D256
+102,0, 0,0, 5, , AS30D256
+102,0, 0,0, 170, , AS0D256
+102,0, 0,0, 3, , AS256D256
+102,0, 0,0, 2, , AS40D256
+102,0, 0,0, 2, , AS256D256
+102,0, 0,0, 3, , AS180D256
+102,0, 0,0, 4, , AS90D256
+102,0, 0,0, 5, , AS30D256
+102,0, 0,0, 138, , AS0D256
+102,0, 0,0, 3, , AS256D256
+102,0, 0,0, 2, , AS40D256
+102,0, 0,0, 2, , AS256D256
+102,0, 0,0, 3, , AS180D256
+102,0, 0,0, 4, , AS90D256
+102,0, 0,0, 5, , AS30D256
+102,0, 0,0, 116, , AS0D256
+102,0, 0,0, 3, , AS256D256
+102,0, 0,0, 2, , AS40D256
+102,0, 0,0, 2, , AS256D256
+102,0, 0,0, 3, , AS180D256
+102,0, 0,0, 4, , AS90D256
+102,0, 0,0, 5, , AS30D256
+
+[Begin Action 103]
+103,0, 0,0, 9, , AS0D256
+103,0, 0,0, 9, , AS120D256
+103,0, 0,0, 9, , AS255D256
+103,0, 0,0, 9, , AS120D256
+103,1, 0,0, 9, , AS0D256
+103,1, 0,0, 9, , AS120D256
+103,1, 0,0, 9, , AS255D256
+103,1, 0,0, 9, , AS120D256
+103,2, 0,0, 9, , AS0D256
+103,2, 0,0, 9, , AS120D256
+103,2, 0,0, 9, , AS255D256
+103,2, 0,0, 9, , AS120D256

@@ -1,4 +1,4 @@
-; Bastion Spire — QuantumAI Arena Brawl Room stage (tools/brawlforge.py, tools/brawlstages.py)
+; Bastion Spire — QuantumAI Arena Brawl Room stage (tools/brawlforge.py, tools/brawlstages.py; HD backdrop tools/hdbrawl.py from art/brawl-hd/bastion.jpg)
 ; The roof of a sky fortress above the clouds, with two balconies.
 ; Platforms, hazard and items come from the attached stage character kit/ (engine patch 0006).
 [Info]
@@ -72,44 +72,121 @@ bgmvolume = 100
 [BGdef]
 spr = bastion.sff
 debugbg = 0
-bgclearcolor = 40, 90, 170
+bgclearcolor = 29, 45, 43
 
-[BG layer 0]
+
+[BG painting]
 type = normal
 spriteno = 0, 0
-start = 0, 0
-delta = 0.05, 0.1
-tile = 1, 0
+start = 0, 120
+delta = 0.04, 0.02
+scalestart = 0.18637, 0.18637
 mask = 1
-scalestart = 0.222222, 0.222222
+layerno = 0
 
+[BG torches]
+type = anim
+actionno = 100
+start = 0, 120
+delta = 0.04, 0.02
+scalestart = 0.37274, 0.37274
+mask = 1
+layerno = 0
 
-[BG layer 1]
+[BG slime]
+type = anim
+actionno = 101
+start = 0, 120
+delta = 0.04, 0.02
+scalestart = 0.37274, 0.37274
+mask = 1
+layerno = 0
+
+[BG windows]
+type = anim
+actionno = 102
+start = 0, 120
+delta = 0.04, 0.02
+scalestart = 0.37274, 0.37274
+mask = 1
+layerno = 0
+
+[BG wisps]
 type = normal
 spriteno = 1, 0
-start = 0, 0
-delta = 0.25, 0.35
-tile = 1, 0
+start = 0, 120
+delta = 0.06, 0.06
+scalestart = 0.18637, 0.18637
 mask = 1
-scalestart = 0.222222, 0.222222
+layerno = 0
+tile = 1,1
+velocity = 0.04, -0.35
+trans = add
+alpha = 220,256
 
-
-[BG layer 2]
+[BG embers]
 type = normal
 spriteno = 2, 0
-start = 0, 0
-delta = 0.4, 0.5
-tile = 1, 0
+start = 0, 120
+delta = 0.07, 0.07
+scalestart = 0.18637, 0.18637
 mask = 1
-scalestart = 0.222222, 0.222222
-velocity = -0.15, 0
+layerno = 0
+tile = 1,1
+velocity = -0.04, -0.3
+trans = add
+alpha = 200,256
 
-[BG layer 3]
-type = normal
-spriteno = 3, 0
-start = 0, 0
-delta = 0.75, 0.85
-tile = 1, 0
-mask = 1
-scalestart = 0.222222, 0.222222
-velocity = -0.3, 0
+[Begin Action 100]
+100,0, 0,0, 1, , AS30D256
+100,0, 0,0, 1, , AS35D256
+100,0, 0,0, 1, , AS50D256
+100,0, 0,0, 1, , AS73D256
+100,0, 0,0, 1, , AS99D256
+100,0, 0,0, 1, , AS126D256
+100,0, 0,0, 1, , AS149D256
+100,0, 0,0, 1, , AS164D256
+100,0, 0,0, 1, , AS170D256
+100,0, 0,0, 1, , AS164D256
+100,0, 0,0, 1, , AS149D256
+100,0, 0,0, 1, , AS126D256
+100,0, 0,0, 1, , AS100D256
+100,0, 0,0, 1, , AS73D256
+100,0, 0,0, 1, , AS50D256
+100,0, 0,0, 1, , AS35D256
+
+[Begin Action 101]
+101,0, 0,0, 4, , AS20D256
+101,0, 0,0, 4, , AS24D256
+101,0, 0,0, 4, , AS39D256
+101,0, 0,0, 4, , AS60D256
+101,0, 0,0, 4, , AS84D256
+101,0, 0,0, 4, , AS109D256
+101,0, 0,0, 4, , AS130D256
+101,0, 0,0, 4, , AS145D256
+101,0, 0,0, 4, , AS150D256
+101,0, 0,0, 4, , AS145D256
+101,0, 0,0, 4, , AS130D256
+101,0, 0,0, 4, , AS109D256
+101,0, 0,0, 4, , AS85D256
+101,0, 0,0, 4, , AS60D256
+101,0, 0,0, 4, , AS39D256
+101,0, 0,0, 4, , AS24D256
+
+[Begin Action 102]
+102,0, 0,0, 8, , AS0D256
+102,0, 0,0, 8, , AS3D256
+102,0, 0,0, 8, , AS13D256
+102,0, 0,0, 8, , AS27D256
+102,0, 0,0, 8, , AS44D256
+102,0, 0,0, 8, , AS62D256
+102,0, 0,0, 8, , AS76D256
+102,0, 0,0, 8, , AS86D256
+102,0, 0,0, 8, , AS90D256
+102,0, 0,0, 8, , AS86D256
+102,0, 0,0, 8, , AS76D256
+102,0, 0,0, 8, , AS62D256
+102,0, 0,0, 8, , AS45D256
+102,0, 0,0, 8, , AS27D256
+102,0, 0,0, 8, , AS13D256
+102,0, 0,0, 8, , AS3D256

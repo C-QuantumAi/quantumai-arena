@@ -111,18 +111,17 @@ Equipped skins are worn by the human-controlled side. The Vault also shows your 
 
   | Stage | Layout | Hazard / trick |
   |---|---|---|
-  | Sky Ledger | floating island, two side pads, drifting top pad | — |
-  | Bastion Spire | sky-fortress roof, two balconies | repulsor node drifts over the roof and blasts fighters away |
-  | Canopy Rig | jungle deck at sunset, two bobbing platforms | launch pod patrols below and fires falling fighters back up |
-  | Storm Citadel | long ramparts, a central tower, two ledges | cyclone wanders the ramparts and carries fighters up |
-  | Magma Core | rock islands in a volcanic cavern | magma rises over the lower rocks every 25 s |
-  | Paper Isle | cut-paper island, three clouds | clouds fade away after you stand on them, then return |
-  | Elder Grove | grassy isle, three platforms, giant data-tree | gusts push everyone left or right |
-  | Starhull | cruiser hull in deep space, dorsal deck, two fins | laser strafes: a red marker, then a beam |
-  | Neon Exchange | two skyscraper roofs, a gap, a moving lift | roof hatches launch security drones |
+  | Sky Ledger | nebula backdrop; floating island, two side pads, drifting top pad | — |
+  | Bastion Spire | haunted castle backdrop; fortress roof, two balconies | repulsor node drifts over the roof and blasts fighters away |
+  | Canopy Rig | jungle treehouse backdrop; jungle deck, two bobbing platforms | launch pod patrols below and fires falling fighters back up |
+  | Storm Citadel | tornado-and-lightning backdrop; long ramparts, a central tower, two ledges | cyclone wanders the ramparts and carries fighters up |
+  | Magma Core | lava-cave backdrop; rock islands in a volcanic cavern | magma rises over the lower rocks every 25 s |
+  | Paper Isle | trees-and-clouds backdrop; island, three clouds | clouds fade away after you stand on them, then return |
+  | Starhull | space-station backdrop; cruiser hull in deep space, dorsal deck, two fins | laser strafes: a red marker, then a beam |
+  | Neon Exchange | city-rooftops backdrop; two roofs, a gap, a moving lift | roof hatches launch security drones |
   | Block Run | retro block world | two linked balance lifts: weigh one down, the other rises |
-  | Crystal Rift | crystal cavern | three shards orbit above the floor |
-  | Void Terminal | one flat platform | — |
+  | Crystal Rift | crystal-cave backdrop; crystal cavern | three shards orbit above the floor |
+  | Void Terminal | inside-a-black-hole backdrop; one flat platform | — |
 
   The stages are original designs inspired by classic platform-fighter layouts (no Nintendo art, names or characters). Stages are sized to the fighters: main floors are 6–7 fighter-heights across, and every platform is within a jump or double jump. The four fighters start spread across the floor and respawn at separate points. Fighters can stand on, jump through and drop off every platform. The camera zooms in when the fighters are close and pulls out as they spread.
 - **Items** drop from the sky: **Data Crate** (heavy throw), **Quantum Bomb** (explodes), **Plasma Orb** (fast straight shot) and **Med Pack** (heals 30 % on touch). Press **Throw** next to an item to pick it up and **Throw** again to throw it; hold Up to lob it, or Down in the air to spike it.
@@ -131,7 +130,7 @@ Equipped skins are worn by the human-controlled side. The Vault also shows your 
 - Human players earn QAI Credits: 10 per brawl, +40 for the winner, +5 per KO.
 - **Imported fighters** can join: they brawl, get hit by everyone and stand on the platforms, but only the eleven Arena fighters can pick up items.
 
-How it's built: engine patch 0006 (`src/arena_brawl.go`) adds the rules (everyone-hits-everyone, damage %, knockback, blast zones, respawns, the CPU edge guard), switches on the engine's projectile platforms, lets stage hazards hit every fighter and tells the stage which platform each fighter stands on. `tools/brawlstages.py` describes the twelve stages (art, platforms, hazard) and `tools/brawlforge.py` builds each one with its attached stage character, which places and moves the platforms, runs the hazard and drops the items, plus the stage-select previews (`data/arena/brawlstages.sff`, `brawl_stages.lua`). The fighters' throw and hold code comes from `tools/charforge.py`, and the room and its display are in `data/arena/brawl.lua`.
+How it's built: engine patch 0006 (`src/arena_brawl.go`) adds the rules (everyone-hits-everyone, damage %, knockback, blast zones, respawns, the CPU edge guard), switches on the engine's projectile platforms, lets stage hazards hit every fighter and tells the stage which platform each fighter stands on. `tools/brawlstages.py` describes the eleven stages (art, platforms, hazard) and `tools/brawlforge.py` builds each one with its attached stage character, which places and moves the platforms, runs the hazard and drops the items, plus the stage-select previews (`data/arena/brawlstages.sff`, `brawl_stages.lua`). Ten stages have an HD painted backdrop (`art/brawl-hd/`, `tools/hdbrawl.py`): the painting fills the screen at every zoom, with its own lights animated and particles drifting; the platforms, hazards and items are unchanged. The fighters' throw and hold code comes from `tools/charforge.py`, and the room and its display are in `data/arena/brawl.lua`.
 
 ## Wallet link, $QAI holder skins and NFT skins
 
@@ -214,7 +213,7 @@ data/arena/vault.lua  QAI Credits, the Vault screen, skins applied in matches
 data/arena/tower.lua  Story Tower chapters
 data/arena/brawl.lua  Brawl Room: setup, in-match display, results (+ brawl_match.lua)
 data/arena/selstrip.lua  the select screen's fighter strip, shared by Arcade's opponent pick and the Brawl Room
-stages/<brawl stage>/  the 12 Brawl Room stages, each with its stage character kit/ (platforms, hazard, items) — tools/brawlforge.py + brawlstages.py
+stages/<brawl stage>/  the 11 Brawl Room stages, each with its stage character kit/ (platforms, hazard, items) — tools/brawlforge.py + brawlstages.py
 data/arena/chain.json on-chain settings (network, Koios, QAI policy, skins policy, tiers, editions)
 data/arena/web/    the wallet link page (served by the game on localhost)
 tools/arena-shop/  Arena Shop server: edition NFT sales and the NFT import fee (PyCardano)

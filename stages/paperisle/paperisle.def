@@ -1,4 +1,4 @@
-; Paper Isle — QuantumAI Arena Brawl Room stage (tools/brawlforge.py, tools/brawlstages.py)
+; Paper Isle — QuantumAI Arena Brawl Room stage (tools/brawlforge.py, tools/brawlstages.py; HD backdrop tools/hdbrawl.py from art/brawl-hd/paperisle.jpg)
 ; A cut-paper island with three cloud platforms.
 ; Platforms, hazard and items come from the attached stage character kit/ (engine patch 0006).
 [Info]
@@ -72,34 +72,94 @@ bgmvolume = 100
 [BGdef]
 spr = paperisle.sff
 debugbg = 0
-bgclearcolor = 255, 226, 190
+bgclearcolor = 94, 105, 111
 
-[BG layer 0]
+
+[BG painting]
 type = normal
 spriteno = 0, 0
-start = 0, 0
-delta = 0.05, 0.1
-tile = 1, 0
+start = 0, 120
+delta = 0.04, 0.02
+scalestart = 0.18637, 0.18637
 mask = 1
-scalestart = 0.222222, 0.222222
+layerno = 0
 
+[BG sun]
+type = anim
+actionno = 100
+start = 0, 120
+delta = 0.04, 0.02
+scalestart = 0.37274, 0.37274
+mask = 1
+layerno = 0
 
-[BG layer 1]
+[BG pickups]
+type = anim
+actionno = 101
+start = 0, 120
+delta = 0.04, 0.02
+scalestart = 0.18637, 0.18637
+mask = 1
+layerno = 0
+
+[BG fluff]
 type = normal
 spriteno = 1, 0
-start = 0, 0
-delta = 0.25, 0.3
-tile = 1, 0
+start = 0, 120
+delta = 0.06, 0.06
+scalestart = 0.18637, 0.18637
 mask = 1
-scalestart = 0.222222, 0.222222
-velocity = -0.08, 0
+layerno = 0
+tile = 1,1
+velocity = 0.18, -0.08
+trans = add
+alpha = 220,256
 
-[BG layer 2]
+[BG fireflies]
 type = normal
 spriteno = 2, 0
-start = 0, 0
-delta = 0.5, 0.55
-tile = 1, 0
+start = 0, 120
+delta = 0.07, 0.07
+scalestart = 0.18637, 0.18637
 mask = 1
-scalestart = 0.222222, 0.222222
+layerno = 0
+tile = 1,1
+velocity = -0.05, -0.12
+trans = add
+alpha = 220,256
 
+[Begin Action 100]
+100,0, 0,0, 11, , AS10D256
+100,0, 0,0, 11, , AS13D256
+100,0, 0,0, 11, , AS21D256
+100,0, 0,0, 11, , AS34D256
+100,0, 0,0, 11, , AS49D256
+100,0, 0,0, 11, , AS65D256
+100,0, 0,0, 11, , AS78D256
+100,0, 0,0, 11, , AS86D256
+100,0, 0,0, 11, , AS90D256
+100,0, 0,0, 11, , AS86D256
+100,0, 0,0, 11, , AS78D256
+100,0, 0,0, 11, , AS65D256
+100,0, 0,0, 11, , AS50D256
+100,0, 0,0, 11, , AS34D256
+100,0, 0,0, 11, , AS21D256
+100,0, 0,0, 11, , AS13D256
+
+[Begin Action 101]
+101,0, 0,0, 2, , AS0D256
+101,0, 0,0, 2, , AS6D256
+101,0, 0,0, 2, , AS24D256
+101,0, 0,0, 2, , AS52D256
+101,0, 0,0, 2, , AS84D256
+101,0, 0,0, 2, , AS117D256
+101,0, 0,0, 2, , AS145D256
+101,0, 0,0, 2, , AS163D256
+101,0, 0,0, 2, , AS170D256
+101,0, 0,0, 2, , AS163D256
+101,0, 0,0, 2, , AS145D256
+101,0, 0,0, 2, , AS117D256
+101,0, 0,0, 2, , AS85D256
+101,0, 0,0, 2, , AS52D256
+101,0, 0,0, 2, , AS24D256
+101,0, 0,0, 2, , AS6D256
