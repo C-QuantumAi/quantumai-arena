@@ -386,7 +386,9 @@ movelist.pos = 68, 33
 menu.item.font = Open_Sans.def, 0, 1, 234, 244, 255, 255, 9
 menu.item.active.font = Open_Sans.def, 0, 1, 0, 198, 255, 255, 9
 menu.boxcursor.col = 0, 198, 255
-menu.done.key = a, b, c, x, y, z, s
+menu.done.key = a, b, c, x, y, z
+; Options / Start (s) or Share / Back (m) opens and closes this menu; Circle no longer does mid-fight
+menu.cancel.key = m, s
 menu.itemname.back = Continue
 menu.itemname.reset = Restart Round
 menu.itemname.reload = Restart Match
@@ -406,7 +408,9 @@ menu.pos = 138, 33
 movelist.pos = 68, 33
 menu.item.font = Open_Sans.def, 0, 1, 234, 244, 255, 255, 9
 menu.item.active.font = Open_Sans.def, 0, 1, 0, 198, 255, 255, 9
-menu.done.key = a, b, c, x, y, z, s
+menu.done.key = a, b, c, x, y, z
+; Options / Start (s) or Share / Back (m) opens and closes this menu; Circle no longer does mid-fight
+menu.cancel.key = m, s
 menu.itemname.back = Continue
 menu.itemname.reset = Restart Round
 menu.itemname.reload = Restart Match

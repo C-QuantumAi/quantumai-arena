@@ -67,7 +67,7 @@ The layout is by **button position**, so it feels the same on every pad. Only th
 | Throw | LB | L1 | L |
 | Special (Modern) | LT | L2 | ZL |
 | Start | Menu | Options | Plus |
-| Pause Menu | View | Create (PS5) / Share (PS4) | Minus |
+| Pause Menu | Menu (Start) or View | Options or Create (PS5) / Options or Share (PS4) | Plus or Minus |
 
 What each type gets when it's detected:
 
@@ -177,7 +177,7 @@ Training mode shows, over the stage: **inputs** (bottom left, numpad notation: 6
 
 ## Pause menu
 
-Esc (or Start) pauses a fight. **Continue**, **Restart Round** (this round again), **Restart Match** (the whole
+Esc, Options / Start or Share / View pauses a fight; B / Circle is a fighting button and never opens it. **Continue**, **Restart Round** (this round again), **Restart Match** (the whole
 match from round 1), Controls (including **Reset to Arena Layout**), Command List, Character Change and Exit.
 **Reset to Arena Layout** is also in the title menu under Settings > Controls. It restores the keyboard and
 controller buttons, Stick + D-pad, Button Assist, Left+Right handling and the stick / trigger sensitivity.

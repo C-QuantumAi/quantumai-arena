@@ -15,10 +15,10 @@ index 1863c22a..0cdefc15 100644
  end
 diff --git a/src/arena_uipad.go b/src/arena_uipad.go
 new file mode 100644
-index 00000000..6556fcee
+index 00000000..68bbb741
 --- /dev/null
 +++ b/src/arena_uipad.go
-@@ -0,0 +1,91 @@
+@@ -0,0 +1,96 @@
 +package main
 +
 +// QuantumAI Arena (patch 0009): B / Circle goes back on a controller.
@@ -37,7 +37,12 @@ index 00000000..6556fcee
 +
 +// arenaPadBack reports whether controller i (0-based, as in sys.commandLists) has
 +// its "b" button down on a joystick while the keyboard's "b" key is not.
-+func arenaPadBack(i int) bool { return arenaPadOnly(i, 5) }
++// arenaIgnorePadBack is set while the engine checks whether to OPEN the pause menu
++// mid-fight: B / Circle is a fighting button there, so it must not count as "m".
++// Only Options / Start, Share / Back (and Esc) open the pause menu.
++var arenaIgnorePadBack bool
++
++func arenaPadBack(i int) bool { return !arenaIgnorePadBack && arenaPadOnly(i, 5) }
 +
 +// arenaPadOnly reports whether controller i (0-based, as in sys.commandLists) has
 +// key slot k (index into the a..m key config: 4 = a, 5 = b, 6 = c, 7 = x, 8 = y,
@@ -110,6 +115,33 @@ index 00000000..6556fcee
 +		return 1
 +	})
 +}
+diff --git a/src/motif.go b/src/motif.go
+index 71fd8869..2d2e0101 100644
+--- a/src/motif.go
++++ b/src/motif.go
+@@ -3470,7 +3470,10 @@ func (me *MotifMenu) menuOpenInputHeld(m *Motif) bool {
+ 	}
+ 	// Also respect configured menu cancel/open bindings
+ 	if pm := me.pauseMenu(m); pm != nil && pm.Enabled {
+-		return sys.uiRawInput(pm.Menu.Cancel.Key, -1)
++		arenaIgnorePadBack = true // QuantumAI Arena (patch 0009): B / Circle is a fighting button
++		held := sys.uiRawInput(pm.Menu.Cancel.Key, -1)
++		arenaIgnorePadBack = false
++		return held
+ 	}
+ 	return false
+ }
+@@ -3523,7 +3526,10 @@ func (me *MotifMenu) init(m *Motif) {
+ 		}
+ 		me.reopenLock = false
+ 	}
++	// QuantumAI Arena (patch 0009): mid-fight, B / Circle must not open the pause menu
++	arenaIgnorePadBack = true
+ 	openPressed := sys.esc || sys.uiRawInput(pm.Menu.Cancel.Key, -1)
++	arenaIgnorePadBack = false
+ 
+ 	if !sys.sel.gameParams.PauseMenu {
+ 		if openPressed {
 diff --git a/src/script.go b/src/script.go
 index d83670db..29338b92 100644
 --- a/src/script.go
