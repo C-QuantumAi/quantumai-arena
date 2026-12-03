@@ -1,27 +1,28 @@
-; Rooftop, 3 AM — QuantumAI Arena stage (stageforge: layered, animated)
+; Event Horizon — QuantumAI Arena stage (tools/hdstageforge.py from art/stages-hd/rooftop.jpg)
+; The painting is shown at its own resolution; everything that moves is drawn from it.
 [Info]
-name = "Rooftop, 3 AM"
-displayname = "Rooftop, 3 AM"
-versiondate = 11,18,2026
+name = "Event Horizon"
+displayname = "Event Horizon"
+versiondate = 12,02,2026
 mugenversion = 1.1
 author = "QuantumAI"
 
 [Camera]
 startx = 0
 starty = 0
-boundleft = -160
-boundright = 160
-boundhigh = -40
+boundleft = -115
+boundright = 115
+boundhigh = -25
 boundlow = 0
 tension = 50
 floortension = 0
 verticalfollow = .2
 overdrawhigh = 0
 overdrawlow = 0
-cuthigh = 35
+cuthigh = 0
 cutlow = 0
-zoomout = .85
-zoomin = .85
+zoomout = 1
+zoomin = 1
 
 [PlayerInfo]
 p1startx = -95
@@ -44,7 +45,7 @@ screenleft = 15
 screenright = 15
 
 [StageInfo]
-zoffset = 200
+zoffset = 205
 zoffsetlink =
 autoturn = 1
 resetBG = 1
@@ -53,13 +54,13 @@ xscale = 1
 yscale = 1
 
 [Shadow]
-intensity = 96
+intensity = 110
 color = 0,0,0
 yscale = .3
 fade.range = 0, 0
 
 [Reflection]
-intensity = 18
+intensity = 55
 
 [Music]
 bgmusic =
@@ -69,75 +70,110 @@ bgmvolume = 100
 spr = rooftop.sff
 debugbg = 0
 
-[BG sky]
+[BG painting]
 type = normal
 spriteno = 0, 0
 start = 0, 0
-delta = 0.1, 0.4
-scalestart = 0.222222, 0.222222
+delta = 0.17, 0.3
+scalestart = 0.182197, 0.182197
 mask = 1
 layerno = 0
 
-[BG clouds]
-type = normal
-spriteno = 1, 0
-start = 0, 0
-delta = 0.15, 0.4
-scalestart = 0.222222, 0.222222
-mask = 1
-tile = 1,0
-velocity = .12, 0
-layerno = 0
-
-[BG far]
-type = normal
-spriteno = 2, 0
-start = 0, 0
-delta = 0.35, 0.7
-scalestart = 0.222222, 0.222222
-mask = 1
-layerno = 0
-
-[BG mid]
-type = normal
-spriteno = 3, 0
-start = 0, 0
-delta = 0.65, 0.85
-scalestart = 0.222222, 0.222222
-mask = 1
-layerno = 0
-
-[BG windows]
+[BG disc]
 type = anim
 actionno = 100
 start = 0, 0
-delta = 0.65, 0.85
-scalestart = 0.222222, 0.222222
+delta = 0.17, 0.3
+scalestart = 0.364394, 0.364394
 mask = 1
 layerno = 0
+
+[BG jets]
+type = anim
+actionno = 101
+start = 0, 0
+delta = 0.17, 0.3
+scalestart = 0.182197, 0.182197
+mask = 1
+layerno = 0
+
+[BG stars]
+type = anim
+actionno = 102
+start = 0, 0
+delta = 0.17, 0.3
+scalestart = 0.182197, 0.182197
+mask = 1
+layerno = 0
+
+[BG dust]
+type = normal
+spriteno = 1, 0
+start = 0, 0
+delta = 0.9, 0.5
+scalestart = 0.182197, 0.182197
+mask = 1
+layerno = 0
+tile = 1,1
+velocity = -0.3, 0.05
+trans = add
+alpha = 160,256
 
 [BG floor]
 type = normal
-spriteno = 4, 0
+spriteno = 2, 0
 start = 0, 0
 delta = 1, 1
-scalestart = 0.222222, 0.222222
+scalestart = 0.182197, 0.182197
 mask = 1
 layerno = 0
 
-[BG rain]
-type = normal
-spriteno = 5, 0
-start = 0, 0
-delta = 1.1, 1
-scalestart = 0.222222, 0.222222
-mask = 1
-tile = 1,1
-velocity = -.6, 5
-trans = add
-layerno = 1
-
 [Begin Action 100]
-100,0, 0,0, 14
-100,1, 0,0, 14
-100,2, 0,0, 14
+100,0, 0,0, 7, , AS25D256
+100,0, 0,0, 7, , AS29D256
+100,0, 0,0, 7, , AS43D256
+100,0, 0,0, 7, , AS63D256
+100,0, 0,0, 7, , AS87D256
+100,0, 0,0, 7, , AS111D256
+100,0, 0,0, 7, , AS131D256
+100,0, 0,0, 7, , AS145D256
+100,0, 0,0, 7, , AS150D256
+100,0, 0,0, 7, , AS145D256
+100,0, 0,0, 7, , AS131D256
+100,0, 0,0, 7, , AS111D256
+100,0, 0,0, 7, , AS87D256
+100,0, 0,0, 7, , AS63D256
+100,0, 0,0, 7, , AS43D256
+100,0, 0,0, 7, , AS29D256
+
+[Begin Action 101]
+101,0, 0,0, 4, , AS0D256
+101,0, 0,0, 4, , AS6D256
+101,0, 0,0, 4, , AS24D256
+101,0, 0,0, 4, , AS52D256
+101,0, 0,0, 4, , AS84D256
+101,0, 0,0, 4, , AS117D256
+101,0, 0,0, 4, , AS145D256
+101,0, 0,0, 4, , AS163D256
+101,0, 0,0, 4, , AS170D256
+101,0, 0,0, 4, , AS163D256
+101,0, 0,0, 4, , AS145D256
+101,0, 0,0, 4, , AS117D256
+101,0, 0,0, 4, , AS85D256
+101,0, 0,0, 4, , AS52D256
+101,0, 0,0, 4, , AS24D256
+101,0, 0,0, 4, , AS6D256
+
+[Begin Action 102]
+102,0, 0,0, 9, , AS0D256
+102,0, 0,0, 9, , AS120D256
+102,0, 0,0, 9, , AS255D256
+102,0, 0,0, 9, , AS120D256
+102,1, 0,0, 9, , AS0D256
+102,1, 0,0, 9, , AS120D256
+102,1, 0,0, 9, , AS255D256
+102,1, 0,0, 9, , AS120D256
+102,2, 0,0, 9, , AS0D256
+102,2, 0,0, 9, , AS120D256
+102,2, 0,0, 9, , AS255D256
+102,2, 0,0, 9, , AS120D256

@@ -75,7 +75,7 @@ Arcade and 2v2, and nothing crashes.
 
 ## Stages and effects
 
-- Five layered, animated original stages plus Third Heights (3D, CC BY 3.0). All render here (software OpenGL) at 60 fps. Third Heights is the heaviest (a 12 MB model), so test it on a low-end laptop.
+- Six stages: five HD painted stages (tools/hdstageforge.py) and Mempool Station.
 - Effects: zoom (super/finisher), afterimages, accent sparks, dust. The super and finisher command windows are 30 ticks (Kung Fu Man's standard).
 
 ## Imported fighters

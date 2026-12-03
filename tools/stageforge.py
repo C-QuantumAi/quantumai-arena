@@ -244,12 +244,10 @@ def genesis(seed):
             [("block", cube, 5, (.35, .6), "")],
             [("stars2", far, (.15, .35), "tile = 1,1\nvelocity = -.08, 0")])
 
-STAGES = [  # id, title, builder, seed, reflection intensity
-    ("vault", "The Vault", vault, 11, 34),
-    ("ledger", "On the Ledger", ledger, 12, 26),
-    ("rooftop", "Rooftop, 3 AM", rooftop, 13, 18),
-    ("mempool", "Mempool Station", mempool, 14, 22),
-    ("genesis", "Genesis Block", genesis, 15, 40),
+# The Vault, On the Ledger, Rooftop and Genesis Block were replaced by HD painted stages
+# (tools/hdstageforge.py, same file names); only Mempool Station is still built here.
+STAGES = [
+    ("mempool", "Mempool Station", mempool, 4, 40),
 ]
 
 HEAD = """; {title} — QuantumAI Arena stage (stageforge: layered, animated)

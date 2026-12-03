@@ -318,7 +318,8 @@ function brawl.fighterSelect()
 	local r = getRoster()
 	local n = #r
 	local snd = function(s) sndPlay(motif.Snd, s[1], s[2]) end
-	local bg = motif.selectbgdef or motif.optionbgdef
+	-- the options background: the select screen's own one carries P1/P2 and FIGHTERS labels
+	local bg = motif.optionbgdef or motif.selectbgdef
 	local L = SS.layout(n + 1)                    -- fighters, then Random last (like the select screen)
 	local function toCell(f) return f == 0 and n + 1 or f end
 	local function toFighter(k) return k == n + 1 and 0 or k end
@@ -345,10 +346,10 @@ function brawl.fighterSelect()
 	while true do
 		clearColor(bg.bgclearcolor[1], bg.bgclearcolor[2], bg.bgclearcolor[3])
 		bgDraw(bg.BGDef, 0)
-		say(FS.title, 'BRAWL  ·  CHOOSE YOUR FIGHTERS', W / 2, 17, .46)
+		say(FS.title, 'BRAWL  ·  CHOOSE YOUR FIGHTERS', (W - BW) / 2, 17, .38)
 		-- MATCH SETTINGS
 		box(BX, BY, BW, BH, focus == 'next' and 40 or 22, focus == 'next' and 110 or 34, focus == 'next' and 170 or 54)
-		say(FS.c, 'MATCH SETTINGS  >', BX + BW / 2, BY + 2, .25)
+		say(FS.c, 'MATCH SETTINGS  >', BX + BW / 2, BY + BH - 3.5, .25, 255, 255, 255)
 		if focus == 'next' then frameBox(BX - 1, BY - 1, BW + 2, BH + 2, 1.5, 255, 230, 120) end
 		-- the four players
 		for k = 1, 4 do
@@ -368,17 +369,18 @@ function brawl.fighterSelect()
 					end
 				end
 			else
-				say(FS.c, 'NOT PLAYING', x + PW / 2, y + PH / 2 - 4, .27, 110, 118, 140)
+				say(FS.c, 'NOT PLAYING', x + PW / 2, y + PH / 2, .27, 170, 178, 200)
 			end
 			-- player bar on top, name bar at the bottom
 			box(x, y, PW, 12, on and col[1] or 70, on and col[2] or 74, on and col[3] or 84)
-			say(FS.c, 'P' .. k .. '   ' .. string.upper(KIND[s.kind]), x + PW / 2, y + 1.5, .26, 10, 12, 20)
+			-- text is placed by its baseline: inside the bar, in white
+			say(FS.c, 'P' .. k .. '   ' .. string.upper(KIND[s.kind]), x + PW / 2, y + 9.5, .27, 255, 255, 255)
 			if on then
 				box(x, y + PH - 13, PW, 13, 8, 10, 18)
 				local f = r[s.fighter]
 				local nm = s.fighter == 0 and 'RANDOM' or (f and f.name or '')
 				if #nm > 18 then nm = nm:sub(1, 17) .. '.' end
-				say(FS.c, string.upper(nm), x + PW / 2, y + PH - 11.5, .26)
+				say(FS.c, string.upper(nm), x + PW / 2, y + PH - 3.5, .26, 255, 255, 255)
 			end
 			if here then
 				frameBox(x - 1, y - 1, PW + 2, PH + 2, 1.5, 255, 230, 120)

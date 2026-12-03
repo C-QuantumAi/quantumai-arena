@@ -1,27 +1,28 @@
-; Genesis Block — QuantumAI Arena stage (stageforge: layered, animated)
+; Genesis Eruption — QuantumAI Arena stage (tools/hdstageforge.py from art/stages-hd/genesis.jpg)
+; The painting is shown at its own resolution; everything that moves is drawn from it.
 [Info]
-name = "Genesis Block"
-displayname = "Genesis Block"
-versiondate = 11,18,2026
+name = "Genesis Eruption"
+displayname = "Genesis Eruption"
+versiondate = 12,02,2026
 mugenversion = 1.1
 author = "QuantumAI"
 
 [Camera]
 startx = 0
 starty = 0
-boundleft = -160
-boundright = 160
-boundhigh = -40
+boundleft = -115
+boundright = 115
+boundhigh = -25
 boundlow = 0
 tension = 50
 floortension = 0
 verticalfollow = .2
 overdrawhigh = 0
 overdrawlow = 0
-cuthigh = 35
+cuthigh = 0
 cutlow = 0
-zoomout = .85
-zoomin = .85
+zoomout = 1
+zoomin = 1
 
 [PlayerInfo]
 p1startx = -95
@@ -44,7 +45,7 @@ screenleft = 15
 screenright = 15
 
 [StageInfo]
-zoffset = 200
+zoffset = 205
 zoffsetlink =
 autoturn = 1
 resetBG = 1
@@ -53,13 +54,13 @@ xscale = 1
 yscale = 1
 
 [Shadow]
-intensity = 96
+intensity = 110
 color = 0,0,0
 yscale = .3
 fade.range = 0, 0
 
 [Reflection]
-intensity = 40
+intensity = 0
 
 [Music]
 bgmusic =
@@ -69,63 +70,168 @@ bgmvolume = 100
 spr = genesis.sff
 debugbg = 0
 
-[BG sky]
+[BG painting]
 type = normal
 spriteno = 0, 0
 start = 0, 0
-delta = 0.08, 0.3
-scalestart = 0.222222, 0.222222
+delta = 0.17, 0.3
+scalestart = 0.182197, 0.182197
 mask = 1
 layerno = 0
 
-[BG stars2]
-type = normal
-spriteno = 1, 0
-start = 0, 0
-delta = 0.15, 0.35
-scalestart = 0.222222, 0.222222
-mask = 1
-tile = 1,1
-velocity = -.08, 0
-layerno = 0
-
-[BG mid]
-type = normal
-spriteno = 2, 0
-start = 0, 0
-delta = 0.35, 0.6
-scalestart = 0.222222, 0.222222
-mask = 1
-layerno = 0
-
-[BG block]
+[BG lava]
 type = anim
 actionno = 100
 start = 0, 0
-delta = 0.35, 0.6
-scalestart = 0.222222, 0.222222
+delta = 0.17, 0.3
+scalestart = 0.364394, 0.364394
 mask = 1
 layerno = 0
 
-[BG floor]
-type = normal
-spriteno = 3, 0
+[BG lavacore]
+type = anim
+actionno = 101
 start = 0, 0
-delta = 1, 1
-scalestart = 0.222222, 0.222222
+delta = 0.17, 0.3
+scalestart = 0.182197, 0.182197
 mask = 1
 layerno = 0
+
+[BG bolt]
+type = anim
+actionno = 102
+start = 0, 0
+delta = 0.17, 0.3
+scalestart = 0.182197, 0.182197
+mask = 1
+layerno = 0
+
+[BG boltglow]
+type = anim
+actionno = 103
+start = 0, 0
+delta = 0.17, 0.3
+scalestart = 0.364394, 0.364394
+mask = 1
+layerno = 0
+
+[BG embers]
+type = normal
+spriteno = 1, 0
+start = 0, 0
+delta = 0.75, 0.5
+scalestart = 0.182197, 0.182197
+mask = 1
+layerno = 0
+tile = 1,1
+velocity = 0.08, -0.55
+trans = add
+
+[BG ash]
+type = normal
+spriteno = 2, 0
+start = 0, 0
+delta = 0.85, 0.5
+scalestart = 0.182197, 0.182197
+mask = 1
+layerno = 0
+tile = 1,1
+velocity = 0.25, 0.18
+trans = add
+alpha = 130,256
 
 [Begin Action 100]
-100,0, 0,0, 5
-100,1, 0,0, 5
-100,2, 0,0, 5
-100,3, 0,0, 5
-100,4, 0,0, 5
-100,5, 0,0, 5
-100,6, 0,0, 5
-100,7, 0,0, 5
-100,8, 0,0, 5
-100,9, 0,0, 5
-100,10, 0,0, 5
-100,11, 0,0, 5
+100,0, 0,0, 4, , AS30D256
+100,0, 0,0, 4, , AS36D256
+100,0, 0,0, 4, , AS54D256
+100,0, 0,0, 4, , AS82D256
+100,0, 0,0, 4, , AS114D256
+100,0, 0,0, 4, , AS147D256
+100,0, 0,0, 4, , AS175D256
+100,0, 0,0, 4, , AS193D256
+100,0, 0,0, 4, , AS200D256
+100,0, 0,0, 4, , AS193D256
+100,0, 0,0, 4, , AS175D256
+100,0, 0,0, 4, , AS147D256
+100,0, 0,0, 4, , AS115D256
+100,0, 0,0, 4, , AS82D256
+100,0, 0,0, 4, , AS54D256
+100,0, 0,0, 4, , AS36D256
+
+[Begin Action 101]
+101,0, 0,0, 3, , AS0D256
+101,0, 0,0, 3, , AS4D256
+101,0, 0,0, 3, , AS16D256
+101,0, 0,0, 3, , AS33D256
+101,0, 0,0, 3, , AS54D256
+101,0, 0,0, 3, , AS76D256
+101,0, 0,0, 3, , AS93D256
+101,0, 0,0, 3, , AS105D256
+101,0, 0,0, 3, , AS110D256
+101,0, 0,0, 3, , AS105D256
+101,0, 0,0, 3, , AS93D256
+101,0, 0,0, 3, , AS76D256
+101,0, 0,0, 3, , AS55D256
+101,0, 0,0, 3, , AS33D256
+101,0, 0,0, 3, , AS16D256
+101,0, 0,0, 3, , AS4D256
+
+[Begin Action 102]
+102,0, 0,0, 169, , AS0D256
+102,0, 0,0, 3, , AS256D256
+102,0, 0,0, 2, , AS40D256
+102,0, 0,0, 2, , AS256D256
+102,0, 0,0, 3, , AS180D256
+102,0, 0,0, 4, , AS90D256
+102,0, 0,0, 5, , AS30D256
+102,0, 0,0, 126, , AS0D256
+102,0, 0,0, 3, , AS256D256
+102,0, 0,0, 2, , AS40D256
+102,0, 0,0, 2, , AS256D256
+102,0, 0,0, 3, , AS180D256
+102,0, 0,0, 4, , AS90D256
+102,0, 0,0, 5, , AS30D256
+102,0, 0,0, 84, , AS0D256
+102,0, 0,0, 3, , AS256D256
+102,0, 0,0, 2, , AS40D256
+102,0, 0,0, 2, , AS256D256
+102,0, 0,0, 3, , AS180D256
+102,0, 0,0, 4, , AS90D256
+102,0, 0,0, 5, , AS30D256
+102,0, 0,0, 70, , AS0D256
+102,0, 0,0, 3, , AS256D256
+102,0, 0,0, 2, , AS40D256
+102,0, 0,0, 2, , AS256D256
+102,0, 0,0, 3, , AS180D256
+102,0, 0,0, 4, , AS90D256
+102,0, 0,0, 5, , AS30D256
+
+[Begin Action 103]
+103,0, 0,0, 169, , AS0D256
+103,0, 0,0, 3, , AS256D256
+103,0, 0,0, 2, , AS40D256
+103,0, 0,0, 2, , AS256D256
+103,0, 0,0, 3, , AS180D256
+103,0, 0,0, 4, , AS90D256
+103,0, 0,0, 5, , AS30D256
+103,0, 0,0, 126, , AS0D256
+103,0, 0,0, 3, , AS256D256
+103,0, 0,0, 2, , AS40D256
+103,0, 0,0, 2, , AS256D256
+103,0, 0,0, 3, , AS180D256
+103,0, 0,0, 4, , AS90D256
+103,0, 0,0, 5, , AS30D256
+103,0, 0,0, 84, , AS0D256
+103,0, 0,0, 3, , AS256D256
+103,0, 0,0, 2, , AS40D256
+103,0, 0,0, 2, , AS256D256
+103,0, 0,0, 3, , AS180D256
+103,0, 0,0, 4, , AS90D256
+103,0, 0,0, 5, , AS30D256
+103,0, 0,0, 70, , AS0D256
+103,0, 0,0, 3, , AS256D256
+103,0, 0,0, 2, , AS40D256
+103,0, 0,0, 2, , AS256D256
+103,0, 0,0, 3, , AS180D256
+103,0, 0,0, 4, , AS90D256
+103,0, 0,0, 5, , AS30D256

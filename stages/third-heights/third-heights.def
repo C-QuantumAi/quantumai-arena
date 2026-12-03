@@ -1,109 +1,146 @@
-;This stage and its assets are licensed under MIT.
-;--------------------------------------------------------
+; The Temple — QuantumAI Arena stage (tools/hdstageforge.py from art/stages-hd/third-heights.jpg)
+; The painting is shown at its own resolution; everything that moves is drawn from it.
 [Info]
-name = "Third Heights"
-displayname = "Third Heights"
-versiondate = 11,25,2023
+name = "The Temple"
+displayname = "The Temple"
+versiondate = 12,02,2026
 mugenversion = 1.1
-author = "SuperFromND"
+author = "QuantumAI"
 
-;--------------------------------------------------------
 [Camera]
 startx = 0
 starty = 0
-boundleft = -700
-boundright = 700
-boundhigh = -450
+boundleft = -115
+boundright = 115
+boundhigh = -25
 boundlow = 0
-
-verticalfollow = .85
-floortension = 200
-tension = 200
-
-overdrawhigh = 120
-overdrawlow = 120
+tension = 50
+floortension = 0
+verticalfollow = .2
+overdrawhigh = 0
+overdrawlow = 0
 cuthigh = 0
 cutlow = 0
+zoomout = 1
+zoomin = 1
 
-;zoomout = .8
-
-;Field of view. 30 is good for photorealistic scenes, but feel free to tweak this to your preference.
-fov = 30
-;--------------------------------------------------------
 [PlayerInfo]
-;--- Player 1 ---
-p1startx = -280
+p1startx = -95
 p1starty = 0
 p1facing = 1
-
-;--- Player 2 ---
-p2startx = 280
+p2startx = 95
 p2starty = 0
 p2facing = -1
+leftbound = -1000
+rightbound = 1000
 
-;--- Common ---
-leftbound  = -4000
-rightbound =  4000
+[Scaling]
+topz = 0
+botz = 50
+topscale = 1
+botscale = 1.2
 
-;--------------------------------------------------------
 [Bound]
-screenleft = 60
-screenright = 60
+screenleft = 15
+screenright = 15
 
-;--------------------------------------------------------
 [StageInfo]
-zoffset = 660
-
+zoffset = 205
+zoffsetlink =
 autoturn = 1
 resetBG = 1
-
-localcoord = 1280, 720
+localcoord = 427, 240
 xscale = 1
 yscale = 1
 
-portraitscale = 4
-
-;--------------------------------------------------------
 [Shadow]
-intensity = 96
+intensity = 110
 color = 0,0,0
 yscale = .3
-fade.range = 0,0
+fade.range = 0, 0
 
-;--------------------------------------------------------
 [Reflection]
-intensity = 0
+intensity = 18
 
-;--------------------------------------------------------
 [Music]
 bgmusic =
 bgmvolume = 100
 
-;========================================================
 [BGdef]
+spr = third-heights.sff
+debugbg = 0
 
-;Filename of 3D model file
-;Supported file types are gltf and glb; supported by most modern 3D model programs.
-;It is recommended to use PNG/JPEG/embedded image format for textures. Compressed DDS textures are not supported.
-;Make sure the world origin of the model is at the camera's starting point.
-model = stage3d.glb
+[BG painting]
+type = normal
+spriteno = 0, 0
+start = 0, 0
+delta = 0.17, 0.3
+scalestart = 0.182197, 0.182197
+mask = 1
+layerno = 0
 
-;Filename of .sff file, required by spec (and for stage portraits)
-spr = stage3d.sff
+[BG lion]
+type = anim
+actionno = 100
+start = 0, 0
+delta = 0.17, 0.3
+scalestart = 0.364394, 0.364394
+mask = 1
+layerno = 0
 
-;debugbg = 0
+[BG flame]
+type = anim
+actionno = 101
+start = 0, 0
+delta = 0.17, 0.3
+scalestart = 0.182197, 0.182197
+mask = 1
+layerno = 0
 
-;-------------------------------------
-; Model element definition
-[Model]
+[BG embers]
+type = normal
+spriteno = 1, 0
+start = 0, 0
+delta = 0.75, 0.5
+scalestart = 0.182197, 0.182197
+mask = 1
+layerno = 0
+tile = 1,1
+velocity = 0.05, -0.5
+trans = add
 
-; X, Y, and Z coordinates of the model
-offset = 0,-0.2,-0.9
+[Begin Action 100]
+100,0, 0,0, 2, , AS30D256
+100,0, 0,0, 2, , AS34D256
+100,0, 0,0, 2, , AS47D256
+100,0, 0,0, 2, , AS67D256
+100,0, 0,0, 2, , AS90D256
+100,0, 0,0, 2, , AS112D256
+100,0, 0,0, 2, , AS132D256
+100,0, 0,0, 2, , AS145D256
+100,0, 0,0, 2, , AS150D256
+100,0, 0,0, 2, , AS145D256
+100,0, 0,0, 2, , AS132D256
+100,0, 0,0, 2, , AS112D256
+100,0, 0,0, 2, , AS90D256
+100,0, 0,0, 2, , AS67D256
+100,0, 0,0, 2, , AS47D256
+100,0, 0,0, 2, , AS34D256
 
-; Scale of the model
-scale = 0.05, 0.05, 0.05
-
-;-------------------------------------
-; Stage portrait data
-[Begin Action 9000]
-9000,1, 0,0,-1
+[Begin Action 101]
+101,0, 0,0, 1, , AS0D256
+101,0, 0,0, 1, , AS3D256
+101,0, 0,0, 1, , AS13D256
+101,0, 0,0, 1, , AS27D256
+101,0, 0,0, 1, , AS44D256
+101,0, 0,0, 1, , AS62D256
+101,0, 0,0, 1, , AS76D256
+101,0, 0,0, 1, , AS86D256
+101,0, 0,0, 1, , AS90D256
+101,0, 0,0, 1, , AS86D256
+101,0, 0,0, 1, , AS76D256
+101,0, 0,0, 1, , AS62D256
+101,0, 0,0, 1, , AS45D256
+101,0, 0,0, 1, , AS27D256
+101,0, 0,0, 1, , AS13D256
+101,0, 0,0, 1, , AS3D256

@@ -1,27 +1,28 @@
-; On the Ledger — QuantumAI Arena stage (stageforge: layered, animated)
+; On the Ledger — QuantumAI Arena stage (tools/hdstageforge.py from art/stages-hd/ledger.jpg)
+; The painting is shown at its own resolution; everything that moves is drawn from it.
 [Info]
 name = "On the Ledger"
 displayname = "On the Ledger"
-versiondate = 11,18,2026
+versiondate = 12,02,2026
 mugenversion = 1.1
 author = "QuantumAI"
 
 [Camera]
 startx = 0
 starty = 0
-boundleft = -160
-boundright = 160
-boundhigh = -40
+boundleft = -115
+boundright = 115
+boundhigh = -25
 boundlow = 0
 tension = 50
 floortension = 0
 verticalfollow = .2
 overdrawhigh = 0
 overdrawlow = 0
-cuthigh = 35
+cuthigh = 0
 cutlow = 0
-zoomout = .85
-zoomin = .85
+zoomout = 1
+zoomin = 1
 
 [PlayerInfo]
 p1startx = -95
@@ -44,7 +45,7 @@ screenleft = 15
 screenright = 15
 
 [StageInfo]
-zoffset = 200
+zoffset = 205
 zoffsetlink =
 autoturn = 1
 resetBG = 1
@@ -53,13 +54,13 @@ xscale = 1
 yscale = 1
 
 [Shadow]
-intensity = 96
+intensity = 110
 color = 0,0,0
 yscale = .3
 fade.range = 0, 0
 
 [Reflection]
-intensity = 26
+intensity = 50
 
 [Music]
 bgmusic =
@@ -69,64 +70,100 @@ bgmvolume = 100
 spr = ledger.sff
 debugbg = 0
 
-[BG sky]
+[BG painting]
 type = normal
 spriteno = 0, 0
 start = 0, 0
-delta = 0.2, 0.5
-scalestart = 0.222222, 0.222222
+delta = 0.17, 0.3
+scalestart = 0.182197, 0.182197
 mask = 1
 layerno = 0
 
-[BG far]
-type = normal
-spriteno = 1, 0
-start = 0, 0
-delta = 0.4, 0.7
-scalestart = 0.222222, 0.222222
-mask = 1
-layerno = 0
-
-[BG mid]
-type = normal
-spriteno = 2, 0
-start = 0, 0
-delta = 0.7, 0.9
-scalestart = 0.222222, 0.222222
-mask = 1
-layerno = 0
-
-[BG packets]
-type = normal
-spriteno = 3, 0
-start = 0, 0
-delta = 0.7, 0.9
-scalestart = 0.222222, 0.222222
-mask = 1
-tile = 1,0
-velocity = 1.2, 0
-layerno = 0
-
-[BG confirm]
+[BG cores]
 type = anim
 actionno = 100
 start = 0, 0
-delta = 0.7, 0.9
-scalestart = 0.222222, 0.222222
+delta = 0.17, 0.3
+scalestart = 0.364394, 0.364394
 mask = 1
 layerno = 0
 
+[BG chains]
+type = anim
+actionno = 101
+start = 0, 0
+delta = 0.17, 0.3
+scalestart = 0.182197, 0.182197
+mask = 1
+layerno = 0
+
+[BG rain]
+type = normal
+spriteno = 1, 0
+start = 0, 0
+delta = 0.6, 0.5
+scalestart = 0.182197, 0.182197
+mask = 1
+layerno = 0
+tile = 1,1
+velocity = 0, 0.35
+trans = add
+alpha = 150,256
+
+[BG sparks]
+type = normal
+spriteno = 2, 0
+start = 0, 0
+delta = 0.8, 0.5
+scalestart = 0.182197, 0.182197
+mask = 1
+layerno = 0
+tile = 1,1
+velocity = 0.05, -0.25
+trans = add
+alpha = 220,256
+
 [BG floor]
 type = normal
-spriteno = 4, 0
+spriteno = 3, 0
 start = 0, 0
 delta = 1, 1
-scalestart = 0.222222, 0.222222
+scalestart = 0.182197, 0.182197
 mask = 1
 layerno = 0
 
 [Begin Action 100]
-100,0, 0,0, 10
-100,1, 0,0, 10
-100,2, 0,0, 10
-100,3, 0,0, 10
+100,0, 0,0, 6, , AS30D256
+100,0, 0,0, 6, , AS35D256
+100,0, 0,0, 6, , AS49D256
+100,0, 0,0, 6, , AS71D256
+100,0, 0,0, 6, , AS97D256
+100,0, 0,0, 6, , AS123D256
+100,0, 0,0, 6, , AS145D256
+100,0, 0,0, 6, , AS159D256
+100,0, 0,0, 6, , AS165D256
+100,0, 0,0, 6, , AS159D256
+100,0, 0,0, 6, , AS145D256
+100,0, 0,0, 6, , AS123D256
+100,0, 0,0, 6, , AS97D256
+100,0, 0,0, 6, , AS71D256
+100,0, 0,0, 6, , AS49D256
+100,0, 0,0, 6, , AS35D256
+
+[Begin Action 101]
+101,0, 0,0, 9, , AS0D256
+101,0, 0,0, 9, , AS4D256
+101,0, 0,0, 9, , AS17D256
+101,0, 0,0, 9, , AS37D256
+101,0, 0,0, 9, , AS59D256
+101,0, 0,0, 9, , AS82D256
+101,0, 0,0, 9, , AS102D256
+101,0, 0,0, 9, , AS115D256
+101,0, 0,0, 9, , AS120D256
+101,0, 0,0, 9, , AS115D256
+101,0, 0,0, 9, , AS102D256
+101,0, 0,0, 9, , AS82D256
+101,0, 0,0, 9, , AS60D256
+101,0, 0,0, 9, , AS37D256
+101,0, 0,0, 9, , AS17D256
+101,0, 0,0, 9, , AS4D256
