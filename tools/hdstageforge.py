@@ -12,7 +12,8 @@ smoke and, for stages without a floor in the painting, a glass floor with reflec
   python3 tools/hdstageforge.py genesis    # one stage
 
 Stage space: the painting's axis is its horizontal centre and its ground row GY (where
-fighters stand), which sits at stage (0, 0); zoffset puts that row on screen.
+fighters stand). Background positions are measured from the top of the screen, so every
+layer starts at (0, ZOFF): the painting's ground row lands on the ground line.
 """
 import os, sys, math, random
 import numpy as np
@@ -335,10 +336,10 @@ def build(only=None):
         ax = W // 2
         sprites, bgs, actions = [], [], []
         def bg_normal(name, g, delta, extra=""):
-            bgs.append(f"[BG {name}]\ntype = normal\nspriteno = {g}, 0\nstart = 0, 0\ndelta = {delta[0]}, {delta[1]}\nscalestart = {SC}, {SC}\nmask = 1\nlayerno = 0\n{extra}")
+            bgs.append(f"[BG {name}]\ntype = normal\nspriteno = {g}, 0\nstart = 0, {ZOFF}\ndelta = {delta[0]}, {delta[1]}\nscalestart = {SC}, {SC}\nmask = 1\nlayerno = 0\n{extra}")
         def bg_anim(name, no, delta, extra="", scale=1):
             s = round(SC * scale, 6)
-            bgs.append(f"[BG {name}]\ntype = anim\nactionno = {no}\nstart = 0, 0\ndelta = {delta[0]}, {delta[1]}\nscalestart = {s}, {s}\nmask = 1\nlayerno = 0\n{extra}")
+            bgs.append(f"[BG {name}]\ntype = anim\nactionno = {no}\nstart = 0, {ZOFF}\ndelta = {delta[0]}, {delta[1]}\nscalestart = {s}, {s}\nmask = 1\nlayerno = 0\n{extra}")
         bgd = (BG_DX, 0.3)
         # 0: the painting itself, untouched
         sprites.append((0, 0, img.convert("RGBA"), ax, gy))

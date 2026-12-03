@@ -73,7 +73,7 @@ debugbg = 0
 [BG painting]
 type = normal
 spriteno = 0, 0
-start = 0, 0
+start = 0, 205
 delta = 0.17, 0.3
 scalestart = 0.182197, 0.182197
 mask = 1
@@ -82,7 +82,7 @@ layerno = 0
 [BG lion]
 type = anim
 actionno = 100
-start = 0, 0
+start = 0, 205
 delta = 0.17, 0.3
 scalestart = 0.364394, 0.364394
 mask = 1
@@ -91,7 +91,7 @@ layerno = 0
 [BG flame]
 type = anim
 actionno = 101
-start = 0, 0
+start = 0, 205
 delta = 0.17, 0.3
 scalestart = 0.182197, 0.182197
 mask = 1
@@ -100,7 +100,7 @@ layerno = 0
 [BG embers]
 type = normal
 spriteno = 1, 0
-start = 0, 0
+start = 0, 205
 delta = 0.75, 0.5
 scalestart = 0.182197, 0.182197
 mask = 1
