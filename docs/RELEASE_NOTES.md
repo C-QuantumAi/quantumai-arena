@@ -1,0 +1,21 @@
+## QuantumAI Arena — Beta
+
+A free 2D fighting game built on Ikemen GO. This is a **beta**: expect bugs, and please report them.
+
+**Download**
+- **Windows:** `QuantumAI-Arena-Setup.exe` (64-bit installer), or `QuantumAI-Arena-Windows.zip` to run without installing. Windows may warn that the app is unrecognised because it is not code-signed yet: choose *More info → Run anyway*.
+- **macOS:** `QuantumAI-Arena-macOS.dmg` (or the `.zip`). It is not notarised yet: right-click the app and choose *Open* the first time.
+- **Linux:** `QuantumAI-Arena-Linux.zip`: unzip and run the launcher inside.
+
+Each file has a `.sha256` next to it to check the download.
+
+**What's in it**
+- 14 fighters with entrances, rival intros, EX moves and finishers
+- 7 HD painted stages, and the Brawl Room (up to 4 players) with 11 stages
+- Arcade, Versus, Training, Survival, Time Attack, Tower
+- Controller support (PlayStation, Xbox, Switch pads); Cross / A confirms, Circle / B goes back
+- Import your own MUGEN / Ikemen fighters and stages (400+ supported on the select screen)
+
+Free to play and works offline. Wallet features are optional.
+
+Engine: Ikemen GO (MIT). Credits and licences: see `docs/CREDITS.md` in the download.

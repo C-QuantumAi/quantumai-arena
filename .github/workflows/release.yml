@@ -292,10 +292,14 @@ jobs:
     if: startsWith(github.ref, 'refs/tags/v')
     runs-on: ubuntu-latest
     steps:
+      - uses: actions/checkout@v7          # first: checkout cleans the folder
+        with: { sparse-checkout: docs/RELEASE_NOTES.md, sparse-checkout-cone-mode: false }
       - uses: actions/download-artifact@v8
         with: { path: dist, merge-multiple: true }
       - uses: softprops/action-gh-release@v2
         with:
+          name: QuantumAI Arena ${{ github.ref_name }}
+          body_path: docs/RELEASE_NOTES.md
           files: dist/*
           prerelease: true
           generate_release_notes: true
