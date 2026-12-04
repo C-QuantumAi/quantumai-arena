@@ -147,15 +147,16 @@ It runs on **Cardano preprod** (testnet) until the shop goes live. Setup, the sh
 
 | Stage | Notes |
 |---|---|
-| **Gates of Gehenna** (`vault.def`) | carved gates open on hellfire: the rift and the lava breathe, embers rise, smoke drifts |
+| **Gates of Gehenna** (`vault.def`) | carved gates of hell open on fire, lava falls down the cavern walls: the fire and lava breathe, embers rise, smoke drifts |
 | **On the Ledger** (`ledger.def`) | a web of chains and glowing blocks: block cores pulse, chains shimmer, data rain, sparks, glass floor |
 | **Event Horizon** (`rooftop.def`) | a black hole's accretion disc glows and the jets flare, stars twinkle, dust drifts, glass floor |
 | **Mempool Station** (`mempool.def`) | a QuantumAI subway station: neon signs and lights flicker, the network map glows, data rain falls |
 | **Genesis Eruption** (`genesis.def`) | a volcano under a lightning storm: lava glows, lightning strikes in flashes, embers and ash |
 | **The Temple** (`third-heights/`) | the Temple courtyard as the altar fire rises like a lion: the flames flicker, embers rise |
 | **Heaven's Gates** (`heaven/`) | the gates of heaven above the clouds: light rays and gold glow pulse, sparkles rise, mist drifts |
+| **Desert Storm** (`desert.def`) | a desert military base as a sandstorm rolls in: blowing dust and sand, sun glare |
 
-All seven stages are painted HD scenes (`art/stages-hd/`) turned into stages by `tools/hdstageforge.py`: the painting is the backdrop, shown no larger than its own resolution (5.5 px per unit, so at 1080p it is slightly reduced, never stretched), and everything that moves is made from the painting itself: additive copies of its own glowing areas that breathe, flicker or flash, plus embers, ash, smoke, data rain and, where the painting has no ground, a glass floor with reflections. The file names stayed the same, so fighters' home stages, the Tower and saved settings still work.
+All eight stages are painted HD scenes (`art/stages-hd/`) turned into stages by `tools/hdstageforge.py`: the painting is the backdrop, shown no larger than its own resolution (5.5 px per unit, so at 1080p it is slightly reduced, never stretched), and everything that moves is made from the painting itself: additive copies of its own glowing areas that breathe, flicker or flash, plus embers, ash, smoke, data rain and, where the painting has no ground, a glass floor with reflections. The file names stayed the same, so fighters' home stages, the Tower and saved settings still work.
 
 **Effects:**
 - camera zoom on supers and finishers;

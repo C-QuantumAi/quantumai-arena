@@ -251,13 +251,25 @@ def spec_mempool(img, a):
                ("dust", particles(2576, 1341, 70, (170, 230, 255), 42, 0.8, 1.8), (0.1, -0.05), 0.8, 150)],
     )
 
+def spec_desert(img, a):
+    H, W = a.shape[:2]
+    sun = mask_bright(a, 0.85) * region((H, W), (0.35, 0.0, 1.0, 0.4))
+    return dict(
+        title="Desert Storm", gy=1240, floor=None, refl=0,
+        pulses=[("sun", overlay(img, sun, blur=24, gain=1.0), 160, 0, 70)],
+        flashes=[],
+        drift=[("dust", smoke(2576, 1438, 51, col=(200, 170, 120), amax=60), (0.9, 0), 0.75, 255),
+               ("sand", particles(2576, 1438, 160, (215, 185, 135), 52, 0.7, 1.8, streak=6), (1.6, 0.1), 0.85, 200)],
+    )
+
 STAGES = [
     # id, painting, .def path (relative to stages/), spec, arcade blurb
     ("ledger", "ledger.jpg", "ledger.def", spec_ledger, "A web of chains and glowing blocks, the whole network awake."),
     ("genesis", "genesis.jpg", "genesis.def", spec_genesis, "A volcano erupts under a lightning storm, the world being made."),
     ("third-heights", "third-heights.jpg", "third-heights/third-heights.def", spec_temple, "The Temple courtyard, as the fire on the altar rises like a lion."),
-    ("vault", "vault.jpg", "vault.def", spec_gates, "The gates below the world stand open. Hellfire behind them."),
+    ("vault", "vault.jpg", "vault.def", spec_gates, "The gates of hell stand open, lava pouring down the cavern walls."),
     ("mempool", "mempool.jpg", "mempool.def", spec_mempool, "A QuantumAI subway station: the blockchain hub, late night on the local track."),
+    ("desert", "desert.jpg", "desert.def", spec_desert, "A desert military base as a sandstorm rolls in."),
     ("heaven", "heaven.jpg", "heaven/heaven.def", spec_heaven, "The gates of heaven above the clouds, two angels standing guard."),
     ("rooftop", "rooftop.jpg", "rooftop.def", spec_horizon, "On the edge of a black hole, stars falling into the light."),
 ]

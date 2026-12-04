@@ -10,12 +10,13 @@ Also writes data/arena/arcade_stages.lua (names and .def paths)."""
 
 # the Arcade stages: id, name, .def, a line about it (previews are in-engine shots, art/stage-previews/)
 STAGES = [
-    ("vault", "Gates of Gehenna", "stages/vault.def", "The gates below the world stand open. Hellfire behind them."),
+    ("vault", "Gates of Gehenna", "stages/vault.def", "The gates of hell stand open, lava pouring down the cavern walls."),
     ("ledger", "On the Ledger", "stages/ledger.def", "A web of chains and glowing blocks, the whole network awake."),
     ("rooftop", "Event Horizon", "stages/rooftop.def", "On the edge of a black hole, stars falling into the light."),
     ("mempool", "Mempool Station", "stages/mempool.def", "A QuantumAI subway station: the blockchain hub, late night on the local track."),
     ("genesis", "Genesis Eruption", "stages/genesis.def", "A volcano erupts under a lightning storm: the world being made."),
     ("third-heights", "The Temple", "stages/third-heights/third-heights.def", "The Temple courtyard, as the fire on the altar rises like a lion."),
+    ("desert", "Desert Storm", "stages/desert.def", "A desert military base as a sandstorm rolls in."),
     ("heaven", "Heaven's Gates", "stages/heaven/heaven.def", "The gates of heaven above the clouds, two angels standing guard."),
 ]
 import os, sys
