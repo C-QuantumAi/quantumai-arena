@@ -209,7 +209,14 @@ local function pickStage(match, opp)
 	local rows = math.ceil(n / cols)
 	local x0 = W / 2 - (cols * GX - (GX - CW_)) / 2
 	local y0 = 134
+	local VIS = 2                       -- rows on screen; the rest scroll into view
+	local top = 0
 	local i = stageIdx
+	local function keepVisible()
+		local r = math.floor((i - 1) / cols)
+		if r < top then top = r elseif r >= top + VIS then top = r - VIS + 1 end
+	end
+	keepVisible()
 	local done = motif.option_info.menu.done.key
 	local snd = function(s) sndPlay(motif.Snd, s[1], s[2]) end
 	local bg = motif.selectbgdef
@@ -235,12 +242,17 @@ local function pickStage(match, opp)
 		if line ~= '' then put(pk.line, line, W / 2 + 88 + 56, y, .26) end
 		-- the cards
 		for k = 1, n do
-			local c, r = (k - 1) % cols, math.floor((k - 1) / cols)
-			local x, yy = x0 + c * GX, y0 + r * GY
-			local s2 = STAGES[k]
-			anim(s2 and pk.stagePrev[s2.preview] or pk.stageRand, x, yy, CW_ / 672)
-			anim(pk.frame[k == i and 1 or 0], x, yy, CW_ / 128, CH_ / 128)
+			local c, r = (k - 1) % cols, math.floor((k - 1) / cols) - top
+			if r >= 0 and r < VIS then
+				local x, yy = x0 + c * GX, y0 + r * GY
+				local s2 = STAGES[k]
+				anim(s2 and pk.stagePrev[s2.preview] or pk.stageRand, x, yy, CW_ / 672)
+				anim(pk.frame[k == i and 1 or 0], x, yy, CW_ / 128, CH_ / 128)
+			end
 		end
+		-- scroll hints: more stages above / below
+		if top > 0 then put(pk.hint, 'more stages above  ( Up )', W / 2, y0 - 5, .26, 255, 220, 140) end
+		if top + VIS < rows then put(pk.hint, 'more stages below  ( Down )', W / 2, y0 + VIS * GY - 1, .26, 255, 220, 140) end
 		put(pk.hint, 'Arrows: choose   ·   Enter or Cross/A: fight   ·   Esc or B/Circle: back to opponents', W / 2, 236, .26, 150, 170, 200)
 		refresh()
 		if esc() or getInput(-1, motif.option_info.menu.cancel.key) then
@@ -258,6 +270,7 @@ local function pickStage(match, opp)
 			elseif getInput(-1, {'D'}) then d = cols elseif getInput(-1, {'U'}) then d = -cols end
 			if d ~= 0 then
 				i = ((i - 1 + d) % n) + 1
+				keepVisible()
 				snd(motif.option_info.cursor.move.snd)
 			end
 		end

@@ -335,7 +335,7 @@ function brawl.fighterSelect()
 	local W = arena.W
 	local PG, PX0, PY = 6, 8, 26
 	local PW = (W - 2 * PX0 - 3 * PG) / 4
-	local PH = math.max(60, L.y0 - 22 - PY)
+	local PH = math.max(60, L.y0 - 28 - PY)        -- leaves a band for the name line above the strip
 	local BW, BH = 112, 14                        -- MATCH SETTINGS button, top right
 	local BX, BY = W - PX0 - BW, 6
 	local function activeCount()
@@ -392,14 +392,23 @@ function brawl.fighterSelect()
 				frameBox(x - 1, y - 1, PW + 2, PH + 2, 1.5, 255, 230, 120)
 			end
 		end
-		-- what the cursor is on / what the panel does
-		local lineY = L.y0 - 16
+		-- what the cursor is on / what the panel does: a dark band, centred, white lettering
+		local bandY, bandH = L.y0 - 23, 17
 		if focus == 'grid' then
 			local f = r[toFighter(gk)]
 			local cc = COLORS[pl]
-			say(FS.c, 'P' .. pl .. '   ←   ' .. (gk == n + 1 and 'RANDOM' or string.upper(f and f.name or '')), W / 2, lineY, .3, cc[1], cc[2], cc[3])
+			local nm = gk == n + 1 and 'RANDOM' or string.upper(f and f.name or '')
+			if #nm > 26 then nm = nm:sub(1, 25) .. '.' end
+			local bw = math.min(W - 40, 70 + #nm * 6.2)
+			box(W / 2 - bw / 2, bandY, bw, bandH, 8, 10, 20)
+			frameBox(W / 2 - bw / 2, bandY, bw, bandH, 1.2, cc[1], cc[2], cc[3])
+			box(W / 2 - bw / 2, bandY, 30, bandH, cc[1], cc[2], cc[3])
+			say(FS.c, 'P' .. pl, W / 2 - bw / 2 + 15, bandY + 12.5, .3, 255, 255, 255)
+			say(FS.title, nm, W / 2 + 15, bandY + 13, .3, 255, 255, 255)
 		elseif focus == 'panels' then
-			say(FS.c, '<  Up/Down: Human / CPU / Off  >', W / 2, lineY, .24, 255, 230, 120)
+			local bw = 190
+			box(W / 2 - bw / 2, bandY, bw, bandH, 8, 10, 20)
+			say(FS.c, 'Left/Right: player   ·   Up/Down: Human / CPU / Off', W / 2, bandY + 12, .24, 255, 230, 120)
 		end
 		-- the strip
 		for k = 1, L.n do
