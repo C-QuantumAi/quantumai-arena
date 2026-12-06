@@ -33,7 +33,7 @@ Yosef ben Ephraim is the strongest, fastest and most durable fighter in the game
 | **Bulwark** | grappler | Deadbolt (QCF+P), Vault Slam — command grab (HCB+K), Firewall Rush — charge through projectiles (QCB+P) | Lockdown | Total Lockout — unblockable quake grab |
 | **Nephilim** | balanced, greatsword | Rune Cleave (QCF+P), Giant's Rise (QCB+K), Titan Charge (QCB+P) | Fallen Kingdom | Last Judgement — launch and plunging blade |
 | **Angel of Death** | zoner, flaming greatsword | Soul Flame — projectile (QCF+P), Reaper's Dive (QCB+K), Wing Veil — teleport (QCB+P) | Eyes of the Abyss | Final Reckoning — pillar of hellfire |
-| **General Theodore** | grappler, super-soldier martial artist | Iron Palm Strike (QCF+P), Judo Suplex — command throw (half circle), Breach Tackle — shoulder charge | Super Soldier Protocol | Rules of Engagement — unblockable grab, slams that quake the ground |
+| **General Theodore** | grappler, super-soldier martial artist | Iron Palm Strike (QCF+P), Judo Suplex — command throw (half circle), Breach Tackle — shoulder charge, M14 Burst — 3-round rifle burst (QCF+K) | Super Soldier Protocol | Rules of Engagement — unblockable grab, slams that quake the ground |
 | **Cipher** | zoner | Key Shard — projectile (QCF+P), Handshake Kick (QCB+K), Encrypt — teleport (QCB+P) | Replay Attack | Zero-Knowledge Storm — arrow rain |
 | **Volt** | rushdown | Spike (QCF+P), Triple Fill — 3-hit dash (QCB+K), Short Circuit — low slide (QCB+P) | Market Open | Liquidation — lightning rush |
 | **Yosef ben Ephraim** | balanced, sword | Rising Blade (QCF+P), Iron Heel (QCB+K), Blade Wave — sword-wave projectile (QCB+P) | Wrath of the Judges | Last Stand of Ephraim — launch and plunging blade |

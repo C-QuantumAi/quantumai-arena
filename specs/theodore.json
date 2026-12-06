@@ -4,7 +4,7 @@
   "displayname": "GENERAL THEODORE",
   "author": "QuantumAI",
   "archetype": "grappler",
-  "bio": "A decorated general and the army's only successful super-soldier. Enhanced strength and speed, trained in every hand-to-hand art the service teaches: strikes from krav maga and karate, judo throws, wrestling takedowns. He tackles through anything and throws what he catches.",
+  "bio": "A decorated general and the army's only successful super-soldier. Enhanced strength and speed, trained in every hand-to-hand art the service teaches: strikes from krav maga and karate, judo throws, wrestling takedowns. He tackles through anything, throws what he catches, and when the gap is too wide, his M14 closes it.",
   "style": {
     "body": [
       120,
@@ -69,6 +69,10 @@
     },
     "finisher": {
       "name": "Rules of Engagement"
+    },
+    "special4": {
+      "name": "M14 Burst",
+      "kind": "rifle"
     }
   },
   "quotes": [

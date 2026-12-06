@@ -235,7 +235,23 @@ class Rig:
             tex = rgba[y0:y1, x0:x1, :3].astype(np.float32)
             th, tw = tex.shape[:2]
             ys, xs = np.nonzero(hole_t)
-            patch = tex[(ys - ys.min()) % th, (xs - xs.min()) % tw]
+            # random overlapping blocks of the fabric (patch quilting): no repeating tile grid
+            B, O = 36, 10
+            yb0, xb0 = ys.min(), xs.min()
+            hh, ww = ys.max() - yb0 + 1, xs.max() - xb0 + 1
+            acc = np.zeros((hh + B, ww + B, 3), np.float32); wsum = np.zeros((hh + B, ww + B, 1), np.float32)
+            ramp = np.minimum(np.minimum(np.arange(B) + 1, B - np.arange(B)), O).astype(np.float32) / O
+            wb = (ramp[:, None] * ramp[None, :])[:, :, None]
+            rng = np.random.default_rng(7)
+            for by in range(0, hh, B - O):
+                for bx in range(0, ww, B - O):
+                    sy = rng.integers(0, max(1, th - B)); sx = rng.integers(0, max(1, tw - B))
+                    blk = tex[sy:sy + B, sx:sx + B]
+                    if rng.random() < 0.5: blk = blk[:, ::-1]
+                    bh, bw = blk.shape[:2]
+                    acc[by:by + bh, bx:bx + bw] += blk * wb[:bh, :bw]; wsum[by:by + bh, bx:bx + bw] += wb[:bh, :bw]
+            quilt = acc / np.maximum(wsum, 1e-3)
+            patch = quilt[ys - yb0, xs - xb0]
             smooth = trgb[ys, xs].astype(np.float32)
             lum = lambda v: v @ np.array([0.299, 0.587, 0.114], np.float32)
             k = (lum(smooth) / max(1.0, float(lum(tex.reshape(-1, 3)).mean())))[:, None]

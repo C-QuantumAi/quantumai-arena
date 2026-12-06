@@ -489,6 +489,11 @@ def anims(arch, fstyle=None, multi2=False, s4=None):
                    (BEAM_POSE, 14, None, ""), (lerp_pose(BEAM_POSE, STAND, 0.5), 12, None, "")]
         if s4.get("kind") == "beam":
             A[1350] = [FX("beam", 2, clsn1=(-10, -16, 260, 16), clsn2=(-10, -16, 260, 16)), FX("beam2", 2, clsn1=(-10, -16, 260, 16), clsn2=(-10, -16, 260, 16))]
+        if s4.get("kind") == "rifle":   # rifle: hold aim longer for a 3-round burst
+            A[1300] = [(lerp_pose(STAND, BEAM_POSE, 0.5), 4, None, ""), (BEAM_POSE, 3, None, ""), (BEAM_POSE, 6, None, ""),
+                       (BEAM_POSE, 16, None, ""), (lerp_pose(BEAM_POSE, STAND, 0.5), 10, None, "")]
+            A[1360] = [FX("tracer", 2, clsn1=(-14, -3, 14, 3), clsn2=(-14, -3, 14, 3))]
+            A[1361] = [FX("muzzle", 2), FX("muzzle2", 2), FX("muzzle", 2)]
     # projectile sprites (orb hits with a real Clsn1; 1250 = special 3 shot)
     A[1050] = [FX("orb", 4, clsn1=(-16, -16, 16, 16), clsn2=(-16, -16, 16, 16))]
     A[1250] = [FX("orb2", 4, clsn1=(-14, -14, 14, 14), clsn2=(-14, -14, 14, 14))]
@@ -1309,6 +1314,71 @@ ctrl = 1
     # ── Special 3 ─────────────────────────────────────────────────────────
     s3 = m["special3"]; fin = m["finisher"]; H = st["height"]
     s4 = m.get("special4")
+    if s4 and s4.get("kind") == "rifle":
+        shots = "".join(f"""[State 1300, shot {k + 1}]
+type = Projectile
+trigger1 = AnimElemTime(3) = {k * 5}
+projid = 1300
+projanim = 1360
+projhitanim = 3192
+projremanim = 3192
+projpriority = 1
+offset = 70, -{round(H * 0.8)}
+velocity = 16, 0
+projremovetime = 60
+attr = S, SP
+damage = {round(26 * a)}, 3
+animtype = Light
+guardflag = MA
+hitflag = MAF
+priority = 4, Hit
+pausetime = 0, 5
+sparkxy = 0, 0
+hitsound = S5, 1
+guardsound = S6, 0
+ground.type = High
+ground.hittime = 10
+ground.velocity = -2
+air.velocity = -2, -3
+air.fall = {1 if k == 2 else 0}
+projshadow = 0
+
+[State 1300, flash {k + 1}]
+type = Explod
+trigger1 = AnimElemTime(3) = {k * 5}
+anim = 1361
+postype = p1
+pos = 70, -{round(H * 0.8)}
+sprpriority = 6
+ontop = 1
+removetime = 6
+
+[State 1300, kick {k + 1}]
+type = PosAdd
+trigger1 = AnimElemTime(3) = {k * 5}
+x = -1
+
+""" for k in range(3))
+        o.append(f"""; ── Special 4: {s4['name']} (rifle: a 3-round burst) ─────────────────────
+[Statedef 1300]
+type = S
+movetype = A
+physics = S
+juggle = 3
+velset = 0,0
+ctrl = 0
+anim = 1300
+poweradd = 45
+sprpriority = 2
+
+{shots}[State 1300, end]
+type = ChangeState
+trigger1 = AnimTime = 0
+value = 0
+ctrl = 1
+
+""")
+        s4 = None
     if s4:
         beam = s4.get("kind") == "beam"
         o.append(f"""; ── Special 4: {s4['name']} ({'a beam from the eyes' if beam else 'a fast ki-style blast'}) ─────────────────────
@@ -3446,7 +3516,7 @@ def write_movelist(path, spec):
         f"{m['special1']['name']}{T}_QDF^P",
         f"{m['special2']['name']}{T}{s2cmd}",
         f"{m['special3']['name']} {G('(' + SPECIAL3_DESC[arch] + ')')}{T}_QDB^P",
-        *([f"{m['special4']['name']} {G('(' + ('beam' if m['special4'].get('kind') == 'beam' else 'fast blast') + ')')}{T}_QDF^K"] if m.get("special4") else []),
+        *([f"{m['special4']['name']} {G('(' + ('beam' if m['special4'].get('kind') == 'beam' else 'rifle burst' if m['special4'].get('kind') == 'rifle' else 'fast blast') + ')')}{T}_QDF^K"] if m.get("special4") else []),
         "",
         H("Super Move"),
         f"{m['super']['name']} {G('(1 bar)')}{T}_QDF_QDF^P",
@@ -3590,6 +3660,24 @@ def _render_fx_units(fx, style, spec):
         else:
             d.ellipse([c - 8, c - 8, c + 8, c + 8], fill=(240, 250, 255, 255))
         return img, c, c
+    if kind == "tracer":      # rifle round: hot streak with a glow
+        w, h = 44, 14
+        img = Image.new("RGBA", (w, h), (0, 0, 0, 0)); d = ImageDraw.Draw(img)
+        d.rounded_rectangle([0, 3, w - 1, h - 4], radius=4, fill=(255, 170, 60, 110))
+        d.rounded_rectangle([10, 5, w - 2, h - 6], radius=2, fill=(255, 225, 140, 230))
+        d.rounded_rectangle([24, 6, w - 3, h - 7], radius=1, fill=(255, 255, 240, 255))
+        return img.filter(ImageFilter.GaussianBlur(0.6)), w // 2, h // 2
+    if kind in ("muzzle", "muzzle2"):   # muzzle flash
+        w, h = 46, 36; c = (10, h // 2)
+        img = Image.new("RGBA", (w, h), (0, 0, 0, 0)); d = ImageDraw.Draw(img)
+        L = 40 if kind == "muzzle" else 30
+        d.polygon([(c[0], c[1] - 9), (c[0] + L, c[1]), (c[0], c[1] + 9)], fill=(255, 170, 60, 200))
+        d.polygon([(c[0], c[1] - 5), (c[0] + L * 0.7, c[1]), (c[0], c[1] + 5)], fill=(255, 240, 170, 255))
+        for ang in (-50, 50):
+            ex = c[0] + 16 * math.cos(math.radians(ang)); ey = c[1] + 16 * math.sin(math.radians(ang))
+            d.line([c, (ex, ey)], fill=(255, 200, 90, 220), width=3)
+        d.ellipse([c[0] - 7, c[1] - 7, c[0] + 7, c[1] + 7], fill=(255, 255, 230, 255))
+        return img.filter(ImageFilter.GaussianBlur(0.8)), c[0], c[1]
     if kind in ("beam", "beam2"):
         w, h = 310, 48
         img = Image.new("RGBA", (w, h), (0, 0, 0, 0)); d = ImageDraw.Draw(img)
