@@ -262,6 +262,21 @@ def spec_desert(img, a):
                ("sand", particles(2576, 1438, 160, (215, 185, 135), 52, 0.7, 1.8, streak=6), (1.6, 0.1), 0.85, 200)],
     )
 
+def spec_eden(img, a):
+    H, W = a.shape[:2]
+    gold = mask_fire(a, 0.62) * region((H, W), (0.0, 0.0, 1.0, 0.75))
+    tree = mask_bright(a, 0.75) * region((H, W), (0.39, 0.02, 0.63, 0.4))
+    water = mask_cyan(a, 0.6) * region((H, W), (0.4, 0.5, 0.8, 0.75))
+    return dict(
+        title="Garden of Eden", gy=650, floor=None, refl=25,
+        pulses=[("vines", overlay(img, gold, blur=6, gain=1.3), 80, 0, 120),
+                ("tree", overlay(img, tree, blur=12, gain=1.0), 120, 0, 45),
+                ("lilies", overlay(img, water, blur=6, gain=1.2), 60, 0, 90)],
+        flashes=[],
+        drift=[("fireflies", particles(W, H, 70, (255, 240, 160), 61, 0.7, 1.6), (0.05, -0.12), 0.75, 230),
+               ("petals", particles(W, H, 30, (255, 200, 220), 62, 1.0, 1.8, streak=4), (0.25, 0.2), 0.85, 200)],
+    )
+
 STAGES = [
     # id, painting, .def path (relative to stages/), spec, arcade blurb
     ("ledger", "ledger.jpg", "ledger.def", spec_ledger, "A web of chains and glowing blocks, the whole network awake."),
@@ -270,6 +285,7 @@ STAGES = [
     ("vault", "vault.jpg", "vault.def", spec_gates, "The gates of hell stand open, lava pouring down the cavern walls."),
     ("mempool", "mempool.jpg", "mempool.def", spec_mempool, "A QuantumAI subway station: the blockchain hub, late night on the local track."),
     ("desert", "desert.jpg", "desert.def", spec_desert, "A desert military base as a sandstorm rolls in."),
+    ("eden", "eden.jpg", "eden.def", spec_eden, "The Garden of Eden: the tree of life, golden vines and still water."),
     ("heaven", "heaven.jpg", "heaven/heaven.def", spec_heaven, "The gates of heaven above the clouds, two angels standing guard."),
     ("rooftop", "rooftop.jpg", "rooftop.def", spec_horizon, "On the edge of a black hole, stars falling into the light."),
 ]

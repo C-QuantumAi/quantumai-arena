@@ -16,6 +16,7 @@ STAGES = [
     ("mempool", "Mempool Station", "stages/mempool.def", "A QuantumAI subway station: the blockchain hub, late night on the local track."),
     ("genesis", "Genesis Eruption", "stages/genesis.def", "A volcano erupts under a lightning storm: the world being made."),
     ("third-heights", "The Temple", "stages/third-heights/third-heights.def", "The Temple courtyard, as the fire on the altar rises like a lion."),
+    ("eden", "Garden of Eden", "stages/eden.def", "The Garden of Eden: the tree of life, golden vines and still water."),
     ("desert", "Desert Storm", "stages/desert.def", "A desert military base as a sandstorm rolls in."),
     ("heaven", "Heaven's Gates", "stages/heaven/heaven.def", "The gates of heaven above the clouds, two angels standing guard."),
 ]

@@ -25,6 +25,7 @@ stages/genesis.def
 stages/third-heights/third-heights.def
 stages/heaven/heaven.def
 stages/desert.def
+stages/eden.def
 
 [Options]
 arcade.maxmatches = 4,0,0,0,0,0,0,0,0,0

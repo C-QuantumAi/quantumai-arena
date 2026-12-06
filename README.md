@@ -155,8 +155,9 @@ It runs on **Cardano preprod** (testnet) until the shop goes live. Setup, the sh
 | **The Temple** (`third-heights/`) | the Temple courtyard as the altar fire rises like a lion: the flames flicker, embers rise |
 | **Heaven's Gates** (`heaven/`) | the gates of heaven above the clouds: light rays and gold glow pulse, sparkles rise, mist drifts |
 | **Desert Storm** (`desert.def`) | a desert military base as a sandstorm rolls in: blowing dust and sand, sun glare |
+| **Garden of Eden** (`eden.def`) | the tree of life above still water and a stone bridge: golden vines and the water lilies glow, fireflies and petals drift |
 
-All eight stages are painted HD scenes (`art/stages-hd/`) turned into stages by `tools/hdstageforge.py`: the painting is the backdrop, shown no larger than its own resolution (5.5 px per unit, so at 1080p it is slightly reduced, never stretched), and everything that moves is made from the painting itself: additive copies of its own glowing areas that breathe, flicker or flash, plus embers, ash, smoke, data rain and, where the painting has no ground, a glass floor with reflections. The file names stayed the same, so fighters' home stages, the Tower and saved settings still work.
+All nine stages are painted HD scenes (`art/stages-hd/`) turned into stages by `tools/hdstageforge.py`: the painting is the backdrop, shown no larger than its own resolution (5.5 px per unit, so at 1080p it is slightly reduced, never stretched), and everything that moves is made from the painting itself: additive copies of its own glowing areas that breathe, flicker or flash, plus embers, ash, smoke, data rain and, where the painting has no ground, a glass floor with reflections. The file names stayed the same, so fighters' home stages, the Tower and saved settings still work.
 
 **Effects:**
 - camera zoom on supers and finishers;

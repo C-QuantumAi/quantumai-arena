@@ -1,0 +1,187 @@
+; Garden of Eden — QuantumAI Arena stage (tools/hdstageforge.py from art/stages-hd/eden.jpg)
+; The painting is shown at its own resolution; everything that moves is drawn from it.
+[Info]
+name = "Garden of Eden"
+displayname = "Garden of Eden"
+versiondate = 12,02,2026
+mugenversion = 1.1
+author = "QuantumAI"
+
+[Camera]
+startx = 0
+starty = 0
+boundleft = -115
+boundright = 115
+boundhigh = -25
+boundlow = 0
+tension = 50
+floortension = 0
+verticalfollow = .2
+overdrawhigh = 0
+overdrawlow = 0
+cuthigh = 0
+cutlow = 0
+zoomout = 1
+zoomin = 1
+
+[PlayerInfo]
+p1startx = -95
+p1starty = 0
+p1facing = 1
+p2startx = 95
+p2starty = 0
+p2facing = -1
+leftbound = -1000
+rightbound = 1000
+
+[Scaling]
+topz = 0
+botz = 50
+topscale = 1
+botscale = 1.2
+
+[Bound]
+screenleft = 15
+screenright = 15
+
+[StageInfo]
+zoffset = 205
+zoffsetlink =
+autoturn = 1
+resetBG = 1
+localcoord = 427, 240
+xscale = 1
+yscale = 1
+
+[Shadow]
+intensity = 110
+color = 0,0,0
+yscale = .3
+fade.range = 0, 0
+
+[Reflection]
+intensity = 25
+
+[Music]
+bgmusic =
+bgmvolume = 100
+
+[BGdef]
+spr = eden.sff
+debugbg = 0
+
+[BG painting]
+type = normal
+spriteno = 0, 0
+start = 0, 205
+delta = 0.17, 0.3
+scalestart = 0.341146, 0.341146
+mask = 1
+layerno = 0
+
+[BG vines]
+type = anim
+actionno = 100
+start = 0, 205
+delta = 0.17, 0.3
+scalestart = 0.341146, 0.341146
+mask = 1
+layerno = 0
+
+[BG tree]
+type = anim
+actionno = 101
+start = 0, 205
+delta = 0.17, 0.3
+scalestart = 0.682292, 0.682292
+mask = 1
+layerno = 0
+
+[BG lilies]
+type = anim
+actionno = 102
+start = 0, 205
+delta = 0.17, 0.3
+scalestart = 0.341146, 0.341146
+mask = 1
+layerno = 0
+
+[BG fireflies]
+type = normal
+spriteno = 1, 0
+start = 0, 205
+delta = 0.75, 0.5
+scalestart = 0.341146, 0.341146
+mask = 1
+layerno = 0
+tile = 1,1
+velocity = 0.05, -0.12
+trans = add
+alpha = 230,256
+
+[BG petals]
+type = normal
+spriteno = 2, 0
+start = 0, 205
+delta = 0.85, 0.5
+scalestart = 0.341146, 0.341146
+mask = 1
+layerno = 0
+tile = 1,1
+velocity = 0.25, 0.2
+trans = add
+alpha = 200,256
+
+[Begin Action 100]
+100,0, 0,0, 5, , AS0D256
+100,0, 0,0, 5, , AS4D256
+100,0, 0,0, 5, , AS17D256
+100,0, 0,0, 5, , AS37D256
+100,0, 0,0, 5, , AS59D256
+100,0, 0,0, 5, , AS82D256
+100,0, 0,0, 5, , AS102D256
+100,0, 0,0, 5, , AS115D256
+100,0, 0,0, 5, , AS120D256
+100,0, 0,0, 5, , AS115D256
+100,0, 0,0, 5, , AS102D256
+100,0, 0,0, 5, , AS82D256
+100,0, 0,0, 5, , AS60D256
+100,0, 0,0, 5, , AS37D256
+100,0, 0,0, 5, , AS17D256
+100,0, 0,0, 5, , AS4D256
+
+[Begin Action 101]
+101,0, 0,0, 8, , AS0D256
+101,0, 0,0, 8, , AS1D256
+101,0, 0,0, 8, , AS6D256
+101,0, 0,0, 8, , AS13D256
+101,0, 0,0, 8, , AS22D256
+101,0, 0,0, 8, , AS31D256
+101,0, 0,0, 8, , AS38D256
+101,0, 0,0, 8, , AS43D256
+101,0, 0,0, 8, , AS45D256
+101,0, 0,0, 8, , AS43D256
+101,0, 0,0, 8, , AS38D256
+101,0, 0,0, 8, , AS31D256
+101,0, 0,0, 8, , AS22D256
+101,0, 0,0, 8, , AS13D256
+101,0, 0,0, 8, , AS6D256
+101,0, 0,0, 8, , AS1D256
+
+[Begin Action 102]
+102,0, 0,0, 4, , AS0D256
+102,0, 0,0, 4, , AS3D256
+102,0, 0,0, 4, , AS13D256
+102,0, 0,0, 4, , AS27D256
+102,0, 0,0, 4, , AS44D256
+102,0, 0,0, 4, , AS62D256
+102,0, 0,0, 4, , AS76D256
+102,0, 0,0, 4, , AS86D256
+102,0, 0,0, 4, , AS90D256
+102,0, 0,0, 4, , AS86D256
+102,0, 0,0, 4, , AS76D256
+102,0, 0,0, 4, , AS62D256
+102,0, 0,0, 4, , AS45D256
+102,0, 0,0, 4, , AS27D256
+102,0, 0,0, 4, , AS13D256
+102,0, 0,0, 4, , AS3D256
