@@ -198,6 +198,50 @@ class Rig:
             outc = bgr.copy(); outc[hole] = fill[hole]
             return cv2.cvtColor(outc, cv2.COLOR_BGR2RGB)
 
+        def quilt(base, keep, hole, B=34, O=10, near=160, mix=0.85):
+            """Fill `hole` with random overlapping blocks of the part's own surface (taken from
+            rows near the hole, fully inside `keep`), brightness-matched to the smooth fill:
+            reads as the same fabric or armour, not a smear or a repeating tile."""
+            if hole.sum() < 1200:
+                return base
+            inner = cv2.erode(keep.astype(np.uint8), np.ones((B, B), np.uint8)) > 0
+            ys, xs = np.nonzero(hole)
+            y0h, y1h = ys.min(), ys.max()
+            rows = np.zeros_like(inner); rows[max(0, y0h - near):y1h + near] = True
+            cy, cx = np.nonzero(inner & rows)
+            if len(cy) < 50:
+                cy, cx = np.nonzero(inner)
+            if len(cy) < 50:
+                return base
+            src = rgba[:, :, :3].astype(np.float32)
+            yb0, xb0 = ys.min(), xs.min()
+            hh, ww = y1h - yb0 + 1, xs.max() - xb0 + 1
+            acc = np.zeros((hh + B, ww + B, 3), np.float32); wsum = np.zeros((hh + B, ww + B, 1), np.float32)
+            ramp = np.minimum(np.minimum(np.arange(B) + 1, B - np.arange(B)), O).astype(np.float32) / O
+            wb = (ramp[:, None] * ramp[None, :])[:, :, None]
+            rng = np.random.default_rng(11)
+            for by in range(0, hh, B - O):
+                for bx in range(0, ww, B - O):
+                    j = rng.integers(0, len(cy))
+                    sy, sx = cy[j] - B // 2, cx[j] - B // 2
+                    blk = src[sy:sy + B, sx:sx + B]
+                    if blk.shape[:2] != (B, B):
+                        continue
+                    if rng.random() < 0.5: blk = blk[:, ::-1]
+                    acc[by:by + B, bx:bx + B] += blk * wb; wsum[by:by + B, bx:bx + B] += wb
+            q = acc / np.maximum(wsum, 1e-3)
+            # only the fine detail (folds, weave, feathers) of the borrowed blocks is used;
+            # the colour comes from the smooth fill, so no off-colour patches or squares
+            detail = q - cv2.GaussianBlur(q, (0, 0), 5)
+            dl = detail[ys - yb0, xs - xb0]
+            smooth = base[ys, xs].astype(np.float32)
+            # fade in from the hole's edge, so the seam doesn't show
+            edge = cv2.distanceTransform(hole.astype(np.uint8), cv2.DIST_L2, 5)[ys, xs]
+            w = (np.clip(edge / 8.0, 0, 1) * mix)[:, None]
+            out = base.copy()
+            out[ys, xs] = np.clip(smooth + np.clip(dl, -26, 26) * w, 0, 255).astype(np.uint8)
+            return out
+
         def main_pieces(m, frac=0.04):
             """Drop small disconnected bits (stray background / cape fragments)."""
             n, lab, st, _ = cv2.connectedComponentsWithStats(m.astype(np.uint8), 8)
@@ -227,7 +271,22 @@ class Rig:
             k = int(c["hole_in_outline"]) if c["hole_in_outline"] is not True else 61
             hole_t &= cv2.morphologyEx((torso | front).astype(np.uint8), cv2.MORPH_CLOSE, np.ones((k, k), np.uint8)) > 0
             hole_t &= alpha | front
+        elif c.get("hole_in_outline") is None:
+            # default: the fill stays within the torso's own outline (gaps closed with a round
+            # brush), so a hidden area never shows up as a straight-edged box
+            # (the arms lay over the body, so under them is body; weapons and shields reach
+            # out past it, so under them only the torso's own outline counts)
+            k = int(c.get("hole_close", 0.09 * (self.ground - J["head_top"][1] if "head_top" in J else 1500)))
+            kk = cv2.getStructuringElement(cv2.MORPH_ELLIPSE, (k | 1, k | 1))
+            arms = np.zeros_like(alpha)
+            for n in order:
+                if parts[n]["bone"].startswith(("upper", "fore")):
+                    arms |= owner[n]
+            hole_t &= cv2.morphologyEx((torso | dil(arms, 12)).astype(np.uint8), cv2.MORPH_CLOSE, kk) > 0
+            hole_t &= alpha
         trgb = inpaint(torso, hole_t)
+        if not c.get("fill_texture") and c.get("auto_texture", True):
+            trgb = quilt(trgb, torso, hole_t)
         if c.get("fill_texture") and hole_t.any():
             # patterned clothing (camouflage): fill the hole with a real patch of the fabric,
             # tiled, matched to the surrounding brightness, instead of a smooth smear
@@ -265,6 +324,8 @@ class Rig:
         for ms in c.get("make_weapons", []):
             self._make_sword(ms, W0, H)
 
+        _kr = int(c.get("hole_close", 0.09 * (self.ground - J["head_top"][1] if "head_top" in J else 1500))) | 1
+        round_k = cv2.getStructuringElement(cv2.MORPH_ELLIPSE, (_kr, _kr))
         robe_rgb, robe_m = None, np.zeros_like(alpha)
         robe_soft = None     # where the robe was filled behind a weapon (drawn see-through, like smoke)
         for n in order:
@@ -279,10 +340,14 @@ class Rig:
                 if c.get("hole_in_outline"):   # only fill inside the cloth's own outline (no slab where a blade stuck out)
                     hull = cv2.morphologyEx(m.astype(np.uint8), cv2.MORPH_CLOSE, np.ones((int(c['hole_in_outline']) if c['hole_in_outline'] is not True else 61,) * 2, np.uint8)) > 0
                     hole &= hull
+                elif c.get("hole_in_outline") is None:
+                    hole &= cv2.morphologyEx(m.astype(np.uint8), cv2.MORPH_CLOSE, round_k) > 0
                 if c.get("hole_rowspan"):      # fill only between the cloth's left and right edge on each row
                     mm = m.astype(bool)
                     hole &= np.maximum.accumulate(mm, axis=1) & np.maximum.accumulate(mm[:, ::-1], axis=1)[:, ::-1]
                 prgb = inpaint(m, hole)
+                if c.get("auto_texture", True):
+                    prgb = quilt(prgb, m, hole)
                 if c.get("robe_hole_dark") and hole.any():   # fire/glow beside a weapon must not tint the fill behind it
                     g = prgb[hole].astype(np.float32); lum = g.mean(axis=1, keepdims=True)
                     prgb[hole] = np.clip((g * 0.35 + lum * 0.65) * float(c["robe_hole_dark"]), 0, 255).astype(np.uint8)
@@ -302,6 +367,8 @@ class Rig:
                 if c.get("hole_in_outline"):
                     hull = cv2.morphologyEx(m.astype(np.uint8), cv2.MORPH_CLOSE, np.ones((int(c['hole_in_outline']) if c['hole_in_outline'] is not True else 61,) * 2, np.uint8)) > 0
                     hole &= hull
+                elif c.get("hole_in_outline") is None:
+                    hole &= cv2.morphologyEx(m.astype(np.uint8), cv2.MORPH_CLOSE, round_k) > 0
                 prgb = inpaint(m, hole)
                 m = main_pieces(m | hole)
                 prgb, m = self._extend_leg(prgb, m, n)
@@ -329,6 +396,16 @@ class Rig:
             self._make_back_arm(c["back_arm"])
         if c.get("back_leg") and "thigh_f" in self.parts and "thigh_b" not in self.parts:
             self._make_back_leg(c["back_leg"])
+        elif (c.get("auto_back_leg", True) and not self.robe and all(k in self.parts for k in ("thigh_f", "shin_f", "thigh_b", "shin_b"))):
+            area = lambda n: float((np.array(self.parts[n]["img"].getchannel("A")) > 128).sum())
+            ratio = (area("thigh_b") + area("shin_b")) / max(1.0, area("thigh_f") + area("shin_f"))
+            if ratio < c.get("back_leg_ratio", 0.55):
+                # the far leg is mostly hidden in the art (a thin strip when it moves):
+                # use a darker copy of the near leg, set where the far hip is
+                for k in ("thigh_b", "shin_b"):
+                    self.parts.pop(k, None)
+                dx = J["hip_b"][0] - J["hip_f"][0]; dy = J["hip_b"][1] - J["hip_f"][1]
+                self._make_back_leg({"shift": [dx, dy], "shade": 0.72, "z": min(p["z"] for p in self.parts.values()) - 0.2})
 
     def _make_back_arm(self, cfg):
         """Art that shows one arm (the near one): copy it as the far arm, a little darker and
@@ -500,6 +577,53 @@ class Rig:
         m |= bm
         return rgb, m
 
+    def _hulls(self):
+        """Outline points (source px) of the torso and wings parts, for floor contact."""
+        if getattr(self, "_hull", None) is None:
+            import cv2
+            self._hull = {}
+            for bone in ("torso", "wings"):
+                acc = []
+                for part in self.parts.values():
+                    if part["bone"] != bone:
+                        continue
+                    a = (np.array(part["img"].getchannel("A")) > 128).astype(np.uint8)
+                    cs, _ = cv2.findContours(a, cv2.RETR_EXTERNAL, cv2.CHAIN_APPROX_SIMPLE)
+                    if cs:
+                        pts = np.concatenate([c_.reshape(-1, 2) for c_ in cs]).astype(np.float64)
+                        acc.append((pts + np.array(part["off"])) / self.ws)
+                if acc:
+                    pts = np.concatenate(acc)
+                    if len(pts) > 600:
+                        pts = pts[np.linspace(0, len(pts) - 1, 600).astype(int)]
+                    self._hull[bone] = pts
+        return self._hull
+
+    def _drop_strays(self, m, name="", near=90, far=260, mid=0.03, tiny=0.002):
+        """Loose bits (cape tatters, shadows, background crumbs) that would float free when the
+        part moves: keep a piece only if it is big, or close to the part's main piece. The
+        torso also loses loose bits below the hips (they belong to the legs' area and would
+        hang in the air once the legs move)."""
+        import cv2
+        big = self.cfg.get("stray_big", 0.15)
+        nlab, lab, st, cen = cv2.connectedComponentsWithStats(m.astype(np.uint8), 8)
+        if nlab <= 2:
+            return m
+        areas = st[1:, cv2.CC_STAT_AREA]; i0 = 1 + int(np.argmax(areas)); amax = areas.max()
+        dist = cv2.distanceTransform((lab != i0).astype(np.uint8), cv2.DIST_L2, 5)
+        keep = np.zeros(nlab, bool); keep[i0] = True
+        for i in range(1, nlab):
+            if i == i0:
+                continue
+            a_ = areas[i - 1]
+            x, y, w, h = st[i, :4]
+            d = float(dist[y:y + h, x:x + w][lab[y:y + h, x:x + w] == i].min())
+            if name == "torso" and cen[i][1] > self.J["hip"][1] + 0.05 * (self.ground - self.J["hip"][1]) and a_ < big * amax:
+                continue
+            if a_ >= big * amax or (a_ >= mid * amax and d <= far) or (a_ >= tiny * amax and d <= near):
+                keep[i] = True
+        return keep[lab] & m
+
     def _cap(self, rgb, m, limb, P, scale=1.0):
         """Round joint cap: add a disc around joint P to the part (the distal bone),
         coloured from the limb, so bending never opens a notch or a gap."""
@@ -562,6 +686,7 @@ class Rig:
         self._add_part("shin_" + side, srgb, shin, z + 0.5, rgba)
 
     def _add_part(self, name, rgb, m, z, rgba, opaque_fill=True):
+        m = self._drop_strays(m, name)
         ys, xs = np.where(m)
         if not len(xs):
             return
@@ -604,7 +729,25 @@ class Rig:
         if "wing_root" in J:
             # wings follow the torso and spread when airborne
             spread = max(-0.4, min(1.0, (p["hip"][1] - stand["hip"][1]) / 16.0))
-            Mw = _rot_map(th - spread * self.cfg.get("wing_flap", 14))
+            # follow-through: wings and capes trail behind the body's motion
+            # (forward or falling: swept back; knocked backwards: swung forward)
+            mx, my = getattr(self, "_motion", (0.0, 0.0))
+            lag = max(-28.0, min(22.0, -mx * 14.0 - max(0.0, -my) * 12.0 + max(0.0, my) * 4.0)) * self.cfg.get("wing_lag", 1.0)
+            aw = th - spread * self.cfg.get("wing_flap", 14) + lag
+            hull = self._hulls()
+            if p["hip"][1] < 22 and "wings" in hull and "torso" in hull:
+                # on (or near) the floor: the wings / cape lie flat, never below the body
+                low_y = lambda H, M, As, At: float(((H - np.array(As)) @ M.T + np.array(At))[:, 1].max())
+                lim = low_y(hull["torso"], Mt, J["hip"], hipt) + 2 * S
+                pick, best = 0, None
+                for r in sorted(range(-72, 73, 3), key=abs):
+                    yv = low_y(hull["wings"], _rot_map(aw + r), J["wing_root"], T["wing_root"])
+                    if yv <= lim:
+                        pick = r; break
+                    if best is None or yv < best:
+                        pick, best = r, yv
+                aw += pick
+            Mw = _rot_map(aw)
             X["wings"] = (Mw, J["wing_root"], T["wing_root"])
         T["hip"] = hipt
         # legs (IK, feet follow the pose's feet)
@@ -633,6 +776,9 @@ class Rig:
             X["robe"] = (Mt, J["hip"], hipt)
             def fd(ff):
                 dx, dy = p[ff][0] - stand[ff][0], p[ff][1] - stand[ff][1]
+                mx, my = getattr(self, "_motion", (0.0, 0.0))
+                dx -= mx * 9.0                      # the hem trails behind the motion
+                dy += max(0.0, -my) * 6.0           # and lifts when falling
                 return (max(-24, min(34, dx)) * 0.85, max(0, min(40, dy)) * 0.55)    # units: forward, lift
             self._rd = (fd("footr"), fd("footl"))
         vh = (p["handr"][0] - p["shr"][0] - (stand["handr"][0] - stand["shr"][0]),
@@ -760,7 +906,8 @@ class Rig:
         base.alpha_composite(out, (pad, pad))
         return base.crop((pad - 1, pad - 1, pad + img.width + 1, pad + img.height + 1))
 
-    def render(self, p, stand, hit_joints=None):
+    def render(self, p, stand, hit_joints=None, motion=(0.0, 0.0)):
+        self._motion = motion
         X, T = self.solve(p, stand)
         ws = self.ws
         # working canvas in source coordinates
@@ -799,13 +946,23 @@ class Rig:
         ax = ((self.axis_x * ws - co[0] - bbox[0]) * f, (self.ground * ws - co[1] - bbox[1]) * f)
         if self.cfg.get("finish", True):
             ax = (ax[0] + 1, ax[1] + 1)          # _finish grew the sprite by 1 px on each side
-        if self.cfg.get("clip_below_ground"):
+        low = p["hip"][1] < 0.5 * stand["hip"][1]
+        lift = 0.0
+        if low and p["hip"][1] < 22:
+            # lying / bouncing on the floor: the lowest part of the body touches the ground
+            # (joints are the body's centre line, so the back would otherwise sink into the floor)
+            arr_a = np.array(img.getchannel("A"))
+            rows = np.nonzero((arr_a > 128).sum(axis=1) > 3)[0]
+            if len(rows):
+                lift = (rows.max() - 1) - ax[1]
+                ax = (ax[0], ax[1] + lift)
+        if self.cfg.get("clip_below_ground") and not low:
             # long capes: nothing is drawn below the floor line (e.g. when crouching)
             cut = int(ax[1] + 2 * self.out)
             if 0 < cut < img.height:
                 a_ = img.getchannel("A"); a_.paste(0, (0, cut, img.width, img.height)); img.putalpha(a_)
         k = self.out / self.S
-        to_px = lambda q: ((q[0] - self.axis_x) * k, (q[1] - self.ground) * k)
+        to_px = lambda q: ((q[0] - self.axis_x) * k, (q[1] - self.ground) * k - lift)
         u = self.out   # px per unit
         body = [T[j] for j in ("head_top", "neck", "hip", "shoulder_f", "shoulder_b", "elbow_f", "elbow_b",
                                "wrist_f", "wrist_b", "knee_f", "knee_b", "foot_f", "foot_b") if j in T]

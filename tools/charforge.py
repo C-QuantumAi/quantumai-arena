@@ -44,6 +44,77 @@ def pose(**kw):
     base.update(kw); return base
 
 STAND = pose()
+
+# ── baked ragdoll ───────────────────────────────────────────────────────
+# The engine has no physics, so the physics happens here, when the fighter is built:
+# each joint is a particle pulled toward the animation's key poses by a spring (the core
+# stiff, hands and feet loose), with momentum, damping, fixed bone lengths, gravity on
+# the loose joints and an optional floor. A hit gives the body a kick; the limbs lag,
+# whip, overshoot and settle. The result is sampled into ordinary animation frames.
+RAG_BONES = [("neck", "head"), ("hip", "neck"), ("neck", "shl"), ("neck", "shr"), ("shl", "shr"),
+             ("shl", "elbl"), ("elbl", "handl"), ("shr", "elbr"), ("elbr", "handr"),
+             ("hip", "kneel"), ("kneel", "footl"), ("hip", "kneer"), ("kneer", "footr")]
+RAG_STIFF = dict(hip=0.30, neck=0.26, head=0.20, shl=0.24, shr=0.24, elbl=0.12, elbr=0.12, handl=0.07, handr=0.07,
+                 kneel=0.15, kneer=0.15, footl=0.11, footr=0.11)
+RAG_FLOOR = dict(head=7, neck=6, hip=6, shl=6, shr=6, elbl=3, elbr=3, handl=2, handr=2, kneel=4, kneer=4, footl=1, footr=1)
+
+def ragdoll(keys, kick=None, floor=False, damp=0.80, grav=0.0, limp=1.0, start=None):
+    """keys: [(pose, ticks)] target timeline (each pose is reached at the end of its ticks).
+    kick: {joint: (vx, vy)} initial velocity (units / tick). Returns one pose per tick."""
+    names = list(keys[0][0].keys())
+    tl = []
+    prev = start or keys[0][0]
+    for q, n in keys:
+        for i in range(max(1, n)):
+            tl.append(lerp_pose(prev, q, (i + 1) / max(1, n)))
+        prev = q
+    x = {k: list(v) for k, v in (start or keys[0][0]).items()}
+    xp = {k: [v[0] - (kick or {}).get(k, (0, 0))[0], v[1] - (kick or {}).get(k, (0, 0))[1]] for k, v in x.items()}
+    out = []
+    for tgt in tl:
+        L = {(a, b): math.dist(tgt[a], tgt[b]) for a, b in RAG_BONES if a in tgt and b in tgt}
+        for k in names:
+            vx, vy = (x[k][0] - xp[k][0]) * damp, (x[k][1] - xp[k][1]) * damp
+            s = RAG_STIFF.get(k, 0.15) / limp if limp > 1 else RAG_STIFF.get(k, 0.15)
+            g = grav * (1.0 - min(1.0, RAG_STIFF.get(k, 0.15) * 3))
+            nx = x[k][0] + vx + s * (tgt[k][0] - x[k][0])
+            ny = x[k][1] + vy + s * (tgt[k][1] - x[k][1]) - g
+            xp[k] = x[k]; x[k] = [nx, ny]
+        for _ in range(4):        # bones keep their length (the stiffer end moves less)
+            for a, b in RAG_BONES:
+                if (a, b) not in L:
+                    continue
+                dx, dy = x[b][0] - x[a][0], x[b][1] - x[a][1]
+                d = math.hypot(dx, dy) or 1e-6
+                e = (d - L[(a, b)]) / d
+                wa, wb = RAG_STIFF.get(b, .15), RAG_STIFF.get(a, .15)
+                fa, fb = wa / (wa + wb), wb / (wa + wb)
+                x[a][0] += dx * e * fa; x[a][1] += dy * e * fa
+                x[b][0] -= dx * e * fb; x[b][1] -= dy * e * fb
+            if floor:
+                for k in names:
+                    lo = RAG_FLOOR.get(k, 2)
+                    if x[k][1] < lo:
+                        x[k][1] = lo
+                        xp[k][1] = x[k][1] + (x[k][1] - xp[k][1]) * 0.35   # a little bounce, with friction
+                        xp[k][0] = x[k][0] - (x[k][0] - xp[k][0]) * 0.6
+        out.append({k: (round(v[0], 1), round(v[1], 1)) for k, v in x.items()})
+    return out
+
+def rag_frames(poses, spans):
+    """Cut a per-tick pose list into animations: spans = [(ticks, frames, hold_last)].
+    The ticks are shared evenly between the frames (each frame shows the pose at its first
+    tick), so the engine's timing is kept exactly and no odd 1-tick frames appear."""
+    res, i = [], 0
+    for ticks, n, hold in spans:
+        n = max(1, min(n, ticks))
+        cuts = [round(ticks * k / n) for k in range(n + 1)]
+        fr = [(poses[min(len(poses) - 1, i + cuts[k])], cuts[k + 1] - cuts[k]) for k in range(n)]
+        if hold:
+            fr[-1] = (fr[-1][0], -1)
+        res.append(fr)
+        i += ticks
+    return res
 CROUCH = pose(head=(8, 76), neck=(6, 62), hip=(-3, 40), shl=(-2, 58), elbl=(-10, 46), handl=(-2, 36),
               shr=(14, 58), elbr=(24, 46), handr=(20, 34), kneel=(-16, 20), footl=(-14, 0), kneer=(18, 20), footr=(16, 0))
 WALK_A = pose(kneel=(-14, 32), footl=(-22, 0), kneer=(12, 34), footr=(18, 0), handl=(6, 62), handr=(-4, 60), elbl=(-6, 76), elbr=(4, 78))
@@ -546,33 +617,58 @@ def anims(arch, fstyle=None, multi2=False, s4=None):
     # 5080, 5160, 5200 tail) end in -1, as in the reference.
     def F(*pairs): return [(p, t, None, "") for p, t in pairs]
     HH, HL, LIEISH = HIT_HIGH, HIT_LOW, lerp_pose(FALL, LIE, 0.6)
-    A[5000] = F((HH, 4), (lerp_pose(HH, STAND, 0.3), 4))
-    A[5001] = F((lerp_pose(HH, STAND, 0.3), 5), (lerp_pose(HH, STAND, 0.6), 5))
-    A[5002] = F((lerp_pose(HH, STAND, 0.6), 5), (STAND, 5))
-    A[5005] = F((HH, 3), (lerp_pose(HH, STAND, 0.3), 3), (lerp_pose(HH, STAND, 0.6), -1))
-    A[5010] = F((HL, 5), (lerp_pose(HL, STAND, 0.3), 5))
-    A[5011] = F((lerp_pose(HL, STAND, 0.3), 5), (lerp_pose(HL, STAND, 0.5), 5), (lerp_pose(HL, STAND, 0.7), 5))
-    A[5012] = F((HL, 1), (lerp_pose(HL, STAND, 0.4), 5), (lerp_pose(HL, STAND, 0.7), 5), (STAND, 5))
-    A[5015] = F((HL, 1), (lerp_pose(HL, STAND, 0.3), -1))
+    # high hit: the head and shoulders are knocked back, the arms whip, the body recovers
+    kh = {"head": (-4.5, 1.0), "neck": (-3.2, 0.6), "shl": (-2.6, 1.2), "shr": (-2.6, 1.2), "elbl": (-1.5, 2.2), "elbr": (-1.5, 2.2),
+          "handl": (-1.0, 3.0), "handr": (-1.0, 3.0), "hip": (-0.8, 0)}
+    hh = ragdoll([(HH, 3), (HH, 6), (lerp_pose(HH, STAND, 0.5), 9), (STAND, 10)], kick=kh, start=lerp_pose(STAND, HH, 0.65))
+    f0, f1, f2 = rag_frames(hh, [(8, 3, False), (10, 2, False), (10, 2, False)])
+    A[5000], A[5001], A[5002] = F(*f0), F(*f1), F(*f2)
+    A[5005] = F(*rag_frames(hh, [(8, 3, True)])[0])
+    # low hit: folds at the waist, arms swing forward
+    kl = {"head": (4.0, -3.4), "neck": (3.2, -2.8), "shl": (2.4, -2.4), "shr": (2.4, -2.4), "elbl": (3.0, -1.6), "elbr": (3.0, -1.6),
+          "handl": (4.0, -1.2), "handr": (4.0, -1.2), "hip": (-1.8, -0.4)}
+    hl = ragdoll([(HL, 3), (HL, 9), (lerp_pose(HL, STAND, 0.5), 12), (STAND, 17)], kick=kl, start=lerp_pose(STAND, HL, 0.7))
+    f0, f1, f2 = rag_frames(hl, [(10, 3, False), (15, 2, False), (16, 2, False)])
+    A[5010], A[5011], A[5012] = F(*f0), F(*f1), F(*f2)
+    A[5015] = F(*rag_frames(hl, [(10, 3, True)])[0])
     A[5020] = F((dict(CROUCH, head=(-4, 66), neck=(-2, 56)), 5), (CROUCH, 5))
     A[5021] = F((CROUCH, 5), (CROUCH, 5))
     A[5022] = F((CROUCH, 5), (CROUCH, 5))
     A[5025] = F((dict(CROUCH, head=(-4, 66), neck=(-2, 56)), 1), (CROUCH, -1))
-    A[5030] = F((lerp_pose(HH, FALL, 0.4), 5))
-    A[5035] = F((lerp_pose(HH, FALL, 0.6), 4), (FALL, 7))
+    # launched: thrown back off the feet, limbs trailing (5030 -> 5035 -> airborne 5050)
+    kf = {"head": (-5.0, 2.0), "neck": (-3.6, 1.6), "shl": (-3.0, 2.0), "shr": (-3.0, 2.0), "handl": (-2.0, 4.5), "handr": (-2.0, 4.5),
+          "elbl": (-2.2, 3.4), "elbr": (-2.2, 3.4), "kneel": (2.0, 2.4), "kneer": (2.4, 2.8), "footl": (3.0, 3.4), "footr": (3.4, 3.8)}
+    fl = ragdoll([(lerp_pose(HH, FALL, 0.4), 4), (FALL, 8), (FALL, 14)], kick=kf, start=HH, damp=0.84)
+    f30, f35 = rag_frames(fl, [(5, 2, False), (11, 3, False)])
+    A[5030], A[5035] = F(*f30), F(*f35)
+    # in the air: limp, the arms and legs flail in a loop (starts where the launch ended)
+    end = fl[15]
+    def flail(ph):
+        s, c = math.sin(ph), math.cos(ph)
+        return dict(FALL, handl=(FALL["handl"][0] - 4 * s, FALL["handl"][1] + 6 * c), handr=(FALL["handr"][0] + 3 * c, FALL["handr"][1] + 5 * s),
+                    elbl=(FALL["elbl"][0] - 2 * s, FALL["elbl"][1] + 3 * c), elbr=(FALL["elbr"][0] + 2 * c, FALL["elbr"][1] + 3 * s),
+                    footl=(FALL["footl"][0] + 4 * c, FALL["footl"][1] + 5 * s), footr=(FALL["footr"][0] - 3 * s, FALL["footr"][1] + 4 * c),
+                    kneel=(FALL["kneel"][0] + 2 * c, FALL["kneel"][1] + 2 * s), head=(FALL["head"][0] - 1.5 * s, FALL["head"][1] + 1.5 * c))
+    A[5050] = F((lerp_pose(end, flail(0), 0.5), 3), (flail(0), 3), (flail(1.6), 3), (flail(3.1), 3))
+    A[5051] = F((flail(0), 3), (flail(3.1), 3))
     A[5040] = F(*[(lerp_pose(FALL, JUMP_DOWN, i / 7), t) for i, t in enumerate((3, 3, 3, 3, 4, 4, 4, 4))])
-    A[5050] = F((FALL, 5), (lerp_pose(FALL, LIE, 0.2), 5))
-    A[5051] = F((FALL, 3), (lerp_pose(FALL, LIE, 0.2), 3))
     A[5070] = F((lerp_pose(HL, FALL, 0.4), 5), (lerp_pose(HL, FALL, 0.7), 5), (FALL, -1))
     A[5080] = F((lerp_pose(HH, FALL, 0.5), 4), (FALL, 4), (FALL, -1))
     A[5090] = F((lerp_pose(HL, FALL, 0.6), 7))
-    A[5100] = F((LIEISH, 3))
-    A[5101] = F((lerp_pose(FALL, LIE, 0.4), 4), (LIEISH, 2))
-    A[5110] = F((LIE, 1))
-    A[5120] = F((LIE, 5), (lerp_pose(LIE, CROUCH, 0.5), 3), (CROUCH, 3), (lerp_pose(CROUCH, STAND, 0.5), 3))
-    A[5150] = F((LIE, 1))
+    # hitting the floor: the body slams down, the limbs slap and bounce, then settle flat
+    kd = {k: (0.8, -5.0) for k in FALL}
+    kd.update(handl=(1.5, -7.5), handr=(1.5, -7.5), footl=(-0.5, -7.0), footr=(-0.5, -7.0), head=(0.5, -6.5))
+    bd = ragdoll([(LIEISH, 3), (lerp_pose(LIEISH, LIE, 0.5), 6), (LIE, 6), (LIE, 6)], kick=kd, start=FALL, floor=True, damp=0.78)
+    b0, b1 = rag_frames(bd, [(3, 1, False), (6, 2, False)])
+    A[5100], A[5101] = F(*b0), F(*b1)
+    settle = bd[-1]
+    A[5110] = F((settle, 1))
+    A[5150] = F((settle, 1))
+    A[5170] = F(*b0)
     A[5160] = F((FALL, -1))
-    A[5170] = F((LIEISH, 3))
+    # getting up: push off the floor, rise with a little overshoot, settle into the stance
+    gu = ragdoll([(lerp_pose(settle, CROUCH, 0.35), 4), (CROUCH, 4), (lerp_pose(CROUCH, STAND, 0.6), 3), (STAND, 4)], start=settle, damp=0.74)
+    A[5120] = F(*rag_frames(gu, [(14, 4, False)])[0])
     A[5200] = F((lerp_pose(FALL, CROUCH, 0.5), 3), (CROUCH, 4), (lerp_pose(CROUCH, STAND, 0.5), 4), (STAND, -1))
     A[5210] = F(*[(lerp_pose(FALL, JUMP_DOWN, i / 7), t) for i, t in enumerate((3, 3, 3, 3, 4, 4, 4, 4))])
     A[5300] = F(*[(lerp_pose(STAND, HL, 0.3 + 0.2 * (i % 2)), 8) for i in range(6)])   # dizzy (loops)
@@ -4193,7 +4289,34 @@ def render_fx(fx, style, spec):
         g["Image"], g["ImageDraw"], g["ImageFilter"] = saved
     return img, int(round(ax * FX_SCALE)), int(round(ay * FX_SCALE))
 
+# Body motion per animation (forward, up), used for follow-through: wings, capes and robes
+# trail behind it. The engine moves the fighter, not the pose, so this is said here.
+ANIM_MOTION = {100: (1.0, 0.0), 105: (-1.0, 0.3), 40: (0.0, 0.6), 41: (0.2, 1.0), 42: (0.6, 1.0), 43: (-0.4, 1.0),
+               44: (0.0, -1.0), 45: (0.0, -1.0), 47: (0.0, -0.6), 5030: (-1.2, 0.6), 5035: (-1.2, 0.4), 5050: (-0.6, -1.0),
+               5051: (-0.6, -1.0), 5040: (-0.4, -0.8), 5210: (-0.4, -0.8), 5000: (-0.5, 0.0), 5005: (-0.5, 0.0),
+               5010: (-0.5, 0.0), 5015: (-0.5, 0.0), 5100: (0.0, -0.5), 5170: (0.0, -0.5), 5070: (-0.5, 0.0), 5080: (-0.5, 0.0)}
+
+def frame_motion(no, frames, i):
+    """motion for frame i of animation no: the animation's own motion plus how fast the
+    body (hip and neck) moves between this frame and the previous one"""
+    mx, my = ANIM_MOTION.get(no, (0.0, 0.0))
+    if i > 0 and isinstance(frames[i][0], dict) and isinstance(frames[i - 1][0], dict):
+        a, b = frames[i - 1][0], frames[i][0]
+        dt = max(1, frames[i - 1][1] if frames[i - 1][1] > 0 else 1)
+        if "hip" in a and "hip" in b and "neck" in a and "neck" in b:
+            vx = ((b["hip"][0] - a["hip"][0]) + (b["neck"][0] - a["neck"][0])) / (2 * dt)
+            vy = ((b["hip"][1] - a["hip"][1]) + (b["neck"][1] - a["neck"][1])) / (2 * dt)
+            # only real lunges and drops count (breathing and small shifts don't)
+            if abs(vx) >= 0.9: mx += vx / 3.0
+            if abs(vy) >= 0.9: my += vy / 3.0
+    q = lambda v: round(max(-1.5, min(1.5, v)) * 2) / 2          # coarse steps: fewer unique sprites
+    return (q(mx), q(my))
+
 def build(spec, out_root, write_png_dump=False):
+    global RIG_OUT
+    # very large paintings (big wings + robe) are drawn at a slightly lower resolution so
+    # the sprite file stays well under GitHub's 100 MB per-file limit
+    RIG_OUT = spec.get("rig_out", 4.5)
     cid = spec["id"]; arch = spec["archetype"]; style = spec["style"]
     d = os.path.join(out_root, cid); os.makedirs(d, exist_ok=True)
     table = anims(arch, spec.get("finisher_style"), bool(spec["moves"]["special2"].get("multi")), spec["moves"].get("special4"))
@@ -4213,15 +4336,18 @@ def build(spec, out_root, write_png_dump=False):
         # optional render cache (RIG_CACHE=dir): skips re-posing unchanged frames
         cache_dir = os.environ.get("RIG_CACHE")
         import hashlib
+        _rc = json.load(open(rig_path))
+        # follow-through only changes the picture for rigs with wings / a cape / a robe
+        rig_motion = "wing_root" in _rc.get("joints", {}) or bool(_rc.get("robe"))
         rig_sig = hashlib.sha1(open(rig_path, "rb").read() + open(rigforge.__file__, "rb").read() + str(RIG_OUT).encode()).hexdigest()
-        def render_cached(p, hj):
-            key = hashlib.sha1((rig_sig + repr(sorted((k, round(v[0], 3), round(v[1], 3)) for k, v in p.items())) + repr(hj)).encode()).hexdigest()
+        def render_cached(p, hj, mot=(0.0, 0.0)):
+            key = hashlib.sha1((rig_sig + repr(sorted((k, round(v[0], 3), round(v[1], 3)) for k, v in p.items())) + repr(hj) + repr(mot)).encode()).hexdigest()
             if cache_dir:
                 fp = os.path.join(cache_dir, cid, key)
                 if os.path.exists(fp + ".json"):
                     m = json.load(open(fp + ".json"))
                     return Image.open(fp + ".png").copy(), tuple(m["ax"]), tuple(m["hurt"]), (tuple(m["atk"]) if m["atk"] else None)
-            img, ax, hurt, atk = get_rig().render(p, STAND, hj)
+            img, ax, hurt, atk = get_rig().render(p, STAND, hj, motion=mot)
             if cache_dir:
                 os.makedirs(os.path.join(cache_dir, cid), exist_ok=True)
                 img.save(fp + ".png")
@@ -4237,8 +4363,9 @@ def build(spec, out_root, write_png_dump=False):
                 img, ax, ay = render_fx(fr[4], style, spec)
                 sprites.append((no, i, img, ax, ay))
             elif rig:
-                key = tuple(sorted((k, round(v[0], 2), round(v[1], 2)) for k, v in p.items()))
-                img, ax, hurt, atk = render_cached(p, fr[2])
+                mot = frame_motion(no, table[no], i) if rig_motion else (0.0, 0.0)
+                key = tuple(sorted((k, round(v[0], 2), round(v[1], 2)) for k, v in p.items())) + (mot,)
+                img, ax, hurt, atk = render_cached(p, fr[2], mot)
                 boxes[(no, i)] = (hurt, atk)
                 if key in seen:           # identical pose: reuse the sprite
                     frame_index[(no, i)] = seen[key]

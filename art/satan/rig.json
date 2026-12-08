@@ -405,5 +405,6 @@
    831
   ]
  ],
- "hit_reach": 0.65
+ "hit_reach": 0.65,
+ "stray_big": 0.5
 }

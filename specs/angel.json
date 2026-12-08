@@ -38,6 +38,7 @@
     "source": "art/angel/source.jpg"
   },
   "rig": "art/angel/rig.json",
+  "rig_out": 3.5,
   "stats": {
     "life": 1050,
     "attack": 112,
