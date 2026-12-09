@@ -140,6 +140,15 @@ velocity = 0.25, 0.18
 trans = add
 alpha = 130,256
 
+[BG ground]
+type = normal
+spriteno = 3, 0
+start = 0, 205
+delta = 1, 1
+scalestart = 0.182197, 0.182197
+mask = 1
+layerno = 0
+
 [Begin Action 100]
 100,0, 0,0, 4, , AS30D256
 100,0, 0,0, 4, , AS36D256

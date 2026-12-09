@@ -71,11 +71,11 @@ def _ik(A, T, L1, L2, bend, max_stretch=1.3):
     """Two-bone IK in image space. Returns (elbow, end, k) where k >= 1 is the
     stretch applied when the target is out of reach."""
     d = _len(_sub(T, A)); reach = L1 + L2; k = 1.0
-    if d > reach * 0.999:
-        k = min(max_stretch, d / (reach * 0.999))
+    if d > reach * 0.99999:
+        k = min(max_stretch, d / (reach * 0.99999))
         L1, L2 = L1 * k, L2 * k
-        if d > (L1 + L2) * 0.999:
-            T = _add(A, _mul(_sub(T, A), (L1 + L2) * 0.999 / d)); d = (L1 + L2) * 0.999
+        if d > (L1 + L2) * 0.99999:
+            T = _add(A, _mul(_sub(T, A), (L1 + L2) * 0.99999 / d)); d = (L1 + L2) * 0.99999
     d = max(d, abs(L1 - L2) + 1e-3)
     a = (L1 * L1 + d * d - L2 * L2) / (2 * d)
     h = math.sqrt(max(0.0, L1 * L1 - a * a))
@@ -112,8 +112,24 @@ class Rig:
         self.rigid = c.get("rigid", True)          # bones keep their length (no stretch)
         self.robe = c.get("robe", False)           # long robe hides the legs: one cloth part that swings, no thigh/shin
         self._rd = None
-        self.caps = c.get("joint_caps", True)       # rounded joints: no gaps when limbs bend
+        self.caps = c.get("joint_caps", False)      # rounded joint discs (old way; joints are now blended)
         self.ground = c["ground"]; self.axis_x = c["axis_x"]
+        for side in ("f", "b"):
+            ks = ("hip_" + side, "knee_" + side, "foot_" + side)
+            if all(k in self.J for k in ks):
+                H0, K0, F0 = (self.J[k] for k in ks)
+                F0r = (F0[0], self.ground) if c.get("plant_feet") else F0
+                u = _sub(F0r, H0); L = _len(u) or 1.0
+                e = _sub(K0, H0); tt = (e[0] * u[0] + e[1] * u[1]) / (L * L)
+                off = (e[0] - u[0] * tt, e[1] - u[1] * tt)
+                if off[0] - off[1] < 0.5:
+                    # knees bend only forward; a straight / locked-back painted knee becomes a
+                    # pivot on the hip-foot line (nudged forward), so standing = the painting
+                    n = (-u[1] / L, u[0] / L)
+                    if n[0] - n[1] < 0:
+                        n = (-n[0], -n[1])
+                    self.J["knee_" + side] = (H0[0] + u[0] * tt + n[0] * 0.5, H0[1] + u[1] * tt + n[1] * 0.5)
+        self._rest = None; self._bl = None; self._pm = {}; self.far_swap = False
         self._bone_of = {}
         self._build_parts(os.path.join(ROOT, c["source"]))
 
@@ -198,7 +214,7 @@ class Rig:
             outc = bgr.copy(); outc[hole] = fill[hole]
             return cv2.cvtColor(outc, cv2.COLOR_BGR2RGB)
 
-        def quilt(base, keep, hole, B=34, O=10, near=160, mix=0.85):
+        def quilt(base, keep, hole, B=34, O=10, near=160, mix=0.5):
             """Fill `hole` with random overlapping blocks of the part's own surface (taken from
             rows near the hole, fully inside `keep`), brightness-matched to the smooth fill:
             reads as the same fabric or armour, not a smear or a repeating tile."""
@@ -239,7 +255,7 @@ class Rig:
             edge = cv2.distanceTransform(hole.astype(np.uint8), cv2.DIST_L2, 5)[ys, xs]
             w = (np.clip(edge / 8.0, 0, 1) * mix)[:, None]
             out = base.copy()
-            out[ys, xs] = np.clip(smooth + np.clip(dl, -26, 26) * w, 0, 255).astype(np.uint8)
+            out[ys, xs] = np.clip(smooth + np.clip(dl, -14, 14) * w, 0, 255).astype(np.uint8)
             return out
 
         def main_pieces(m, frac=0.04):
@@ -326,6 +342,8 @@ class Rig:
 
         _kr = int(c.get("hole_close", 0.09 * (self.ground - J["head_top"][1] if "head_top" in J else 1500))) | 1
         round_k = cv2.getStructuringElement(cv2.MORPH_ELLIPSE, (_kr, _kr))
+        _kb = int(c.get("robe_hole_close", _kr)) | 1
+        robe_k = cv2.getStructuringElement(cv2.MORPH_ELLIPSE, (_kb, _kb))
         robe_rgb, robe_m = None, np.zeros_like(alpha)
         robe_soft = None     # where the robe was filled behind a weapon (drawn see-through, like smoke)
         for n in order:
@@ -341,7 +359,17 @@ class Rig:
                     hull = cv2.morphologyEx(m.astype(np.uint8), cv2.MORPH_CLOSE, np.ones((int(c['hole_in_outline']) if c['hole_in_outline'] is not True else 61,) * 2, np.uint8)) > 0
                     hole &= hull
                 elif c.get("hole_in_outline") is None:
-                    hole &= cv2.morphologyEx(m.astype(np.uint8), cv2.MORPH_CLOSE, round_k) > 0
+                    # a robe is one piece of cloth: under the weapon it is filled up to the
+                    # cloth's convex outline (the blade may cross the whole robe)
+                    mm = main_pieces(m)
+                    if c.get("torso_clip"):     # the robe hangs from the torso: its outline starts there
+                        mm = mm | (poly_mask(c["torso_clip"]) & alpha & ~sw_m & ~ge & dil(m, 120))
+                    pts = cv2.findNonZero(mm.astype(np.uint8))
+                    hullm = np.zeros(m.shape, np.uint8)
+                    if pts is not None:
+                        cv2.fillPoly(hullm, [cv2.convexHull(pts)], 1)
+                    hole &= (hullm > 0) | (cv2.morphologyEx(m.astype(np.uint8), cv2.MORPH_CLOSE, robe_k) > 0)
+
                 if c.get("hole_rowspan"):      # fill only between the cloth's left and right edge on each row
                     mm = m.astype(bool)
                     hole &= np.maximum.accumulate(mm, axis=1) & np.maximum.accumulate(mm[:, ::-1], axis=1)[:, ::-1]
@@ -396,16 +424,17 @@ class Rig:
             self._make_back_arm(c["back_arm"])
         if c.get("back_leg") and "thigh_f" in self.parts and "thigh_b" not in self.parts:
             self._make_back_leg(c["back_leg"])
-        elif (c.get("auto_back_leg", True) and not self.robe and all(k in self.parts for k in ("thigh_f", "shin_f", "thigh_b", "shin_b"))):
+        elif (c.get("far_leg_swap", True) and not self.robe and all(k in self.parts for k in ("thigh_f", "shin_f", "thigh_b", "shin_b"))):
             area = lambda n: float((np.array(self.parts[n]["img"].getchannel("A")) > 128).sum())
             ratio = (area("thigh_b") + area("shin_b")) / max(1.0, area("thigh_f") + area("shin_f"))
             if ratio < c.get("back_leg_ratio", 0.55):
-                # the far leg is mostly hidden in the art (a thin strip when it moves):
-                # use a darker copy of the near leg, set where the far hip is
-                for k in ("thigh_b", "shin_b"):
-                    self.parts.pop(k, None)
-                dx = J["hip_b"][0] - J["hip_f"][0]; dy = J["hip_b"][1] - J["hip_f"][1]
-                self._make_back_leg({"shift": [dx, dy], "shade": 0.72, "z": min(p["z"] for p in self.parts.values()) - 0.2})
+                # the far leg is mostly hidden in the art: standing shows the painting as it
+                # is; once the legs move apart, a darker copy of the near leg is the far leg
+                # (instead of a thin strip). The copy has its own joints (side "c").
+                dx = J["hip_b"][0] - J["hip_f"][0]
+                zb = min(self.parts["thigh_b"]["z"], self.parts["shin_b"]["z"])
+                self._make_back_leg({"shift": [dx, 0], "shade": 0.72, "z": zb}, sd="c")
+                self.far_swap = True
 
     def _make_back_arm(self, cfg):
         """Art that shows one arm (the near one): copy it as the far arm, a little darker and
@@ -426,12 +455,12 @@ class Rig:
             if jn + "_f" in J:
                 J[jn + "_b"] = (J[jn + "_f"][0] + dx, J[jn + "_f"][1] + dy)
 
-    def _make_back_leg(self, cfg):
+    def _make_back_leg(self, cfg, sd="b"):
         """Profile art where the far leg is hidden behind the near one: copy the near leg
         (thigh and shin) as the far leg, a little darker and offset, behind it."""
         J = self.J
         dx, dy = cfg.get("shift", [-30, 0]); shade = cfg.get("shade", 0.72); z = cfg.get("z", 1)
-        for a, b in (("thigh_f", "thigh_b"), ("shin_f", "shin_b")):
+        for a, b in (("thigh_f", "thigh_" + sd), ("shin_f", "shin_" + sd)):
             if a not in self.parts:
                 continue
             src = self.parts[a]
@@ -439,11 +468,11 @@ class Rig:
             px[:, :, :3] *= shade
             im = Image.fromarray(np.clip(px, 0, 255).astype(np.uint8), "RGBA")
             self.parts[b] = dict(img=im, off=(src["off"][0] + dx * self.ws, src["off"][1] + dy * self.ws),
-                                 z=z + (0.5 if b == "shin_b" else 0), bone=b)
+                                 z=z + (0.5 if b.startswith("shin") else 0), bone=b)
             self._bone_of[b] = b
         for jn in ("hip", "knee", "foot"):
             if jn + "_f" in J:
-                J[jn + "_b"] = (J[jn + "_f"][0] + dx, J[jn + "_f"][1] + dy)
+                J[jn + "_" + sd] = (J[jn + "_f"][0] + dx, J[jn + "_f"][1] + dy)
 
     def _finish_robe(self, rgba, rgb, m, z, opaque_fill=True):
         self._bone_of["robe"] = "robe"
@@ -687,6 +716,15 @@ class Rig:
 
     def _add_part(self, name, rgb, m, z, rgba, opaque_fill=True):
         m = self._drop_strays(m, name)
+        if self.cfg.get("skirt", 3):
+            # a thin skirt of the neighbouring painted pixels: where two parts meet, their
+            # soft edges overlap instead of leaving a faint see-through seam line
+            import cv2
+            k = int(self.cfg.get("skirt", 3))
+            sk = (cv2.dilate(m.astype(np.uint8), np.ones((2 * k + 1, 2 * k + 1), np.uint8)) > 0) & (rgba[:, :, 3] > 24) & ~m
+            if sk.any():
+                rgb = rgb.copy(); rgb[sk] = rgba[:, :, :3][sk]
+                m = m | sk
         ys, xs = np.where(m)
         if not len(xs):
             return
@@ -751,7 +789,11 @@ class Rig:
             X["wings"] = (Mw, J["wing_root"], T["wing_root"])
         T["hip"] = hipt
         # legs (IK, feet follow the pose's feet)
-        for side, kk, ff in (("f", "kneer", "footr"), ("b", "kneel", "footl")):
+        if "hip_c" in J:
+            T["hip_c"] = tor(J["hip_c"])
+        for side, kk, ff in (("f", "kneer", "footr"), ("b", "kneel", "footl"), ("c", "kneel", "footl")):
+            if "hip_" + side not in J or "knee_" + side not in J:
+                continue
             H0, K0, F0 = J["hip_" + side], J["knee_" + side], J["foot_" + side]
             L1, L2 = _len(_sub(K0, H0)), _len(_sub(F0, K0))
             bend = _bend(H0, K0, F0)
@@ -790,7 +832,7 @@ class Rig:
         # sword in the front hand
         b = pang("shr", "handr")
         phi0 = _ang(_sub(J["tip"], J["guard"]))
-        dphi = self._swordmap(b) - phi0
+        dphi = self._swordmap(b) - self._swordmap(math.degrees(math.atan2(stand["handr"][1] - stand["shr"][1], stand["handr"][0] - stand["shr"][0])))
         vh = (p["handr"][0] - p["shr"][0] - (stand["handr"][0] - stand["shr"][0]),
               p["handr"][1] - p["shr"][1] - (stand["handr"][1] - stand["shr"][1]))
         gt = _add(tor(J["grip_f"]), D(*vh))
@@ -798,7 +840,7 @@ class Rig:
         sw = lambda s, g: _add(tuple(Ms @ np.array(_sub(s, J["grip_f"]))), g)
         # keep the front wrist within (stretched) reach of the shoulder
         Lf1 = _len(_sub(J["elbow_f"], J["shoulder_f"])); Lf2 = _len(_sub(J["wrist_f"], J["elbow_f"]))
-        wf = sw(J["wrist_f"], gt); reach = (Lf1 + Lf2) * (0.995 if self.rigid else self.cfg.get("arm_stretch", 1.12))
+        wf = sw(J["wrist_f"], gt); reach = (Lf1 + Lf2) * (0.99999 if self.rigid else self.cfg.get("arm_stretch", 1.12))
         dv = _sub(wf, T["shoulder_f"]); dl = _len(dv)
         if dl > reach:
             gt = _sub(gt, _mul(dv, (dl - reach) / dl))
@@ -819,7 +861,7 @@ class Rig:
             phi2 = _ang(_sub(J["tip_b"], J["guard_b"]))
             mp = self.cfg.get("weapon_b_map")
             if mp:
-                dphi2 = self._swordmap(b2, mp) - phi2
+                dphi2 = self._swordmap(b2, mp) - self._swordmap(math.degrees(math.atan2(stand["handl"][1] - stand["shl"][1], stand["handl"][0] - stand["shl"][0])), mp)
             else:
                 dphi2 = th * self.cfg.get("weapon_b_follow", 1.0)   # e.g. a shield stays upright with the body
             vh2 = (p["handl"][0] - p["shl"][0] - (stand["handl"][0] - stand["shl"][0]),
@@ -828,7 +870,7 @@ class Rig:
             M2 = _rot_map(dphi2)
             sw2 = lambda s_: _add(tuple(M2 @ np.array(_sub(s_, J["grip_wb"]))), g2)
             Lb1 = _len(_sub(J["elbow_b"], J["shoulder_b"])); Lb2 = _len(_sub(J["wrist_b"], J["elbow_b"]))
-            wb = sw2(J["wrist_b"]); reach = (Lb1 + Lb2) * (0.995 if self.rigid else self.cfg.get("arm_stretch", 1.12))
+            wb = sw2(J["wrist_b"]); reach = (Lb1 + Lb2) * (0.99999 if self.rigid else self.cfg.get("arm_stretch", 1.12))
             dv = _sub(wb, T["shoulder_b"]); dl = _len(dv)
             if dl > reach:
                 g2 = _sub(g2, _mul(dv, (dl - reach) / dl))
@@ -906,9 +948,160 @@ class Rig:
         base.alpha_composite(out, (pad, pad))
         return base.crop((pad - 1, pad - 1, pad + img.width + 1, pad + img.height + 1))
 
+    # ── seamless joints ─────────────────────────────────────────────────
+    # Cut-out parts meet along straight cuts; when neighbours turn differently the cut opens
+    # (a gap, a step, a "chopped" look). Near such a seam both parts now move with a blend of
+    # the two bones (half and half on the seam itself, fading out over a few units), so the
+    # picture bends there instead of breaking. Elbows, knees and wings blend along the whole
+    # seam; shoulders and hips only near the joint (elsewhere the limb lies over the body).
+    BLEND_FULL = (("upper_f", "fore_f", 4.5), ("upper_b", "fore_b", 4.5), ("thigh_f", "shin_f", 4.5),
+                  ("thigh_b", "shin_b", 4.5), ("thigh_c", "shin_c", 4.5), ("torso", "wings", 9.0))
+    BLEND_JOINT = (("torso", "upper_f", "shoulder_f"), ("torso", "upper_b", "shoulder_b"), ("torso", "thigh_f", "hip_f"),
+                   ("torso", "thigh_b", "hip_b"), ("torso", "thigh_c", "hip_c"), ("torso", "leg_f", "hip_f"), ("torso", "leg_b", "hip_b"))
+
+    def _blend_maps(self):
+        if self._bl is not None:
+            return self._bl
+        import cv2
+        ws, S = self.ws, self.S
+        P = self.parts
+        bx0 = min(p_["off"][0] for p_ in P.values()); by0 = min(p_["off"][1] for p_ in P.values())
+        bx1 = max(p_["off"][0] + p_["img"].width for p_ in P.values()); by1 = max(p_["off"][1] + p_["img"].height for p_ in P.values())
+        Wc, Hc = int(math.ceil(bx1 - bx0)) + 2, int(math.ceil(by1 - by0)) + 2
+        masks = {}
+        for n, p_ in P.items():
+            a = np.array(p_["img"].getchannel("A")) > 8
+            x, y = int(round(p_["off"][0] - bx0)), int(round(p_["off"][1] - by0))
+            m = masks.setdefault(p_["bone"], np.zeros((Hc, Wc), bool))
+            h, w = a.shape
+            m[y:y + h, x:x + w] |= a[:Hc - y, :Wc - x]
+        dist = {b: cv2.distanceTransform((~m).astype(np.uint8), cv2.DIST_L2, 5) for b, m in masks.items()}
+        sm = lambda v: v * v * (3 - 2 * v)
+        bl = {}
+        for n, p_ in P.items():
+            b = p_["bone"]
+            if n == "robe":
+                continue
+            x, y = int(round(p_["off"][0] - bx0)), int(round(p_["off"][1] - by0))
+            w, h = p_["img"].size
+            crop = lambda arr: np.pad(arr[y:y + h, x:x + w], ((0, max(0, h - arr[y:y + h].shape[0])), (0, max(0, w - arr[:, x:x + w].shape[1]))), constant_values=1e9)
+            lst = []
+            for a_, c_, r in self.BLEND_FULL:
+                q = c_ if b == a_ else (a_ if b == c_ else None)
+                if q is None or q not in dist or q == b:
+                    continue
+                d = crop(dist[q])
+                lst.append((q, 0.5 * sm(np.clip(1 - d / (r * S * ws), 0, 1))))
+            for a_, c_, j in self.BLEND_JOINT:
+                q = c_ if b == a_ else (a_ if b == c_ else None)
+                if q is None or q not in dist or q == b or j not in self.J:
+                    continue
+                d = crop(dist[q])
+                yy, xx = np.mgrid[0:h, 0:w]
+                jx, jy = self.J[j][0] * ws - p_["off"][0], self.J[j][1] * ws - p_["off"][1]
+                rad = np.clip(1 - np.hypot(xx - jx, yy - jy) / (7.0 * S * ws), 0, 1)
+                lst.append((q, 0.5 * sm(np.clip(1 - d / (4.0 * S * ws), 0, 1)) * sm(rad)))
+            if not lst:
+                continue
+            tot = sum(w_ for _, w_ in lst)
+            k = np.where(tot > 0.75, 0.75 / np.maximum(tot, 1e-6), 1.0)
+            lst = [(q, (w_ * k).astype(np.float32)) for q, w_ in lst if (w_ > 1e-3).any()]
+            if lst:
+                bl[n] = lst
+        self._bl = bl
+        return bl
+
+    def _warp_blend(self, name, part, X, co, cw, ch):
+        """Draw a part whose pixels follow a per-pixel blend of bones (see _blend_maps):
+        the inverse map is found by a few fixed-point steps from the part's own bone."""
+        import cv2
+        ws = self.ws
+        lst = [(q, w_) for q, w_ in self._bl[name] if q in X]
+        bone = part["bone"]
+        M0, As0, At0 = X[bone]; M0i = np.linalg.inv(M0)
+        As0, At0 = np.array(As0, np.float64), np.array(At0, np.float64)
+        off = np.array(part["off"], np.float64)
+        W, H = part["img"].size
+        cs = [(off + np.array(v)) / ws for v in ((0, 0), (W, 0), (0, H), (W, H))]
+        pts = []
+        for b in [bone] + [q for q, _ in lst]:
+            M, As, At = X[b]
+            pts += [(M @ (c_ - np.array(As)) + np.array(At)) * ws - np.array(co) for c_ in cs]
+        pts = np.array(pts)
+        rx0, ry0 = max(0, int(pts[:, 0].min()) - 6), max(0, int(pts[:, 1].min()) - 6)
+        rx1, ry1 = min(cw, int(pts[:, 0].max()) + 7), min(ch, int(pts[:, 1].max()) + 7)
+        if rx1 <= rx0 or ry1 <= ry0:
+            return None
+        yy, xx = np.mgrid[ry0:ry1, rx0:rx1].astype(np.float32)
+        tx, ty = (xx + np.float32(co[0])) / np.float32(ws), (yy + np.float32(co[1])) / np.float32(ws)
+        M0i32 = M0i.astype(np.float32)
+        a0x, a0y, b0x, b0y = (np.float32(v) for v in (At0[0], At0[1], As0[0], As0[1]))
+        sx = M0i32[0, 0] * (tx - a0x) + M0i32[0, 1] * (ty - a0y) + b0x
+        sy = M0i32[1, 0] * (tx - a0x) + M0i32[1, 1] * (ty - a0y) + b0y
+        wsf, ofx, ofy = np.float32(ws), np.float32(off[0]), np.float32(off[1])
+        px = sx * wsf - ofx; py = sy * wsf - ofy
+        # only pixels near a seam need the blend (the rest follow the part's own bone)
+        key = name + ":near"
+        if key not in self._pm:
+            import cv2 as _cv
+            tot = sum(w_ for _, w_ in self._bl[name])
+            self._pm[key] = _cv.dilate((tot > 1e-3).astype(np.uint8), np.ones((41, 41), np.uint8)).astype(np.float32)
+        near = cv2.remap(self._pm[key], px, py, cv2.INTER_NEAREST, borderMode=cv2.BORDER_CONSTANT, borderValue=0) > 0
+        if near.any():
+            tr = [(np.array(X[q][0], np.float32), np.array(X[q][1], np.float32), np.array(X[q][2], np.float32), w_) for q, w_ in lst]
+            M0f = M0.astype(np.float32); As0f = As0.astype(np.float32); At0f = At0.astype(np.float32)
+            N = int(near.sum()); Wd = 1024; Hd = (N + Wd - 1) // Wd; padn = Hd * Wd - N
+            shp = lambda v: np.concatenate([v, np.full(padn, v[-1] if N else 0, np.float32)]).reshape(Hd, Wd)
+            txn, tyn = shp(tx[near]), shp(ty[near])
+            sxn, syn = shp(sx[near]), shp(sy[near])
+            for _ in range(5):
+                pxn = sxn * wsf - ofx; pyn = syn * wsf - ofy
+                fx = M0f[0, 0] * (sxn - As0f[0]) + M0f[0, 1] * (syn - As0f[1]) + At0f[0]
+                fy = M0f[1, 0] * (sxn - As0f[0]) + M0f[1, 1] * (syn - As0f[1]) + At0f[1]
+                gx, gy = fx.copy(), fy.copy()
+                for M, As, At, w_ in tr:
+                    wv = cv2.remap(w_, pxn, pyn, cv2.INTER_LINEAR, borderMode=cv2.BORDER_CONSTANT, borderValue=0)
+                    qx = M[0, 0] * (sxn - As[0]) + M[0, 1] * (syn - As[1]) + At[0]
+                    qy = M[1, 0] * (sxn - As[0]) + M[1, 1] * (syn - As[1]) + At[1]
+                    gx += wv * (qx - fx); gy += wv * (qy - fy)
+                ex, ey = txn - gx, tyn - gy
+                sxn = sxn + M0i32[0, 0] * ex + M0i32[0, 1] * ey
+                syn = syn + M0i32[1, 0] * ex + M0i32[1, 1] * ey
+            px[near] = (sxn * wsf - ofx).ravel()[:N]; py[near] = (syn * wsf - ofy).ravel()[:N]
+        if name not in self._pm:
+            a = np.array(part["img"]).astype(np.float32)
+            a[:, :, :3] *= a[:, :, 3:4] / 255.0
+            self._pm[name] = a
+        out = cv2.remap(self._pm[name], px, py, cv2.INTER_CUBIC, borderMode=cv2.BORDER_CONSTANT, borderValue=(0, 0, 0, 0))
+        al = np.clip(out[:, :, 3], 0, 255)
+        rgb = np.where(al[:, :, None] > 0.5, out[:, :, :3] * 255.0 / np.maximum(al[:, :, None], 1e-3), 0)
+        arr = np.dstack([np.clip(rgb, 0, 255), al]).astype(np.uint8)
+        return Image.fromarray(arr, "RGBA"), (rx0, ry0)
+
+    def _rest_relative(self, X, stand):
+        """Express every bone's placement relative to the standing pose, so standing is
+        exactly the painting (the generic skeleton never quite matches a painted one)."""
+        if self._rest is None or self._rest[0] is not stand:
+            mot = getattr(self, "_motion", (0.0, 0.0)); self._motion = (0.0, 0.0)
+            Xr, _ = self.solve(stand, stand)
+            self._motion = mot
+            self._rest = (stand, Xr)
+        Xr = self._rest[1]
+        out = {}
+        for b, (Mp, Asp, Atp) in X.items():
+            if b not in Xr:
+                out[b] = (Mp, Asp, Atp); continue
+            Mr, Asr, Atr = Xr[b]
+            M = Mp @ np.linalg.inv(Mr)
+            At = tuple(Mp @ (np.array(Asr) - np.array(Asp)) + np.array(Atp))
+            out[b] = (M, tuple(Atr), At)
+        return out
+
     def render(self, p, stand, hit_joints=None, motion=(0.0, 0.0)):
         self._motion = motion
         X, T = self.solve(p, stand)
+        X = self._rest_relative(X, stand)
+        bl = self._blend_maps()
         ws = self.ws
         # working canvas in source coordinates
         xs = [v[0] for v in T.values()] + [self.axis_x]; ys = [v[1] for v in T.values()] + [self.ground]
@@ -917,10 +1110,17 @@ class Rig:
         cw, ch = int((max(xs) - cx0 + pad) * ws), int((max(ys) - cy0 + pad) * ws)
         canvas = Image.new("RGBA", (cw, ch), (0, 0, 0, 0))
         co = (cx0 * ws, cy0 * ws)
+        hide = set()
+        if self.far_swap:
+            rel = lambda q, k: (q[k][0] - q["hip"][0], q[k][1] - q["hip"][1])
+            apart = any(math.dist(rel(p, k), rel(stand, k)) > 2.5 for k in ("kneer", "footr", "kneel", "footl")) \
+                or abs(p["hip"][1] - stand["hip"][1]) > 3 or abs(math.degrees(math.atan2(p["neck"][0] - p["hip"][0], p["neck"][1] - p["hip"][1]))
+                                                              - math.degrees(math.atan2(stand["neck"][0] - stand["hip"][0], stand["neck"][1] - stand["hip"][1]))) > 12
+            hide = {"thigh_b", "shin_b"} if apart else {"thigh_c", "shin_c"}
         for name in sorted(self.parts, key=lambda n: self.parts[n]["z"]):
             part = self.parts[name]
             bone = part["bone"]
-            if bone not in X:
+            if bone not in X or name in hide:
                 continue
             M, As, At = X[bone]
             Mi = np.linalg.inv(M)
@@ -933,6 +1133,11 @@ class Rig:
             if name == "robe" and self._rd is not None:
                 part = self._robe_warp(part)
                 off = np.array(part["off"])
+            if name in bl and name != "robe":
+                res = self._warp_blend(name, part, X, co, cw, ch)
+                if res is not None:
+                    canvas.alpha_composite(res[0], dest=res[1])
+                continue
             cvec = ws * b - off
             data = (A[0, 0], A[0, 1], cvec[0], A[1, 0], A[1, 1], cvec[1])
             layer = part["img"].transform((cw, ch), Image.AFFINE, data, resample=Image.BICUBIC)

@@ -161,6 +161,58 @@ def glass_floor(w, h, line, tint, seed):
     ImageDraw.Draw(im).line([(0, 1), (w, 1)], fill=line + (255,), width=2)
     return im
 
+def rock_floor(img, w, h, spec):
+    """A ground the fighters stand on, for paintings whose view has none (e.g. a far valley
+    below the feet): the painting's own rock, re-laid as a near ledge (random overlapping
+    blocks, flipped and blended), with a ragged top edge lit by the scene's glow."""
+    rng = np.random.default_rng(spec.get("seed", 5))
+    x0, y0, x1, y1 = spec["src"]
+    src = np.asarray(img.convert("RGB"), np.float32)[y0:y1, x0:x1]
+    top = int(spec.get("top", 10) * PX)
+    B, O = 72, 18
+    H2 = h + top
+    acc = np.zeros((H2 + B, w + B, 3), np.float32); ws = np.zeros((H2 + B, w + B, 1), np.float32)
+    ramp = np.minimum(np.minimum(np.arange(B) + 1, B - np.arange(B)), O).astype(np.float32) / O
+    wb = (ramp[:, None] * ramp[None, :])[:, :, None]
+    sh, sw = src.shape[:2]
+    for by in range(0, H2, B - O):
+        for bx in range(0, w, B - O):
+            yy, xx = rng.integers(0, sh - B), rng.integers(0, sw - B)
+            blk = src[yy:yy + B, xx:xx + B]
+            if rng.random() < 0.5: blk = blk[:, ::-1]
+            acc[by:by + B, bx:bx + B] += blk * wb; ws[by:by + B, bx:bx + B] += wb
+    tex = (acc / np.maximum(ws, 1e-3))[:H2, :w]
+    # shading: a touch lighter at the lip (lit by the scene), darker toward the viewer
+    yv = np.linspace(0, 1, H2, dtype=np.float32)[:, None, None]
+    tex *= (spec.get("dark", 0.8) * (1.08 - 0.45 * yv))
+    # ragged top edge (smooth noise), soft
+    nx = np.linspace(0, 1, w, dtype=np.float32)
+    edge = np.zeros(w, np.float32)
+    for f, amp in ((3, 0.5), (7, 0.3), (17, 0.15), (41, 0.05)):
+        ph = rng.random() * 6.283
+        edge += amp * np.sin(nx * f * 6.283 + ph)
+    edge = top * (0.45 + 0.22 * edge)
+    rows = np.arange(H2, dtype=np.float32)[:, None]
+    alpha = np.clip((rows - edge[None, :]) / 6.0, 0, 1)
+    # rim light along the lip
+    rim = np.clip(1 - (rows - edge[None, :]) / (2.2 * PX), 0, 1) * (alpha > 0)
+    rc = np.array(spec.get("rim", (255, 110, 40)), np.float32)
+    tex = tex + rim[:, :, None] * rc * spec.get("rim_k", 0.35)
+    out = np.dstack([np.clip(tex, 0, 255), alpha * 255]).astype(np.uint8)
+    im = Image.fromarray(out, "RGBA")
+    # a few glowing cracks
+    gl = Image.new("RGBA", im.size, (0, 0, 0, 0)); d = ImageDraw.Draw(gl)
+    for _ in range(spec.get("cracks", 0)):
+        x = rng.integers(0, w); y = rng.integers(top + 10, H2 - 10); pts = [(x, y)]
+        for _ in range(rng.integers(4, 9)):
+            x += rng.integers(-90, 90); y += rng.integers(-10, 16); pts.append((x, y))
+        d.line(pts, fill=tuple(int(v) for v in rc) + (170,), width=5)
+    glow = gl.filter(ImageFilter.GaussianBlur(5))
+    im.alpha_composite(Image.fromarray((np.asarray(glow).astype(np.float32) * [1, 1, 1, 0.8]).astype(np.uint8), "RGBA"))
+    im.alpha_composite(gl)
+    a_ = np.asarray(im).copy(); a_[:, :, 3] = (alpha * 255).astype(np.uint8)
+    return Image.fromarray(a_, "RGBA"), top
+
 # ── the stages ──
 def spec_ledger(img, a):
     core = mask_white(a, 0.86, 0.45) * 1.0
@@ -180,6 +232,7 @@ def spec_genesis(img, a):
     bolt = mask_white(a, 0.7, 0.3) * region((H, W), (0.52, 0.12, 0.86, 0.78))
     return dict(
         title="Genesis Eruption", gy=1240, floor=None, refl=0,
+        rock=dict(src=(420, 1150, 1150, 1330), top=16, dark=0.95, rim=(255, 105, 35), rim_k=0.5, cracks=0, seed=11),
         pulses=[("lava", overlay(img, lava, blur=10, gain=1.2), 70, 30, 200),
                 ("lavacore", overlay(img, lava, blur=0), 46, 0, 110)],
         flashes=[("bolt", overlay(img, bolt, blur=0, gain=1.5), "bolt"),
@@ -462,6 +515,14 @@ def build(only=None):
             sprites.append((g, 0, fl, fw // 2, 0))
             bg_normal("floor", g, (1, 1), "")
             g += 1
+        # rock ground for paintings whose view has no floor under the fighters
+        if sp.get("rock"):
+            fw = int((427 + 2 * BOUND + 40) * PX)
+            fh = H - gy + 40
+            fl, top = rock_floor(img, fw, fh, sp["rock"])
+            sprites.append((g, 0, fl, fw // 2, top))
+            bg_normal("ground", g, (1, 1), "")
+            g += 1
         # additive pulses need trans = add on the anim BG (the AIR per-frame AS/D sets the strength)
         bgs = [b.replace("type = anim\n", "type = anim\n") for b in bgs]
         sff = os.path.basename(defpath).replace(".def", ".sff")
@@ -489,6 +550,9 @@ def preview(img, sp, gy):
         b[..., :3] = np.clip(b[..., :3] + p[..., :3] * p[..., 3:4] // 255, 0, 255)
         base = Image.fromarray(b.astype(np.uint8), "RGBA")
     view = base.crop((x0, y0, x0 + vw, y0 + vh))
+    if sp.get("rock"):
+        fl, top = rock_floor(img, vw, vh - int(ZOFF * PX), sp["rock"])
+        view.alpha_composite(fl, (0, int(ZOFF * PX) - top))
     if sp["floor"]:
         line, tint = sp["floor"]
         fl = glass_floor(vw, vh - int(ZOFF * PX), line, tint, 3)
