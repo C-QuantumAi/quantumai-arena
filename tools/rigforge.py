@@ -298,7 +298,10 @@ class Rig:
             for n in order:
                 if parts[n]["bone"].startswith(("upper", "fore")):
                     arms |= owner[n]
-            hole_t &= cv2.morphologyEx((torso | dil(arms, 12)).astype(np.uint8), cv2.MORPH_CLOSE, kk) > 0
+            ctx = torso | dil(arms, 12)
+            if c.get("hole_close_legs"):        # the torso's fill may run down to the robe / legs below it
+                ctx = ctx | (legs_any & alpha & ~front)
+            hole_t &= cv2.morphologyEx(ctx.astype(np.uint8), cv2.MORPH_CLOSE, kk) > 0
             hole_t &= alpha
         trgb = inpaint(torso, hole_t)
         if not c.get("fill_texture") and c.get("auto_texture", True):
