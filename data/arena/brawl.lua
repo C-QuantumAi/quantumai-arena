@@ -459,14 +459,18 @@ function brawl.fighterSelect()
 			end
 		elseif focus == 'panels' then
 			local s = c.slots[pl]
-			if getInput(-1, {'L'}) then
+			-- each key is read once per frame (the engine reports a press only once per frame)
+			local left = getInput(-1, {'L'})
+			local right = not left and getInput(-1, {'R'})
+			local ud = not (left or right) and (getInput(-1, {'U'}) and -1 or (getInput(-1, {'D'}) and 1)) or nil
+			if left then
 				pl = (pl + 2) % 4 + 1
 				snd(motif.option_info.cursor.move.snd)
-			elseif getInput(-1, {'R'}) then
+			elseif right then
 				if pl == 4 then focus = 'next' else pl = pl + 1 end
 				snd(motif.option_info.cursor.move.snd)
-			elseif getInput(-1, {'U'}) or getInput(-1, {'D'}) then
-				local d = getInput(-1, {'U'}) and -1 or 1
+			elseif ud then
+				local d = ud
 				s.kind = (s.kind - 1 + d) % 3 + 1
 				snd(motif.option_info.cursor.move.snd)
 			elseif getInput(-1, motif.option_info.menu.done.key) and s.kind ~= 3 then
@@ -637,12 +641,15 @@ function brawl.screen()
 		main.f_menuCommonDraw(t, item, cursorPosY, moveTxt, motif.option_info, motif.optionbgdef, false)
 		cursorPosY, moveTxt, item = main.f_menuCommonCalc(t, item, cursorPosY, moveTxt, motif.option_info, motif.option_info.cursor)
 		local it = t[item]
+		-- left / right read once per frame: asking the engine for 'L' a second time in the
+		-- same frame returns false, which used to turn Left into a step forward
+		local lr = getInput(-1, {'L'}) and -1 or (getInput(-1, {'R'}) and 1 or nil)
 		if esc() or getInput(-1, motif.option_info.menu.cancel.key) or (it.itemname == 'back' and getInput(-1, done)) then
 			esc(false)
 			snd(motif.option_info.cancel.snd)
 			break
-		elseif getInput(-1, {'L'}) or getInput(-1, {'R'}) then
-			if change(it, getInput(-1, {'L'}) and -1 or 1) then
+		elseif lr then
+			if change(it, lr) then
 				snd(motif.option_info.cursor.move.snd)
 				local keep = it.itemname
 				t = rows()

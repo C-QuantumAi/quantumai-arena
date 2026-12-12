@@ -16,7 +16,7 @@ boundleft = -230
 boundright = 230
 boundhigh = -170
 boundlow = 0
-tension = 90
+tension = 240
 floortension = 0
 verticalfollow = .25
 ytensionenable = 1
@@ -26,12 +26,15 @@ overdrawhigh = 0
 overdrawlow = 0
 cuthigh = 0
 cutlow = 0
-; Smash-style camera: it starts from the whole stage, zooms in as the fighters close in
-; and back out as they spread (the camera bounds stop it at the whole stage, 0.48)
-zoomout = 0.4
-zoomin = 0.75
-startzoom = 0.48
-zoomindelay = 0
+; Smash-style camera: the whole stage is in view (zoom 0.481) until the fighters close in;
+; a wide tension margin (240) keeps it out while they are spread, then it eases in (to 0.78
+; at most) when they are close and back out as they spread or jump
+zoomout = 0.481
+zoomin = 0.78
+startzoom = 0.481
+zoomindelay = 30
+zoominspeed = 0.6
+zoomoutspeed = 1.2
 zoomanchor = bottom
 
 [PlayerInfo]
@@ -66,7 +69,7 @@ yscale = 1
 intensity = 0
 
 [Music]
-bgmusic =
+bgmusic = sound/cyarons-gate.ogg
 bgmvolume = 100
 
 [BGdef]

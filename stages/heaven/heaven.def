@@ -63,7 +63,7 @@ fade.range = 0, 0
 intensity = 30
 
 [Music]
-bgmusic =
+bgmusic = sound/daybreak.ogg
 bgmvolume = 100
 
 [BGdef]

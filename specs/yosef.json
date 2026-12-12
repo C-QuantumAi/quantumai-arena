@@ -176,5 +176,6 @@
     "Ephraim remembers."
   ],
   "finisher_style": "plunge",
-  "theme": "lion"
+  "theme": "lion",
+  "win": "power"
 }

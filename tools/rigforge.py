@@ -303,6 +303,25 @@ class Rig:
                 ctx = ctx | (legs_any & alpha & ~front)
             hole_t &= cv2.morphologyEx(ctx.astype(np.uint8), cv2.MORPH_CLOSE, kk) > 0
             hole_t &= alpha
+        if c.get("torso_span_fit") and hole_t.any():
+            # the body's front edge behind a weapon: where the torso's outline is hidden (its
+            # edge touches the weapon / arm), carry the visible edge across smoothly, and fill
+            # no further than that line (no box sticking out where the blade used to be)
+            occl = dil(front, 3)
+            ys_ = np.nonzero(torso.any(axis=1))[0]
+            R = np.full(H, np.nan)
+            for y in ys_:
+                xs_ = np.nonzero(torso[y])[0]
+                xr = xs_.max()
+                if not occl[y, min(W0 - 1, xr + 2)]:
+                    R[y] = xr
+            ok = ~np.isnan(R)
+            if ok.sum() > 10:
+                yy = np.arange(H)
+                Ri = np.interp(yy, yy[ok], R[ok])
+                k_ = 31
+                Ri = np.convolve(np.pad(Ri, k_ // 2, mode="edge"), np.ones(k_) / k_, mode="valid")
+                hole_t &= np.arange(W0)[None, :] <= Ri[:, None]
         trgb = inpaint(torso, hole_t)
         if not c.get("fill_texture") and c.get("auto_texture", True):
             trgb = quilt(trgb, torso, hole_t)
@@ -328,13 +347,30 @@ class Rig:
                     if rng.random() < 0.5: blk = blk[:, ::-1]
                     bh, bw = blk.shape[:2]
                     acc[by:by + bh, bx:bx + bw] += blk * wb[:bh, :bw]; wsum[by:by + bh, bx:bx + bw] += wb[:bh, :bw]
-            quilt = acc / np.maximum(wsum, 1e-3)
-            patch = quilt[ys - yb0, xs - xb0]
+            qarr = acc / np.maximum(wsum, 1e-3)
+            patch = qarr[ys - yb0, xs - xb0]
             smooth = trgb[ys, xs].astype(np.float32)
             lum = lambda v: v @ np.array([0.299, 0.587, 0.114], np.float32)
             k = (lum(smooth) / max(1.0, float(lum(tex.reshape(-1, 3)).mean())))[:, None]
+            if not c.get("fill_texture_match", True):     # take the fabric as it is (no brightness matching)
+                k = np.ones_like(k)
             trgb = trgb.copy()
             trgb[ys, xs] = np.clip(patch * np.clip(k, 0.6, 1.2), 0, 255).astype(np.uint8)
+        self._waist = None
+        if c.get("waist_blend") and self.robe and hole_t.any() and legs_any.any():
+            # torso over a robe: where both were hidden (behind the sword arm) the armour fill
+            # fades into the robe's colours toward the waist, so the body reads as one piece
+            seam = int(np.nonzero(legs_any.any(axis=1))[0].min())
+            B = int(c.get("waist_band", 50))
+            rk = legs_any & alpha & ~front
+            band = np.zeros_like(alpha); band[max(0, seam - B):seam + B] = True
+            rc = inpaint(rk, band & ~rk)
+            ys_, xs_ = np.nonzero(hole_t & band)
+            if len(ys_):
+                w = np.clip((ys_ - (seam - B)) / float(B), 0, 1)[:, None] * 0.85
+                trgb = trgb.copy()
+                trgb[ys_, xs_] = (trgb[ys_, xs_] * (1 - w) + rc[ys_, xs_] * w).astype(np.uint8)
+            self._waist = (seam, B, trgb.copy())
         tmask = torso | hole_t
         self.parts = {}
         self._add_part("torso", trgb, tmask, c.get("torso_z", 3), rgba)
@@ -365,7 +401,11 @@ class Rig:
                     # a robe is one piece of cloth: under the weapon it is filled up to the
                     # cloth's convex outline (the blade may cross the whole robe)
                     mm = main_pieces(m)
-                    if c.get("torso_clip"):     # the robe hangs from the torso: its outline starts there
+                    if c.get("waist_blend"):    # the robe is as wide as the torso where they meet
+                        seam_ = int(np.nonzero(legs_any.any(axis=1))[0].min())
+                        tb = np.zeros_like(alpha); tb[max(0, seam_ - 40):seam_] = True
+                        mm = mm | (tmask & tb)
+                    elif c.get("torso_clip"):     # the robe hangs from the torso: its outline starts there
                         mm = mm | (poly_mask(c["torso_clip"]) & alpha & ~sw_m & ~ge & dil(m, 120))
                     pts = cv2.findNonZero(mm.astype(np.uint8))
                     hullm = np.zeros(m.shape, np.uint8)
@@ -379,6 +419,15 @@ class Rig:
                 prgb = inpaint(m, hole)
                 if c.get("auto_texture", True):
                     prgb = quilt(prgb, m, hole)
+                if self._waist is not None and hole.any():
+                    # the robe's own fill near the waist meets the torso's fill colours
+                    seam, B, tr_ = self._waist
+                    ys_, xs_ = np.nonzero(hole & (np.arange(H)[:, None] >= seam) & (np.arange(H)[:, None] < seam + B))
+                    if len(ys_):
+                        ref = tr_[max(0, seam - 2), xs_].astype(np.float32)
+                        w = (1 - np.clip((ys_ - seam) / float(B), 0, 1))[:, None] * 0.6
+                        prgb = prgb.copy()
+                        prgb[ys_, xs_] = (prgb[ys_, xs_] * (1 - w) + ref * w).astype(np.uint8)
                 if c.get("robe_hole_dark") and hole.any():   # fire/glow beside a weapon must not tint the fill behind it
                     g = prgb[hole].astype(np.float32); lum = g.mean(axis=1, keepdims=True)
                     prgb[hole] = np.clip((g * 0.35 + lum * 0.65) * float(c["robe_hole_dark"]), 0, 255).astype(np.uint8)

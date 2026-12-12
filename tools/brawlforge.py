@@ -407,6 +407,7 @@ sound =
 
 def stage_def(st, layers, clear):
     cam = st["cam"]
+    full = round(427 / (427 + 2 * cam), 3)      # zoom that shows the stage from bound to bound
     main = next(p for p in st["platforms"] if p["main"])
     sy = main["y"] - 34
     sx = st["starts"]
@@ -440,7 +441,7 @@ boundleft = {-cam}
 boundright = {cam}
 boundhigh = -170
 boundlow = 0
-tension = 90
+tension = 240
 floortension = 0
 verticalfollow = .25
 ytensionenable = 1
@@ -450,12 +451,15 @@ overdrawhigh = 0
 overdrawlow = 0
 cuthigh = 0
 cutlow = 0
-; Smash-style camera: it starts from the whole stage, zooms in as the fighters close in
-; and back out as they spread (the camera bounds stop it at the whole stage, 0.48)
-zoomout = 0.4
-zoomin = 0.75
-startzoom = 0.48
-zoomindelay = 0
+; Smash-style camera: the whole stage is in view (zoom {full}) until the fighters close in;
+; a wide tension margin (240) keeps it out while they are spread, then it eases in (to 0.78
+; at most) when they are close and back out as they spread or jump
+zoomout = {full}
+zoomin = 0.78
+startzoom = {full}
+zoomindelay = 30
+zoominspeed = 0.6
+zoomoutspeed = 1.2
 zoomanchor = bottom
 
 [PlayerInfo]
@@ -1206,6 +1210,7 @@ def build(out_root, data_dir=None, only=None):
         layers, clear = st["bg"]()
         write_sffv2(os.path.join(d, st["folder"] + ".sff"), [(i, 0, img, HD.px(BS.AX), HD.px(BS.AY)) for i, (img, _, _) in enumerate(layers)])
         open(os.path.join(d, st["folder"] + ".def"), "w").write(stage_def(st, layers, clear))
+        import music; music.apply(os.path.join(d, st["folder"] + ".def"), st["folder"])
         try:                       # an HD painting in art/brawl-hd/ replaces the drawn background
             import hdbrawl
             if hdbrawl.has(st):

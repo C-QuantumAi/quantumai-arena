@@ -72,20 +72,48 @@
  "torso_z": 3,
  "torso_fill": [
   [
-   432,
+   436,
+   420
+  ],
+  [
+   628,
    420
   ],
   [
    640,
-   420
+   520
   ],
   [
-   660,
+   646,
+   640
+  ],
+  [
+   642,
+   760
+  ],
+  [
+   632,
+   860
+  ],
+  [
+   624,
    965
   ],
   [
-   440,
+   452,
    965
+  ],
+  [
+   444,
+   860
+  ],
+  [
+   438,
+   700
+  ],
+  [
+   434,
+   560
   ]
  ],
  "sword_map": [
@@ -412,5 +440,13 @@
  ],
  "hole_close": 260,
  "robe_hole_close": 200,
- "hole_close_legs": true
+ "hole_close_legs": true,
+ "fill_texture": [
+  515,
+  560,
+  610,
+  900
+ ],
+ "fill_texture_match": false,
+ "waist_blend": true
 }

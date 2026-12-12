@@ -63,7 +63,7 @@ fade.range = 0, 0
 intensity = 25
 
 [Music]
-bgmusic =
+bgmusic = sound/the-forest-awakes.ogg
 bgmvolume = 100
 
 [BGdef]

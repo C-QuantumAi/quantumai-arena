@@ -210,7 +210,7 @@ jobs:
           fi
           cp -r engine/data engine/external "$out"/
           cp -r arena/data/* "$out"/data/
-          cp -r arena/chars arena/stages arena/font "$out"/
+          cp -r arena/chars arena/stages arena/font arena/sound "$out"/
           cp -r arena/external/* "$out"/external/
           mkdir -p "$out"/save && cp arena/save/config.ini "$out"/save/
           cp arena/README.md arena/LICENSE arena/docs/CREDITS.md arena/docs/CONTROLS.md "$out"/

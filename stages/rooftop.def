@@ -63,7 +63,7 @@ fade.range = 0, 0
 intensity = 55
 
 [Music]
-bgmusic =
+bgmusic = sound/unknown.ogg
 bgmvolume = 100
 
 [BGdef]

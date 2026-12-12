@@ -3589,7 +3589,7 @@ velset = 0, 0
 [State 180, pick]
 type = ChangeAnim
 trigger1 = Time = 0
-value = 180 + Random % 3
+value = 182
 
 [State 180, sparks]
 type = Explod

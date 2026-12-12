@@ -1,0 +1,21 @@
+Music in this folder: Tanner Helland, https://github.com/tannerhelland/free-music
+Licence: Creative Commons Attribution 4.0 International (CC BY 4.0),
+https://creativecommons.org/licenses/by/4.0/
+Changes: re-encoded to Ogg Vorbis and loudness-normalised (-16 LUFS); otherwise unchanged.
+
+destiny.ogg                  "Destiny" by Tanner Helland (CC BY 4.0)
+dark-knight.ogg              "Dark Knight" by Tanner Helland (CC BY 4.0)
+find-you-march.ogg           "Find You (march remix)" by Tanner Helland (CC BY 4.0)
+syntheticity.ogg             "Syntheticity" by Tanner Helland (CC BY 4.0)
+assault-on-mist-castle.ogg   "Assault on Mist Castle" by Tanner Helland (CC BY 4.0)
+defiance.ogg                 "Defiance" by Tanner Helland (CC BY 4.0)
+retribution.ogg              "Retribution" by Tanner Helland (CC BY 4.0)
+king-of-the-desert.ogg       "King of the Desert" by Tanner Helland (CC BY 4.0)
+thugs.ogg                    "Thugs" by Tanner Helland (CC BY 4.0)
+reign-of-anarchy.ogg         "Reign of Anarchy" by Tanner Helland (CC BY 4.0)
+march-of-the-zargansk.ogg    "March of the Zargansk" by Tanner Helland (CC BY 4.0)
+ominosity.ogg                "Ominosity" by Tanner Helland (CC BY 4.0)
+unknown.ogg                  "Unknown" by Tanner Helland (CC BY 4.0)
+daybreak.ogg                 "Daybreak" by Tanner Helland (CC BY 4.0)
+the-forest-awakes.ogg        "The Forest Awakes" by Tanner Helland (CC BY 4.0)
+cyarons-gate.ogg             "Cyaron's Gate" by Tanner Helland (CC BY 4.0)

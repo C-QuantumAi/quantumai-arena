@@ -3007,6 +3007,8 @@ ownpal = 1
 {"" if "removetime" in extra else "removetime = -2"}
 {extra}
 """
+    # spec "win": "power" -> always the power-up (aura) win; default: one of the three at random
+    win_pick = {"power": "182", "arms": "180", "fist": "181"}.get(spec.get("win", ""), "180 + Random % 3")
     o = entrance_state(spec, H, ex) + f"""; ── Win poses (three, picked at random) ──
 [Statedef 180]
 type = S
@@ -3019,7 +3021,7 @@ velset = 0, 0
 [State 180, pick]
 type = ChangeAnim
 trigger1 = Time = 0
-value = 180 + Random % 3
+value = {win_pick}
 
 {ex(180, "sparks", "(Anim = 180 || Anim = 181) && Time % 20 = 8", 3199, pos="0, -10", prio=4, extra="trans = add")}
 {ex(180, "burst", "Anim = 181 && Time = 16", 3192, pos=f"0, -{round(H * 0.6)}", prio=4, extra="trans = add")}

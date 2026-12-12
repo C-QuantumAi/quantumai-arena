@@ -531,6 +531,7 @@ def build(only=None):
         write_sffv2(os.path.join(os.path.dirname(dpath), sff), sprites)
         txt = HEAD.format(title=sp["title"], src=src, bound=BOUND, zoff=ZOFF, refl=sp["refl"], sff=sff)
         open(dpath, "w").write(txt + "\n" + "\n".join(bgs) + "\n" + "\n".join(actions))
+        import music; music.apply(dpath, sid)
         # arcade preview: the painting framed like the in-game view, with the glow layers at mid strength
         prev = preview(img, sp, gy)
         prev.save(os.path.join(ROOT, "art", "stage-previews", sid + ".png"))

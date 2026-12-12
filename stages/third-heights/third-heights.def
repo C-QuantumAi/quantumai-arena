@@ -63,7 +63,7 @@ fade.range = 0, 0
 intensity = 18
 
 [Music]
-bgmusic =
+bgmusic = sound/defiance.ogg
 bgmvolume = 100
 
 [BGdef]

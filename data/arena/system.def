@@ -25,10 +25,12 @@ glyphs = glyphs.sff
 module = arena.lua
 
 [Music]
-title.bgm =
-select.bgm =
-vs.bgm =
-victory.bgm =
+title.bgm = sound/destiny.ogg
+option.bgm = sound/destiny.ogg
+replay.bgm = sound/destiny.ogg
+select.bgm = sound/dark-knight.ogg
+vs.bgm = sound/dark-knight.ogg
+victory.bgm = sound/find-you-march.ogg
 
 [Title Info]
 fadein.time = 12
