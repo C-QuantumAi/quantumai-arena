@@ -1,0 +1,53 @@
+{
+  "_about": "Arena Shop settings. network must match a block in data/arena/chain.json. 'prices' and 'import_fee' are fixed whole-QAI amounts; anything listed under 'usd' is priced in US dollars instead and converted to QAI at the live market price (see pricefeed.py), clamped to 'limits'.",
+  "network": "preprod",
+  "treasury_address": "",
+  "listen": "127.0.0.1:8787",
+  "public_url": "http://localhost:8787",
+  "allowed_origins": [
+    "http://localhost",
+    "http://127.0.0.1"
+  ],
+  "prices": {
+    "genesis": 500,
+    "quantum": 1500
+  },
+  "supply": {
+    "genesis": 500,
+    "quantum": 100
+  },
+  "import_fee": 1,
+  "usd": {
+    "import": 0.75,
+    "genesis": 15,
+    "quantum": 45
+  },
+  "limits": {
+    "import": {
+      "min": 1000,
+      "max": 250000
+    },
+    "genesis": {
+      "min": 100000,
+      "max": 5000000
+    },
+    "quantum": {
+      "min": 300000,
+      "max": 15000000
+    }
+  },
+  "pricing": {
+    "currency": "usd",
+    "refresh_seconds": 300,
+    "max_age_seconds": 1800,
+    "max_spread": 0.25,
+    "max_jump": 0.5,
+    "round_to": 1000,
+    "sources": [
+      "minswap",
+      "dexhunter"
+    ],
+    "fallback_qai_usd": null,
+    "extra_source": null
+  }
+}

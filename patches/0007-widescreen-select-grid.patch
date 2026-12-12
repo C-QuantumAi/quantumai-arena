@@ -1,0 +1,71 @@
+diff --git a/src/arena_import.go b/src/arena_import.go
+--- a/src/arena_import.go	2026-11-22 00:58:39.197308861 -0500
++++ b/src/arena_import.go	2026-11-22 00:58:39.203354890 -0500
+@@ -1068,8 +1068,8 @@
+ func arenaFitSelectGrid() {
+ 	n := arenaRosterCount(arenaReadLines(arenaSelectPath()))
+ 	cols := n
+-	if cols > 10 {
+-		cols = 10
++	if cols > 12 { // QuantumAI Arena: up to 12 cells per row in the 16:9 motif
++		cols = 12
+ 	}
+ 	if cols < 1 {
+ 		cols = 1
+@@ -1081,8 +1081,31 @@
+ 	if rows < 1 {
+ 		rows = 1
+ 	}
++	motifPath := "data/arena/system.def"
++	lines := arenaReadLines(motifPath)
++	if lines == nil {
++		return
++	}
++	// the motif's width (320 for 4:3, 427 for 16:9); everything is laid out from it
++	w := 320
++	{
++		sec := ""
++		for _, l := range lines {
++			if s := arenaSection(l); s != "" {
++				sec = s
++				continue
++			}
++			if k, v, ok := arenaKeyVal(l); ok && sec == "info" && k == "localcoord" {
++				if f := strings.Split(v, ","); len(f) == 2 {
++					if n, err := strconv.Atoi(strings.TrimSpace(f[0])); err == nil && n > 0 {
++						w = n
++					}
++				}
++			}
++		}
++	}
+ 	const cell, gap = 27, 4
+-	x := 160 - (cols*(cell+gap)-gap)/2
++	x := w/2 - (cols*(cell+gap)-gap)/2
+ 	top := 238 - rows*(cell+gap)
+ 	set := map[string]map[string]string{
+ 		"select info": {
+@@ -1090,19 +1113,14 @@
+ 			"columns":        fmt.Sprintf("%d", cols),
+ 			"pos":            fmt.Sprintf("%d, %d", x, top),
+ 			"p1.face.offset": fmt.Sprintf("6, %d", top-142),
+-			"p2.face.offset": fmt.Sprintf("314, %d", top-142),
++			"p2.face.offset": fmt.Sprintf("%d, %d", w-6, top-142),
+ 			"p1.name.offset": fmt.Sprintf("10, %d", top-18),
+-			"p2.name.offset": fmt.Sprintf("310, %d", top-18),
++			"p2.name.offset": fmt.Sprintf("%d, %d", w-10, top-18),
+ 		},
+-		"selectbg p1lab": {"start": fmt.Sprintf("-152, %d", top-46)},
+-		"selectbg p2lab": {"start": fmt.Sprintf("152, %d", top-46)},
++		"selectbg p1lab": {"start": fmt.Sprintf("%d, %d", -(w/2 - 8), top-46)},
++		"selectbg p2lab": {"start": fmt.Sprintf("%d, %d", w/2-8, top-46)},
+ 		"selectbg tab":   {"start": fmt.Sprintf("0, %d", top-14)},
+ 	}
+-	motifPath := "data/arena/system.def"
+-	lines := arenaReadLines(motifPath)
+-	if lines == nil {
+-		return
+-	}
+ 	sec := ""
+ 	changed := false
+ 	for i, l := range lines {

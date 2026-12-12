@@ -1,0 +1,25 @@
+; QuantumAI Arena — startup logo (storyboard). Built by tools/logoforge.py from art/logo/qai-logo.jpg.
+; Any key skips it. Referenced by system.def: [Files] logo.storyboard.
+
+[Info]
+name = QuantumAI logo
+localcoord = 427, 240
+
+[SceneDef]
+spr = logo_1440.sff
+startscene = 0
+key.skip = a, b, c, x, y, z, s, m
+stopmusic = 0
+
+[Scene 0]
+fadein.time = 28
+fadein.col = 0, 0, 0
+end.time = 150
+fadeout.time = 30
+fadeout.col = 0, 0, 0
+clearcolor = 0, 0, 0
+layerall.pos = 213, 120
+layer0.spr = 0, 0
+layer0.offset = 0, 0
+layer0.scale = 0.16667, 0.16667
+layer0.starttime = 0

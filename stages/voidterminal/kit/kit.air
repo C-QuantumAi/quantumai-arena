@@ -1,0 +1,42 @@
+; stage character animations (tools/brawlforge.py)
+[Begin Action 0]
+0,0, 0,0, -1
+
+[Begin Action 100]
+100,0, 0,0, -1
+
+[Begin Action 101]
+100,0, 0,0, 4
+0,0, 0,0, 4
+100,0, 0,0, 6
+100,1, 0,0, 3
+
+[Begin Action 102]
+100,1, 0,0, -1
+
+[Begin Action 201]
+201,0, 0,0, -1
+
+[Begin Action 202]
+202,0, 0,0, -1
+
+[Begin Action 203]
+203,0, 0,0, -1
+
+[Begin Action 204]
+204,0, 0,0, -1
+
+[Begin Action 230]
+230,0, 0,0, 3
+230,1, 0,0, 3
+230,2, 0,0, 3
+230,3, 0,0, 3
+230,4, 0,0, 3
+
+[Begin Action 380]
+380,0, 0,0, 3
+380,1, 0,0, 3
+380,2, 0,0, 3
+380,3, 0,0, 3
+380,4, 0,0, 3
+
