@@ -3000,6 +3000,16 @@ type = ChangeState
 trigger1 = P2Name = "Rossella" && Random % 2 = 0
 value = 1904
 
+[State 190, rival Archangel Michael]
+type = ChangeState
+trigger1 = P2Name = "Archangel Michael" && Random % 2 = 0
+value = 1904
+
+[State 190, rival Metatron]
+type = ChangeState
+trigger1 = P2Name = "Metatron" && Random % 2 = 0
+value = 1904
+
 [State 190, pick 0]
 type = ChangeState
 trigger1 = Random % 3 = 0
