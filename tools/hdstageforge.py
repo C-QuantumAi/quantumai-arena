@@ -369,6 +369,51 @@ def spec_egypt(img, a):
                ("dust", smoke(W, H, 92, col=(220, 195, 150), amax=40), (0.6, 0), 0.75, 255)],
     )
 
+def spec_ayinsoph(img, a):
+    H, W = a.shape[:2]
+    core = mask_white(a, 0.9, 0.25) * region((H, W), (0.3, 0.1, 0.7, 0.75))
+    glyphs = mask_fire(a, 0.6) * region((H, W), (0.15, 0.0, 0.85, 0.82))
+    floor = mask_fire(a, 0.55) * region((H, W), (0.1, 0.8, 0.9, 0.95))
+    return dict(
+        title="Ayin Soph", gy=1250, floor=None, refl=30,
+        pulses=[("light", overlay(img, core, blur=26, gain=1.1), 150, 0, 80),
+                ("glyphs", overlay(img, glyphs, blur=6, gain=1.3), 90, 20, 110),
+                ("floor", overlay(img, floor, blur=4, gain=1.2), 70, 35, 90)],
+        flashes=[],
+        drift=[("motes", particles(W, H, 120, (255, 228, 160), 101, 0.7, 2.0), (0.03, -0.25), 0.75, 230),
+               ("stars", particles(W, H, 80, (210, 225, 255), 102, 0.5, 1.4), (0.08, 0), 0.6, 200)],
+    )
+
+def spec_sodom(img, a):
+    H, W = a.shape[:2]
+    city = mask_fire(a, 0.55) * region((H, W), (0.55, 0.38, 1.0, 0.72))
+    braziers = mask_fire(a, 0.6) * (region((H, W), (0.04, 0.52, 0.13, 0.7)) + region((H, W), (0.86, 0.52, 0.96, 0.7)))
+    angels = mask_white(a, 0.86, 0.3) * region((H, W), (0.47, 0.0, 0.96, 0.5))
+    return dict(
+        title="Sodom & Gomorrah", gy=1250, floor=None, refl=0,
+        pulses=[("city", overlay(img, city, blur=10, gain=1.3), 23, 20, 150),
+                ("braziers", overlay(img, braziers, blur=0), 13, 0, 120),
+                ("angels", overlay(img, angels, blur=22, gain=1.1), 120, 0, 70)],
+        flashes=[],
+        drift=[("smoke", smoke(W, H, 111, col=(60, 48, 42), amax=70), (-0.3, 0), 0.7, 255),
+               ("embers", particles(W, H, 110, (255, 160, 60), 112, 1.0, 2.6), (0.15, -0.5), 0.85, 230)],
+    )
+
+def spec_jericho(img, a):
+    H, W = a.shape[:2]
+    ark = mask_fire(a, 0.6) * region((H, W), (0.08, 0.5, 0.19, 0.63))
+    fires = mask_fire(a, 0.6) * (region((H, W), (0.0, 0.45, 0.05, 0.57)) + region((H, W), (0.26, 0.25, 0.34, 0.34)))
+    sun = mask_bright(a, 0.85) * region((H, W), (0.0, 0.0, 0.35, 0.35))
+    return dict(
+        title="The Walls of Jericho", gy=1240, floor=None, refl=0,
+        pulses=[("ark", overlay(img, ark, blur=8, gain=1.3), 70, 20, 150),
+                ("fires", overlay(img, fires, blur=0), 15, 0, 110),
+                ("sun", overlay(img, sun, blur=26, gain=1.0), 160, 0, 60)],
+        flashes=[],
+        drift=[("dust", smoke(W, H, 121, col=(205, 180, 140), amax=60), (0.5, 0), 0.75, 255),
+               ("debris", particles(W, H, 70, (150, 120, 90), 122, 1.4, 3.0, streak=3), (0.05, 0.6), 0.85, 210)],
+    )
+
 def spec_coliseum(img, a):
     H, W = a.shape[:2]
     fires = mask_fire(a, 0.55) * region((H, W), (0.25, 0.55, 0.8, 0.72))
@@ -396,6 +441,9 @@ STAGES = [
     ("babylon", "babylon.jpg", "babylon.def", spec_babylon, "An arena below the Tower of Babylon, behind the blue gates of the city."),
     ("egypt", "egypt.jpg", "egypt.def", spec_egypt, "A pharaoh's arena between the pyramids and the Sphinx."),
     ("coliseum", "coliseum.jpg", "coliseum.def", spec_coliseum, "The Roman Coliseum, the crowd on its feet for the next fight."),
+    ("sodom", "sodom.jpg", "sodom.def", spec_sodom, "Sodom and Gomorrah burn below as the angels pass over; a pillar of salt looks back."),
+    ("jericho", "jericho.jpg", "jericho.def", spec_jericho, "The walls of Jericho come down at the trumpet's blast, the Ark carried before them."),
+    ("ayinsoph", "ayinsoph.jpg", "ayinsoph.def", spec_ayinsoph, "Ayin Soph, the Infinite: a platform before the endless light, the cube of creation turning in the stars."),
 ]
 
 HEAD = """; {title} — QuantumAI Arena stage (tools/hdstageforge.py from art/stages-hd/{src})

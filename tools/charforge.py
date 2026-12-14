@@ -560,6 +560,8 @@ def anims(arch, fstyle=None, multi2=False, s4=None):
                    (BEAM_POSE, 14, None, ""), (lerp_pose(BEAM_POSE, STAND, 0.5), 12, None, "")]
         if s4.get("kind") == "beam":
             A[1350] = [FX("beam", 2, clsn1=(-10, -16, 260, 16), clsn2=(-10, -16, 260, 16)), FX("beam2", 2, clsn1=(-10, -16, 260, 16), clsn2=(-10, -16, 260, 16))]
+        if s4.get("kind") == "heal":    # healing: arms raised, light rises around the body
+            A[1300] = [(lerp_pose(STAND, WIN, 0.5), 6, None, ""), (WIN, 8, None, ""), (WIN, 26, None, ""), (lerp_pose(WIN, STAND, 0.5), 10, None, "")]
         if s4.get("kind") == "rifle":   # rifle: hold aim longer for a 3-round burst
             A[1300] = [(lerp_pose(STAND, BEAM_POSE, 0.5), 4, None, ""), (BEAM_POSE, 3, None, ""), (BEAM_POSE, 6, None, ""),
                        (BEAM_POSE, 16, None, ""), (lerp_pose(BEAM_POSE, STAND, 0.5), 10, None, "")]
@@ -838,7 +840,10 @@ def write_cmd(path, spec):
                 "trigger1 = map(arena_assist_cd) <= 0 && partner, map(arena_assist) = 1", ""])
     # Specials: from neutral or cancelled from any ground normal on contact
     if m.get("special4"):
-        change(1300, m["special4"]["name"], ["trigger1 = statetype != A && ctrl", f"trigger2 = {GROUND_NORMALS} && movecontact"])
+        if m["special4"].get("kind") == "heal":   # healing costs half a power bar and can't be cancelled into
+            change(1300, m["special4"]["name"], ["triggerall = power >= 500", "trigger1 = statetype != A && ctrl"])
+        else:
+            change(1300, m["special4"]["name"], ["trigger1 = statetype != A && ctrl", f"trigger2 = {GROUND_NORMALS} && movecontact"])
     for st, name in ((1200, s3["name"]), (1100, s2["name"]), (1000, s1["name"])):
         change(st, name, ["trigger1 = statetype != A && ctrl", f"trigger2 = {GROUND_NORMALS} && movecontact"])
     change(800, "throw", ["triggerall = statetype = S && ctrl", "triggerall = map(arena_hold) = 0 && map(arena_near) = 0",
@@ -876,7 +881,10 @@ def write_cmd(path, spec):
     ai(1000, 3, ["trigger1 = statetype != A && ctrl && p2bodydist x < " + ("200" if arch == "zoner" else "40")])
     ai(1100, 3, ["trigger1 = statetype != A && ctrl && p2bodydist x < 90"])
     if m.get("special4"):
-        ai(1300, 2, ["trigger1 = statetype != A && ctrl && p2bodydist x > 90 && NumProjID(1300) = 0"])
+        if m["special4"].get("kind") == "heal":
+            ai(1300, 3, ["triggerall = power >= 500 && life < lifemax * 6 / 10", "trigger1 = statetype != A && ctrl && p2bodydist x > 110"])
+        else:
+            ai(1300, 2, ["trigger1 = statetype != A && ctrl && p2bodydist x > 90 && NumProjID(1300) = 0"])
     ai(1200, 1, ["trigger1 = statetype != A && ctrl && p2bodydist x " + ("> 100 && NumProjID(1200) = 0" if arch == "balanced" else ("> 140" if arch == "zoner" else "< 110"))])
     ai(800, 4, ["trigger1 = statetype = S && ctrl && p2bodydist x < 12 && p2statetype != A"])
     # AI combos: keep going while the hits land
@@ -1468,6 +1476,75 @@ poweradd = 45
 sprpriority = 2
 
 {shots}[State 1300, end]
+type = ChangeState
+trigger1 = AnimTime = 0
+value = 0
+ctrl = 1
+
+""")
+        s4 = None
+    if s4 and s4.get("kind") == "heal":
+        heal = int(s4.get("amount", 130))
+        o.append(f"""; ── Special 4: {s4['name']} (healing light: +{heal} life, costs half a bar) ─────────────────────
+[Statedef 1300]
+type = S
+movetype = I
+physics = S
+velset = 0,0
+ctrl = 0
+anim = 1300
+sprpriority = 2
+
+[State 1300, cost]
+type = PowerAdd
+trigger1 = Time = 0
+value = -500
+
+[State 1300, ring]
+type = Explod
+trigger1 = Time = 0
+anim = 3198
+postype = p1
+pos = 0, 0
+sprpriority = 1
+
+[State 1300, aura]
+type = Explod
+trigger1 = AnimElem = 2
+anim = 3196
+postype = p1
+pos = 0, 0
+bindtime = -1
+removetime = 30
+sprpriority = 3
+ontop = 1
+
+[State 1300, motes]
+type = Explod
+trigger1 = AnimElem = 2
+trigger2 = AnimElem = 3
+anim = 3199
+postype = p1
+pos = 0, -{round(H * 0.5)}
+sprpriority = 4
+ontop = 1
+
+[State 1300, glow]
+type = PalFX
+trigger1 = AnimElem = 2
+time = 30
+add = 20, 60, 30
+sinadd = 20, 40, 20, 12
+
+[State 1300, heal]
+type = LifeAdd
+trigger1 = AnimElemTime(3) = 0
+trigger2 = AnimElemTime(3) = 10
+trigger3 = AnimElemTime(3) = 20
+value = {round(heal / 3)}
+kill = 0
+
+[State 1300, end]
 type = ChangeState
 trigger1 = AnimTime = 0
 value = 0
@@ -2769,6 +2846,8 @@ ALT_THEMES = {   # fighter id: three entrances (the first is the signature one);
     "satan": ["hellfire", "shadow", "vault"], "sitra": ["shadow", "hellfire", "glyph"],
     "stuntz": ["aura", "stunt", "lightning"], "volt": ["lightning", "stunt", "blades"],
     "yosef": ["lion", "blades", "vault"],
+    "michael": ["hero", "holy", "aura"], "gabriel": ["holy", "lightning", "aura"], "raphael": ["holy", "glyph", "aura"],
+    "uriel": ["aura", "hero", "holy"], "metatron": ["glyph", "holy", "digital"],
 }
 
 RIVALS = {   # fighter id -> in-game names of the fighters it has a rival intro against
@@ -2778,7 +2857,12 @@ RIVALS = {   # fighter id -> in-game names of the fighters it has a rival intro 
     "israel": ["Super Stuntz"], "stuntz": ["Israel"],
     "volt": ["Bulwark"], "bulwark": ["Volt", "Nephilim"],
     "rossella": ["The Satan"], "nephilim": ["Bulwark", "General Theodore"], "angel": ["Lior ben Iftah"], "theodore": ["Nephilim"],
+    "michael": ["The Satan"], "gabriel": ["Nephilim"], "raphael": ["Angel of Death"], "uriel": ["The Sitra Achra"], "metatron": ["The Satan"],
 }
+RIVALS["satan"] += ["Archangel Michael", "Metatron"]
+RIVALS["nephilim"] += ["Archangel Gabriel"]
+RIVALS["angel"] += ["Archangel Raphael"]
+RIVALS["sitra"] += ["Archangel Uriel"]
 
 def entrance_state(spec, H, ex):
     """State 190 picks one of three entrance states (1901-1903) at random; imported/unknown fighters get their single theme."""
@@ -3614,7 +3698,7 @@ def write_movelist(path, spec):
         f"{m['special1']['name']}{T}_QDF^P",
         f"{m['special2']['name']}{T}{s2cmd}",
         f"{m['special3']['name']} {G('(' + SPECIAL3_DESC[arch] + ')')}{T}_QDB^P",
-        *([f"{m['special4']['name']} {G('(' + ('beam' if m['special4'].get('kind') == 'beam' else 'rifle burst' if m['special4'].get('kind') == 'rifle' else 'fast blast') + ')')}{T}_QDF^K"] if m.get("special4") else []),
+        *([f"{m['special4']['name']} {G('(' + ('beam' if m['special4'].get('kind') == 'beam' else 'rifle burst' if m['special4'].get('kind') == 'rifle' else 'heals, costs half a bar' if m['special4'].get('kind') == 'heal' else 'fast blast') + ')')}{T}_QDF^K"] if m.get("special4") else []),
         "",
         H("Super Move"),
         f"{m['super']['name']} {G('(1 bar)')}{T}_QDF_QDF^P",
@@ -4358,13 +4442,41 @@ def build(spec, out_root, write_png_dump=False):
         rig = True
         boxes = {}
     # drawn key frames: spec "drawn": {"220-2": {"image": ..., "ppu": px per unit, "ground": y, "axis_x": x}}
+    # A key may list several frames ("210-1,210-2") or a whole action ("5000" = every frame);
+    # "tilt" leans the picture back (+) or forward (-) by that many degrees about the feet
+    # (hit recoil, guard). Frames that share one picture share one sprite.
     drawn = {}
+    _dimg = {}
     for dk, dd in (spec.get("drawn") or {}).items():
-        root_ = os.path.join(os.path.dirname(os.path.abspath(__file__)), "..")
-        im_ = Image.open(os.path.join(root_, dd["image"])).convert("RGBA")
-        k_ = RIG_OUT / float(dd["ppu"])
-        im_ = im_.resize((max(1, round(im_.width * k_)), max(1, round(im_.height * k_))), Image.LANCZOS)
-        drawn[dk] = (im_, (dd["axis_x"] * k_, dd["ground"] * k_))
+        ck = (dd["image"], float(dd["ppu"]), float(dd["ground"]), float(dd["axis_x"]), float(dd.get("tilt", 0)))
+        if ck not in _dimg:
+            root_ = os.path.join(os.path.dirname(os.path.abspath(__file__)), "..")
+            im_ = Image.open(os.path.join(root_, dd["image"])).convert("RGBA")
+            k_ = RIG_OUT / float(dd["ppu"])
+            im_ = im_.resize((max(1, round(im_.width * k_)), max(1, round(im_.height * k_))), Image.LANCZOS)
+            axd = (dd["axis_x"] * k_, dd["ground"] * k_)
+            t_ = float(dd.get("tilt", 0))
+            if t_:
+                # rotate about the feet on a canvas big enough for the turned picture
+                pad = int(max(im_.size) * 0.3)
+                big_ = Image.new("RGBA", (im_.width + 2 * pad, im_.height + 2 * pad), (0, 0, 0, 0))
+                big_.paste(im_, (pad, pad))
+                cx_, cy_ = axd[0] + pad, axd[1] + pad
+                big_ = big_.rotate(t_, resample=Image.BICUBIC, center=(cx_, cy_))
+                bb_ = big_.getbbox() or (0, 0, big_.width, big_.height)
+                im_ = big_.crop(bb_)
+                axd = (cx_ - bb_[0], cy_ - bb_[1])
+            _dimg[ck] = (im_, axd, ("drawn",) + ck)
+        for part in dk.split(","):
+            part = part.strip()
+            if not part:
+                continue
+            if "-" in part and not part.endswith("-*"):
+                drawn[part] = _dimg[ck]
+            else:
+                no_ = int(part.split("-")[0])
+                for i_ in range(len(table.get(no_, []))):
+                    drawn.setdefault("%d-%d" % (no_, i_), _dimg[ck])
     # 9000,0 portrait small; 9000,1 large portrait
     for no in sorted(table):
         for i, fr in enumerate(table[no]):
@@ -4381,8 +4493,7 @@ def build(spec, out_root, write_png_dump=False):
                 if dk in drawn:
                     # a hand-drawn key frame from the fighter's own art replaces the posed
                     # sprite (hit and hurt boxes stay those of the pose, so the move plays the same)
-                    img, ax = drawn[dk]
-                    key = ("drawn", dk)
+                    img, ax, key = drawn[dk]
                 if key in seen:           # identical pose: reuse the sprite
                     frame_index[(no, i)] = seen[key]
                     continue

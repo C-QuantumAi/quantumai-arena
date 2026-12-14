@@ -13,4 +13,7 @@ return {
 	{ id = "babylon", name = "Tower of Babylon", def = "stages/babylon.def", preview = 10, blurb = "An arena below the Tower of Babylon, behind the blue gates of the city." },
 	{ id = "egypt", name = "Sands of Egypt", def = "stages/egypt.def", preview = 11, blurb = "A pharaoh's arena between the pyramids and the Sphinx." },
 	{ id = "coliseum", name = "Roman Coliseum", def = "stages/coliseum.def", preview = 12, blurb = "The Roman Coliseum, the crowd on its feet for the next fight." },
+	{ id = "sodom", name = "Sodom & Gomorrah", def = "stages/sodom.def", preview = 13, blurb = "Sodom and Gomorrah burn below as the angels pass over; a pillar of salt looks back." },
+	{ id = "jericho", name = "The Walls of Jericho", def = "stages/jericho.def", preview = 14, blurb = "The walls of Jericho come down at the trumpet's blast, the Ark carried before them." },
+	{ id = "ayinsoph", name = "Ayin Soph", def = "stages/ayinsoph.def", preview = 15, blurb = "Ayin Soph, the Infinite: a platform before the endless light, the cube of creation turning in the stars." },
 }

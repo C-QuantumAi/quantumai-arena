@@ -43,11 +43,18 @@ Yosef ben Ephraim is the strongest, fastest and most durable fighter in the game
 | **Rossella** | rushdown, twin knives | Rising Edge (QCF+P), Ruin Step — 3-hit dash (QCB+K), Spark Slide — low slide (QCB+P) | Storm Knives | Last Light — charged knife cuts, then a final cross |
 | **The Sitra Achra** | zoner, three-headed demon | Black Ember — projectile (QCF+P), Thorn Lash (QCB+K), Other Side — teleport (QCB+P) | Three Crowns | Pillar of Black Fire |
 | **The Satan** | grappler, demon | Hellrise (QCF+P), Brimstone Grip — command grab (HCB+K), Burning Charge — charge through projectiles (QCB+P) | Fallen Crown | Abyssal Descent — slams that split the ground and loose hellfire |
+| **Archangel Michael** | rushdown, sword | Rising Blade (QCF+P), Sword of the Host — 3-hit dash (QCB+K), Charge of the Host — low slide (QCB+P), Light of the Host — blast (QCF+K) | Who Is Like God | War in Heaven — a storm of sword cuts, then the final cross |
+| **Archangel Gabriel** | zoner, trumpet and flaming sword | Herald's Call — projectile (QCF+P), Descent of the Messenger (QCB+K), Swift Flight — teleport (QCB+P), Trumpet Blast — beam (QCF+K) | Strength of God | The Last Trumpet — full-screen blast |
+| **Archangel Raphael** | balanced, healer's staff | Rod of Ascent (QCF+P), Pilgrim's Kick (QCB+K), Breath of Life — projectile (QCB+P), Healing Light — heals, costs half a bar (QCF+K) | Road to Ecbatana | Binding of Asmodeus — lightning-charged staff rush |
+| **Archangel Uriel** | balanced, fire and flaming sword | Rising Flame (QCF+P), Ember Kick (QCB+K), Flame of the East — fireball (QCB+P), Flame of Heaven — fire beam (QCF+K) | Fire of God | Judgement Fire — burning cuts, a launch and a plunge |
+| **Metatron** | zoner, staff and cube | Seal of the Scribe — projectile (QCF+P), Wheel of the Throne (QCB+K), Seventy Names — teleport (QCB+P), Metatron's Cube — blast (QCF+K) | Book of Records | Ayin Soph Aur — pillar of endless light |
 
-**All fourteen fighters are painted HD fighters.** Their in-fight sprites come from their artwork, not the stick-figure renderer. `tools/rigforge.py` cuts each image (`art/<id>/cutout.png`) into parts along the polygons in `art/<id>/rig.json`: torso and head, upper arms, forearms, legs, and the weapons with the hands that hold them. The weapons are AXIS's twin electric daggers, Bulwark's hammer and shield, Cipher's bow and shield, Volt's spear, Yosef's sword, Lior's wings and sword of light, and Nephilim's runed greatsword. Israel and Super Stuntz fight bare-handed, and their capes are rigged like Lior's wings: they follow the body and lift on jumps. Blades the art didn't fully show are painted to match: AXIS's daggers, Volt's upper spearhead and Lior's sword. It fills what was hidden behind the arms and sword, then poses the parts for every animation frame:
+**All nineteen fighters are painted HD fighters.** Their in-fight sprites come from their artwork, not the stick-figure renderer. `tools/rigforge.py` cuts each image (`art/<id>/cutout.png`) into parts along the polygons in `art/<id>/rig.json`: torso and head, upper arms, forearms, legs, and the weapons with the hands that hold them. The weapons are AXIS's twin electric daggers, Bulwark's hammer and shield, Cipher's bow and shield, Volt's spear, Yosef's sword, Lior's wings and sword of light, and Nephilim's runed greatsword. Israel and Super Stuntz fight bare-handed, and their capes are rigged like Lior's wings: they follow the body and lift on jumps. Blades the art didn't fully show are painted to match: AXIS's daggers, Volt's upper spearhead and Lior's sword. It fills what was hidden behind the arms and sword, then poses the parts for every animation frame:
 - feet stay planted (leg IK);
 - both hands stay on the hilt (arm IK);
 - the sword angle follows the move (thrust, rising cut, overhead).
+
+Key frames can also be hand-drawn: a spec's `"drawn"` table swaps posed frames for action poses cut from the fighter's own turnaround sheet (`art/<id>/swing-side.png` and others). The archangels and Metatron use this for their sword and staff swings, the trumpet blast, the fire throw, the cube spell, guard and hit recoil (the painting leaned back or forward with `"tilt"`), so their big attacks show real artwork instead of a re-posed cut-out. Hit and hurt boxes still come from the pose.
 
 Hitboxes are measured on the posed rig. The sprites are drawn at 4.5 pixels per game unit and shown at 1/4.5 through `[Size] xscale/yscale`, so they are native at 1080p (the screen is 240 units tall: 240 × 4.5 = 1080). Hit sparks, projectiles, banners and Brawl items are drawn at the same resolution.
 
@@ -86,7 +93,7 @@ Pick your fighter on the select screen, then **choose every opponent yourself**:
 
 ## Story Tower and the Vault
 
-**Story Tower** (title menu) is a six-chapter story: a forked signal turns the fighters against each other, and each chapter puts you in a different fighter's place (AXIS → Volt → Cipher → Bulwark → Yosef → Lior), ending in the Vault. Lose and you can continue. The script is `data/arena/tower.lua`, declared in `data/select.def [StoryMode]`.
+**Story Tower** (title menu) is a twelve-chapter story: a forked signal turns the fighters against each other, and each chapter puts you in a fighter's place (AXIS → Volt → Cipher → Bulwark → Yosef → Lior → Nephilim → General Theodore → Israel → Archangel Gabriel at Sodom & Gomorrah → Archangel Michael at the Walls of Jericho → Yosef), ending in the Vault. Lose and you can continue. The script is `data/arena/tower.lua`, declared in `data/select.def [StoryMode]`.
 
 **The Vault** spends **QAI Credits** on fighter skins (Shadow, Frost, Crimson, Ember, Gold, Holo, 100–600 credits each), per fighter. Credits are earned in every mode except Training and Watch:
 

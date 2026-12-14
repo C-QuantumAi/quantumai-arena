@@ -14,6 +14,11 @@ satan, stages/vault.def, order=3
 nephilim, stages/ledger.def, order=3
 angel, stages/third-heights/third-heights.def, order=3
 theodore, stages/desert.def, order=3
+michael, stages/heaven/heaven.def, order=3
+gabriel, stages/sinai.def, order=3
+raphael, stages/eden.def, order=3
+uriel, stages/genesis.def, order=3
+metatron, stages/ayinsoph.def, order=3
 randomselect
 
 [ExtraStages]
@@ -30,6 +35,9 @@ stages/sinai.def
 stages/babylon.def
 stages/egypt.def
 stages/coliseum.def
+stages/sodom.def
+stages/jericho.def
+stages/ayinsoph.def
 
 [Options]
 arcade.maxmatches = 4,0,0,0,0,0,0,0,0,0
@@ -38,7 +46,7 @@ survival.maxmatches = 0,0,0,0,0,0,0,0,0,0
 arcade.ratiomatches = 1,0,0,0
 
 [StoryMode]
-; Story Tower: six chapters, a different fighter in each (data/arena/tower.lua)
+; Story Tower: twelve chapters, a different fighter in each (data/arena/tower.lua)
 name = tower
 displayname = The Tower
 path = data/arena/tower.lua

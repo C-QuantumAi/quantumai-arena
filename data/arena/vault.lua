@@ -39,6 +39,11 @@ vault.FIGHTERS = {
 	{ id = 'nephilim', name = 'Nephilim' },
 	{ id = 'angel', name = 'Angel of Death' },
 	{ id = 'theodore', name = 'General Theodore' },
+	{ id = 'michael', name = 'Archangel Michael' },
+	{ id = 'gabriel', name = 'Archangel Gabriel' },
+	{ id = 'raphael', name = 'Archangel Raphael' },
+	{ id = 'uriel', name = 'Archangel Uriel' },
+	{ id = 'metatron', name = 'Metatron' },
 }
 -- skin ids match charforge SKINS (1 Shadow, 2 Gold, 3 Crimson, 4 Frost, 5 Ember, 6 Holo,
 -- 7 NFT colours, 8 Genesis Edition, 9 Quantum Edition, 10 Cardano Blue, 11 Abyss)
@@ -600,7 +605,7 @@ function vault.screen()
 				message('YOUR RECORD', {
 					string.format('Matches %d  ·  Wins %d  ·  Perfects %d', s.matches, s.wins, s.perfects),
 					string.format('Finisher KOs %d  ·  Parries %d', s.finishers, s.parries),
-					string.format('Story Tower chapters cleared %d / 10%s', math.min(cleared, 10), vault.state.tower.champion and '  ·  TOWER CHAMPION' or ''),
+					string.format('Story Tower chapters cleared %d / 12%s', math.min(cleared, 12), vault.state.tower.champion and '  ·  TOWER CHAMPION' or ''),
 					'',
 					string.format('QAI Credits earned %d  ·  balance %d', s.earned or 0, vault.state.credits),
 				})

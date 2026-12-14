@@ -36,6 +36,9 @@ TRACKS = {
     "crossroads": "Crossroads",
     "the-journey": "The Journey (Kroc's Theme)",
     "now-or-never": "Now or Never",
+    "faith": "Faith",
+    "deeper": "Deeper",
+    "tiberian-national-anthem": "Tiberian National Anthem",
 }
 
 # menus (data/arena/system.def [Music])
@@ -64,6 +67,9 @@ STAGES = {
     "babylon": "crossroads",           # Tower of Babylon
     "egypt": "the-journey",            # Sands of Egypt
     "coliseum": "now-or-never",        # Roman Coliseum
+    "sodom": "deeper",                 # Sodom & Gomorrah
+    "jericho": "tiberian-national-anthem",  # The Walls of Jericho
+    "ayinsoph": "faith",               # Ayin Soph
     # brawl
     "skyledger": "cyarons-gate",
     "bastion": "assault-on-mist-castle",

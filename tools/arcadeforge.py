@@ -23,6 +23,9 @@ STAGES = [
     ("babylon", "Tower of Babylon", "stages/babylon.def", "An arena below the Tower of Babylon, behind the blue gates of the city."),
     ("egypt", "Sands of Egypt", "stages/egypt.def", "A pharaoh's arena between the pyramids and the Sphinx."),
     ("coliseum", "Roman Coliseum", "stages/coliseum.def", "The Roman Coliseum, the crowd on its feet for the next fight."),
+    ("sodom", "Sodom & Gomorrah", "stages/sodom.def", "Sodom and Gomorrah burn below as the angels pass over; a pillar of salt looks back."),
+    ("jericho", "The Walls of Jericho", "stages/jericho.def", "The walls of Jericho come down at the trumpet's blast, the Ark carried before them."),
+    ("ayinsoph", "Ayin Soph", "stages/ayinsoph.def", "Ayin Soph, the Infinite: a platform before the endless light, the cube of creation turning in the stars."),
 ]
 import os, sys
 from PIL import Image, ImageDraw, ImageFilter, ImageFont

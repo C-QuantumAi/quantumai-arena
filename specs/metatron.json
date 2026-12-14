@@ -1,0 +1,255 @@
+{
+  "id": "metatron",
+  "name": "Metatron",
+  "displayname": "METATRON",
+  "author": "QuantumAI",
+  "archetype": "zoner",
+  "bio": "The heavenly scribe who stands nearest the Throne, keeper of the records and of the cube of all creation. Metatron does not chase. He writes the field into lines and angles, sends the cube against anything that crosses them, and calls down the endless light.",
+  "style": {
+    "body": [
+      240,
+      236,
+      226,
+      255
+    ],
+    "trim": [
+      212,
+      184,
+      110,
+      255
+    ],
+    "skin": [
+      214,
+      172,
+      138,
+      255
+    ],
+    "accent": [
+      255,
+      220,
+      130,
+      255
+    ],
+    "build": "tall",
+    "hair": {
+      "style": "buzz",
+      "color": [
+        236,
+        232,
+        220,
+        255
+      ]
+    },
+    "brow": [
+      236,
+      232,
+      220,
+      255
+    ],
+    "wings": {
+      "color": [
+        232,
+        230,
+        246,
+        255
+      ]
+    },
+    "halo": {
+      "color": [
+        255,
+        220,
+        130,
+        255
+      ]
+    },
+    "robe": {
+      "color": [
+        240,
+        236,
+        226,
+        255
+      ],
+      "drape": [
+        120,
+        110,
+        170,
+        255
+      ],
+      "sash": [
+        212,
+        184,
+        110,
+        255
+      ]
+    },
+    "weapon": {
+      "type": "sword",
+      "length": 44,
+      "width": 2.4,
+      "blade": [
+        255,
+        248,
+        226,
+        255
+      ],
+      "edge": [
+        255,
+        255,
+        255,
+        255
+      ],
+      "glow": [
+        255,
+        190,
+        90,
+        190
+      ],
+      "guard": [
+        226,
+        186,
+        96,
+        255
+      ],
+      "grip": [
+        196,
+        160,
+        90,
+        255
+      ],
+      "hit_reach": 0.6
+    },
+    "fx": "holy"
+  },
+  "art": {
+    "portrait": "art/metatron/portrait.png",
+    "face": "art/metatron/face.png",
+    "source": "art/metatron/source-front.jpg",
+    "note": "select-screen portrait and icon from the front view (v1/front.webp); in-fight sprites from the side view and action poses cut from the turnaround sheet (v1/turnaround.webp) via rig-side.json"
+  },
+  "rig": "art/metatron/rig-side.json",
+  "stats": {
+    "life": 1150,
+    "attack": 118,
+    "defence": 118,
+    "back": 16,
+    "front": 18,
+    "height": 112,
+    "airjumps": 1,
+    "size": 1.0,
+    "walk": 2.6,
+    "run": 5.7,
+    "jump": 8.6
+  },
+  "moves": {
+    "special1": {
+      "name": "Seal of the Scribe"
+    },
+    "special2": {
+      "name": "Wheel of the Throne"
+    },
+    "super": {
+      "name": "Book of Records"
+    },
+    "special3": {
+      "name": "Seventy Names"
+    },
+    "combo": {
+      "name": "Lesser Name"
+    },
+    "finisher": {
+      "name": "Ayin Soph Aur"
+    },
+    "special4": {
+      "name": "Metatron's Cube"
+    }
+  },
+  "quotes": [
+    "It is written. It was always written.",
+    "Every line meets. Every angle closes.",
+    "I keep the records. Yours ends here."
+  ],
+  "theme": "glyph",
+  "drawn": {
+    "120,130,131,150,151,154,155": {
+      "image": "art/metatron/cutout-side.png",
+      "ppu": 4.807,
+      "ground": 898,
+      "axis_x": 445,
+      "tilt": 2
+    },
+    "192": {
+      "image": "art/metatron/cutout-side.png",
+      "ppu": 4.807,
+      "ground": 898,
+      "axis_x": 445
+    },
+    "41,42,43": {
+      "image": "art/metatron/cutout-side.png",
+      "ppu": 4.807,
+      "ground": 898,
+      "axis_x": 445,
+      "tilt": -4
+    },
+    "44,45,46": {
+      "image": "art/metatron/cutout-side.png",
+      "ppu": 4.807,
+      "ground": 898,
+      "axis_x": 445,
+      "tilt": 3
+    },
+    "5000,5001,5002": {
+      "image": "art/metatron/cutout-side.png",
+      "ppu": 4.807,
+      "ground": 898,
+      "axis_x": 445,
+      "tilt": 8
+    },
+    "5005": {
+      "image": "art/metatron/cutout-side.png",
+      "ppu": 4.807,
+      "ground": 898,
+      "axis_x": 445,
+      "tilt": 3
+    },
+    "5010,5011,5012": {
+      "image": "art/metatron/cutout-side.png",
+      "ppu": 4.807,
+      "ground": 898,
+      "axis_x": 445,
+      "tilt": -7
+    },
+    "5015": {
+      "image": "art/metatron/cutout-side.png",
+      "ppu": 4.807,
+      "ground": 898,
+      "axis_x": 445,
+      "tilt": -2
+    },
+    "200-1,200-2,200-3,210-1,210-2,210-3,220-1,220-2,220-3,600-1,610-1,260-1,260-2,260-3,800,810-0,810-1,3000-1,3000-2,3000-3,3000-5": {
+      "image": "art/metatron/swing-side.png",
+      "ppu": 4.807,
+      "ground": 851,
+      "axis_x": 562
+    },
+    "180,181,182,186,190-2,190-3,191,195,196": {
+      "image": "art/metatron/spell-side.png",
+      "ppu": 4.807,
+      "ground": 858,
+      "axis_x": 510
+    },
+    "1000-1,1000-2,1300-2,1300-3,3100-2": {
+      "image": "art/metatron/spell-side.png",
+      "ppu": 4.807,
+      "ground": 858,
+      "axis_x": 510
+    }
+  },
+  "finisher_style": "light_pillar",
+  "finisher_desc": "a pillar of endless light (Ayin Soph Aur) called down on the opponent",
+  "themes": [
+    "glyph",
+    "holy",
+    "digital"
+  ],
+  "rig_out": 3.7
+}
