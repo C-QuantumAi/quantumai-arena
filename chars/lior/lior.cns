@@ -1,8 +1,8 @@
 ; Lior ben Iftah — constants and states (charforge, QuantumAI Arena)
 [Data]
-life = 1170
-attack = 120
-defence = 120
+life = 1240
+attack = 130
+defence = 125
 fall.defence_up = 50
 liedown.time = 60
 airjuggle = 15
@@ -30,16 +30,16 @@ shadowoffset = 0
 draw.offset = 0,0
 
 [Velocity]
-walk.fwd = 3.4
-walk.back = -2.89
-run.fwd = 7.2, 0
-run.back = -6.48, -3.8
-jump.neu = 0, -9.1
-jump.back = -2.55, -9.1
-jump.fwd = 2.5, -9.1
-runjump.back = -2.55, -8.80
-runjump.fwd = 4, -8.80
-airjump.neu = 0, -8.80
+walk.fwd = 3.65
+walk.back = -3.10
+run.fwd = 7.7, 0
+run.back = -6.93, -3.8
+jump.neu = 0, -9.35
+jump.back = -2.55, -9.35
+jump.fwd = 2.5, -9.35
+runjump.back = -2.55, -9.05
+runjump.fwd = 4, -9.05
+airjump.neu = 0, -9.05
 airjump.back = -2.55
 airjump.fwd = 2.5
 air.gethit.groundrecover = -.15, -3.5
@@ -94,7 +94,7 @@ sprpriority = 2
 type = HitDef
 trigger1 = AnimElem = 3
 attr = S, NA
-damage = 28, 0
+damage = 30, 0
 animtype = Light
 guardflag = MA
 hitflag = MAF
@@ -139,7 +139,7 @@ sprpriority = 2
 type = HitDef
 trigger1 = AnimElem = 3
 attr = S, NA
-damage = 46, 0
+damage = 49, 0
 animtype = Medium
 guardflag = MA
 hitflag = MAF
@@ -184,7 +184,7 @@ sprpriority = 2
 type = HitDef
 trigger1 = AnimElem = 3
 attr = S, NA
-damage = 74, 0
+damage = 81, 0
 animtype = Hard
 guardflag = MA
 hitflag = MAF
@@ -229,7 +229,7 @@ sprpriority = 2
 type = HitDef
 trigger1 = AnimElem = 3
 attr = S, NA
-damage = 30, 0
+damage = 32, 0
 animtype = Light
 guardflag = MA
 hitflag = MAF
@@ -274,7 +274,7 @@ sprpriority = 2
 type = HitDef
 trigger1 = AnimElem = 3
 attr = S, NA
-damage = 48, 0
+damage = 52, 0
 animtype = Medium
 guardflag = MA
 hitflag = MAF
@@ -319,7 +319,7 @@ sprpriority = 2
 type = HitDef
 trigger1 = AnimElem = 3
 attr = S, NA
-damage = 79, 0
+damage = 86, 0
 animtype = Hard
 guardflag = MA
 hitflag = MAF
@@ -364,7 +364,7 @@ sprpriority = 2
 type = HitDef
 trigger1 = AnimElem = 2
 attr = C, NA
-damage = 24, 0
+damage = 26, 0
 animtype = Light
 guardflag = MA
 hitflag = MAF
@@ -409,7 +409,7 @@ sprpriority = 2
 type = HitDef
 trigger1 = AnimElem = 2
 attr = C, NA
-damage = 41, 0
+damage = 44, 0
 animtype = Medium
 guardflag = MA
 hitflag = MAF
@@ -454,7 +454,7 @@ sprpriority = 2
 type = HitDef
 trigger1 = AnimElem = 2
 attr = C, NA
-damage = 70, 0
+damage = 75, 0
 animtype = Hard
 guardflag = MA
 hitflag = MAF
@@ -501,7 +501,7 @@ sprpriority = 2
 type = HitDef
 trigger1 = AnimElem = 2
 attr = C, NA
-damage = 22, 0
+damage = 23, 0
 animtype = Light
 guardflag = L
 hitflag = MAF
@@ -546,7 +546,7 @@ sprpriority = 2
 type = HitDef
 trigger1 = AnimElem = 2
 attr = C, NA
-damage = 41, 0
+damage = 44, 0
 animtype = Medium
 guardflag = L
 hitflag = MAF
@@ -591,7 +591,7 @@ sprpriority = 2
 type = HitDef
 trigger1 = AnimElem = 2
 attr = C, NA
-damage = 67, 0
+damage = 73, 0
 animtype = Hard
 guardflag = L
 hitflag = MAF
@@ -637,7 +637,7 @@ sprpriority = 2
 type = HitDef
 trigger1 = AnimElem = 2
 attr = A, NA
-damage = 31, 0
+damage = 34, 0
 animtype = Light
 guardflag = HA
 hitflag = MAF
@@ -682,7 +682,7 @@ sprpriority = 2
 type = HitDef
 trigger1 = AnimElem = 2
 attr = A, NA
-damage = 55, 0
+damage = 60, 0
 animtype = Hard
 guardflag = HA
 hitflag = MAF
@@ -728,7 +728,7 @@ sprpriority = 2
 type = HitDef
 trigger1 = AnimElem = 2
 attr = A, NA
-damage = 41, 0
+damage = 44, 0
 animtype = Medium
 guardflag = HA
 hitflag = MAF
@@ -773,7 +773,7 @@ sprpriority = 2
 type = HitDef
 trigger1 = AnimElem = 2
 attr = A, NA
-damage = 58, 0
+damage = 62, 0
 animtype = Hard
 guardflag = HA
 hitflag = MAF
@@ -819,7 +819,7 @@ sprpriority = 2
 type = HitDef
 trigger1 = AnimElem = 3
 attr = S, NA
-damage = 53, 0
+damage = 57, 0
 animtype = Medium
 guardflag = HA
 hitflag = MAF
@@ -864,7 +864,7 @@ sprpriority = 2
 type = HitDef
 trigger1 = AnimElem = 3
 attr = S, NA
-damage = 77, 0
+damage = 83, 0
 animtype = Hard
 guardflag = MA
 hitflag = MAF
@@ -972,7 +972,7 @@ value = 5030
 [State 821, dmg]
 type = LifeAdd
 trigger1 = Time = 0
-value = -108
+value = -117
 kill = 1
 
 [State 821, fly]
@@ -1069,7 +1069,7 @@ offset = 30, -53
 velocity = 5, 0
 projremovetime = 90
 attr = S, SP
-damage = 66, 5
+damage = 72, 5
 animtype = Medium
 guardflag = MA
 hitflag = MAF
@@ -1187,7 +1187,7 @@ x = 0
 type = HitDef
 trigger1 = AnimElem = 2
 attr = S, SA
-damage = 90, 0
+damage = 98, 0
 animtype = Hard
 guardflag = MA
 hitflag = MAF
@@ -1433,7 +1433,7 @@ projremovetime = 56
 offset = P2Dist X, 0
 velocity = 0, 0
 attr = S, HP
-damage = 41, 6
+damage = 44, 6
 animtype = Medium
 guardflag = MA
 hitflag = MAF
@@ -1580,7 +1580,7 @@ x = 0
 type = HitDef
 trigger1 = AnimElem = 2
 attr = S, HA
-damage = 36, 0
+damage = 39, 0
 animtype = Medium
 guardflag = MA
 hitflag = MAF
@@ -1602,7 +1602,7 @@ air.hittime = 20
 type = HitDef
 trigger1 = AnimElem = 3
 attr = S, HA
-damage = 36, 0
+damage = 39, 0
 animtype = Medium
 guardflag = MA
 hitflag = MAF
@@ -1624,7 +1624,7 @@ air.hittime = 20
 type = HitDef
 trigger1 = AnimElem = 4
 attr = S, HA
-damage = 42, 0
+damage = 46, 0
 animtype = Medium
 guardflag = MA
 hitflag = MAF
@@ -1646,7 +1646,7 @@ air.hittime = 20
 type = HitDef
 trigger1 = AnimElem = 5
 attr = S, HA
-damage = 60, 0
+damage = 65, 0
 animtype = Hard
 guardflag = MA
 hitflag = MAF
@@ -1668,7 +1668,7 @@ air.hittime = 20
 type = HitDef
 trigger1 = AnimElem = 6
 attr = S, HA
-damage = 114, 0
+damage = 124, 0
 animtype = Hard
 guardflag = MA
 hitflag = MAF
