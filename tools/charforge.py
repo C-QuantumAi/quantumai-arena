@@ -4357,6 +4357,14 @@ def build(spec, out_root, write_png_dump=False):
             return img, ax, hurt, atk
         rig = True
         boxes = {}
+    # drawn key frames: spec "drawn": {"220-2": {"image": ..., "ppu": px per unit, "ground": y, "axis_x": x}}
+    drawn = {}
+    for dk, dd in (spec.get("drawn") or {}).items():
+        root_ = os.path.join(os.path.dirname(os.path.abspath(__file__)), "..")
+        im_ = Image.open(os.path.join(root_, dd["image"])).convert("RGBA")
+        k_ = RIG_OUT / float(dd["ppu"])
+        im_ = im_.resize((max(1, round(im_.width * k_)), max(1, round(im_.height * k_))), Image.LANCZOS)
+        drawn[dk] = (im_, (dd["axis_x"] * k_, dd["ground"] * k_))
     # 9000,0 portrait small; 9000,1 large portrait
     for no in sorted(table):
         for i, fr in enumerate(table[no]):
@@ -4369,6 +4377,12 @@ def build(spec, out_root, write_png_dump=False):
                 key = tuple(sorted((k, round(v[0], 2), round(v[1], 2)) for k, v in p.items())) + (mot,)
                 img, ax, hurt, atk = render_cached(p, fr[2], mot)
                 boxes[(no, i)] = (hurt, atk)
+                dk = "%d-%d" % (no, i)
+                if dk in drawn:
+                    # a hand-drawn key frame from the fighter's own art replaces the posed
+                    # sprite (hit and hurt boxes stay those of the pose, so the move plays the same)
+                    img, ax = drawn[dk]
+                    key = ("drawn", dk)
                 if key in seen:           # identical pose: reuse the sprite
                     frame_index[(no, i)] = seen[key]
                     continue
@@ -4398,7 +4412,14 @@ def build(spec, out_root, write_png_dump=False):
     with open(os.path.join(d, cid + ".air"), "a") as f:
         f.write("\n; ── Brawl Room items (tools/brawlforge.py) ──\n" + brawlforge.item_air(scale=RIG_OUT))
     if rig:
-        spec = dict(spec, stats=dict(spec["stats"], scale=round(1.0 / RIG_OUT, 6)))
+        # painted fighters are drawn at RIG_OUT px per unit and shown at 1/RIG_OUT; "size" makes
+        # one bigger or smaller on screen (sprites, hit boxes and body width together)
+        sz = float(spec["stats"].get("size", 1.0))
+        st_ = dict(spec["stats"], scale=round(sz / RIG_OUT, 6))
+        if sz != 1.0:
+            st_["back"] = round(st_["back"] * sz); st_["front"] = round(st_["front"] * sz)
+            st_["height"] = round(st_["height"] * sz)
+        spec = dict(spec, stats=st_)
     write_cmd(os.path.join(d, cid + ".cmd"), spec)
     write_cns(os.path.join(d, cid + ".cns"), spec)
     write_def(os.path.join(d, cid + ".def"), spec)

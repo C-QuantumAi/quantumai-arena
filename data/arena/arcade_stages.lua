@@ -9,4 +9,8 @@ return {
 	{ id = "eden", name = "Garden of Eden", def = "stages/eden.def", preview = 6, blurb = "The Garden of Eden: the tree of life, golden vines and still water." },
 	{ id = "desert", name = "Desert Storm", def = "stages/desert.def", preview = 7, blurb = "A desert military base as a sandstorm rolls in." },
 	{ id = "heaven", name = "Heaven's Gates", def = "stages/heaven/heaven.def", preview = 8, blurb = "The gates of heaven above the clouds, two angels standing guard." },
+	{ id = "sinai", name = "Mount Sinai", def = "stages/sinai.def", preview = 9, blurb = "The foot of Mount Sinai, the tablets of the Law blazing on the summit." },
+	{ id = "babylon", name = "Tower of Babylon", def = "stages/babylon.def", preview = 10, blurb = "An arena below the Tower of Babylon, behind the blue gates of the city." },
+	{ id = "egypt", name = "Sands of Egypt", def = "stages/egypt.def", preview = 11, blurb = "A pharaoh's arena between the pyramids and the Sphinx." },
+	{ id = "coliseum", name = "Roman Coliseum", def = "stages/coliseum.def", preview = 12, blurb = "The Roman Coliseum, the crowd on its feet for the next fight." },
 }

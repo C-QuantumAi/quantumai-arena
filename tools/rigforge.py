@@ -198,6 +198,17 @@ class Rig:
             den2 = cv2.GaussianBlur(keep_s, (0, 0), 40)[:, :, None]
             avg = np.where(den > 0.02, avg, num2 / np.maximum(den2, 1e-3))
             fill = cv2.resize(np.clip(avg, 0, 255).astype(np.uint8), (W0, H), interpolation=cv2.INTER_CUBIC)
+            if c.get("fill_lift"):
+                # light cloth: the local average picks up fold shadows and outlines and comes out
+                # grey; pull it toward the cloth's own typical (lit) colour
+                kp = bgr[mask_keep & ~hole]
+                if len(kp) > 100:
+                    lum_ = kp.astype(np.float32) @ np.array([0.114, 0.587, 0.299], np.float32)
+                    sel = kp[(lum_ >= np.percentile(lum_, 55)) & (lum_ <= np.percentile(lum_, 85))]
+                    if len(sel):
+                        ref = sel.astype(np.float32).mean(axis=0)
+                        f_ = float(c["fill_lift"])
+                        fill = np.clip(fill.astype(np.float32) * (1 - f_) + ref * f_, 0, 255).astype(np.uint8)
             # put texture back: high-frequency detail from a clean patch of the kept region
             src = bgr.astype(np.float32)
             detail = src - cv2.GaussianBlur(src, (0, 0), 3)
@@ -210,7 +221,7 @@ class Rig:
                 tile = np.concatenate([tile, tile[::-1]], axis=0)
                 reps = (H // tile.shape[0] + 1, W0 // tile.shape[1] + 1, 1)
                 tex = np.tile(tile, reps)[:H, :W0]
-                fill = np.clip(fill.astype(np.float32) + tex * 0.9, 0, 255).astype(np.uint8)
+                fill = np.clip(fill.astype(np.float32) + tex * float(c.get("fill_detail", 0.9)), 0, 255).astype(np.uint8)
             outc = bgr.copy(); outc[hole] = fill[hole]
             return cv2.cvtColor(outc, cv2.COLOR_BGR2RGB)
 
@@ -257,6 +268,19 @@ class Rig:
             out = base.copy()
             out[ys, xs] = np.clip(smooth + np.clip(dl, -14, 14) * w, 0, 255).astype(np.uint8)
             return out
+
+        def soften(img, hole, r=12):
+            """Blur across the edge of a filled area, so a flat fill meets the painted cloth
+            around it without a hard step."""
+            if not hole.any():
+                return img
+            hu = hole.astype(np.uint8)
+            dout = cv2.distanceTransform(1 - hu, cv2.DIST_L2, 5)
+            din = cv2.distanceTransform(hu, cv2.DIST_L2, 5)
+            d = np.where(hole, din, dout)
+            w = np.clip(1 - d / r, 0, 1)[:, :, None]
+            bl = cv2.GaussianBlur(img.astype(np.float32), (0, 0), r * 0.45)
+            return np.clip(img.astype(np.float32) * (1 - w) + bl * w, 0, 255).astype(np.uint8)
 
         def main_pieces(m, frac=0.04):
             """Drop small disconnected bits (stray background / cape fragments)."""
@@ -322,9 +346,42 @@ class Rig:
                 k_ = 31
                 Ri = np.convolve(np.pad(Ri, k_ // 2, mode="edge"), np.ones(k_) / k_, mode="valid")
                 hole_t &= np.arange(W0)[None, :] <= Ri[:, None]
+        body_span = None
+        if c.get("span_fill"):
+            # the body's outline row by row: from its back edge to its front edge. Where an
+            # edge is hidden (an arm, a weapon or a wing lies over it), the edge is carried
+            # across from the rows above and below, smoothly. Everything inside that outline
+            # the arms / weapon covered is body, so it is filled there and nowhere else.
+            occl = dil(front, 3)
+            kept = alpha & ~front & ~drop
+            rows_k = np.nonzero(kept.any(axis=1))[0]
+            L = np.full(H, np.nan); R = np.full(H, np.nan)
+            for y in rows_k:
+                xs_ = np.nonzero(kept[y])[0]
+                xl, xr = xs_.min(), xs_.max()
+                if not occl[y, min(W0 - 1, xr + 3)]:
+                    R[y] = xr
+                if not occl[y, max(0, xl - 3)]:
+                    L[y] = xl
+            yy = np.arange(H)
+            def fillin(E):
+                ok = ~np.isnan(E)
+                if ok.sum() < 10:
+                    return None
+                Ei = np.interp(yy, yy[ok], E[ok])
+                k_ = 25
+                return np.convolve(np.pad(Ei, k_ // 2, mode="edge"), np.ones(k_) / k_, mode="valid")
+            Li, Ri = fillin(L), fillin(R)
+            if Li is not None and Ri is not None:
+                xx_ = np.arange(W0)[None, :]
+                body_span = (xx_ >= Li[:, None]) & (xx_ <= Ri[:, None])
+                body_span[:rows_k.min()] = False; body_span[rows_k.max() + 1:] = False
+                hole_t = fill_poly & body_span & ~torso & ~drop & ~legs_any
         trgb = inpaint(torso, hole_t)
         if not c.get("fill_texture") and c.get("auto_texture", True):
             trgb = quilt(trgb, torso, hole_t)
+        if c.get("fill_soften"):
+            trgb = soften(trgb, hole_t, int(c["fill_soften"]))
         if c.get("fill_texture") and hole_t.any():
             # patterned clothing (camouflage): fill the hole with a real patch of the fabric,
             # tiled, matched to the surrounding brightness, instead of a smooth smear
@@ -413,12 +470,16 @@ class Rig:
                         cv2.fillPoly(hullm, [cv2.convexHull(pts)], 1)
                     hole &= (hullm > 0) | (cv2.morphologyEx(m.astype(np.uint8), cv2.MORPH_CLOSE, robe_k) > 0)
 
+                if body_span is not None:
+                    hole = polys[n] & body_span & ~m & ~drop
                 if c.get("hole_rowspan"):      # fill only between the cloth's left and right edge on each row
                     mm = m.astype(bool)
                     hole &= np.maximum.accumulate(mm, axis=1) & np.maximum.accumulate(mm[:, ::-1], axis=1)[:, ::-1]
                 prgb = inpaint(m, hole)
                 if c.get("auto_texture", True):
                     prgb = quilt(prgb, m, hole)
+                if c.get("fill_soften"):
+                    prgb = soften(prgb, hole, int(c["fill_soften"]))
                 if self._waist is not None and hole.any():
                     # the robe's own fill near the waist meets the torso's fill colours
                     seam, B, tr_ = self._waist
@@ -476,15 +537,33 @@ class Rig:
             self._make_back_arm(c["back_arm"])
         if c.get("back_leg") and "thigh_f" in self.parts and "thigh_b" not in self.parts:
             self._make_back_leg(c["back_leg"])
-        elif (c.get("far_leg_swap", True) and not self.robe and all(k in self.parts for k in ("thigh_f", "shin_f", "thigh_b", "shin_b"))):
-            area = lambda n: float((np.array(self.parts[n]["img"].getchannel("A")) > 128).sum())
+        elif c.get("far_leg") == "mirror" and all(k in self.parts for k in ("thigh_f", "shin_f")):
+            # front-facing art whose far leg is mostly hidden (behind a shield): the far leg is a
+            # mirror image of the near one, so it is whole when the cover moves away
+            xm = (J["hip_f"][0] + J["hip_b"][0]) / 2.0
+            shade = float(c.get("far_leg_shade", 0.85))
+            zb = min(self.parts[k]["z"] for k in ("thigh_b", "shin_b") if k in self.parts) if any(k in self.parts for k in ("thigh_b", "shin_b")) else 1
+            for a_, b_ in (("thigh_f", "thigh_b"), ("shin_f", "shin_b")):
+                src = self.parts[a_]
+                px = np.array(src["img"].transpose(Image.FLIP_LEFT_RIGHT)).astype(np.float32)
+                px[:, :, :3] *= shade
+                im = Image.fromarray(np.clip(px, 0, 255).astype(np.uint8), "RGBA")
+                offx = 2 * xm * self.ws - (src["off"][0] + im.width)
+                self.parts[b_] = dict(img=im, off=(offx, src["off"][1]), z=zb + (0.5 if b_.startswith("shin") else 0), bone=b_)
+                self._bone_of[b_] = b_
+            for jn in ("hip", "knee", "foot"):
+                J[jn + "_b"] = (2 * xm - J[jn + "_f"][0], J[jn + "_f"][1])
+        elif (c.get("far_leg_swap", True) and not self.robe and all(k in self.parts for k in ("thigh_f", "shin_f"))
+              and any(k in self.parts for k in ("thigh_b", "shin_b"))):
+            # (a far leg whose thigh is hidden in the art has no thigh part at all)
+            area = lambda n: float((np.array(self.parts[n]["img"].getchannel("A")) > 128).sum()) if n in self.parts else 0.0
             ratio = (area("thigh_b") + area("shin_b")) / max(1.0, area("thigh_f") + area("shin_f"))
             if ratio < c.get("back_leg_ratio", 0.55):
                 # the far leg is mostly hidden in the art: standing shows the painting as it
                 # is; once the legs move apart, a darker copy of the near leg is the far leg
                 # (instead of a thin strip). The copy has its own joints (side "c").
                 dx = J["hip_b"][0] - J["hip_f"][0]
-                zb = min(self.parts["thigh_b"]["z"], self.parts["shin_b"]["z"])
+                zb = min(self.parts[k]["z"] for k in ("thigh_b", "shin_b") if k in self.parts)
                 self._make_back_leg({"shift": [dx, 0], "shade": 0.72, "z": zb}, sd="c")
                 self.far_swap = True
 

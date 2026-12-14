@@ -134,17 +134,17 @@
     "source": "art/lior/source-front.jpg",
     "note": "select-screen portrait and icon come from the forward-facing image (source-front.jpg); in-fight sprites from the profile image (source.jpg) via rig.json"
   },
-  "rig": "art/lior/rig.json",
+  "rig": "art/lior/rig-side.json",
   "stats": {
-    "life": 1170,
-    "attack": 120,
-    "defence": 120,
+    "life": 1240,
+    "attack": 130,
+    "defence": 125,
     "back": 12,
     "front": 14,
     "height": 106,
-    "walk": 3.4,
-    "run": 7.2,
-    "jump": 9.1,
+    "walk": 3.65,
+    "run": 7.7,
+    "jump": 9.35,
     "airjumps": 1
   },
   "moves": {
@@ -173,5 +173,13 @@
     "Go in peace, or go down."
   ],
   "finisher_style": "light_pillar",
-  "theme": "holy"
+  "theme": "holy",
+  "drawn": {
+    "220-2": {
+      "image": "art/lior/swing-side.png",
+      "ppu": 9.95,
+      "ground": 1171,
+      "axis_x": 475
+    }
+  }
 }

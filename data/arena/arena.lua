@@ -736,6 +736,41 @@ hook.add('start.f_selectMode.luaPath', 'arena.arcade', function(path)
 	end
 end)
 
+-- ── Music guard ──
+-- Every screen and every fight should have music. The engine starts the menu theme only on
+-- some paths (not after our own screens), and a stage's track can fail to start in modes that
+-- run outside the normal arcade flow (Brawl Room). So: on any screen, if nothing is playing,
+-- start the title theme; in a fight, if nothing is playing shortly after it starts, start the
+-- stage's own track (or a default battle track for a stage without one).
+arena.music = { fightFrames = 0, fightTried = false, menuFrames = 0 }
+local FIGHT_FALLBACK = 'sound/dark-knight.ogg'
+local function bgmPlaying()
+	local ok, f = pcall(bgmVar, 'filename')
+	return ok and f ~= nil and f ~= ''
+end
+function arena.menuMusic()
+	local m = arena.music
+	m.menuFrames = m.menuFrames + 1
+	if m.menuFrames % 30 ~= 0 then return end
+	if not bgmPlaying() then
+		pcall(playBgm, { source = 'motif.title', interrupt = true })
+	end
+end
+hook.add('launchFight', 'arena.music', function()
+	arena.music.fightFrames = 0
+	arena.music.fightTried = false
+end)
+hook.add('loop', 'arena.music', function()
+	local m = arena.music
+	m.fightFrames = m.fightFrames + 1
+	if m.fightTried or m.fightFrames < 45 then return end
+	m.fightTried = true
+	if bgmPlaying() then return end
+	pcall(playBgm, { source = 'stagedef.', interrupt = true })
+	if not bgmPlaying() then pcall(playBgm, { source = 'launchparams.', interrupt = true }) end
+	if not bgmPlaying() then pcall(playBgm, { bgm = FIGHT_FALLBACK, interrupt = true }) end
+end)
+
 -- ── The Vault (QAI Credits, skins) and Story Tower helpers: data/arena/vault.lua ──
 function arena.notify(msg) table.insert(toast.queue, msg) end
 do
@@ -800,6 +835,17 @@ do
 				if arena.screenTag then pcall(arena.vault.drawScreenBadges, arena.screenTag) end
 				return origRefresh(...)
 			end
+		end
+	end
+end
+
+-- every screen calls refresh() once per frame: keep the menu music going there
+do
+	local origRefresh = refresh
+	if type(origRefresh) == 'function' then
+		refresh = function(...)
+			arena.menuMusic()
+			return origRefresh(...)
 		end
 	end
 end
