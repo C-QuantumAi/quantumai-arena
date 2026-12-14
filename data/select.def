@@ -26,6 +26,10 @@ stages/third-heights/third-heights.def
 stages/heaven/heaven.def
 stages/desert.def
 stages/eden.def
+stages/sinai.def
+stages/babylon.def
+stages/egypt.def
+stages/coliseum.def
 
 [Options]
 arcade.maxmatches = 4,0,0,0,0,0,0,0,0,0

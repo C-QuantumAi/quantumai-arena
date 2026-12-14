@@ -1,6 +1,6 @@
 -- QuantumAI Arena — Story Tower ("The Tower").
 -- Run by the engine's story-mode flow (data/select.def [StoryMode] → path).
--- Six chapters; each one hands you a different fighter, like a story-mode
+-- Ten chapters; each one hands you a fighter, like a story-mode
 -- climb. Lose and you can continue; press Esc on a chapter card to leave.
 -- First-time chapter clears and conquering the Tower award QAI Credits
 -- (data/arena/vault.lua).
@@ -71,24 +71,72 @@ local CHAPTERS = {
 		you = 'You play Yosef ben Ephraim',
 	},
 	{
-		title = 'CHAPTER 6 · THE VAULT', p1 = 'lior', p2 = 'axis', stage = 'stages/vault.def', final = true,
+		title = 'CHAPTER 6 · MOUNT SINAI', p1 = 'lior', p2 = 'nephilim', stage = 'stages/sinai.def',
+		story = {
+			'The signal\'s echo leads Lior to the foot of Mount Sinai,',
+			'where the tablets of the Law still blaze on the summit.',
+			'',
+			'The Nephilim, a giant of the old world, has claimed',
+			'the mountain, the signal roaring in his blood.',
+			'The Law will not be taken. Stand your ground.',
+		},
+		you = 'You play Lior ben Iftah',
+	},
+	{
+		title = 'CHAPTER 7 · TOWER OF BABYLON', p1 = 'nephilim', p2 = 'satan', stage = 'stages/babylon.def',
+		story = {
+			'Freed, the giant remembers who woke him: a tower is',
+			'rising over Babylon, built from forged blocks to reach',
+			'the top of the network.',
+			'',
+			'Satan oversees the work, whispering the signal into',
+			'every brick. The Nephilim goes to tear it down.',
+		},
+		you = 'You play the Nephilim',
+	},
+	{
+		title = 'CHAPTER 8 · SANDS OF EGYPT', p1 = 'theodore', p2 = 'angel', stage = 'stages/egypt.def',
+		story = {
+			'The forged blocks were quarried in Egypt. General',
+			'Theodore marches into an arena between the pyramids',
+			'with orders to end the corruption at its source.',
+			'',
+			'The Angel of Death waits in the sand, his sword burning.',
+			'He does not take sides. He takes the fallen.',
+		},
+		you = 'You play General Theodore',
+	},
+	{
+		title = 'CHAPTER 9 · ROMAN COLISEUM', p1 = 'israel', p2 = 'stuntz', stage = 'stages/coliseum.def',
+		story = {
+			'In Rome the crowd is already on its feet. The signal',
+			'has made the Coliseum its stage, and Super Stuntz',
+			'its champion.',
+			'',
+			'Israel steps onto the sand to win back his friend,',
+			'not the crowd.',
+		},
+		you = 'You play Israel',
+	},
+	{
+		title = 'CHAPTER 10 · THE VAULT', p1 = 'yosef', p2 = 'axis', stage = 'stages/vault.def', final = true,
 		story = {
 			'The source lies in the Vault, where the quantum keys',
 			'of the whole network are kept.',
 			'',
 			'Waiting there is AXIS, who freed the others first,',
 			'and who stood too long in the fork\'s light.',
-			'Lior descends to bring the first validator home.',
+			'Yosef descends to bring the first validator home.',
 		},
-		you = 'You play Lior ben Iftah',
+		you = 'You play Yosef ben Ephraim',
 	},
 }
 
 local function run()
 	if panel('THE TOWER', {
-		'Six chapters. Six fighters. One corrupted signal.',
+		'Ten chapters. One corrupted signal.',
 		'',
-		'Each chapter puts you in a different fighter\'s place.',
+		'Each chapter puts you in a fighter\'s place.',
 		'Lose and you can continue. Clearing a chapter for the',
 		'first time earns QAI Credits for the Vault.',
 		'',
@@ -110,12 +158,12 @@ local function run()
 			stage = ch.stage,
 		}
 		if not ok then return end   -- left the match, or chose not to continue
-		if V and V.chapterCleared then V.chapterCleared(n, ch.title:gsub('^CHAPTER %d · ', '')) end
+		if V and V.chapterCleared then V.chapterCleared(n, (ch.title:gsub('^CHAPTER %d+ · ', ''))) end
 	end
 	if V and V.towerConquered then V.towerConquered() end
 	panel('THE TOWER IS YOURS', {
 		'AXIS kneels, and the forked signal goes quiet.',
-		'Six fighters stand in the Vault, their minds their own.',
+		'Every fighter stands in the Vault, their mind their own.',
 		'',
 		'The network will remember who climbed the Tower.',
 		'',

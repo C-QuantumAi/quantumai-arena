@@ -330,6 +330,57 @@ def spec_eden(img, a):
                ("petals", particles(W, H, 30, (255, 200, 220), 62, 1.0, 1.8, streak=4), (0.25, 0.2), 0.85, 200)],
     )
 
+def spec_sinai(img, a):
+    H, W = a.shape[:2]
+    tablets = mask_cyan(a, 0.55) * region((H, W), (0.42, 0.05, 0.5, 0.15))
+    peak = mask_fire(a, 0.55) * region((H, W), (0.35, 0.1, 0.65, 0.3))
+    fires = mask_fire(a, 0.55) * region((H, W), (0.3, 0.55, 0.75, 0.9))
+    return dict(
+        title="Mount Sinai", gy=1240, floor=None, refl=0,
+        pulses=[("tablets", overlay(img, tablets, blur=14, gain=1.4), 90, 0, 170),
+                ("peak", overlay(img, peak, blur=8, gain=1.2), 40, 10, 120),
+                ("fires", overlay(img, fires, blur=0), 17, 0, 100)],
+        flashes=[],
+        drift=[("smoke", smoke(W, H, 71, col=(70, 62, 58), amax=70), (-0.2, 0), 0.7, 255),
+               ("embers", particles(W, H, 90, (255, 170, 70), 72, 1.0, 2.6), (0.05, -0.45), 0.8, 230)],
+    )
+
+def spec_babylon(img, a):
+    H, W = a.shape[:2]
+    fires = mask_fire(a, 0.55) * region((H, W), (0.0, 0.55, 1.0, 0.9))
+    return dict(
+        title="Tower of Babylon", gy=1240, floor=None, refl=0,
+        pulses=[("fires", overlay(img, fires, blur=0), 17, 0, 110),
+                ("glow", overlay(img, fires, blur=18, gain=1.2), 50, 20, 120)],
+        flashes=[],
+        drift=[("dust", smoke(W, H, 81, col=(215, 190, 150), amax=45), (0.5, 0), 0.75, 255),
+               ("embers", particles(W, H, 60, (255, 175, 80), 82, 1.0, 2.4), (0.05, -0.4), 0.85, 220)],
+    )
+
+def spec_egypt(img, a):
+    H, W = a.shape[:2]
+    fires = mask_fire(a, 0.55) * region((H, W), (0.25, 0.5, 0.65, 0.8))
+    return dict(
+        title="Sands of Egypt", gy=1240, floor=None, refl=0,
+        pulses=[("fires", overlay(img, fires, blur=0), 17, 0, 110),
+                ("glow", overlay(img, fires, blur=18, gain=1.2), 50, 20, 120)],
+        flashes=[],
+        drift=[("sand", particles(W, H, 150, (225, 195, 140), 91, 0.7, 1.8, streak=6), (1.4, 0.05), 0.85, 190),
+               ("dust", smoke(W, H, 92, col=(220, 195, 150), amax=40), (0.6, 0), 0.75, 255)],
+    )
+
+def spec_coliseum(img, a):
+    H, W = a.shape[:2]
+    fires = mask_fire(a, 0.55) * region((H, W), (0.25, 0.55, 0.8, 0.72))
+    sun = mask_bright(a, 0.9) * region((H, W), (0.2, 0.0, 0.85, 0.25))
+    return dict(
+        title="Roman Coliseum", gy=1240, floor=None, refl=0,
+        pulses=[("fires", overlay(img, fires, blur=0), 17, 0, 110),
+                ("sun", overlay(img, sun, blur=24, gain=1.0), 160, 0, 60)],
+        flashes=[],
+        drift=[("dust", particles(W, H, 90, (240, 225, 190), 101, 0.6, 1.4), (0.15, -0.05), 0.8, 170)],
+    )
+
 STAGES = [
     # id, painting, .def path (relative to stages/), spec, arcade blurb
     ("ledger", "ledger.jpg", "ledger.def", spec_ledger, "A web of chains and glowing blocks, the whole network awake."),
@@ -341,6 +392,10 @@ STAGES = [
     ("eden", "eden.jpg", "eden.def", spec_eden, "The Garden of Eden: the tree of life, golden vines and still water."),
     ("heaven", "heaven.jpg", "heaven/heaven.def", spec_heaven, "The gates of heaven above the clouds, two angels standing guard."),
     ("rooftop", "rooftop.jpg", "rooftop.def", spec_horizon, "On the edge of a black hole, stars falling into the light."),
+    ("sinai", "sinai.jpg", "sinai.def", spec_sinai, "The foot of Mount Sinai, the tablets of the Law blazing on the summit."),
+    ("babylon", "babylon.jpg", "babylon.def", spec_babylon, "An arena below the Tower of Babylon, behind the blue gates of the city."),
+    ("egypt", "egypt.jpg", "egypt.def", spec_egypt, "A pharaoh's arena between the pyramids and the Sphinx."),
+    ("coliseum", "coliseum.jpg", "coliseum.def", spec_coliseum, "The Roman Coliseum, the crowd on its feet for the next fight."),
 ]
 
 HEAD = """; {title} — QuantumAI Arena stage (tools/hdstageforge.py from art/stages-hd/{src})

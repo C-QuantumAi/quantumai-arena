@@ -19,6 +19,10 @@ STAGES = [
     ("eden", "Garden of Eden", "stages/eden.def", "The Garden of Eden: the tree of life, golden vines and still water."),
     ("desert", "Desert Storm", "stages/desert.def", "A desert military base as a sandstorm rolls in."),
     ("heaven", "Heaven's Gates", "stages/heaven/heaven.def", "The gates of heaven above the clouds, two angels standing guard."),
+    ("sinai", "Mount Sinai", "stages/sinai.def", "The foot of Mount Sinai, the tablets of the Law blazing on the summit."),
+    ("babylon", "Tower of Babylon", "stages/babylon.def", "An arena below the Tower of Babylon, behind the blue gates of the city."),
+    ("egypt", "Sands of Egypt", "stages/egypt.def", "A pharaoh's arena between the pyramids and the Sphinx."),
+    ("coliseum", "Roman Coliseum", "stages/coliseum.def", "The Roman Coliseum, the crowd on its feet for the next fight."),
 ]
 import os, sys
 from PIL import Image, ImageDraw, ImageFilter, ImageFont

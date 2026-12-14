@@ -579,5 +579,6 @@
  "weapon_b_follow": 1.0,
  "weapon_b_move": 0.6,
  "hit_reach": 0.95,
- "arm_stretch": 1.08
+ "arm_stretch": 1.08,
+ "far_leg": "mirror"
 }

@@ -600,7 +600,7 @@ function vault.screen()
 				message('YOUR RECORD', {
 					string.format('Matches %d  ·  Wins %d  ·  Perfects %d', s.matches, s.wins, s.perfects),
 					string.format('Finisher KOs %d  ·  Parries %d', s.finishers, s.parries),
-					string.format('Story Tower chapters cleared %d / 6%s', math.min(cleared, 6), vault.state.tower.champion and '  ·  TOWER CHAMPION' or ''),
+					string.format('Story Tower chapters cleared %d / 10%s', math.min(cleared, 10), vault.state.tower.champion and '  ·  TOWER CHAMPION' or ''),
 					'',
 					string.format('QAI Credits earned %d  ·  balance %d', s.earned or 0, vault.state.credits),
 				})

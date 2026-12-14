@@ -14,7 +14,7 @@ Files: `data/fight.def`, `data/fight.sff`, `data/fight.snd`, `data/fightfx.air`,
 Deliberately **not** used: Elecbyte's Kung Fu Man characters, Elecbyte stages and the MUGEN bitmap fonts (CC BY-NC — non-commercial).
 
 
-**Music** (`sound/`): all tracks by **Tanner Helland** ([free-music](https://github.com/tannerhelland/free-music)), licensed [Creative Commons Attribution 4.0](https://creativecommons.org/licenses/by/4.0/): Destiny, Dark Knight, Find You (march remix), Syntheticity, Assault on Mist Castle, Defiance, Retribution, King of the Desert, Thugs, Reign of Anarchy, March of the Zargansk, Ominosity, Unknown, Daybreak, The Forest Awakes, Cyaron's Gate. Re-encoded to Ogg Vorbis and loudness-normalised; otherwise unchanged. Which track plays where: `tools/music.py`; per-file list: `sound/CREDITS.txt`.
+**Music** (`sound/`): all tracks by **Tanner Helland** ([free-music](https://github.com/tannerhelland/free-music)), licensed [Creative Commons Attribution 4.0](https://creativecommons.org/licenses/by/4.0/): Destiny, Dark Knight, Find You (march remix), Syntheticity, Assault on Mist Castle, Defiance, Retribution, King of the Desert, Thugs, Reign of Anarchy, March of the Zargansk, Ominosity, Unknown, Daybreak, The Forest Awakes, Cyaron's Gate, Fate, Crossroads, The Journey (Kroc's Theme), Now or Never. Re-encoded to Ogg Vorbis and loudness-normalised; otherwise unchanged. Which track plays where: `tools/music.py`; per-file list: `sound/CREDITS.txt`.
 
 **RAR unpacking (fighter import):** [rardecode](https://github.com/nwaples/rardecode) by Nicholas Waples, BSD 2-Clause licence (`external/rardecode.LICENSE.txt`); compiled into the game executable.
 

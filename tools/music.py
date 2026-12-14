@@ -32,6 +32,10 @@ TRACKS = {
     "daybreak": "Daybreak",
     "the-forest-awakes": "The Forest Awakes",
     "cyarons-gate": "Cyaron's Gate",
+    "fate": "Fate",
+    "crossroads": "Crossroads",
+    "the-journey": "The Journey (Kroc's Theme)",
+    "now-or-never": "Now or Never",
 }
 
 # menus (data/arena/system.def [Music])
@@ -56,6 +60,10 @@ STAGES = {
     "eden": "the-forest-awakes",       # Garden of Eden
     "desert": "king-of-the-desert",    # Desert Storm
     "heaven": "daybreak",              # Heaven's Gates
+    "sinai": "fate",                   # Mount Sinai
+    "babylon": "crossroads",           # Tower of Babylon
+    "egypt": "the-journey",            # Sands of Egypt
+    "coliseum": "now-or-never",        # Roman Coliseum
     # brawl
     "skyledger": "cyarons-gate",
     "bastion": "assault-on-mist-castle",

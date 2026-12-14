@@ -137,17 +137,17 @@
     "face": "art/yosef/face.png",
     "source": "art/yosef/source.jpg"
   },
-  "rig": "art/yosef/rig.json",
+  "rig": "art/yosef/rig-side.json",
   "stats": {
-    "life": 1200,
-    "attack": 122,
-    "defence": 122,
+    "life": 1250,
+    "attack": 132,
+    "defence": 126,
     "back": 14,
     "front": 16,
     "height": 104,
-    "walk": 3.5,
-    "run": 7.4,
-    "jump": 9.2,
+    "walk": 3.7,
+    "run": 7.8,
+    "jump": 9.4,
     "airjumps": 1
   },
   "moves": {
@@ -177,5 +177,13 @@
   ],
   "finisher_style": "plunge",
   "theme": "lion",
-  "win": "power"
+  "win": "power",
+  "drawn": {
+    "220-2": {
+      "image": "art/yosef/swing-side.png",
+      "ppu": 10.47,
+      "ground": 1198,
+      "axis_x": 481
+    }
+  }
 }
