@@ -1,0 +1,31 @@
+; Metatron — QuantumAI Arena (charforge)
+[Info]
+name = "Metatron"
+displayname = "METATRON"
+versiondate = 11,17,2026
+mugenversion = 1.1
+author = "QuantumAI"
+pal.defaults = 1
+localcoord = 320,240
+portraitscale = .25
+
+[Files]
+cmd = metatron.cmd
+cns = metatron.cns
+st = metatron.cns
+stcommon = common1.cns
+sprite = metatron.sff
+anim = metatron.air
+sound =
+movelist = movelist.dat
+pal1 =
+
+[Palette Keymap]
+x = 1
+y = 1
+z = 1
+a = 1
+b = 1
+c = 1
+
+[Arcade]
