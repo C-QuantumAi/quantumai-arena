@@ -1,0 +1,61 @@
+<#f0f000>:Basics:</>
+Dash / Backdash						_F_F / _B_B
+Double jump						_U  _AIR_U
+Guard <#bebebe>(high / low)</>						_B / _DB
+Throw <#bebebe>(close)</>						^D / _F_+^LP_+^MP
+
+<#f0f000>:Normals:</>
+Standing						^LP ^MP ^HP ^LK ^MK ^HK
+Crouching						_D_+^P / ^K
+Launcher <#bebebe>(anti-air)</>						_D_+^HP
+Sweep <#bebebe>(knockdown)</>						_D_+^HK
+Overhead						_F_+^MP
+Air attacks						_AIR^P / ^K
+
+<#f0f000>:Combos:</>
+Chain <#bebebe>light > medium > heavy</>						^LP ^MP ^HP
+Cancel <#bebebe>normal > special > super</>						^MP _QDF^P
+The Annunciation <#bebebe>(signature)</>						^MP ^HK
+Air combo						_D^HP _U  _AIR^LP ^HK
+Example						^LP ^MP ^HP _QDF^P
+
+<#f0f000>:Special Moves:</>
+Herald's Call						_QDF^P
+Descent of the Messenger						_QDB^K
+Swift Flight <#bebebe>(teleport behind the opponent)</>						_QDB^P
+Trumpet Blast <#bebebe>(beam)</>						_QDF^K
+
+<#f0f000>:Super Move:</>
+Strength of God <#bebebe>(1 bar)</>						_QDF_QDF^P
+
+<#f0f000>:Finisher:</>
+The Last Trumpet <#bebebe>(3 bars)</>						_QDF_QDF^K
+<#bebebe>10-hit full-screen blast of the last trumpet</>
+
+<#f0f000>:Modern Controls:</>
+Special button <#bebebe>(keyboard P · pad LT)</>						^W
+Herald's Call						^W
+Descent of the Messenger						_F_+^W
+Swift Flight						_B_+^W
+Strength of God						_D_+^W
+The Last Trumpet						_D_D_+^W
+
+<#f0f000>:Parry and Rage:</>
+Parry <#bebebe>(just before a hit)</>						^MP_+^MK
+<#bebebe>A parry freezes the attacker and gives you power.</>
+Rage Art <#bebebe>(Rage only, once per round)</>						^HP_+^HK
+<#bebebe>Rage starts when your life drops to a quarter: you hit harder.</>
+
+<#f0f000>:Power and Movement:</>
+Power Charge <#bebebe>(hold: fills the gauge)</>						^LK_+^MK
+Quantum Step <#bebebe>(hold Back to step back)</>						^MK_+^HK
+<#bebebe>You can be hit while charging. The step blinks through attacks.</>
+
+<#f0f000>:Tag Team:</>
+Call assist						^LP_+^LK
+Tag partner in						^D_+^W
+
+<#f0f000>:Brawl Room Items:</>
+Pick up <#bebebe>(next to an item)</>						^D
+Throw <#bebebe>(hold Up: lob, Down in the air: spike)</>						^D
+<#bebebe>Data Crate, Quantum Bomb, Plasma Orb; Med Packs heal on touch.</>

@@ -1,0 +1,31 @@
+; Archangel Michael — QuantumAI Arena (charforge)
+[Info]
+name = "Archangel Michael"
+displayname = "ARCHANGEL MICHAEL"
+versiondate = 11,17,2026
+mugenversion = 1.1
+author = "QuantumAI"
+pal.defaults = 1
+localcoord = 320,240
+portraitscale = .25
+
+[Files]
+cmd = michael.cmd
+cns = michael.cns
+st = michael.cns
+stcommon = common1.cns
+sprite = michael.sff
+anim = michael.air
+sound =
+movelist = movelist.dat
+pal1 =
+
+[Palette Keymap]
+x = 1
+y = 1
+z = 1
+a = 1
+b = 1
+c = 1
+
+[Arcade]
