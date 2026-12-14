@@ -1,0 +1,186 @@
+; The Walls of Jericho — QuantumAI Arena stage (tools/hdstageforge.py from art/stages-hd/jericho.jpg)
+; The painting is shown at its own resolution; everything that moves is drawn from it.
+[Info]
+name = "The Walls of Jericho"
+displayname = "The Walls of Jericho"
+versiondate = 12,02,2026
+mugenversion = 1.1
+author = "QuantumAI"
+
+[Camera]
+startx = 0
+starty = 0
+boundleft = -115
+boundright = 115
+boundhigh = -25
+boundlow = 0
+tension = 50
+floortension = 0
+verticalfollow = .2
+overdrawhigh = 0
+overdrawlow = 0
+cuthigh = 0
+cutlow = 0
+zoomout = 1
+zoomin = 1
+
+[PlayerInfo]
+p1startx = -95
+p1starty = 0
+p1facing = 1
+p2startx = 95
+p2starty = 0
+p2facing = -1
+leftbound = -1000
+rightbound = 1000
+
+[Scaling]
+topz = 0
+botz = 50
+topscale = 1
+botscale = 1.2
+
+[Bound]
+screenleft = 15
+screenright = 15
+
+[StageInfo]
+zoffset = 205
+zoffsetlink =
+autoturn = 1
+resetBG = 1
+localcoord = 427, 240
+xscale = 1
+yscale = 1
+
+[Shadow]
+intensity = 110
+color = 0,0,0
+yscale = .3
+fade.range = 0, 0
+
+[Reflection]
+intensity = 0
+
+[Music]
+bgmusic = sound/tiberian-national-anthem.ogg
+bgmvolume = 100
+
+[BGdef]
+spr = jericho.sff
+debugbg = 0
+
+[BG painting]
+type = normal
+spriteno = 0, 0
+start = 0, 205
+delta = 0.17, 0.3
+scalestart = 0.180814, 0.180814
+mask = 1
+layerno = 0
+
+[BG ark]
+type = anim
+actionno = 100
+start = 0, 205
+delta = 0.17, 0.3
+scalestart = 0.361628, 0.361628
+mask = 1
+layerno = 0
+
+[BG fires]
+type = anim
+actionno = 101
+start = 0, 205
+delta = 0.17, 0.3
+scalestart = 0.180814, 0.180814
+mask = 1
+layerno = 0
+
+[BG sun]
+type = anim
+actionno = 102
+start = 0, 205
+delta = 0.17, 0.3
+scalestart = 0.361628, 0.361628
+mask = 1
+layerno = 0
+
+[BG dust]
+type = normal
+spriteno = 1, 0
+start = 0, 205
+delta = 0.75, 0.5
+scalestart = 0.180814, 0.180814
+mask = 1
+layerno = 0
+tile = 1,1
+velocity = 0.5, 0
+trans = add
+
+[BG debris]
+type = normal
+spriteno = 2, 0
+start = 0, 205
+delta = 0.85, 0.5
+scalestart = 0.180814, 0.180814
+mask = 1
+layerno = 0
+tile = 1,1
+velocity = 0.05, 0.6
+trans = add
+alpha = 210,256
+
+[Begin Action 100]
+100,0, 0,0, 4, , AS20D256
+100,0, 0,0, 4, , AS24D256
+100,0, 0,0, 4, , AS39D256
+100,0, 0,0, 4, , AS60D256
+100,0, 0,0, 4, , AS84D256
+100,0, 0,0, 4, , AS109D256
+100,0, 0,0, 4, , AS130D256
+100,0, 0,0, 4, , AS145D256
+100,0, 0,0, 4, , AS150D256
+100,0, 0,0, 4, , AS145D256
+100,0, 0,0, 4, , AS130D256
+100,0, 0,0, 4, , AS109D256
+100,0, 0,0, 4, , AS85D256
+100,0, 0,0, 4, , AS60D256
+100,0, 0,0, 4, , AS39D256
+100,0, 0,0, 4, , AS24D256
+
+[Begin Action 101]
+101,0, 0,0, 1, , AS0D256
+101,0, 0,0, 1, , AS4D256
+101,0, 0,0, 1, , AS16D256
+101,0, 0,0, 1, , AS33D256
+101,0, 0,0, 1, , AS54D256
+101,0, 0,0, 1, , AS76D256
+101,0, 0,0, 1, , AS93D256
+101,0, 0,0, 1, , AS105D256
+101,0, 0,0, 1, , AS110D256
+101,0, 0,0, 1, , AS105D256
+101,0, 0,0, 1, , AS93D256
+101,0, 0,0, 1, , AS76D256
+101,0, 0,0, 1, , AS55D256
+101,0, 0,0, 1, , AS33D256
+101,0, 0,0, 1, , AS16D256
+101,0, 0,0, 1, , AS4D256
+
+[Begin Action 102]
+102,0, 0,0, 10, , AS0D256
+102,0, 0,0, 10, , AS2D256
+102,0, 0,0, 10, , AS8D256
+102,0, 0,0, 10, , AS18D256
+102,0, 0,0, 10, , AS29D256
+102,0, 0,0, 10, , AS41D256
+102,0, 0,0, 10, , AS51D256
+102,0, 0,0, 10, , AS57D256
+102,0, 0,0, 10, , AS60D256
+102,0, 0,0, 10, , AS57D256
+102,0, 0,0, 10, , AS51D256
+102,0, 0,0, 10, , AS41D256
+102,0, 0,0, 10, , AS30D256
+102,0, 0,0, 10, , AS18D256
+102,0, 0,0, 10, , AS8D256
+102,0, 0,0, 10, , AS2D256

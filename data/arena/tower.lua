@@ -1,6 +1,6 @@
 -- QuantumAI Arena — Story Tower ("The Tower").
 -- Run by the engine's story-mode flow (data/select.def [StoryMode] → path).
--- Ten chapters; each one hands you a fighter, like a story-mode
+-- Twelve chapters; each one hands you a fighter, like a story-mode
 -- climb. Lose and you can continue; press Esc on a chapter card to leave.
 -- First-time chapter clears and conquering the Tower award QAI Credits
 -- (data/arena/vault.lua).
@@ -119,7 +119,31 @@ local CHAPTERS = {
 		you = 'You play Israel',
 	},
 	{
-		title = 'CHAPTER 10 · THE VAULT', p1 = 'yosef', p2 = 'axis', stage = 'stages/vault.def', final = true,
+		title = 'CHAPTER 10 · SODOM & GOMORRAH', p1 = 'gabriel', p2 = 'sitra', stage = 'stages/sodom.def',
+		story = {
+			'Fire falls on the cities of the plain. Archangel Gabriel',
+			'was sent to lead the last of the righteous out before',
+			'the end, and they are already on the mountain road.',
+			'',
+			'The Sitra Achra feeds on the burning and the signal both,',
+			'and it stands in the road. Hold it there. Do not look back.',
+		},
+		you = 'You play Archangel Gabriel',
+	},
+	{
+		title = 'CHAPTER 11 · THE WALLS OF JERICHO', p1 = 'michael', p2 = 'rossella', stage = 'stages/jericho.def',
+		story = {
+			'Seven days of trumpets, and on the seventh the walls',
+			'of Jericho begin to fall.',
+			'',
+			'Archangel Michael, captain of the host, walks through the',
+			'dust. Rossella holds the breach with the signal in her',
+			'knives. Win her back before the walls come down.',
+		},
+		you = 'You play Archangel Michael',
+	},
+	{
+		title = 'CHAPTER 12 · THE VAULT', p1 = 'yosef', p2 = 'axis', stage = 'stages/vault.def', final = true,
 		story = {
 			'The source lies in the Vault, where the quantum keys',
 			'of the whole network are kept.',
@@ -134,7 +158,7 @@ local CHAPTERS = {
 
 local function run()
 	if panel('THE TOWER', {
-		'Ten chapters. One corrupted signal.',
+		'Twelve chapters. One corrupted signal.',
 		'',
 		'Each chapter puts you in a fighter\'s place.',
 		'Lose and you can continue. Clearing a chapter for the',

@@ -1,0 +1,267 @@
+{
+  "id": "uriel",
+  "name": "Archangel Uriel",
+  "displayname": "ARCHANGEL URIEL",
+  "author": "QuantumAI",
+  "archetype": "balanced",
+  "bio": "The fire of God and the light of God. Uriel keeps watch over the world and its turning, and he answers darkness with flame: fire thrown from an open hand, a sword that burns, and a judgement that falls from above.",
+  "style": {
+    "body": [
+      238,
+      230,
+      214,
+      255
+    ],
+    "trim": [
+      206,
+      160,
+      80,
+      255
+    ],
+    "skin": [
+      214,
+      172,
+      138,
+      255
+    ],
+    "accent": [
+      255,
+      140,
+      60,
+      255
+    ],
+    "build": "tall",
+    "hair": {
+      "style": "buzz",
+      "color": [
+        120,
+        80,
+        46,
+        255
+      ]
+    },
+    "brow": [
+      120,
+      80,
+      46,
+      255
+    ],
+    "wings": {
+      "color": [
+        226,
+        170,
+        90,
+        255
+      ]
+    },
+    "halo": {
+      "color": [
+        255,
+        140,
+        60,
+        255
+      ]
+    },
+    "robe": {
+      "color": [
+        238,
+        230,
+        214,
+        255
+      ],
+      "drape": [
+        120,
+        70,
+        36,
+        255
+      ],
+      "sash": [
+        206,
+        160,
+        80,
+        255
+      ]
+    },
+    "weapon": {
+      "type": "sword",
+      "length": 44,
+      "width": 2.4,
+      "blade": [
+        255,
+        248,
+        226,
+        255
+      ],
+      "edge": [
+        255,
+        255,
+        255,
+        255
+      ],
+      "glow": [
+        255,
+        190,
+        90,
+        190
+      ],
+      "guard": [
+        226,
+        186,
+        96,
+        255
+      ],
+      "grip": [
+        196,
+        160,
+        90,
+        255
+      ],
+      "hit_reach": 0.6
+    },
+    "fx": "holy"
+  },
+  "art": {
+    "portrait": "art/uriel/portrait.png",
+    "face": "art/uriel/face.png",
+    "source": "art/uriel/source-front.jpg",
+    "note": "select-screen portrait and icon from the front view (v1/front.webp); in-fight sprites from the side view and action poses cut from the turnaround sheet (v1/turnaround.webp) via rig-side.json"
+  },
+  "rig": "art/uriel/rig-side.json",
+  "stats": {
+    "life": 1150,
+    "attack": 118,
+    "defence": 118,
+    "back": 16,
+    "front": 18,
+    "height": 112,
+    "airjumps": 1,
+    "size": 1.0,
+    "walk": 3.1,
+    "run": 6.6,
+    "jump": 8.9
+  },
+  "moves": {
+    "special1": {
+      "name": "Rising Flame"
+    },
+    "special2": {
+      "name": "Ember Kick"
+    },
+    "super": {
+      "name": "Fire of God"
+    },
+    "special3": {
+      "name": "Flame of the East"
+    },
+    "combo": {
+      "name": "Light of the Watchers"
+    },
+    "finisher": {
+      "name": "Judgement Fire"
+    },
+    "special4": {
+      "name": "Flame of Heaven",
+      "kind": "beam",
+      "color": [
+        255,
+        130,
+        40
+      ]
+    }
+  },
+  "quotes": [
+    "I am the fire of God. Did you think you would not burn?",
+    "The light sees everything. Including your guard.",
+    "Ash and light. Choose."
+  ],
+  "theme": "aura",
+  "drawn": {
+    "120,130,131,150,151,154,155": {
+      "image": "art/uriel/cutout-side.png",
+      "ppu": 5.057,
+      "ground": 958,
+      "axis_x": 455,
+      "tilt": 2
+    },
+    "192": {
+      "image": "art/uriel/cutout-side.png",
+      "ppu": 5.057,
+      "ground": 958,
+      "axis_x": 455
+    },
+    "41,42,43": {
+      "image": "art/uriel/cutout-side.png",
+      "ppu": 5.057,
+      "ground": 958,
+      "axis_x": 455,
+      "tilt": -4
+    },
+    "44,45,46": {
+      "image": "art/uriel/cutout-side.png",
+      "ppu": 5.057,
+      "ground": 958,
+      "axis_x": 455,
+      "tilt": 3
+    },
+    "5000,5001,5002": {
+      "image": "art/uriel/cutout-side.png",
+      "ppu": 5.057,
+      "ground": 958,
+      "axis_x": 455,
+      "tilt": 8
+    },
+    "5005": {
+      "image": "art/uriel/cutout-side.png",
+      "ppu": 5.057,
+      "ground": 958,
+      "axis_x": 455,
+      "tilt": 3
+    },
+    "5010,5011,5012": {
+      "image": "art/uriel/cutout-side.png",
+      "ppu": 5.057,
+      "ground": 958,
+      "axis_x": 455,
+      "tilt": -7
+    },
+    "5015": {
+      "image": "art/uriel/cutout-side.png",
+      "ppu": 5.057,
+      "ground": 958,
+      "axis_x": 455,
+      "tilt": -2
+    },
+    "200-1,200-2,200-3,210-1,210-2,210-3,220-1,220-2,220-3,600-1,610-1,260-1,260-2,260-3,800,810-0,810-1,3000-1,3000-2,3000-3,3000-5": {
+      "image": "art/uriel/swing-side.png",
+      "ppu": 5.057,
+      "ground": 705,
+      "axis_x": 494
+    },
+    "180,181,182,186,190-2,190-3,191,195,196": {
+      "image": "art/uriel/throw-side.png",
+      "ppu": 5.057,
+      "ground": 727,
+      "axis_x": 495
+    },
+    "1000-1,1000-2,1000-3,3100-2,3100-3,3110-0,3110-1,3110-3,3110-4,3110-6,3110-7,3110-9": {
+      "image": "art/uriel/swing-side.png",
+      "ppu": 5.057,
+      "ground": 705,
+      "axis_x": 494
+    },
+    "1200-1,1200-2,1300-2,1300-3": {
+      "image": "art/uriel/throw-side.png",
+      "ppu": 5.057,
+      "ground": 727,
+      "axis_x": 495
+    }
+  },
+  "finisher_style": "plunge",
+  "finisher_desc": "rush: burning sword cuts, a launch, then a plunge of judgement fire",
+  "themes": [
+    "aura",
+    "hero",
+    "holy"
+  ],
+  "rig_out": 4.1
+}

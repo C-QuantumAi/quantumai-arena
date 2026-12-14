@@ -10,11 +10,11 @@ A free 2D fighting game built on Ikemen GO. This is a **beta**: expect bugs, and
 Each file has a `.sha256` next to it to check the download.
 
 **What's in it**
-- 14 fighters with entrances, rival intros, EX moves and finishers
+- 19 fighters with entrances, rival intros, EX moves and finishers (new: Archangel Michael, Archangel Gabriel, Archangel Raphael, Archangel Uriel and Metatron)
 - Physics-driven hit reactions: fighters recoil, get launched, bounce off the floor and get back up with momentum; capes, wings and robes trail behind their moves
-- 13 HD painted stages (new: Mount Sinai, Tower of Babylon, Sands of Egypt, Roman Coliseum), and the Brawl Room (up to 4 players) with 11 stages
+- 16 HD painted stages (new: Sodom & Gomorrah, The Walls of Jericho, Ayin Soph), and the Brawl Room (up to 4 players) with 11 stages
 - Music on every menu and every stage (tracks by Tanner Helland, CC BY 4.0)
-- Arcade, Versus, Training, Survival, Time Attack, and the Story Tower (10 chapters)
+- Arcade, Versus, Training, Survival, Time Attack, and the Story Tower (12 chapters)
 - Controller support (PlayStation, Xbox, Switch pads); Cross / A confirms, Circle / B goes back
 - Import your own MUGEN / Ikemen fighters and stages (400+ supported on the select screen)
 

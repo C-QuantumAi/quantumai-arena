@@ -1,0 +1,187 @@
+; Ayin Soph — QuantumAI Arena stage (tools/hdstageforge.py from art/stages-hd/ayinsoph.jpg)
+; The painting is shown at its own resolution; everything that moves is drawn from it.
+[Info]
+name = "Ayin Soph"
+displayname = "Ayin Soph"
+versiondate = 12,02,2026
+mugenversion = 1.1
+author = "QuantumAI"
+
+[Camera]
+startx = 0
+starty = 0
+boundleft = -115
+boundright = 115
+boundhigh = -25
+boundlow = 0
+tension = 50
+floortension = 0
+verticalfollow = .2
+overdrawhigh = 0
+overdrawlow = 0
+cuthigh = 0
+cutlow = 0
+zoomout = 1
+zoomin = 1
+
+[PlayerInfo]
+p1startx = -95
+p1starty = 0
+p1facing = 1
+p2startx = 95
+p2starty = 0
+p2facing = -1
+leftbound = -1000
+rightbound = 1000
+
+[Scaling]
+topz = 0
+botz = 50
+topscale = 1
+botscale = 1.2
+
+[Bound]
+screenleft = 15
+screenright = 15
+
+[StageInfo]
+zoffset = 205
+zoffsetlink =
+autoturn = 1
+resetBG = 1
+localcoord = 427, 240
+xscale = 1
+yscale = 1
+
+[Shadow]
+intensity = 110
+color = 0,0,0
+yscale = .3
+fade.range = 0, 0
+
+[Reflection]
+intensity = 30
+
+[Music]
+bgmusic = sound/faith.ogg
+bgmvolume = 100
+
+[BGdef]
+spr = ayinsoph.sff
+debugbg = 0
+
+[BG painting]
+type = normal
+spriteno = 0, 0
+start = 0, 205
+delta = 0.17, 0.3
+scalestart = 0.180814, 0.180814
+mask = 1
+layerno = 0
+
+[BG light]
+type = anim
+actionno = 100
+start = 0, 205
+delta = 0.17, 0.3
+scalestart = 0.361628, 0.361628
+mask = 1
+layerno = 0
+
+[BG glyphs]
+type = anim
+actionno = 101
+start = 0, 205
+delta = 0.17, 0.3
+scalestart = 0.180814, 0.180814
+mask = 1
+layerno = 0
+
+[BG floor]
+type = anim
+actionno = 102
+start = 0, 205
+delta = 0.17, 0.3
+scalestart = 0.180814, 0.180814
+mask = 1
+layerno = 0
+
+[BG motes]
+type = normal
+spriteno = 1, 0
+start = 0, 205
+delta = 0.75, 0.5
+scalestart = 0.180814, 0.180814
+mask = 1
+layerno = 0
+tile = 1,1
+velocity = 0.03, -0.25
+trans = add
+alpha = 230,256
+
+[BG stars]
+type = normal
+spriteno = 2, 0
+start = 0, 205
+delta = 0.6, 0.5
+scalestart = 0.180814, 0.180814
+mask = 1
+layerno = 0
+tile = 1,1
+velocity = 0.08, 0
+trans = add
+alpha = 200,256
+
+[Begin Action 100]
+100,0, 0,0, 9, , AS0D256
+100,0, 0,0, 9, , AS3D256
+100,0, 0,0, 9, , AS11D256
+100,0, 0,0, 9, , AS24D256
+100,0, 0,0, 9, , AS39D256
+100,0, 0,0, 9, , AS55D256
+100,0, 0,0, 9, , AS68D256
+100,0, 0,0, 9, , AS76D256
+100,0, 0,0, 9, , AS80D256
+100,0, 0,0, 9, , AS76D256
+100,0, 0,0, 9, , AS68D256
+100,0, 0,0, 9, , AS55D256
+100,0, 0,0, 9, , AS40D256
+100,0, 0,0, 9, , AS24D256
+100,0, 0,0, 9, , AS11D256
+100,0, 0,0, 9, , AS3D256
+
+[Begin Action 101]
+101,0, 0,0, 6, , AS20D256
+101,0, 0,0, 6, , AS23D256
+101,0, 0,0, 6, , AS33D256
+101,0, 0,0, 6, , AS47D256
+101,0, 0,0, 6, , AS65D256
+101,0, 0,0, 6, , AS82D256
+101,0, 0,0, 6, , AS96D256
+101,0, 0,0, 6, , AS106D256
+101,0, 0,0, 6, , AS110D256
+101,0, 0,0, 6, , AS106D256
+101,0, 0,0, 6, , AS96D256
+101,0, 0,0, 6, , AS82D256
+101,0, 0,0, 6, , AS65D256
+101,0, 0,0, 6, , AS47D256
+101,0, 0,0, 6, , AS33D256
+101,0, 0,0, 6, , AS23D256
+
+[Begin Action 102]
+102,0, 0,0, 4, , AS35D256
+102,0, 0,0, 4, , AS37D256
+102,0, 0,0, 4, , AS43D256
+102,0, 0,0, 4, , AS51D256
+102,0, 0,0, 4, , AS62D256
+102,0, 0,0, 4, , AS73D256
+102,0, 0,0, 4, , AS81D256
+102,0, 0,0, 4, , AS87D256
+102,0, 0,0, 4, , AS90D256
+102,0, 0,0, 4, , AS87D256
+102,0, 0,0, 4, , AS81D256
+102,0, 0,0, 4, , AS73D256
+102,0, 0,0, 4, , AS62D256
+102,0, 0,0, 4, , AS51D256
+102,0, 0,0, 4, , AS43D256
+102,0, 0,0, 4, , AS37D256

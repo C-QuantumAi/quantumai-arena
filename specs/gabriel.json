@@ -1,0 +1,260 @@
+{
+  "id": "gabriel",
+  "name": "Archangel Gabriel",
+  "displayname": "ARCHANGEL GABRIEL",
+  "author": "QuantumAI",
+  "archetype": "zoner",
+  "bio": "The messenger who stands in the presence of God. Gabriel brings the word, and the word is not always gentle: one blast of his trumpet carries across the whole field, and his sword of fire keeps the unworthy at a distance.",
+  "style": {
+    "body": [
+      240,
+      234,
+      222,
+      255
+    ],
+    "trim": [
+      212,
+      170,
+      90,
+      255
+    ],
+    "skin": [
+      214,
+      172,
+      138,
+      255
+    ],
+    "accent": [
+      255,
+      170,
+      80,
+      255
+    ],
+    "build": "tall",
+    "hair": {
+      "style": "buzz",
+      "color": [
+        196,
+        150,
+        80,
+        255
+      ]
+    },
+    "brow": [
+      196,
+      150,
+      80,
+      255
+    ],
+    "wings": {
+      "color": [
+        236,
+        140,
+        110,
+        255
+      ]
+    },
+    "halo": {
+      "color": [
+        255,
+        170,
+        80,
+        255
+      ]
+    },
+    "robe": {
+      "color": [
+        238,
+        232,
+        220,
+        255
+      ],
+      "drape": [
+        150,
+        30,
+        34,
+        255
+      ],
+      "sash": [
+        212,
+        170,
+        90,
+        255
+      ]
+    },
+    "weapon": {
+      "type": "sword",
+      "length": 44,
+      "width": 2.4,
+      "blade": [
+        255,
+        248,
+        226,
+        255
+      ],
+      "edge": [
+        255,
+        255,
+        255,
+        255
+      ],
+      "glow": [
+        255,
+        190,
+        90,
+        190
+      ],
+      "guard": [
+        226,
+        186,
+        96,
+        255
+      ],
+      "grip": [
+        196,
+        160,
+        90,
+        255
+      ],
+      "hit_reach": 0.6
+    },
+    "fx": "holy"
+  },
+  "art": {
+    "portrait": "art/gabriel/portrait.png",
+    "face": "art/gabriel/face.png",
+    "source": "art/gabriel/source-front.jpg",
+    "note": "select-screen portrait and icon from the front view (v1/front.webp); in-fight sprites from the side view and action poses cut from the turnaround sheet (v1/turnaround.webp) via rig-side.json"
+  },
+  "rig": "art/gabriel/rig-side.json",
+  "stats": {
+    "life": 1150,
+    "attack": 118,
+    "defence": 118,
+    "back": 16,
+    "front": 18,
+    "height": 112,
+    "airjumps": 1,
+    "size": 1.0,
+    "walk": 2.8,
+    "run": 6.0,
+    "jump": 8.8
+  },
+  "moves": {
+    "special1": {
+      "name": "Herald's Call"
+    },
+    "special2": {
+      "name": "Descent of the Messenger"
+    },
+    "super": {
+      "name": "Strength of God"
+    },
+    "special3": {
+      "name": "Swift Flight"
+    },
+    "combo": {
+      "name": "The Annunciation"
+    },
+    "finisher": {
+      "name": "The Last Trumpet"
+    },
+    "special4": {
+      "name": "Trumpet Blast",
+      "kind": "beam",
+      "color": [
+        255,
+        200,
+        110
+      ]
+    }
+  },
+  "quotes": [
+    "Hear the word, and tremble.",
+    "I stand in the presence of God. You stand in my way.",
+    "The trumpet sounds once. Listen."
+  ],
+  "theme": "holy",
+  "drawn": {
+    "120,130,131,150,151,154,155": {
+      "image": "art/gabriel/cutout-side.png",
+      "ppu": 4.664,
+      "ground": 748,
+      "axis_x": 400,
+      "tilt": 2
+    },
+    "192": {
+      "image": "art/gabriel/cutout-side.png",
+      "ppu": 4.664,
+      "ground": 748,
+      "axis_x": 400
+    },
+    "41,42,43": {
+      "image": "art/gabriel/cutout-side.png",
+      "ppu": 4.664,
+      "ground": 748,
+      "axis_x": 400,
+      "tilt": -4
+    },
+    "44,45,46": {
+      "image": "art/gabriel/cutout-side.png",
+      "ppu": 4.664,
+      "ground": 748,
+      "axis_x": 400,
+      "tilt": 3
+    },
+    "5000,5001,5002": {
+      "image": "art/gabriel/cutout-side.png",
+      "ppu": 4.664,
+      "ground": 748,
+      "axis_x": 400,
+      "tilt": 8
+    },
+    "5005": {
+      "image": "art/gabriel/cutout-side.png",
+      "ppu": 4.664,
+      "ground": 748,
+      "axis_x": 400,
+      "tilt": 3
+    },
+    "5010,5011,5012": {
+      "image": "art/gabriel/cutout-side.png",
+      "ppu": 4.664,
+      "ground": 748,
+      "axis_x": 400,
+      "tilt": -7
+    },
+    "5015": {
+      "image": "art/gabriel/cutout-side.png",
+      "ppu": 4.664,
+      "ground": 748,
+      "axis_x": 400,
+      "tilt": -2
+    },
+    "200-1,200-2,200-3,210-1,210-2,210-3,220-1,220-2,220-3,600-1,610-1,260-1,260-2,260-3,800,810-0,810-1,3000-1,3000-2,3000-3,3000-5": {
+      "image": "art/gabriel/swing-side.png",
+      "ppu": 4.664,
+      "ground": 853,
+      "axis_x": 522
+    },
+    "180,181,182,186,190-2,190-3,191,195,196": {
+      "image": "art/gabriel/blow-side.png",
+      "ppu": 4.664,
+      "ground": 872,
+      "axis_x": 567
+    },
+    "1000-1,1000-2,1300-2,1300-3,3100-2": {
+      "image": "art/gabriel/blow-side.png",
+      "ppu": 4.664,
+      "ground": 872,
+      "axis_x": 567
+    }
+  },
+  "finisher_desc": "10-hit full-screen blast of the last trumpet",
+  "themes": [
+    "holy",
+    "lightning",
+    "aura"
+  ],
+  "rig_out": 4.2
+}

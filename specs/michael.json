@@ -1,0 +1,254 @@
+{
+  "id": "michael",
+  "name": "Archangel Michael",
+  "displayname": "ARCHANGEL MICHAEL",
+  "author": "QuantumAI",
+  "archetype": "rushdown",
+  "bio": "Prince of the heavenly host, whose name asks a question no one can answer: Who is like God? Michael leads from the front. He closes in fast, cuts without pause, and casts down whatever rises against Heaven, as he once cast down the dragon.",
+  "style": {
+    "body": [
+      236,
+      232,
+      222,
+      255
+    ],
+    "trim": [
+      214,
+      176,
+      92,
+      255
+    ],
+    "skin": [
+      214,
+      172,
+      138,
+      255
+    ],
+    "accent": [
+      150,
+      205,
+      255,
+      255
+    ],
+    "build": "tall",
+    "hair": {
+      "style": "buzz",
+      "color": [
+        196,
+        160,
+        96,
+        255
+      ]
+    },
+    "brow": [
+      196,
+      160,
+      96,
+      255
+    ],
+    "wings": {
+      "color": [
+        236,
+        240,
+        248,
+        255
+      ]
+    },
+    "halo": {
+      "color": [
+        150,
+        205,
+        255,
+        255
+      ]
+    },
+    "robe": {
+      "color": [
+        232,
+        228,
+        216,
+        255
+      ],
+      "drape": [
+        52,
+        86,
+        160,
+        255
+      ],
+      "sash": [
+        214,
+        176,
+        92,
+        255
+      ]
+    },
+    "weapon": {
+      "type": "sword",
+      "length": 44,
+      "width": 2.4,
+      "blade": [
+        255,
+        248,
+        226,
+        255
+      ],
+      "edge": [
+        255,
+        255,
+        255,
+        255
+      ],
+      "glow": [
+        255,
+        190,
+        90,
+        190
+      ],
+      "guard": [
+        226,
+        186,
+        96,
+        255
+      ],
+      "grip": [
+        196,
+        160,
+        90,
+        255
+      ],
+      "hit_reach": 0.6
+    },
+    "fx": "holy"
+  },
+  "art": {
+    "portrait": "art/michael/portrait.png",
+    "face": "art/michael/face.png",
+    "source": "art/michael/source-front.jpg",
+    "note": "select-screen portrait and icon from the front view (v1/front.webp); in-fight sprites from the side view and action poses cut from the turnaround sheet (v1/turnaround.webp) via rig-side.json"
+  },
+  "rig": "art/michael/rig-side.json",
+  "stats": {
+    "life": 1150,
+    "attack": 118,
+    "defence": 118,
+    "back": 16,
+    "front": 18,
+    "height": 112,
+    "airjumps": 1,
+    "size": 1.0,
+    "walk": 3.0,
+    "run": 6.5,
+    "jump": 8.9
+  },
+  "moves": {
+    "special1": {
+      "name": "Rising Blade"
+    },
+    "special2": {
+      "name": "Sword of the Host"
+    },
+    "super": {
+      "name": "Who Is Like God"
+    },
+    "special3": {
+      "name": "Charge of the Host"
+    },
+    "combo": {
+      "name": "The Great Prince"
+    },
+    "finisher": {
+      "name": "War in Heaven"
+    },
+    "special4": {
+      "name": "Light of the Host"
+    }
+  },
+  "quotes": [
+    "Who is like God? Not you.",
+    "I cast down the dragon. You are smaller.",
+    "Stand with Heaven, or fall before it."
+  ],
+  "theme": "hero",
+  "drawn": {
+    "120,130,131,150,151,154,155": {
+      "image": "art/michael/cutout-side.png",
+      "ppu": 7.214,
+      "ground": 1130,
+      "axis_x": 465,
+      "tilt": 2
+    },
+    "192": {
+      "image": "art/michael/cutout-side.png",
+      "ppu": 7.214,
+      "ground": 1130,
+      "axis_x": 465
+    },
+    "41,42,43": {
+      "image": "art/michael/cutout-side.png",
+      "ppu": 7.214,
+      "ground": 1130,
+      "axis_x": 465,
+      "tilt": -4
+    },
+    "44,45,46": {
+      "image": "art/michael/cutout-side.png",
+      "ppu": 7.214,
+      "ground": 1130,
+      "axis_x": 465,
+      "tilt": 3
+    },
+    "5000,5001,5002": {
+      "image": "art/michael/cutout-side.png",
+      "ppu": 7.214,
+      "ground": 1130,
+      "axis_x": 465,
+      "tilt": 8
+    },
+    "5005": {
+      "image": "art/michael/cutout-side.png",
+      "ppu": 7.214,
+      "ground": 1130,
+      "axis_x": 465,
+      "tilt": 3
+    },
+    "5010,5011,5012": {
+      "image": "art/michael/cutout-side.png",
+      "ppu": 7.214,
+      "ground": 1130,
+      "axis_x": 465,
+      "tilt": -7
+    },
+    "5015": {
+      "image": "art/michael/cutout-side.png",
+      "ppu": 7.214,
+      "ground": 1130,
+      "axis_x": 465,
+      "tilt": -2
+    },
+    "200-1,200-2,200-3,210-1,210-2,210-3,220-1,220-2,220-3,600-1,610-1,260-1,260-2,260-3,800,810-0,810-1,3000-1,3000-2,3000-3,3000-5": {
+      "image": "art/michael/swing-side.png",
+      "ppu": 7.214,
+      "ground": 1235,
+      "axis_x": 611
+    },
+    "180,181,182,186,190-2,190-3,191,195,196": {
+      "image": "art/michael/swing-side.png",
+      "ppu": 7.214,
+      "ground": 1235,
+      "axis_x": 611
+    },
+    "1000-1,1000-2,1000-3,1100-1,1100-2,1100-3,1300-2,1300-3,3100-2,3100-3,3110-0,3110-1,3110-3,3110-4,3110-6,3110-7,3110-9": {
+      "image": "art/michael/swing-side.png",
+      "ppu": 7.214,
+      "ground": 1235,
+      "axis_x": 611
+    }
+  },
+  "finisher_style": "blades",
+  "finisher_desc": "rush: a storm of sword cuts, then the final cross that cast the dragon down",
+  "themes": [
+    "hero",
+    "holy",
+    "aura"
+  ]
+}
