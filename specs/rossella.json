@@ -35,9 +35,10 @@
   "art": {
     "portrait": "art/rossella/portrait.png",
     "face": "art/rossella/face.png",
-    "source": "art/rossella/source.jpg"
+    "source": "art/rossella/source.jpg",
+    "sprites": "in-fight sprites from the side views of the pose sheet art/rossella/v2/sheet.jpg (cut-outs in art/rossella/v2/); select-screen portrait unchanged"
   },
-  "rig": "art/rossella/rig.json",
+  "rig": "art/rossella/rig-v2.json",
   "stats": {
     "life": 940,
     "attack": 102,
@@ -68,6 +69,14 @@
     },
     "finisher": {
       "name": "Last Light"
+    },
+    "special4": {
+      "name": "Sidearm",
+      "kind": "rifle",
+      "muzzle": [
+        62,
+        0.5
+      ]
     }
   },
   "quotes": [
@@ -77,5 +86,79 @@
   ],
   "finisher_style": "blades",
   "finisher_desc": "rush: a storm of charged knife cuts, then a final cross",
-  "theme": "blades"
+  "theme": "blades",
+  "drawn": {
+    "120,130,131,154,155,150,151": {
+      "image": "art/rossella/v2/side-hd.png",
+      "ppu": 5.076,
+      "ground": 536,
+      "axis_x": 100,
+      "tilt": 2
+    },
+    "192": {
+      "image": "art/rossella/v2/side-hd.png",
+      "ppu": 5.076,
+      "ground": 536,
+      "axis_x": 100
+    },
+    "5000,5001,5002": {
+      "image": "art/rossella/v2/side-hd.png",
+      "ppu": 5.076,
+      "ground": 536,
+      "axis_x": 100,
+      "tilt": 8
+    },
+    "5005": {
+      "image": "art/rossella/v2/side-hd.png",
+      "ppu": 5.076,
+      "ground": 536,
+      "axis_x": 100,
+      "tilt": 3
+    },
+    "5010,5011,5012": {
+      "image": "art/rossella/v2/side-hd.png",
+      "ppu": 5.076,
+      "ground": 536,
+      "axis_x": 100,
+      "tilt": -7
+    },
+    "5015": {
+      "image": "art/rossella/v2/side-hd.png",
+      "ppu": 5.076,
+      "ground": 536,
+      "axis_x": 100,
+      "tilt": -2
+    },
+    "200-1,200-2,200-3,210-1,210-2,210-3,1100-1,1100-3,3000-1,3000-3,3110-0,3110-6,600-1,610-1": {
+      "image": "art/rossella/v2/punch-hd.png",
+      "ppu": 5.4,
+      "ground": 500,
+      "axis_x": 194
+    },
+    "220-1,220-2,220-3,260-1,260-2,260-3,1000-2,1000-3,3000-5,3110-3,3110-7,3110-9,3100-2,3100-3,180,181,182,186,190-2,190-3,191,195,196": {
+      "image": "art/rossella/v2/knives-hd.png",
+      "ppu": 5.4,
+      "ground": 501,
+      "axis_x": 167
+    },
+    "230-1,230-2,230-3,240-1,240-2,240-3,250-1,250-2,250-3,3000-4,3110-2,3110-5,630-1,640-1": {
+      "image": "art/rossella/v2/kick-hd.png",
+      "ppu": 5.076,
+      "ground": 420,
+      "axis_x": 189
+    },
+    "41,42,43,44,45,46": {
+      "image": "art/rossella/v2/jump-hd.png",
+      "ppu": 5.4,
+      "ground": 499,
+      "axis_x": 200
+    },
+    "1300-1,1300-2,1300-3": {
+      "image": "art/rossella/v2/shooting-hd.png",
+      "ppu": 5.4,
+      "ground": 492,
+      "axis_x": 178
+    }
+  },
+  "rig_out": 3.6
 }

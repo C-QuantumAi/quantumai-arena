@@ -1,0 +1,114 @@
+{
+ "source": "art/cipher/v2/side-hd.png",
+ "px_per_unit": 5.858,
+ "ground": 742,
+ "axis_x": 240,
+ "joints": {
+  "head_top": [
+   205,
+   15
+  ],
+  "neck": [
+   215,
+   150
+  ],
+  "hip": [
+   230,
+   380
+  ],
+  "shoulder_f": [
+   240,
+   180
+  ],
+  "elbow_f": [
+   240,
+   300
+  ],
+  "wrist_f": [
+   260,
+   390
+  ],
+  "hip_f": [
+   240,
+   395
+  ],
+  "knee_f": [
+   240,
+   560
+  ],
+  "foot_f": [
+   245,
+   735
+  ]
+ },
+ "plant_feet": true,
+ "leg_stretch": 1.08,
+ "torso_z": 3,
+ "hit_reach": 0.7,
+ "clip_below_ground": true,
+ "auto_texture": false,
+ "fill_detail": 0.15,
+ "span_fill": true,
+ "fill_lift": 0.5,
+ "fill_soften": 12,
+ "back_leg": {
+  "shift": [
+   40,
+   -25
+  ],
+  "shade": 0.72,
+  "z": 1
+ },
+ "parts": {
+  "leg_f": {
+   "bone": "leg_f",
+   "z": 2,
+   "poly": [
+    [
+     190,
+     385
+    ],
+    [
+     300,
+     385
+    ],
+    [
+     310,
+     480
+    ],
+    [
+     300,
+     560
+    ],
+    [
+     330,
+     620
+    ],
+    [
+     350,
+     700
+    ],
+    [
+     340,
+     745
+    ],
+    [
+     180,
+     745
+    ],
+    [
+     195,
+     640
+    ],
+    [
+     195,
+     520
+    ],
+    [
+     185,
+     450
+    ]
+   ]
+  }
+ }
+}

@@ -1,0 +1,110 @@
+{
+ "source": "art/stuntz/v2/side-hd.png",
+ "px_per_unit": 5.297,
+ "ground": 668,
+ "axis_x": 150,
+ "joints": {
+  "head_top": [
+   150,
+   8
+  ],
+  "neck": [
+   160,
+   120
+  ],
+  "hip": [
+   150,
+   335
+  ],
+  "shoulder_f": [
+   160,
+   160
+  ],
+  "elbow_f": [
+   165,
+   260
+  ],
+  "wrist_f": [
+   180,
+   330
+  ],
+  "hip_f": [
+   155,
+   345
+  ],
+  "knee_f": [
+   155,
+   490
+  ],
+  "foot_f": [
+   150,
+   660
+  ]
+ },
+ "plant_feet": true,
+ "leg_stretch": 1.08,
+ "torso_z": 3,
+ "hit_reach": 0.6,
+ "clip_below_ground": true,
+ "auto_texture": false,
+ "fill_detail": 0.15,
+ "span_fill": true,
+ "fill_lift": 0.5,
+ "fill_soften": 12,
+ "back_leg": {
+  "shift": [
+   25,
+   -14
+  ],
+  "shade": 0.72,
+  "z": 1
+ },
+ "parts": {
+  "leg_f": {
+   "bone": "leg_f",
+   "z": 2,
+   "poly": [
+    [
+     100,
+     335
+    ],
+    [
+     215,
+     335
+    ],
+    [
+     210,
+     450
+    ],
+    [
+     200,
+     540
+    ],
+    [
+     215,
+     600
+    ],
+    [
+     215,
+     672
+    ],
+    [
+     95,
+     672
+    ],
+    [
+     105,
+     590
+    ],
+    [
+     110,
+     480
+    ],
+    [
+     100,
+     400
+    ]
+   ]
+  }
+ }
+}

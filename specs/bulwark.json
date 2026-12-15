@@ -35,9 +35,10 @@
   "art": {
     "portrait": "art/bulwark/portrait.png",
     "face": "art/bulwark/face.png",
-    "source": "art/bulwark/source.jpg"
+    "source": "art/bulwark/source.jpg",
+    "sprites": "in-fight sprites from the side views of the pose sheet art/bulwark/v2/sheet.jpg (cut-outs in art/bulwark/v2/); select-screen portrait unchanged"
   },
-  "rig": "art/bulwark/rig.json",
+  "rig": "art/bulwark/rig-v2.json",
   "stats": {
     "life": 1150,
     "attack": 118,
@@ -78,5 +79,104 @@
     "Try the password again. Slowly."
   ],
   "finisher_style": "quake",
-  "theme": "vault"
+  "theme": "vault",
+  "drawn": {
+    "41,42,43": {
+      "image": "art/bulwark/v2/side-hd.png",
+      "ppu": 5.61,
+      "ground": 728,
+      "axis_x": 160,
+      "tilt": -4
+    },
+    "44,45,46": {
+      "image": "art/bulwark/v2/side-hd.png",
+      "ppu": 5.61,
+      "ground": 728,
+      "axis_x": 160,
+      "tilt": 3
+    },
+    "192": {
+      "image": "art/bulwark/v2/side-hd.png",
+      "ppu": 5.61,
+      "ground": 728,
+      "axis_x": 160
+    },
+    "5000,5001,5002": {
+      "image": "art/bulwark/v2/side-hd.png",
+      "ppu": 5.61,
+      "ground": 728,
+      "axis_x": 160,
+      "tilt": 8
+    },
+    "5005": {
+      "image": "art/bulwark/v2/side-hd.png",
+      "ppu": 5.61,
+      "ground": 728,
+      "axis_x": 160,
+      "tilt": 3
+    },
+    "5010,5011,5012": {
+      "image": "art/bulwark/v2/side-hd.png",
+      "ppu": 5.61,
+      "ground": 728,
+      "axis_x": 160,
+      "tilt": -7
+    },
+    "5015": {
+      "image": "art/bulwark/v2/side-hd.png",
+      "ppu": 5.61,
+      "ground": 728,
+      "axis_x": 160,
+      "tilt": -2
+    },
+    "200-1,200-2,200-3,210-1,210-2,210-3,150,151,1100-1,1100-2,3100-2,3100-3,3110-0,3110-3": {
+      "image": "art/bulwark/v2/shieldhit-hd.png",
+      "ppu": 5.61,
+      "ground": 539,
+      "axis_x": 214
+    },
+    "220-1,260-1,3000-5,1000-2,1000-3,3110-1,3110-4": {
+      "image": "art/bulwark/v2/hammerup-hd.png",
+      "ppu": 5.61,
+      "ground": 601,
+      "axis_x": 153
+    },
+    "220-2,220-3,260-2,260-3,3000-1,3000-3,3110-2,3110-5,3110-7,600-1,610-1": {
+      "image": "art/bulwark/v2/hammerdown-hd.png",
+      "ppu": 5.61,
+      "ground": 524,
+      "axis_x": 384
+    },
+    "230-1,230-2,230-3,240-1,240-2,240-3,3000-4,630-1,640-1": {
+      "image": "art/bulwark/v2/kick-hd.png",
+      "ppu": 5.61,
+      "ground": 547,
+      "axis_x": 233
+    },
+    "250-1,250-2,250-3": {
+      "image": "art/bulwark/v2/stomp-hd.png",
+      "ppu": 5.61,
+      "ground": 555,
+      "axis_x": 265
+    },
+    "120,130,131,154,155": {
+      "image": "art/bulwark/v2/block-hd.png",
+      "ppu": 5.61,
+      "ground": 541,
+      "axis_x": 171
+    },
+    "1200-1,1200-2,1200-3,3110-6": {
+      "image": "art/bulwark/v2/shieldthrow-hd.png",
+      "ppu": 5.61,
+      "ground": 527,
+      "axis_x": 184
+    },
+    "180,181,182,186,190-2,190-3,191,195,196": {
+      "image": "art/bulwark/v2/power-hd.png",
+      "ppu": 5.61,
+      "ground": 551,
+      "axis_x": 148
+    }
+  },
+  "rig_out": 3.6
 }

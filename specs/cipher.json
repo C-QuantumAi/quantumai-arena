@@ -35,9 +35,10 @@
   "art": {
     "portrait": "art/cipher/portrait.png",
     "face": "art/cipher/face.png",
-    "source": "art/cipher/source.jpg"
+    "source": "art/cipher/source.jpg",
+    "sprites": "in-fight sprites from the side views of the pose sheet art/cipher/v2/sheet.jpg (cut-outs in art/cipher/v2/); select-screen portrait unchanged"
   },
-  "rig": "art/cipher/rig.json",
+  "rig": "art/cipher/rig-v2.json",
   "stats": {
     "life": 900,
     "attack": 96,
@@ -78,5 +79,92 @@
     "Distance is a feature."
   ],
   "finisher_style": "arrow_rain",
-  "theme": "glyph"
+  "theme": "glyph",
+  "drawn": {
+    "41,42,43": {
+      "image": "art/cipher/v2/side-hd.png",
+      "ppu": 5.858,
+      "ground": 742,
+      "axis_x": 240,
+      "tilt": -4
+    },
+    "44,45,46": {
+      "image": "art/cipher/v2/side-hd.png",
+      "ppu": 5.858,
+      "ground": 742,
+      "axis_x": 240,
+      "tilt": 3
+    },
+    "192": {
+      "image": "art/cipher/v2/side-hd.png",
+      "ppu": 5.858,
+      "ground": 742,
+      "axis_x": 240
+    },
+    "5000,5001,5002": {
+      "image": "art/cipher/v2/side-hd.png",
+      "ppu": 5.858,
+      "ground": 742,
+      "axis_x": 240,
+      "tilt": 8
+    },
+    "5005": {
+      "image": "art/cipher/v2/side-hd.png",
+      "ppu": 5.858,
+      "ground": 742,
+      "axis_x": 240,
+      "tilt": 3
+    },
+    "5010,5011,5012": {
+      "image": "art/cipher/v2/side-hd.png",
+      "ppu": 5.858,
+      "ground": 742,
+      "axis_x": 240,
+      "tilt": -7
+    },
+    "5015": {
+      "image": "art/cipher/v2/side-hd.png",
+      "ppu": 5.858,
+      "ground": 742,
+      "axis_x": 240,
+      "tilt": -2
+    },
+    "200-1,200-2,200-3,210-1,210-2,210-3,150,151": {
+      "image": "art/cipher/v2/shieldhit-hd.png",
+      "ppu": 5.858,
+      "ground": 624,
+      "axis_x": 284
+    },
+    "220-1,220-2,220-3,260-1,260-2,260-3,3110-3,3110-7": {
+      "image": "art/cipher/v2/shieldthrow-hd.png",
+      "ppu": 5.858,
+      "ground": 624,
+      "axis_x": 312
+    },
+    "230-1,230-2,230-3,240-1,240-2,240-3,250-1,250-2,250-3,1100-1,3000-4,630-1,640-1,3110-2,3110-5": {
+      "image": "art/cipher/v2/kick-hd.png",
+      "ppu": 5.858,
+      "ground": 659,
+      "axis_x": 311
+    },
+    "1000-1,1000-2,3100-2,3000-1,3000-3,3000-5,600-1,610-1,3110-0,3110-6,3110-9": {
+      "image": "art/cipher/v2/bow-hd.png",
+      "ppu": 5.858,
+      "ground": 701,
+      "axis_x": 302
+    },
+    "120,130,131,154,155": {
+      "image": "art/cipher/v2/block-hd.png",
+      "ppu": 5.858,
+      "ground": 637,
+      "axis_x": 299
+    },
+    "180,181,182,186,190-2,190-3,191,195,196": {
+      "image": "art/cipher/v2/power-hd.png",
+      "ppu": 5.858,
+      "ground": 671,
+      "axis_x": 312
+    }
+  },
+  "rig_out": 3.6
 }

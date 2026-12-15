@@ -1,0 +1,114 @@
+{
+ "source": "art/axis/v2/side-hd.png",
+ "px_per_unit": 4.399,
+ "ground": 498,
+ "axis_x": 95,
+ "joints": {
+  "head_top": [
+   95,
+   8
+  ],
+  "neck": [
+   100,
+   95
+  ],
+  "hip": [
+   95,
+   255
+  ],
+  "shoulder_f": [
+   95,
+   125
+  ],
+  "elbow_f": [
+   90,
+   200
+  ],
+  "wrist_f": [
+   110,
+   270
+  ],
+  "hip_f": [
+   100,
+   265
+  ],
+  "knee_f": [
+   95,
+   380
+  ],
+  "foot_f": [
+   90,
+   490
+  ]
+ },
+ "plant_feet": true,
+ "leg_stretch": 1.08,
+ "torso_z": 3,
+ "hit_reach": 0.75,
+ "clip_below_ground": true,
+ "auto_texture": false,
+ "fill_detail": 0.15,
+ "span_fill": true,
+ "fill_lift": 0.5,
+ "fill_soften": 12,
+ "back_leg": {
+  "shift": [
+   25,
+   -12
+  ],
+  "shade": 0.72,
+  "z": 1
+ },
+ "parts": {
+  "leg_f": {
+   "bone": "leg_f",
+   "z": 2,
+   "poly": [
+    [
+     55,
+     255
+    ],
+    [
+     140,
+     255
+    ],
+    [
+     145,
+     330
+    ],
+    [
+     130,
+     380
+    ],
+    [
+     140,
+     440
+    ],
+    [
+     150,
+     470
+    ],
+    [
+     140,
+     500
+    ],
+    [
+     45,
+     500
+    ],
+    [
+     55,
+     440
+    ],
+    [
+     60,
+     380
+    ],
+    [
+     50,
+     320
+    ]
+   ]
+  }
+ }
+}

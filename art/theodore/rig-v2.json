@@ -1,0 +1,114 @@
+{
+ "source": "art/theodore/v2/side-hd.png",
+ "px_per_unit": 6.325,
+ "ground": 748,
+ "axis_x": 110,
+ "joints": {
+  "head_top": [
+   110,
+   5
+  ],
+  "neck": [
+   110,
+   120
+  ],
+  "hip": [
+   110,
+   420
+  ],
+  "shoulder_f": [
+   100,
+   190
+  ],
+  "elbow_f": [
+   140,
+   300
+  ],
+  "wrist_f": [
+   180,
+   330
+  ],
+  "hip_f": [
+   105,
+   430
+  ],
+  "knee_f": [
+   105,
+   580
+  ],
+  "foot_f": [
+   105,
+   740
+  ]
+ },
+ "plant_feet": true,
+ "leg_stretch": 1.08,
+ "torso_z": 3,
+ "hit_reach": 1.0,
+ "clip_below_ground": true,
+ "auto_texture": false,
+ "fill_detail": 0.15,
+ "span_fill": true,
+ "fill_lift": 0.5,
+ "fill_soften": 12,
+ "back_leg": {
+  "shift": [
+   30,
+   -18
+  ],
+  "shade": 0.72,
+  "z": 1
+ },
+ "parts": {
+  "leg_f": {
+   "bone": "leg_f",
+   "z": 2,
+   "poly": [
+    [
+     45,
+     420
+    ],
+    [
+     165,
+     420
+    ],
+    [
+     165,
+     520
+    ],
+    [
+     150,
+     600
+    ],
+    [
+     160,
+     680
+    ],
+    [
+     175,
+     700
+    ],
+    [
+     175,
+     755
+    ],
+    [
+     35,
+     755
+    ],
+    [
+     45,
+     680
+    ],
+    [
+     50,
+     600
+    ],
+    [
+     40,
+     500
+    ]
+   ]
+  }
+ }
+}
