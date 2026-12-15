@@ -15,5 +15,6 @@ return {
 	{ id = "coliseum", name = "Roman Coliseum", def = "stages/coliseum.def", preview = 12, blurb = "The Roman Coliseum, the crowd on its feet for the next fight." },
 	{ id = "sodom", name = "Sodom & Gomorrah", def = "stages/sodom.def", preview = 13, blurb = "Sodom and Gomorrah burn below as the angels pass over; a pillar of salt looks back." },
 	{ id = "jericho", name = "The Walls of Jericho", def = "stages/jericho.def", preview = 14, blurb = "The walls of Jericho come down at the trumpet's blast, the Ark carried before them." },
-	{ id = "ayinsoph", name = "Ayin Soph", def = "stages/ayinsoph.def", preview = 15, blurb = "Ayin Soph, the Infinite: a platform before the endless light, the cube of creation turning in the stars." },
+	{ id = "redsea", name = "Splitting The Red Sea", def = "stages/redsea.def", preview = 15, blurb = "The Red Sea splits in two, walls of water on either side, as Israel crosses on dry ground." },
+	{ id = "ayinsoph", name = "Ayin Soph", def = "stages/ayinsoph.def", preview = 16, blurb = "Ayin Soph, the Infinite: a platform before the endless light, the cube of creation turning in the stars." },
 }

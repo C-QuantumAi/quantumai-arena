@@ -93,7 +93,7 @@ Pick your fighter on the select screen, then **choose every opponent yourself**:
 
 ## Story Tower and the Vault
 
-**Story Tower** (title menu) is a twelve-chapter story: a forked signal turns the fighters against each other, and each chapter puts you in a fighter's place (AXIS → Volt → Cipher → Bulwark → Yosef → Lior → Nephilim → General Theodore → Israel → Archangel Gabriel at Sodom & Gomorrah → Archangel Michael at the Walls of Jericho → Yosef), ending in the Vault. Lose and you can continue. The script is `data/arena/tower.lua`, declared in `data/select.def [StoryMode]`.
+**Story Tower** (title menu) is a fourteen-chapter story: a forked signal turns the fighters against each other, and each chapter puts you in a fighter's place (AXIS → Volt → Cipher → Bulwark → Yosef → Lior → Nephilim → General Theodore → Israel → Archangel Gabriel at Sodom & Gomorrah → Archangel Michael at the Walls of Jericho → Archangel Uriel at the Red Sea → Metatron in Ayin Soph → Yosef), ending in the Vault. Lose and you can continue. The script is `data/arena/tower.lua`, declared in `data/select.def [StoryMode]`.
 
 **The Vault** spends **QAI Credits** on fighter skins (Shadow, Frost, Crimson, Ember, Gold, Holo, 100–600 credits each), per fighter. Credits are earned in every mode except Training and Watch:
 
@@ -242,7 +242,9 @@ release workflow. Publish a release on GitHub (or run the workflow from the Acti
 with a version such as `v0.1.4-beta`) and GitHub Actions builds
 `QuantumAI-Arena-Setup.exe` (Inno Setup, script in `installer/`),
 `QuantumAI-Arena-macOS.dmg` and `QuantumAI-Arena-{Windows,macOS,Linux}.zip`,
-each with a SHA-256 file, and attaches them to the release itself. Pushes to `main` only
+each with a SHA-256 file. A release gets one download per platform (the Windows installer, the
+macOS disk image and the Linux zip); the portable Windows and macOS zips are added only when
+the workflow is run with **portable** ticked. Pushes to `main` only
 test the build: nothing is uploaded, so they use no Actions storage. A file of 2 GiB or
 more (GitHub's per-file limit for releases) is split into parts with joining instructions.
 The quantumai.computer Downloads page can read that release exactly like the Vault's.

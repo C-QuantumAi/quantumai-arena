@@ -1,6 +1,6 @@
 -- QuantumAI Arena — Story Tower ("The Tower").
 -- Run by the engine's story-mode flow (data/select.def [StoryMode] → path).
--- Twelve chapters; each one hands you a fighter, like a story-mode
+-- Fourteen chapters; each one hands you a fighter, like a story-mode
 -- climb. Lose and you can continue; press Esc on a chapter card to leave.
 -- First-time chapter clears and conquering the Tower award QAI Credits
 -- (data/arena/vault.lua).
@@ -143,7 +143,31 @@ local CHAPTERS = {
 		you = 'You play Archangel Michael',
 	},
 	{
-		title = 'CHAPTER 12 · THE VAULT', p1 = 'yosef', p2 = 'axis', stage = 'stages/vault.def', final = true,
+		title = 'CHAPTER 12 · SPLITTING THE RED SEA', p1 = 'uriel', p2 = 'theodore', stage = 'stages/redsea.def',
+		story = {
+			'The sea stands up in two walls and the people cross on',
+			'dry ground. Archangel Uriel, the fire of God, burns as',
+			'the pillar between them and the chariots behind.',
+			'',
+			'The signal has General Theodore leading the pursuit.',
+			'Stop him on the sea floor before the waters close.',
+		},
+		you = 'You play Archangel Uriel',
+	},
+	{
+		title = 'CHAPTER 13 · AYIN SOPH', p1 = 'metatron', p2 = 'satan', stage = 'stages/ayinsoph.def',
+		story = {
+			'Beyond every gate is Ayin Soph, the endless light, and',
+			'the corrupted signal has followed the fighters there.',
+			'',
+			'Metatron, the scribe beside the Throne, keeps the record',
+			'of everything that was ever written. The Satan has come',
+			'to rewrite it. Close the book on him.',
+		},
+		you = 'You play Metatron',
+	},
+	{
+		title = 'CHAPTER 14 · THE VAULT', p1 = 'yosef', p2 = 'axis', stage = 'stages/vault.def', final = true,
 		story = {
 			'The source lies in the Vault, where the quantum keys',
 			'of the whole network are kept.',
@@ -158,7 +182,7 @@ local CHAPTERS = {
 
 local function run()
 	if panel('THE TOWER', {
-		'Twelve chapters. One corrupted signal.',
+		'Fourteen chapters. One corrupted signal.',
 		'',
 		'Each chapter puts you in a fighter\'s place.',
 		'Lose and you can continue. Clearing a chapter for the',

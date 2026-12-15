@@ -39,6 +39,7 @@ TRACKS = {
     "faith": "Faith",
     "deeper": "Deeper",
     "tiberian-national-anthem": "Tiberian National Anthem",
+    "wild-waters": "Wild Waters",
 }
 
 # menus (data/arena/system.def [Music])
@@ -69,6 +70,7 @@ STAGES = {
     "coliseum": "now-or-never",        # Roman Coliseum
     "sodom": "deeper",                 # Sodom & Gomorrah
     "jericho": "tiberian-national-anthem",  # The Walls of Jericho
+    "redsea": "wild-waters",           # Splitting The Red Sea
     "ayinsoph": "faith",               # Ayin Soph
     # brawl
     "skyledger": "cyarons-gate",
