@@ -17,7 +17,7 @@ Usage:
 
 No third-party deps beyond Pillow.
 """
-import json, math, os, struct, sys, zlib, io
+import json, math, os, struct, sys, zlib, io, hashlib
 from PIL import Image, ImageDraw, ImageFilter
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from hdraw import HD
@@ -731,8 +731,8 @@ def write_air(path, table, frame_index, name, style=None, boxes=None, fxscale=1.
                         # projectile boxes are scaled by the character's [Size] scale, sprites are not
                         b = [round(v * fxscale) for v in box]
                         lines.append(f"{kind}: 1"); lines.append(f" {kind}[0] = {b[0]},{b[1]},{b[2]},{b[3]}")
-                # effect sprites are drawn at FX_SCALE px per unit; the frame scales them back
-                sc = round(1 / FX_SCALE, 6)
+                # effect sprites are drawn at fx["res"] px per unit; the frame scales them back
+                sc = round(1 / fx.get("res", FX_SCALE), 6)
                 lines.append(f"{g},{n},0,0, {ticks}, {flags or ''}, , {sc}, {sc}")
                 continue
             if boxes is not None:     # painted rig: boxes measured on the rig, in sprite pixels
@@ -4337,6 +4337,11 @@ def _render_fx_units(fx, style, spec):
 RIG_OUT = 4.5   # px per game unit for painted (rigged) characters: 1080p (240 units x 4.5)
 
 FX_SCALE = 4.5   # effect sprites: px per game unit (1080p); the AIR frames show them at 1/FX_SCALE
+# Effects are most of a fighter's texture memory. Glows, fire, light and smoke are soft, so they
+# are drawn at half resolution (FX_LOW px per unit) and shown twice as big; effects with text or
+# a portrait in them stay at full resolution so the lettering stays sharp.
+FX_LOW = 2.25
+FX_SHARP = {"banner", "stamp", "cutin", "finish", "rival", "label", "label2", "parry"}
 
 def _FXR(w, h):
     return (max(1, int(round(w * FX_SCALE))), max(1, int(round(h * FX_SCALE))))
@@ -4363,17 +4368,24 @@ class _FXFilter:
         return _PFilter.GaussianBlur(r * FX_SCALE)
 
 def render_fx(fx, style, spec):
-    """Effect sprites at FX_SCALE px per unit. Returns (image, axis_x, axis_y) in pixels."""
-    from hdraw import HD as _HD
-    assert abs(_HD.S - FX_SCALE) < 1e-6
+    """Effect sprites at fx["res"] px per unit (FX_SCALE for sharp ones, FX_LOW for soft ones).
+    Returns (image, axis_x, axis_y) in pixels; write_air shows the frame at 1/fx["res"]."""
+    global FX_SCALE
+    import hdraw as _hdm
+    res = 4.5 if fx["kind"] in FX_SHARP else FX_LOW
+    fx["res"] = res
     g = globals()
     saved = g["Image"], g["ImageDraw"], g["ImageFilter"]
+    saved_s = FX_SCALE, _hdm.S, _hdm.HD.S
+    FX_SCALE = _hdm.S = _hdm.HD.S = res
     g["Image"], g["ImageDraw"], g["ImageFilter"] = _FXImage(), _FXDraw(), _FXFilter()
     try:
         img, ax, ay = _render_fx_units(fx, style, spec)
+        out = img, int(round(ax * res)), int(round(ay * res))
     finally:
         g["Image"], g["ImageDraw"], g["ImageFilter"] = saved
-    return img, int(round(ax * FX_SCALE)), int(round(ay * FX_SCALE))
+        FX_SCALE, _hdm.S, _hdm.HD.S = saved_s
+    return out
 
 # Body motion per animation (forward, up), used for follow-through: wings, capes and robes
 # trail behind it. The engine moves the fighter, not the pose, so this is said here.
@@ -4483,6 +4495,11 @@ def build(spec, out_root, write_png_dump=False):
             p = fr[0]
             if len(fr) > 4:   # effect sprite
                 img, ax, ay = render_fx(fr[4], style, spec)
+                fkey = ("fx", fr[4]["res"], img.size, ax, ay, hashlib.sha1(img.tobytes()).hexdigest())
+                if fkey in seen:          # identical effect frame (holds, empty fade ends): reuse it
+                    frame_index[(no, i)] = seen[fkey]
+                    continue
+                seen[fkey] = (no, i)
                 sprites.append((no, i, img, ax, ay))
             elif rig:
                 mot = frame_motion(no, table[no], i) if rig_motion else (0.0, 0.0)

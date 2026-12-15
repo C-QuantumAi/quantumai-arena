@@ -78,6 +78,8 @@ Source: "{#Src}\save\config.ini"; DestDir: "{app}\save"; Flags: onlyifdoesntexis
 [INI]
 ; A config.ini kept from an earlier install must still point at the Arena screenpack
 Filename: "{app}\save\config.ini"; Section: "Config"; Key: "Motif"; String: "data/arena/system.def"
+; and must not preload the next opponent during a match (painted fighters are too big for three at once)
+Filename: "{app}\save\config.ini"; Section: "Config"; Key: "TurnsLoading"; String: "0"
 
 [Icons]
 Name: "{autoprograms}\{#AppName}"; Filename: "{app}\{#AppExe}"; WorkingDir: "{app}"; IconFilename: "{app}\{#AppExe}"; Comment: "Play QuantumAI Arena"
