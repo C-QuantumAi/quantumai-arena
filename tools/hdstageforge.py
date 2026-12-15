@@ -161,6 +161,49 @@ def glass_floor(w, h, line, tint, seed):
     ImageDraw.Draw(im).line([(0, 1), (w, 1)], fill=line + (255,), width=2)
     return im
 
+def deck_floor(w, h, spec):
+    """A solid platform for paintings with no ground at all (space, data worlds): a polished
+    deck seen in perspective, panel seams running to a vanishing point, a glowing lip where
+    the far edge meets the painting. Returns (image, top) like rock_floor: the surface starts
+    `top` units above the fighters' feet, so they stand on it rather than on its edge."""
+    rng = np.random.default_rng(spec.get("seed", 7))
+    top = int(spec.get("top", 14) * PX)
+    H2 = h + top
+    base = np.array(spec.get("base", (30, 34, 46)), np.float32)
+    line = np.array(spec.get("line", (90, 220, 255)), np.float32)
+    yv = np.linspace(0, 1, H2, dtype=np.float32)[:, None]
+    # surface: lit near the far edge by the scene, darker toward the viewer
+    shade = (1.25 - 0.55 * yv)
+    tex = np.ones((H2, w, 3), np.float32) * base * shade[:, :, None]
+    # brushed-metal grain
+    grain = rng.normal(0, 1, (H2, w // 4 + 1)).astype(np.float32)
+    grain = np.repeat(grain, 4, axis=1)[:, :w]
+    grain = np.asarray(Image.fromarray(((grain * 18) + 128).clip(0, 255).astype(np.uint8)).filter(ImageFilter.GaussianBlur(1.2))).astype(np.float32) - 128
+    tex += grain[:, :, None] * 0.35
+    im = Image.fromarray(np.clip(tex, 0, 255).astype(np.uint8), "RGB").convert("RGBA")
+    d = ImageDraw.Draw(im)
+    lc = tuple(int(v) for v in line)
+    # seams across the deck, closer together toward the far edge (perspective)
+    for k in range(1, 9):
+        y = int(H2 * (k / 9.0) ** 1.8)
+        d.line([(0, y), (w, y)], fill=lc + (int(28 + 7 * k),), width=2)
+    # seams running to a vanishing point far above the deck
+    cx, vy = w / 2, -H2 * 2.6
+    for k in range(-22, 23):
+        xb = cx + k * 150 * PX / 5.53
+        xt = cx + (xb - cx) * (0 - vy) / (H2 - vy)
+        d.line([(xt, 0), (xb, H2)], fill=lc + (40,), width=2)
+    # glowing lip along the far edge
+    g = Image.new("RGBA", im.size, (0, 0, 0, 0))
+    ImageDraw.Draw(g).rectangle([0, 0, w, 6], fill=lc + (230,))
+    im.alpha_composite(g.filter(ImageFilter.GaussianBlur(7)))
+    ImageDraw.Draw(im).line([(0, 1), (w, 1)], fill=lc + (255,), width=3)
+    # soft shadow just under the lip, so the deck reads as a raised surface
+    sh = Image.new("RGBA", im.size, (0, 0, 0, 0))
+    ImageDraw.Draw(sh).rectangle([0, 8, w, 8 + int(1.2 * PX)], fill=(0, 0, 0, 70))
+    im.alpha_composite(sh.filter(ImageFilter.GaussianBlur(4)))
+    return im, top
+
 def rock_floor(img, w, h, spec):
     """A ground the fighters stand on, for paintings whose view has none (e.g. a far valley
     below the feet): the painting's own rock, re-laid as a near ledge (random overlapping
@@ -218,7 +261,8 @@ def spec_ledger(img, a):
     core = mask_white(a, 0.86, 0.45) * 1.0
     data = mask_cyan(a, 0.45)
     return dict(
-        title="On the Ledger", gy=1228, floor=((80, 230, 255), (4, 14, 30)), refl=50,
+        title="On the Ledger", gy=1228, floor=None, refl=40,
+        deck=dict(base=(22, 34, 52), line=(80, 230, 255), top=14, seed=21),
         pulses=[("cores", overlay(img, core, blur=14, gain=1.3), 90, 30, 165),
                 ("chains", overlay(img, data * 0.8, blur=0), 140, 0, 120)],
         drift=[("rain", datarain(2576, 1438, (90, 230, 255), 7), (0, 0.35), 0.6, 150),
@@ -269,7 +313,8 @@ def spec_horizon(img, a):
     big = np.asarray(Image.fromarray((w * 255).astype(np.uint8)).filter(ImageFilter.GaussianBlur(5))).astype(np.float32) / 255
     stars = np.clip(w - big * 1.6, 0, 1) * (big < 0.35)      # only small points of light: the stars
     return dict(
-        title="Event Horizon", gy=1222, floor=((255, 170, 90), (6, 6, 16)), refl=55,
+        title="Event Horizon", gy=1222, floor=None, refl=40,
+        deck=dict(base=(40, 36, 44), line=(255, 170, 90), top=14, seed=22),
         pulses=[("disc", overlay(img, disc, blur=18, gain=1.2), 110, 25, 150),
                 ("jets", overlay(img, mask_white(a, 0.8, 0.25), blur=4, gain=1.5), 64, 0, 170)],
         twinkle=("stars", img, stars),
@@ -414,6 +459,19 @@ def spec_jericho(img, a):
                ("debris", particles(W, H, 70, (150, 120, 90), 122, 1.4, 3.0, streak=3), (0.05, 0.6), 0.85, 210)],
     )
 
+def spec_redsea(img, a):
+    H, W = a.shape[:2]
+    foam = mask_white(a, 0.8, 0.22) * region((H, W), (0.0, 0.1, 1.0, 0.7))
+    bolt = mask_white(a, 0.75, 0.35) * (region((H, W), (0.36, 0.1, 0.45, 0.22)) + region((H, W), (0.68, 0.16, 0.75, 0.26)))
+    return dict(
+        title="Splitting The Red Sea", gy=1250, floor=None, refl=0,
+        pulses=[("foam", overlay(img, foam, blur=8, gain=1.1), 60, 10, 90)],
+        flashes=[("bolt", overlay(img, bolt, blur=0, gain=1.6), "bolt"),
+                 ("boltglow", overlay(img, bolt, blur=40, gain=2.0), "bolt")],
+        drift=[("spray", particles(W, H, 140, (225, 240, 245), 131, 0.8, 2.4, streak=2), (0.6, 0.25), 0.8, 190),
+               ("mist", smoke(W, H, 132, col=(190, 205, 210), amax=45), (0.45, 0), 0.7, 255)],
+    )
+
 def spec_coliseum(img, a):
     H, W = a.shape[:2]
     fires = mask_fire(a, 0.55) * region((H, W), (0.25, 0.55, 0.8, 0.72))
@@ -443,6 +501,7 @@ STAGES = [
     ("coliseum", "coliseum.jpg", "coliseum.def", spec_coliseum, "The Roman Coliseum, the crowd on its feet for the next fight."),
     ("sodom", "sodom.jpg", "sodom.def", spec_sodom, "Sodom and Gomorrah burn below as the angels pass over; a pillar of salt looks back."),
     ("jericho", "jericho.jpg", "jericho.def", spec_jericho, "The walls of Jericho come down at the trumpet's blast, the Ark carried before them."),
+    ("redsea", "redsea.jpg", "redsea.def", spec_redsea, "The Red Sea splits in two, walls of water on either side, as Israel crosses on dry ground."),
     ("ayinsoph", "ayinsoph.jpg", "ayinsoph.def", spec_ayinsoph, "Ayin Soph, the Infinite: a platform before the endless light, the cube of creation turning in the stars."),
 ]
 
@@ -626,6 +685,14 @@ def build(only=None):
             sprites.append((g, 0, fl, fw // 2, top))
             bg_normal("ground", g, (1, 1), "")
             g += 1
+        # a solid deck for paintings with no ground at all
+        if sp.get("deck"):
+            fw = int((427 + 2 * BOUND + 40) * PX)
+            fh = H - gy + 40
+            fl, top = deck_floor(fw, fh, sp["deck"])
+            sprites.append((g, 0, fl, fw // 2, top))
+            bg_normal("deck", g, (1, 1), "")
+            g += 1
         # additive pulses need trans = add on the anim BG (the AIR per-frame AS/D sets the strength)
         bgs = [b.replace("type = anim\n", "type = anim\n") for b in bgs]
         sff = os.path.basename(defpath).replace(".def", ".sff")
@@ -661,6 +728,9 @@ def preview(img, sp, gy):
         line, tint = sp["floor"]
         fl = glass_floor(vw, vh - int(ZOFF * PX), line, tint, 3)
         view.alpha_composite(fl, (0, int(ZOFF * PX)))
+    if sp.get("deck"):
+        fl, top = deck_floor(vw, vh - int(ZOFF * PX), sp["deck"])
+        view.alpha_composite(fl, (0, int(ZOFF * PX) - top))
     return view.convert("RGB").resize((672, 378), Image.LANCZOS)
 
 if __name__ == "__main__":

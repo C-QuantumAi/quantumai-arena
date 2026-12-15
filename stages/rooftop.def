@@ -60,7 +60,7 @@ yscale = .3
 fade.range = 0, 0
 
 [Reflection]
-intensity = 55
+intensity = 40
 
 [Music]
 bgmusic = sound/unknown.ogg
@@ -119,7 +119,7 @@ velocity = -0.3, 0.05
 trans = add
 alpha = 160,256
 
-[BG floor]
+[BG deck]
 type = normal
 spriteno = 2, 0
 start = 0, 205

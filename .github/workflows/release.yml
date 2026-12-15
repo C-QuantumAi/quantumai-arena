@@ -7,8 +7,12 @@
 # ENGINE_REF breaks the build, compare against upstream's workflow first.
 #
 #   push to main                → test builds only: nothing is uploaded, so no Actions storage is used
-#   publish a Release on GitHub → the builds are attached to that release automatically
-#   Run workflow + a version    → creates a pre-release with that version and attaches the builds
+#   publish a Release on GitHub → the installers are attached to that release automatically:
+#                                 Windows Setup.exe, macOS .dmg and the Linux .zip
+#   Run workflow + a version    → creates a pre-release with that version and attaches the installers
+#   Run workflow + a version + "portable" ticked
+#                               → adds the portable Windows and macOS .zip files to that release
+#                                 (kept separate so each release uploads one file per platform)
 #
 # Release files go straight onto the release (release files have no total-size limit and do
 # not count against the Actions storage quota); they are never stored as Actions artifacts.
@@ -31,6 +35,11 @@ on:
         description: 'Version for a new pre-release, e.g. v0.1.4-beta (leave empty for a test build)'
         required: false
         default: ''
+      portable:
+        description: 'Add the portable Windows and macOS .zip files to that release (instead of the installers)'
+        type: boolean
+        required: false
+        default: false
 
 permissions:
   contents: write
@@ -39,6 +48,7 @@ env:
   # set when this run makes or fills a release; empty for test builds
   RELEASE_TAG: ${{ github.event.release.tag_name || inputs.version }}
   VERSION: ${{ github.event.release.tag_name || inputs.version || github.ref_name }}
+  PORTABLE: ${{ inputs.portable && 'true' || 'false' }}
   ENGINE_REPO: ikemen-engine/Ikemen-GO
   ENGINE_REF: 54d4148a728153c2097a0fb899a06812b2d3e193   # pinned; bump deliberately
 
@@ -338,6 +348,13 @@ jobs:
           set -euo pipefail
           cd dist
           shopt -s nullglob
-          files=(QuantumAI-Arena-*.zip* QuantumAI-Arena-Setup.exe* QuantumAI-Arena-macOS.dmg*)
+          if [ "$PORTABLE" = true ]; then
+            # portable builds only: the Windows and macOS zips (Linux's zip already went up with the installers)
+            files=(QuantumAI-Arena-Windows.zip* QuantumAI-Arena-macOS.zip*)
+          else
+            # one download per platform: Windows installer, macOS disk image, Linux zip
+            files=(QuantumAI-Arena-Setup.exe* QuantumAI-Arena-macOS.dmg* QuantumAI-Arena-Linux.zip*)
+          fi
           printf '%s\n' "${files[@]}"
+          if [ ${#files[@]} -eq 0 ]; then echo "nothing to attach from this platform"; exit 0; fi
           gh release upload "$RELEASE_TAG" "${files[@]}" --clobber --repo "$GITHUB_REPOSITORY"

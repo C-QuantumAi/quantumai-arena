@@ -37,6 +37,7 @@ stages/egypt.def
 stages/coliseum.def
 stages/sodom.def
 stages/jericho.def
+stages/redsea.def
 stages/ayinsoph.def
 
 [Options]
@@ -46,7 +47,7 @@ survival.maxmatches = 0,0,0,0,0,0,0,0,0,0
 arcade.ratiomatches = 1,0,0,0
 
 [StoryMode]
-; Story Tower: twelve chapters, a different fighter in each (data/arena/tower.lua)
+; Story Tower: fourteen chapters, a different fighter in each (data/arena/tower.lua)
 name = tower
 displayname = The Tower
 path = data/arena/tower.lua
