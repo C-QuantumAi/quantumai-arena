@@ -6,8 +6,14 @@
 # commit (same runners, toolchains and build targets), so if a bump of
 # ENGINE_REF breaks the build, compare against upstream's workflow first.
 #
-#   push to main / Run workflow → test builds, downloadable from the run's Artifacts
-#   push a tag v*               → same builds + a GitHub Release with zips and SHA-256
+#   push to main                → test builds only: nothing is uploaded, so no Actions storage is used
+#   publish a Release on GitHub → the builds are attached to that release automatically
+#   Run workflow + a version    → creates a pre-release with that version and attaches the builds
+#
+# Release files go straight onto the release (release files have no total-size limit and do
+# not count against the Actions storage quota); they are never stored as Actions artifacts.
+# GitHub refuses any single release file of 2 GiB or more, so a file that big is split into
+# parts (see "Keep every file under GitHub's 2 GiB limit").
 #
 # Outputs: Windows → QuantumAI-Arena-Setup.exe (installer, shortcuts) + portable zip;
 #          macOS → .dmg (drag to Applications) + zip; Linux → zip.
@@ -16,20 +22,50 @@
 name: release
 on:
   push:
-    tags: ['v*']
     branches: [main]
+  release:
+    types: [published]
   workflow_dispatch:
+    inputs:
+      version:
+        description: 'Version for a new pre-release, e.g. v0.1.4-beta (leave empty for a test build)'
+        required: false
+        default: ''
 
 permissions:
   contents: write
 
 env:
+  # set when this run makes or fills a release; empty for test builds
+  RELEASE_TAG: ${{ github.event.release.tag_name || inputs.version }}
+  VERSION: ${{ github.event.release.tag_name || inputs.version || github.ref_name }}
   ENGINE_REPO: ikemen-engine/Ikemen-GO
   ENGINE_REF: 54d4148a728153c2097a0fb899a06812b2d3e193   # pinned; bump deliberately
 
 jobs:
+  prepare:
+    name: release page
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+        if: env.RELEASE_TAG != ''
+        with: { sparse-checkout: docs/RELEASE_NOTES.md, sparse-checkout-cone-mode: false }
+      - name: Create the release, or fill in empty release notes
+        if: env.RELEASE_TAG != ''
+        env: { GH_TOKEN: '${{ secrets.GITHUB_TOKEN }}' }
+        run: |
+          set -euo pipefail
+          if gh release view "$RELEASE_TAG" --repo "$GITHUB_REPOSITORY" >/dev/null 2>&1; then
+            body=$(gh release view "$RELEASE_TAG" --repo "$GITHUB_REPOSITORY" --json body --jq .body)
+            if [ -z "$body" ]; then gh release edit "$RELEASE_TAG" --repo "$GITHUB_REPOSITORY" --notes-file docs/RELEASE_NOTES.md; fi
+          else
+            gh release create "$RELEASE_TAG" --repo "$GITHUB_REPOSITORY" --target "$GITHUB_SHA" \
+              --title "QuantumAI Arena $RELEASE_TAG" --notes-file docs/RELEASE_NOTES.md --prerelease
+          fi
+
   build:
     name: ${{ matrix.cfg.name }}
+    needs: prepare
     runs-on: ${{ matrix.cfg.os }}
     env:
       # job-level so step `if:` conditions can see whether signing is configured
@@ -145,7 +181,7 @@ jobs:
           GOOS: ${{ matrix.cfg.goos }}
           GOARCH: ${{ matrix.cfg.goarch }}
           CGO_ENABLED: "1"
-          APP_VERSION: ${{ github.ref_name }}
+          APP_VERSION: ${{ env.VERSION }}
         run: |
           if [ "$RUNNER_OS" = "macOS" ]; then export MACOSX_DEPLOYMENT_TARGET=13.0; fi
           go env -w GO111MODULE=on
@@ -173,7 +209,7 @@ jobs:
           GOOS: ${{ matrix.cfg.goos }}
           GOARCH: ${{ matrix.cfg.goarch }}
           CGO_ENABLED: "1"
-          APP_VERSION: ${{ github.ref_name }}
+          APP_VERSION: ${{ env.VERSION }}
           APP_COPYRIGHT: "(c) 2022-2026 QuantumAI. Inspired by Ikemen GO - QuantumAI Arena"
         run: |
           go env -w GO111MODULE=on
@@ -217,7 +253,7 @@ jobs:
           cp engine/LICENCE.txt "$out"/LICENSE-Ikemen-GO.txt
           rm -rf "$out"/chars/*/_frames
           if [ "$RUNNER_OS" = "Windows" ]; then cp arena/build/QuantumAI-Arena.bat "$out"/; fi
-          echo "${{ github.ref_name }}" > "$out"/VERSION
+          echo "${{ env.VERSION }}" > "$out"/VERSION
           ls -la "$out"
 
       - name: Sign (Windows, optional)
@@ -236,7 +272,7 @@ jobs:
           $iscc = "${env:ProgramFiles(x86)}\Inno Setup 6\ISCC.exe"
           if (-not (Test-Path $iscc)) { choco install innosetup -y --no-progress; $iscc = "${env:ProgramFiles(x86)}\Inno Setup 6\ISCC.exe" }
           # v1.2.3 -> 1.2.3 (display) and 1.2.3.0 (file version); branch builds -> "dev"
-          $ver = "${{ github.ref_name }}" -replace '^v', ''
+          $ver = "${{ env.VERSION }}" -replace '^v', ''
           $num = "0.0.0.0"
           if ($ver -match '^(\d+)\.(\d+)\.(\d+)') { $num = "$($Matches[1]).$($Matches[2]).$($Matches[3]).0" } else { $ver = "dev-$ver" }
           $src = (Resolve-Path "dist/${{ matrix.cfg.pkg }}").Path
@@ -275,31 +311,33 @@ jobs:
           if command -v sha256sum >/dev/null; then sha256sum "${{ matrix.cfg.pkg }}.zip" > "${{ matrix.cfg.pkg }}.zip.sha256"; else shasum -a 256 "${{ matrix.cfg.pkg }}.zip" > "${{ matrix.cfg.pkg }}.zip.sha256"; fi
           cat "${{ matrix.cfg.pkg }}.zip.sha256"
 
-      - uses: actions/upload-artifact@v7
-        with:
-          name: ${{ matrix.cfg.pkg }}
-          path: |
-            dist/${{ matrix.cfg.pkg }}.zip
-            dist/${{ matrix.cfg.pkg }}.zip.sha256
-            dist/QuantumAI-Arena-Setup.exe
-            dist/QuantumAI-Arena-Setup.exe.sha256
-            dist/QuantumAI-Arena-macOS.dmg
-            dist/QuantumAI-Arena-macOS.dmg.sha256
-          if-no-files-found: warn
+      - name: Keep every file under GitHub's 2 GiB limit
+        shell: bash
+        run: |
+          set -euo pipefail
+          cd dist
+          limit=$((2000 * 1024 * 1024))
+          for f in QuantumAI-Arena-*.zip QuantumAI-Arena-Setup.exe QuantumAI-Arena-macOS.dmg; do
+            [ -f "$f" ] || continue
+            size=$(wc -c < "$f" | tr -d ' ')
+            echo "$f: $((size / 1048576)) MB"
+            if [ "$size" -ge "$limit" ]; then
+              echo "::warning::$f is $((size / 1048576)) MB, over GitHub's 2 GiB per-file limit; splitting it into parts"
+              split -b 1900m -a 2 "$f" "$f.part"
+              rm "$f"
+              printf 'This download was split because GitHub refuses single files of 2 GiB or more.\nDownload every part, then join them:\n  Windows:      copy /b %s.partaa + %s.partab %s\n  macOS/Linux:  cat %s.part* > %s\n' "$f" "$f" "$f" "$f" "$f" > "$f.HOW-TO-JOIN.txt"
+            fi
+          done
+          ls -la
 
-  release:
-    needs: build
-    if: startsWith(github.ref, 'refs/tags/v')
-    runs-on: ubuntu-latest
-    steps:
-      - uses: actions/checkout@v7          # first: checkout cleans the folder
-        with: { sparse-checkout: docs/RELEASE_NOTES.md, sparse-checkout-cone-mode: false }
-      - uses: actions/download-artifact@v8
-        with: { path: dist, merge-multiple: true }
-      - uses: softprops/action-gh-release@v2
-        with:
-          name: QuantumAI Arena ${{ github.ref_name }}
-          body_path: docs/RELEASE_NOTES.md
-          files: dist/*
-          prerelease: true
-          generate_release_notes: true
+      - name: Attach to the release
+        if: env.RELEASE_TAG != ''
+        shell: bash
+        env: { GH_TOKEN: '${{ secrets.GITHUB_TOKEN }}' }
+        run: |
+          set -euo pipefail
+          cd dist
+          shopt -s nullglob
+          files=(QuantumAI-Arena-*.zip* QuantumAI-Arena-Setup.exe* QuantumAI-Arena-macOS.dmg*)
+          printf '%s\n' "${files[@]}"
+          gh release upload "$RELEASE_TAG" "${files[@]}" --clobber --repo "$GITHUB_REPOSITORY"

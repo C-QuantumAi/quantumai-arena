@@ -238,10 +238,13 @@ external/          SDL_GameControllerDB controller mappings (zlib)
 
 The engine is built from a **pinned commit** of
 [ikemen-engine/Ikemen-GO](https://github.com/ikemen-engine/Ikemen-GO) by the
-release workflow — push a `v*` tag and GitHub Actions produces
+release workflow. Publish a release on GitHub (or run the workflow from the Actions tab
+with a version such as `v0.1.4-beta`) and GitHub Actions builds
 `QuantumAI-Arena-Setup.exe` (Inno Setup, script in `installer/`),
 `QuantumAI-Arena-macOS.dmg` and `QuantumAI-Arena-{Windows,macOS,Linux}.zip`,
-each with a SHA-256 file, and a release.
+each with a SHA-256 file, and attaches them to the release itself. Pushes to `main` only
+test the build: nothing is uploaded, so they use no Actions storage. A file of 2 GiB or
+more (GitHub's per-file limit for releases) is split into parts with joining instructions.
 The quantumai.computer Downloads page can read that release exactly like the Vault's.
 
 Locally (any OS with Go 1.27 and the engine's build deps):
