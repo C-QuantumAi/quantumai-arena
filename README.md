@@ -56,7 +56,7 @@ Yosef ben Ephraim is the strongest, fastest and most durable fighter in the game
 
 Key frames can also be hand-drawn: a spec's `"drawn"` table swaps posed frames for action poses cut from the fighter's own turnaround sheet (`art/<id>/swing-side.png` and others). The archangels and Metatron use this for their sword and staff swings, the trumpet blast, the fire throw, the cube spell, guard and hit recoil (the painting leaned back or forward with `"tilt"`), so their big attacks show real artwork instead of a re-posed cut-out. Hit and hurt boxes still come from the pose.
 
-Hitboxes are measured on the posed rig. The sprites are drawn at 4.5 pixels per game unit and shown at 1/4.5 through `[Size] xscale/yscale`, so they are native at 1080p (the screen is 240 units tall: 240 × 4.5 = 1080). Hit sparks, projectiles, banners and Brawl items are drawn at the same resolution.
+Hitboxes are measured on the posed rig. The sprites are drawn at 4.5 pixels per game unit and shown at 1/4.5 through `[Size] xscale/yscale`, so they are native at 1080p (the screen is 240 units tall: 240 × 4.5 = 1080). Banners, cut-ins and other effects with lettering are drawn at the same resolution; soft effects (glows, fire, light, smoke, auras) are drawn at half resolution and shown twice as big, which looks the same and halves each fighter's video memory.
 
 To rebuild them you need `pip install numpy opencv-python` (build time only). To improve a pose, adjust the joint points or cut polygons in `rig.json` and rerun `python3 tools/charforge.py specs/yosef.json chars/`. Their portraits (`art/<id>/portrait.png`, `face.png`) are used on the select screen, VS screen and life bars.
 

@@ -1,0 +1,14 @@
+diff --git a/src/script.go b/src/script.go
+--- a/src/script.go
++++ b/src/script.go
+@@ -3021,6 +3021,10 @@
+ 		sys.resetFrameTime()
+ 
+ 		load := func(allowRetry bool) error {
++			// QuantumAI Arena (patch 0010): painted HD fighters are large. Collect the previous
++			// match's garbage first; sprite textures are released by finalizers after a GC, so this
++			// keeps old and new sprites from piling up in video memory over a run of matches.
++			runtime.GC()
+ 			sys.loader.runTread()
+ 			for sys.loader.state != LS_Complete {
+ 				if sys.loader.state == LS_Error {

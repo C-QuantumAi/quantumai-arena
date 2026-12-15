@@ -18,6 +18,9 @@ Each file has a `.sha256` next to it to check the download.
 - Controller support (PlayStation, Xbox, Switch pads); Cross / A confirms, Circle / B goes back
 - Import your own MUGEN / Ikemen fighters and stages (400+ supported on the select screen)
 
+**Fixed in this build**
+- Fighters use about half the video memory they did. A run of arcade matches could run out of memory: "Insufficient system resources" when loading a fighter, black boxes in place of a fighter, or another fighter's picture flashing in. The game also no longer loads the next opponent in the background during a match.
+
 Free to play and works offline. Wallet features are optional.
 
 Engine: Ikemen GO (MIT). Credits and licences: see `docs/CREDITS.md` in the download.
