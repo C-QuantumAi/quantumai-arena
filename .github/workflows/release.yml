@@ -9,7 +9,8 @@
 #   push to main                → test builds only: nothing is uploaded, so no Actions storage is used
 #   publish a Release on GitHub → the installers are attached to that release automatically:
 #                                 Windows Setup.exe, macOS .dmg and the Linux .zip
-#   Run workflow + a version    → creates a pre-release with that version and attaches the installers
+#   Run workflow + a version    → fills that version's draft release (or makes one), attaches the
+#                                 installers and publishes it as a pre-release when all are attached
 #   Run workflow + a version + "portable" ticked
 #                               → adds the portable Windows and macOS .zip files to that release
 #                                 (kept separate so each release uploads one file per platform)
@@ -69,8 +70,9 @@ jobs:
             body=$(gh release view "$RELEASE_TAG" --repo "$GITHUB_REPOSITORY" --json body --jq .body)
             if [ -z "$body" ]; then gh release edit "$RELEASE_TAG" --repo "$GITHUB_REPOSITORY" --notes-file docs/RELEASE_NOTES.md; fi
           else
+            # a draft until every platform is attached (the publish job releases it)
             gh release create "$RELEASE_TAG" --repo "$GITHUB_REPOSITORY" --target "$GITHUB_SHA" \
-              --title "QuantumAI Arena $RELEASE_TAG" --notes-file docs/RELEASE_NOTES.md --prerelease
+              --title "QuantumAI Arena $RELEASE_TAG" --notes-file docs/RELEASE_NOTES.md --prerelease --draft
           fi
 
   build:
@@ -358,3 +360,20 @@ jobs:
           printf '%s\n' "${files[@]}"
           if [ ${#files[@]} -eq 0 ]; then echo "nothing to attach from this platform"; exit 0; fi
           gh release upload "$RELEASE_TAG" "${files[@]}" --clobber --repo "$GITHUB_REPOSITORY"
+
+  publish:
+    name: publish release
+    needs: build
+    runs-on: ubuntu-latest
+    steps:
+      - name: Publish the release once every platform is attached
+        if: env.RELEASE_TAG != '' && env.PORTABLE != 'true'
+        env: { GH_TOKEN: '${{ secrets.GITHUB_TOKEN }}' }
+        run: |
+          set -euo pipefail
+          draft=$(gh release view "$RELEASE_TAG" --repo "$GITHUB_REPOSITORY" --json isDraft --jq .isDraft)
+          if [ "$draft" = true ]; then
+            gh release edit "$RELEASE_TAG" --repo "$GITHUB_REPOSITORY" --title "QuantumAI Arena $RELEASE_TAG" \
+              --target "$GITHUB_SHA" --prerelease --draft=false
+          fi
+          gh release view "$RELEASE_TAG" --repo "$GITHUB_REPOSITORY" --json url,assets --jq '.url, (.assets[].name)'
