@@ -35,9 +35,10 @@
   "art": {
     "portrait": "art/satan/portrait.png",
     "face": "art/satan/face.png",
-    "source": "art/satan/source.jpg"
+    "source": "art/satan/source.jpg",
+    "sprites": "in-fight sprites from the side views of the pose sheet art/satan/v2/sheet.jpg (cut-outs in art/satan/v2/); select-screen portrait unchanged"
   },
-  "rig": "art/satan/rig.json",
+  "rig": "art/satan/rig-v2.json",
   "stats": {
     "life": 1150,
     "attack": 118,
@@ -69,6 +70,15 @@
     },
     "finisher": {
       "name": "Abyssal Descent"
+    },
+    "special4": {
+      "name": "Hellfire Breath",
+      "kind": "beam",
+      "color": [
+        255,
+        120,
+        30
+      ]
     }
   },
   "quotes": [
@@ -78,5 +88,87 @@
   ],
   "finisher_style": "hellfire",
   "finisher_desc": "unblockable grab: slams that split the ground and loose hellfire",
-  "theme": "hellfire"
+  "theme": "hellfire",
+  "drawn": {
+    "120,130,131,154,155,150,151": {
+      "image": "art/satan/v2/side-hd.png",
+      "ppu": 5.6,
+      "ground": 760,
+      "axis_x": 480,
+      "tilt": 2
+    },
+    "41,42,43": {
+      "image": "art/satan/v2/side-hd.png",
+      "ppu": 5.6,
+      "ground": 760,
+      "axis_x": 480,
+      "tilt": -4
+    },
+    "44,45,46": {
+      "image": "art/satan/v2/side-hd.png",
+      "ppu": 5.6,
+      "ground": 760,
+      "axis_x": 480,
+      "tilt": 3
+    },
+    "192": {
+      "image": "art/satan/v2/side-hd.png",
+      "ppu": 5.6,
+      "ground": 760,
+      "axis_x": 480
+    },
+    "5000,5001,5002": {
+      "image": "art/satan/v2/side-hd.png",
+      "ppu": 5.6,
+      "ground": 760,
+      "axis_x": 480,
+      "tilt": 8
+    },
+    "5005": {
+      "image": "art/satan/v2/side-hd.png",
+      "ppu": 5.6,
+      "ground": 760,
+      "axis_x": 480,
+      "tilt": 3
+    },
+    "5010,5011,5012": {
+      "image": "art/satan/v2/side-hd.png",
+      "ppu": 5.6,
+      "ground": 760,
+      "axis_x": 480,
+      "tilt": -7
+    },
+    "5015": {
+      "image": "art/satan/v2/side-hd.png",
+      "ppu": 5.6,
+      "ground": 760,
+      "axis_x": 480,
+      "tilt": -2
+    },
+    "200-1,200-2,200-3,210-1,210-2,210-3,800,810-0,810-1,1100-1,1100-2,3100-2,3100-3,3110-0,3110-3,3000-1,3000-3,1200-1,1200-2,1200-3,3110-6": {
+      "image": "art/satan/v2/grapple-hd.png",
+      "ppu": 5.6,
+      "ground": 562,
+      "axis_x": 417
+    },
+    "220-1,220-2,220-3,250-1,250-2,250-3,260-1,260-2,260-3,240-1,240-2,240-3,3000-5,3110-1,3110-4,3110-2,3110-5,3110-7": {
+      "image": "art/satan/v2/tailswing-hd.png",
+      "ppu": 5.6,
+      "ground": 557,
+      "axis_x": 428
+    },
+    "1000-2,1000-3": {
+      "image": "art/satan/v2/throw-hd.png",
+      "ppu": 5.6,
+      "ground": 564,
+      "axis_x": 403
+    },
+    "1300-2,1300-3,180,181,182,186,190-2,190-3,191,195,196": {
+      "image": "art/satan/v2/firebreath-hd.png",
+      "ppu": 5.6,
+      "ground": 564,
+      "axis_x": 425
+    }
+  },
+  "rig_out": 3.6
 }

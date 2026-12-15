@@ -35,9 +35,10 @@
   "art": {
     "portrait": "art/stuntz/portrait.png",
     "face": "art/stuntz/face.png",
-    "source": "art/stuntz/source.jpg"
+    "source": "art/stuntz/source.jpg",
+    "sprites": "in-fight sprites from the side views of the pose sheet art/stuntz/v2/sheet.jpg (cut-outs in art/stuntz/v2/); select-screen portrait unchanged"
   },
-  "rig": "art/stuntz/rig.json",
+  "rig": "art/stuntz/rig-v2.json",
   "stats": {
     "life": 1100,
     "attack": 110,
@@ -86,5 +87,87 @@
   ],
   "finisher_style": "stunt",
   "finisher_desc": "rush: a take full of pyrotechnics, then a diving stomp into the big explosion",
-  "theme": "stunt"
+  "theme": "stunt",
+  "drawn": {
+    "120,130,131,154,155,150,151": {
+      "image": "art/stuntz/v2/side-hd.png",
+      "ppu": 5.297,
+      "ground": 668,
+      "axis_x": 150,
+      "tilt": 2
+    },
+    "41,42,43": {
+      "image": "art/stuntz/v2/side-hd.png",
+      "ppu": 5.297,
+      "ground": 668,
+      "axis_x": 150,
+      "tilt": -4
+    },
+    "44,45,46": {
+      "image": "art/stuntz/v2/side-hd.png",
+      "ppu": 5.297,
+      "ground": 668,
+      "axis_x": 150,
+      "tilt": 3
+    },
+    "192": {
+      "image": "art/stuntz/v2/side-hd.png",
+      "ppu": 5.297,
+      "ground": 668,
+      "axis_x": 150
+    },
+    "5000,5001,5002": {
+      "image": "art/stuntz/v2/side-hd.png",
+      "ppu": 5.297,
+      "ground": 668,
+      "axis_x": 150,
+      "tilt": 8
+    },
+    "5005": {
+      "image": "art/stuntz/v2/side-hd.png",
+      "ppu": 5.297,
+      "ground": 668,
+      "axis_x": 150,
+      "tilt": 3
+    },
+    "5010,5011,5012": {
+      "image": "art/stuntz/v2/side-hd.png",
+      "ppu": 5.297,
+      "ground": 668,
+      "axis_x": 150,
+      "tilt": -7
+    },
+    "5015": {
+      "image": "art/stuntz/v2/side-hd.png",
+      "ppu": 5.297,
+      "ground": 668,
+      "axis_x": 150,
+      "tilt": -2
+    },
+    "200-1,200-2,200-3,210-1,210-2,210-3,220-1,220-2,220-3,1100-1,1100-3,3000-1,3000-3,3110-0,3110-6,3110-3,3110-7": {
+      "image": "art/stuntz/v2/punch-hd.png",
+      "ppu": 5.297,
+      "ground": 577,
+      "axis_x": 300
+    },
+    "230-1,230-2,230-3,240-1,240-2,240-3,250-1,250-2,250-3,3000-4,3110-2,3110-5,630-1,640-1": {
+      "image": "art/stuntz/v2/kick-hd.png",
+      "ppu": 5.297,
+      "ground": 567,
+      "axis_x": 192
+    },
+    "1000-2,1000-3,3000-5,600-1,610-1,3110-9,3100-2,3100-3": {
+      "image": "art/stuntz/v2/flying-hd.png",
+      "ppu": 5.297,
+      "ground": 659,
+      "axis_x": 369
+    },
+    "1300-2,1300-3,180,181,182,186,190-2,190-3,191,195,196": {
+      "image": "art/stuntz/v2/lasers-hd.png",
+      "ppu": 5.297,
+      "ground": 597,
+      "axis_x": 293
+    }
+  },
+  "rig_out": 3.6
 }

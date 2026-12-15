@@ -1,0 +1,110 @@
+{
+ "source": "art/volt/v2/side-hd.png",
+ "px_per_unit": 3.982,
+ "ground": 503,
+ "axis_x": 220,
+ "joints": {
+  "head_top": [
+   220,
+   10
+  ],
+  "neck": [
+   230,
+   100
+  ],
+  "hip": [
+   225,
+   280
+  ],
+  "shoulder_f": [
+   225,
+   130
+  ],
+  "elbow_f": [
+   225,
+   210
+  ],
+  "wrist_f": [
+   230,
+   300
+  ],
+  "hip_f": [
+   225,
+   290
+  ],
+  "knee_f": [
+   220,
+   400
+  ],
+  "foot_f": [
+   220,
+   495
+  ]
+ },
+ "plant_feet": true,
+ "leg_stretch": 1.08,
+ "torso_z": 3,
+ "hit_reach": 0.8,
+ "clip_below_ground": true,
+ "auto_texture": false,
+ "fill_detail": 0.15,
+ "span_fill": true,
+ "fill_lift": 0.5,
+ "fill_soften": 12,
+ "back_leg": {
+  "shift": [
+   25,
+   -12
+  ],
+  "shade": 0.72,
+  "z": 1
+ },
+ "parts": {
+  "leg_f": {
+   "bone": "leg_f",
+   "z": 2,
+   "poly": [
+    [
+     175,
+     280
+    ],
+    [
+     275,
+     280
+    ],
+    [
+     275,
+     350
+    ],
+    [
+     258,
+     420
+    ],
+    [
+     275,
+     470
+    ],
+    [
+     280,
+     505
+    ],
+    [
+     170,
+     505
+    ],
+    [
+     180,
+     440
+    ],
+    [
+     180,
+     380
+    ],
+    [
+     170,
+     330
+    ]
+   ]
+  }
+ }
+}

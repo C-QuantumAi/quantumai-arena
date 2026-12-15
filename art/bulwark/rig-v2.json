@@ -1,0 +1,114 @@
+{
+ "source": "art/bulwark/v2/side-hd.png",
+ "px_per_unit": 5.61,
+ "ground": 728,
+ "axis_x": 160,
+ "joints": {
+  "head_top": [
+   185,
+   12
+  ],
+  "neck": [
+   175,
+   135
+  ],
+  "hip": [
+   165,
+   330
+  ],
+  "shoulder_f": [
+   170,
+   175
+  ],
+  "elbow_f": [
+   160,
+   290
+  ],
+  "wrist_f": [
+   150,
+   390
+  ],
+  "hip_f": [
+   170,
+   345
+  ],
+  "knee_f": [
+   165,
+   545
+  ],
+  "foot_f": [
+   160,
+   722
+  ]
+ },
+ "plant_feet": true,
+ "leg_stretch": 1.08,
+ "torso_z": 3,
+ "hit_reach": 0.95,
+ "clip_below_ground": true,
+ "auto_texture": false,
+ "fill_detail": 0.15,
+ "span_fill": true,
+ "fill_lift": 0.5,
+ "fill_soften": 12,
+ "back_leg": {
+  "shift": [
+   35,
+   -20
+  ],
+  "shade": 0.72,
+  "z": 1
+ },
+ "parts": {
+  "leg_f": {
+   "bone": "leg_f",
+   "z": 2,
+   "poly": [
+    [
+     92,
+     335
+    ],
+    [
+     238,
+     335
+    ],
+    [
+     240,
+     455
+    ],
+    [
+     228,
+     560
+    ],
+    [
+     232,
+     640
+    ],
+    [
+     268,
+     690
+    ],
+    [
+     268,
+     736
+    ],
+    [
+     70,
+     736
+    ],
+    [
+     78,
+     690
+    ],
+    [
+     98,
+     600
+    ],
+    [
+     92,
+     450
+    ]
+   ]
+  }
+ }
+}

@@ -1,0 +1,110 @@
+{
+ "source": "art/israel/v2/side-hd.png",
+ "px_per_unit": 4.988,
+ "ground": 636,
+ "axis_x": 165,
+ "joints": {
+  "head_top": [
+   165,
+   12
+  ],
+  "neck": [
+   170,
+   110
+  ],
+  "hip": [
+   165,
+   320
+  ],
+  "shoulder_f": [
+   170,
+   150
+  ],
+  "elbow_f": [
+   170,
+   250
+  ],
+  "wrist_f": [
+   175,
+   340
+  ],
+  "hip_f": [
+   170,
+   330
+  ],
+  "knee_f": [
+   170,
+   470
+  ],
+  "foot_f": [
+   170,
+   630
+  ]
+ },
+ "plant_feet": true,
+ "leg_stretch": 1.08,
+ "torso_z": 3,
+ "hit_reach": 0.6,
+ "clip_below_ground": true,
+ "auto_texture": false,
+ "fill_detail": 0.15,
+ "span_fill": true,
+ "fill_lift": 0.5,
+ "fill_soften": 12,
+ "back_leg": {
+  "shift": [
+   25,
+   -14
+  ],
+  "shade": 0.72,
+  "z": 1
+ },
+ "parts": {
+  "leg_f": {
+   "bone": "leg_f",
+   "z": 2,
+   "poly": [
+    [
+     130,
+     315
+    ],
+    [
+     215,
+     315
+    ],
+    [
+     215,
+     420
+    ],
+    [
+     205,
+     520
+    ],
+    [
+     225,
+     590
+    ],
+    [
+     232,
+     638
+    ],
+    [
+     120,
+     638
+    ],
+    [
+     130,
+     560
+    ],
+    [
+     135,
+     450
+    ],
+    [
+     125,
+     380
+    ]
+   ]
+  }
+ }
+}

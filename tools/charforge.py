@@ -1419,6 +1419,8 @@ ctrl = 1
     s3 = m["special3"]; fin = m["finisher"]; H = st["height"]
     s4 = m.get("special4")
     if s4 and s4.get("kind") == "rifle":
+        # where the muzzle is in the shooting pose: [units forward, fraction of height]
+        mx, my = s4.get("muzzle", [70, 0.8])
         shots = "".join(f"""[State 1300, shot {k + 1}]
 type = Projectile
 trigger1 = AnimElemTime(3) = {k * 5}
@@ -1427,7 +1429,7 @@ projanim = 1360
 projhitanim = 3192
 projremanim = 3192
 projpriority = 1
-offset = 70, -{round(H * 0.8)}
+offset = {mx}, -{round(H * my)}
 velocity = 16, 0
 projremovetime = 60
 attr = S, SP
@@ -1452,7 +1454,7 @@ type = Explod
 trigger1 = AnimElemTime(3) = {k * 5}
 anim = 1361
 postype = p1
-pos = 70, -{round(H * 0.8)}
+pos = {mx}, -{round(H * my)}
 sprpriority = 6
 ontop = 1
 removetime = 6

@@ -35,9 +35,10 @@
   "art": {
     "portrait": "art/theodore/portrait.png",
     "face": "art/theodore/face.png",
-    "source": "art/theodore/source-side.jpg"
+    "source": "art/theodore/source-side.jpg",
+    "sprites": "in-fight sprites from the side views of the pose sheet art/theodore/v2/sheet.jpg (cut-outs in art/theodore/v2/); select-screen portrait unchanged"
   },
-  "rig": "art/theodore/rig.json",
+  "rig": "art/theodore/rig-v2.json",
   "stats": {
     "life": 1150,
     "attack": 124,
@@ -83,5 +84,81 @@
   ],
   "finisher_style": "quake",
   "theme": "hero",
-  "finisher_desc": "unblockable grab: a judo throw, wrestling slams that quake the ground, then the final suplex"
+  "finisher_desc": "unblockable grab: a judo throw, wrestling slams that quake the ground, then the final suplex",
+  "drawn": {
+    "120,130,131,154,155,150,151": {
+      "image": "art/theodore/v2/side-hd.png",
+      "ppu": 6.325,
+      "ground": 748,
+      "axis_x": 110,
+      "tilt": 2
+    },
+    "41,42,43": {
+      "image": "art/theodore/v2/side-hd.png",
+      "ppu": 6.325,
+      "ground": 748,
+      "axis_x": 110,
+      "tilt": -4
+    },
+    "44,45,46": {
+      "image": "art/theodore/v2/side-hd.png",
+      "ppu": 6.325,
+      "ground": 748,
+      "axis_x": 110,
+      "tilt": 3
+    },
+    "192": {
+      "image": "art/theodore/v2/side-hd.png",
+      "ppu": 6.325,
+      "ground": 748,
+      "axis_x": 110
+    },
+    "5000,5001,5002": {
+      "image": "art/theodore/v2/side-hd.png",
+      "ppu": 6.325,
+      "ground": 748,
+      "axis_x": 110,
+      "tilt": 8
+    },
+    "5005": {
+      "image": "art/theodore/v2/side-hd.png",
+      "ppu": 6.325,
+      "ground": 748,
+      "axis_x": 110,
+      "tilt": 3
+    },
+    "5010,5011,5012": {
+      "image": "art/theodore/v2/side-hd.png",
+      "ppu": 6.325,
+      "ground": 748,
+      "axis_x": 110,
+      "tilt": -7
+    },
+    "5015": {
+      "image": "art/theodore/v2/side-hd.png",
+      "ppu": 6.325,
+      "ground": 748,
+      "axis_x": 110,
+      "tilt": -2
+    },
+    "200-1,200-2,200-3,210-1,210-2,210-3,220-1,220-2,220-3,260-1,260-2,260-3,1000-2,1000-3,1200-1,1200-2,1200-3,3000-1,3000-3,3000-5,3110-0,3110-3,3110-1,3110-4,3110-2,3110-5,3110-7,3110-6": {
+      "image": "art/theodore/v2/blunt-hd.png",
+      "ppu": 6.325,
+      "ground": 741,
+      "axis_x": 211
+    },
+    "230-1,230-2,230-3,240-1,240-2,240-3,250-1,250-2,250-3,3000-4,630-1,640-1": {
+      "image": "art/theodore/v2/kick-hd.png",
+      "ppu": 6.325,
+      "ground": 741,
+      "axis_x": 171
+    },
+    "1300-1,1300-2,1300-3,180,181,182,186,190-2,190-3,191,195,196": {
+      "image": "art/theodore/v2/shooting-hd.png",
+      "ppu": 6.325,
+      "ground": 747,
+      "axis_x": 140
+    }
+  },
+  "rig_out": 3.6
 }
