@@ -14,8 +14,8 @@ IntPersistIndex = 60
 FloatPersistIndex = 40
 
 [Size]
-xscale = 0.222222
-yscale = 0.222222
+xscale = 0.277778
+yscale = 0.277778
 ground.back = 16
 ground.front = 18
 air.back = 12
@@ -1280,6 +1280,130 @@ value = 0
 ctrl = 1
 
 
+; ── Special 4: Hellfire Breath (a beam from the eyes) ─────────────────────
+[Statedef 1300]
+type = S
+movetype = A
+physics = S
+juggle = 2
+velset = 0,0
+ctrl = 0
+anim = 1300
+poweradd = 40
+sprpriority = 2
+
+[State 1300, EX check]
+type = VarSet
+trigger1 = Time = 0
+var(24) = (power >= 500) && (command = "ex4" || command = "m_ex" || (AILevel > 0 && power >= 1500 && random < 260))
+
+[State 1300, EX pay]
+type = PowerAdd
+trigger1 = Time = 0 && var(24) = 1
+value = -500
+
+[State 1300, EX pause]
+type = SuperPause
+trigger1 = Time = 0 && var(24) = 1
+time = 9
+anim = -1
+sound = S20, 0
+movetime = 0
+darken = 0
+p2defmul = 1
+poweradd = 0
+unhittable = 0
+
+[State 1300, EX flash]
+type = PalFX
+trigger1 = Time = 0 && var(24) = 1
+time = 18
+add = 127, 45, 15
+sinadd = 85, 30, 10, 6
+trans = none
+
+[State 1300, EX burst]
+type = Explod
+trigger1 = Time = 0 && var(24) = 1
+anim = 3192
+postype = p1
+pos = 0, -60
+sprpriority = 6
+ownpal = 1
+scale = 1.4, 1.4
+
+[State 1300, EX ring]
+type = Explod
+trigger1 = Time = 0 && var(24) = 1
+anim = 3198
+postype = p1
+pos = 0, 0
+sprpriority = -2
+ownpal = 1
+scale = 1.3, 1
+
+[State 1300, EX zoom]
+type = Zoom
+trigger1 = Time = 0 && var(24) = 1
+pos = ScreenPos X - 160, -30
+scale = 1.14
+time = 14
+lag = .3
+endlag = .2
+
+[State 1300, proj]
+type = Projectile
+trigger1 = AnimElem = 3
+projid = 1300
+projanim = ifelse(map(arena_skin) = 8, 3306, ifelse(map(arena_skin) = 9, 3326, 1350))
+projhitanim = ifelse(map(arena_skin) = 8, 3301, ifelse(map(arena_skin) = 9, 3321, 3192))
+projremanim = ifelse(map(arena_skin) = 8, 3301, ifelse(map(arena_skin) = 9, 3321, 3192))
+projpriority = 1
+offset = 26, -96
+velocity = 0, 0
+projremovetime = 16
+projhits = 3
+projmisstime = 5
+attr = S, SP
+damage = 28, 4
+animtype = Medium
+guardflag = MA
+hitflag = MAF
+priority = 4, Hit
+pausetime = 0, 6
+sparkxy = 0, 0
+hitsound = S5, 1
+guardsound = S6, 0
+ground.type = High
+ground.hittime = 12
+ground.velocity = -2
+air.velocity = -2, -4
+air.fall = 0
+projshadow = 0
+
+[State 1300, eye flare]
+type = Explod
+trigger1 = AnimElem = 3
+anim = 3192
+postype = p1
+pos = 18, -96
+sprpriority = 6
+ontop = 1
+
+[State 1300, eye flash]
+type = PalFX
+trigger1 = AnimElem = 3
+time = 8
+add = 30, 30, 30
+mul = 256, 256, 256
+
+[State 1300, end]
+type = ChangeState
+trigger1 = AnimTime = 0
+value = 0
+ctrl = 1
+
+
 ; ── Special 3: Burning Charge (shoulder charge, walks through projectiles) ──
 [Statedef 1200]
 type = S
@@ -2277,7 +2401,7 @@ projid = 7400
 projanim = 7311
 projhitanim = 7320
 projremanim = -1
-projscale = 0.222222, 0.222222
+projscale = 0.277778, 0.277778
 projpriority = 3
 offset = 18, -68
 velocity = 4.6, -2.6
@@ -2313,7 +2437,7 @@ projid = 7400
 projanim = 7311
 projhitanim = 7320
 projremanim = -1
-projscale = 0.222222, 0.222222
+projscale = 0.277778, 0.277778
 projpriority = 3
 offset = 18, -68
 velocity = 1.2, -7.5
@@ -2349,7 +2473,7 @@ projid = 7400
 projanim = 7311
 projhitanim = 7320
 projremanim = -1
-projscale = 0.222222, 0.222222
+projscale = 0.277778, 0.277778
 projpriority = 3
 offset = 18, -68
 velocity = 1, 6
@@ -2385,7 +2509,7 @@ projid = 7400
 projanim = 7312
 projhitanim = 7320
 projremanim = 7320
-projscale = 0.222222, 0.222222
+projscale = 0.277778, 0.277778
 projpriority = 3
 offset = 18, -68
 velocity = 4.2, -4.2
@@ -2421,7 +2545,7 @@ projid = 7400
 projanim = 7312
 projhitanim = 7320
 projremanim = 7320
-projscale = 0.222222, 0.222222
+projscale = 0.277778, 0.277778
 projpriority = 3
 offset = 18, -68
 velocity = 1.2, -7.5
@@ -2457,7 +2581,7 @@ projid = 7400
 projanim = 7312
 projhitanim = 7320
 projremanim = 7320
-projscale = 0.222222, 0.222222
+projscale = 0.277778, 0.277778
 projpriority = 3
 offset = 18, -68
 velocity = 1, 6
@@ -2493,7 +2617,7 @@ projid = 7400
 projanim = 7313
 projhitanim = 7320
 projremanim = -1
-projscale = 0.222222, 0.222222
+projscale = 0.277778, 0.277778
 projpriority = 3
 offset = 18, -68
 velocity = 8, 0
@@ -2529,7 +2653,7 @@ projid = 7400
 projanim = 7313
 projhitanim = 7320
 projremanim = -1
-projscale = 0.222222, 0.222222
+projscale = 0.277778, 0.277778
 projpriority = 3
 offset = 18, -68
 velocity = 1.2, -7.5
@@ -2565,7 +2689,7 @@ projid = 7400
 projanim = 7313
 projhitanim = 7320
 projremanim = -1
-projscale = 0.222222, 0.222222
+projscale = 0.277778, 0.277778
 projpriority = 3
 offset = 18, -68
 velocity = 1, 6
@@ -2632,7 +2756,7 @@ projid = 7400
 projanim = 7311
 projhitanim = 7320
 projremanim = -1
-projscale = 0.222222, 0.222222
+projscale = 0.277778, 0.277778
 projpriority = 3
 offset = 18, -68
 velocity = 4.6, -2.6
@@ -2668,7 +2792,7 @@ projid = 7400
 projanim = 7311
 projhitanim = 7320
 projremanim = -1
-projscale = 0.222222, 0.222222
+projscale = 0.277778, 0.277778
 projpriority = 3
 offset = 18, -68
 velocity = 1.2, -7.5
@@ -2704,7 +2828,7 @@ projid = 7400
 projanim = 7311
 projhitanim = 7320
 projremanim = -1
-projscale = 0.222222, 0.222222
+projscale = 0.277778, 0.277778
 projpriority = 3
 offset = 18, -68
 velocity = 1, 6
@@ -2740,7 +2864,7 @@ projid = 7400
 projanim = 7312
 projhitanim = 7320
 projremanim = 7320
-projscale = 0.222222, 0.222222
+projscale = 0.277778, 0.277778
 projpriority = 3
 offset = 18, -68
 velocity = 4.2, -4.2
@@ -2776,7 +2900,7 @@ projid = 7400
 projanim = 7312
 projhitanim = 7320
 projremanim = 7320
-projscale = 0.222222, 0.222222
+projscale = 0.277778, 0.277778
 projpriority = 3
 offset = 18, -68
 velocity = 1.2, -7.5
@@ -2812,7 +2936,7 @@ projid = 7400
 projanim = 7312
 projhitanim = 7320
 projremanim = 7320
-projscale = 0.222222, 0.222222
+projscale = 0.277778, 0.277778
 projpriority = 3
 offset = 18, -68
 velocity = 1, 6
@@ -2848,7 +2972,7 @@ projid = 7400
 projanim = 7313
 projhitanim = 7320
 projremanim = -1
-projscale = 0.222222, 0.222222
+projscale = 0.277778, 0.277778
 projpriority = 3
 offset = 18, -68
 velocity = 8, 0
@@ -2884,7 +3008,7 @@ projid = 7400
 projanim = 7313
 projhitanim = 7320
 projremanim = -1
-projscale = 0.222222, 0.222222
+projscale = 0.277778, 0.277778
 projpriority = 3
 offset = 18, -68
 velocity = 1.2, -7.5
@@ -2920,7 +3044,7 @@ projid = 7400
 projanim = 7313
 projhitanim = 7320
 projremanim = -1
-projscale = 0.222222, 0.222222
+projscale = 0.277778, 0.277778
 projpriority = 3
 offset = 18, -68
 velocity = 1, 6
@@ -4557,7 +4681,7 @@ anim = 7300 + map(arena_hold)
 id = 7300
 postype = p1
 pos = 16, -71
-scale = 0.222222, 0.222222
+scale = 0.277778, 0.277778
 bindtime = -1
 removetime = -1
 ownpal = 1
