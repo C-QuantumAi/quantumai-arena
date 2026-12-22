@@ -417,12 +417,16 @@ def FX(kind, ticks, clsn1=None, clsn2=None, frame=0, tint=None):
     """A non-skeleton sprite frame (projectile, beam, banner…): (None, ticks, None, "", fxinfo). tint = (r, g, b) recolours it."""
     return (None, ticks, None, "", dict(kind=kind, clsn1=clsn1, clsn2=clsn2, frame=frame, tint=tint))
 
-# Edition skins (Vault skin 8 Genesis, 9 Quantum) get recoloured effects: anim numbers base+0.. (3300 gold, 3320 blue)
-EDITION_FX = {8: (3300, (255, 205, 70)), 9: (3320, (90, 190, 255))}
-EDITION_QUOTE = {8: 3, 9: 4}
+# Editions (map(arena_skin): 0 Plain, 1 QuantumAI Edition, 2 Divine Edition). Each edition has
+# its own coloured effects: anim numbers base+0.. (3320 blue for QuantumAI, 3300 gold for Divine):
+# +0 aura, +1 burst, +2 ring, +3 motes, +4/+5 projectiles, +6 beam, +7 zoner beam
+EDITION_FX = {2: (3300, (255, 205, 70)), 1: (3320, (90, 190, 255))}
+EDITION_QUOTE = {2: 3, 1: 4}
+EDITION_ENTRANCE = {2: 1905, 1: 1906}
+EDITION_NAME = {2: "Divine Edition", 1: "QuantumAI Edition"}
 def skinanim(base, off):
     """CNS expression: the edition-coloured version of an effect anim, else the normal one."""
-    return f"ifelse(map(arena_skin) = 8, {3300 + off}, ifelse(map(arena_skin) = 9, {3320 + off}, {base}))"
+    return f"ifelse(map(arena_skin) = 2, {3300 + off}, ifelse(map(arena_skin) = 1, {3320 + off}, {base}))"
 
 def anims(arch, fstyle=None, multi2=False, s4=None):
     """Return list of (action_no, frames) where frames = [(pose, ticks, clsn1 joints|None, flags)]"""
@@ -685,12 +689,32 @@ def mirror_arms(p):
 # ─────────────────────────────────────────────────────────────────────────
 # 3. Writers: SFFv2 (PNG32), AIR, CMD, CNS, DEF
 # ─────────────────────────────────────────────────────────────────────────
+# Body sprites (solid painted figures) are stored as 256-colour PNGs with a dithered palette:
+# about a fifth of the size, and at game scale they look the same. The engine decodes every
+# PNG sprite to full colour when it loads (format 12), so nothing changes in the game.
+# Soft sprites (glows, auras, smoke: lots of see-through pixels) and the select-screen
+# portraits (group 9000 and up) stay full colour. SPRITE_COLORS=0 turns this off.
+SPRITE_COLORS = int(os.environ.get("SPRITE_COLORS", "256"))
+
+def _sprite_png(g, img):
+    buf = io.BytesIO(); img.save(buf, "PNG", optimize=True); png = buf.getvalue()
+    if SPRITE_COLORS <= 0 or g >= 9000 or img.mode != "RGBA" or img.width * img.height < 64:
+        return png
+    import numpy as np
+    a = np.asarray(img.getchannel("A"))
+    vis = int((a > 0).sum())
+    if vis == 0 or int(((a > 0) & (a < 250)).sum()) > 0.2 * vis:
+        return png
+    q = img.quantize(SPRITE_COLORS, method=Image.Quantize.FASTOCTREE, dither=Image.Dither.FLOYDSTEINBERG)
+    b2 = io.BytesIO(); q.save(b2, "PNG", optimize=True); p2 = b2.getvalue()
+    return p2 if len(p2) < len(png) else png
+
 def write_sffv2(path, sprites, palette=None):
     """sprites: list of (group, number, PIL RGBA image, axis_x, axis_y). Format 12 = PNG32."""
     pal = palette or [(i, i, i, 255) for i in range(256)]
     datas = []
     for g, n, img, ax, ay in sprites:
-        buf = io.BytesIO(); img.save(buf, "PNG", optimize=True); png = buf.getvalue()
+        png = _sprite_png(g, img)
         datas.append((g, n, img.size, ax, ay, png))
     hdr_size = 512
     spr_hdr_off = hdr_size
@@ -1012,8 +1036,8 @@ down.friction.threshold = .05
 victory1 = "{S['quotes'][0]}"
 victory2 = "{S['quotes'][1]}"
 victory3 = "{S['quotes'][2]}"
-victory4 = "{S['name']} - Genesis Edition. The first of its kind, and it shows."
-victory5 = "{S['name']} - Quantum Edition. Every outcome collapsed in my favour."
+victory4 = "{S['name']} - Divine Edition. Light answers to no one."
+victory5 = "{S['name']} - QuantumAI Edition. Every outcome collapsed in my favour."
 
 ;----------------------------------------------------------------------------
 ; Normals — the four-frame rhythm: wind-up, hit frame (Clsn1 from the AIR), recovery
@@ -2580,23 +2604,84 @@ removetime = -2
 
 # Arena-wide systems (all generated fighters): Parry, Rage + Rage Art, Tag assist, Vault skins.
 ASSIST_STATE = {"balanced": 1200, "grappler": 1200, "zoner": 1000, "rushdown": 1100}
-SKINS = {   # Vault cosmetics: map(arena_skin) = n → PalFX tint (works on 32-bit painted sprites)
-    1: ("Shadow", "color = 90\nmul = 150, 150, 175\nadd = 0, 0, 12"),
-    2: ("Gold", "color = 180\nmul = 256, 226, 150\nadd = 46, 30, 0"),
-    3: ("Crimson", "color = 200\nmul = 256, 150, 150\nadd = 40, 0, 0"),
-    4: ("Frost", "color = 170\nmul = 190, 232, 256\nadd = 0, 18, 48"),
-    5: ("Ember", "color = 220\nmul = 256, 205, 170\nadd = 60, 18, 0"),
-    6: ("Holo", "color = 120\nmul = 200, 240, 256\nadd = 0, 50, 70\nsinadd = 0, 30, 40, 40"),
-    # 7: a player's own NFT — colours worked out by the game from the NFT's picture (data/arena/vault.lua)
-    7: ("NFT", "color = map(arena_sat)\nmul = map(arena_mr), map(arena_mg), map(arena_mb)\n"
-               "add = map(arena_ar), map(arena_ag), map(arena_ab)\nsinadd = map(arena_sr), map(arena_sg), map(arena_sb), 80"),
-    # 8-9: Arena editions (on-chain NFTs under the Arena skins policy)
-    8: ("Genesis Edition", "color = 200\nmul = 256, 236, 190\nadd = 48, 34, 8\nsinadd = 36, 30, 12, 60"),
-    9: ("Quantum Edition", "color = 40\nmul = 170, 215, 256\nadd = 10, 40, 90\nsinadd = 70, -20, 60, 45"),
-    # 10-11: $QAI holder tiers
-    10: ("Cardano Blue", "color = 110\nmul = 150, 185, 256\nadd = 0, 14, 70"),
-    11: ("Abyss", "color = 70\nmul = 95, 110, 165\nadd = 0, 6, 34\nsinadd = 0, 18, 40, 90"),
+SKINS = {   # editions: map(arena_skin) = n -> a glow on the painted sprites (with the aura below)
+    1: ("QuantumAI Edition", "color = 256\nmul = 236, 246, 256\nadd = 14, 34, 78\nsinadd = 22, 34, 62, 50"),
+    2: ("Divine Edition", "color = 256\nmul = 256, 248, 230\nadd = 62, 46, 8\nsinadd = 44, 34, 8, 50"),
 }
+
+def edition_aura(H):
+    """QuantumAI (blue) and Divine (gold) Editions: powered up the whole match, like a fighter in
+    a super form. A looping aura round the body, motes rising off it, a burst and a ring each time
+    the aura lights (round start, and again after getting up), and the glow above.
+    Explod id 3390 (7300 is the Brawl Room's held item)."""
+    on = "(map(arena_skin) = 1 || map(arena_skin) = 2)"
+    live = f"{on} && RoundState >= 1 && RoundState <= 3 && Alive && StateType != L"
+    sc = max(0.8, min(1.3, H / 125.0))
+    return f"""[State -3, edition burst]
+type = Explod
+trigger1 = {live} && NumExplod(3390) = 0
+anim = ifelse(map(arena_skin) = 2, 3301, 3321)
+postype = p1
+pos = 0, -{round(H * 0.55)}
+bindtime = 1
+removetime = -2
+sprpriority = 4
+ownpal = 1
+trans = add
+scale = {sc:.2f}, {sc:.2f}
+ignorehitpause = 1
+
+[State -3, edition ring]
+type = Explod
+trigger1 = {live} && NumExplod(3390) = 0
+anim = ifelse(map(arena_skin) = 2, 3302, 3322)
+postype = p1
+pos = 0, 0
+bindtime = 1
+removetime = -2
+sprpriority = -2
+ownpal = 1
+trans = add
+ignorehitpause = 1
+
+[State -3, edition aura]
+type = Explod
+trigger1 = {live} && NumExplod(3390) = 0
+anim = ifelse(map(arena_skin) = 2, 3300, 3320)
+id = 3390
+postype = p1
+pos = 0, 0
+bindtime = -1
+removetime = -1
+removeongethit = 0
+sprpriority = -1
+ownpal = 1
+trans = addalpha
+alpha = 210, 256
+scale = {sc:.2f}, {sc:.2f}
+ignorehitpause = 1
+
+[State -3, edition aura off]
+type = RemoveExplod
+trigger1 = NumExplod(3390) > 0
+trigger1 = !{on} || !Alive || StateType = L || RoundState >= 4
+id = 3390
+ignorehitpause = 1
+
+[State -3, edition motes]
+type = Explod
+trigger1 = {live} && GameTime % 20 = 0
+anim = ifelse(map(arena_skin) = 2, 3303, 3323)
+postype = p1
+pos = 0, -{round(H * 0.15)}
+bindtime = 1
+removetime = -2
+sprpriority = 3
+ownpal = 1
+trans = add
+ignorehitpause = 1
+
+"""
 
 def finisher_extras(spec, H):
     """Per-fighter finisher choreography added to the shared rush cinematic (state 3110)."""
@@ -2886,7 +2971,7 @@ flag = Intro
 
 """
     for sk, (b, col) in EDITION_FX.items():   # edition owners get their own entrance
-        out += f"[State 190, edition {sk}]\ntype = ChangeState\ntrigger1 = map(arena_skin) = {sk}\nvalue = {1904 + sk - 7}\n\n"
+        out += f"[State 190, edition {sk}]\ntype = ChangeState\ntrigger1 = map(arena_skin) = {sk} && Random % 2 = 0\nvalue = {EDITION_ENTRANCE[sk]}\n\n"
     rv = [n for n in RIVALS.get(spec.get("id"), [])]
     for n in rv:
         out += f'[State 190, rival {n}]\ntype = ChangeState\ntrigger1 = P2Name = "{n}" && Random % 2 = 0\nvalue = 1904\n\n'
@@ -2894,11 +2979,11 @@ flag = Intro
         out += f"[State 190, pick {i}]\ntype = ChangeState\ntrigger1 = {'Random % 3 = ' + str(i) if i < 2 else '1'}\nvalue = {1901 + i}\n\n"
     for i, th in enumerate(themes):
         out += _entrance_body(spec, H, ex, th, 1901 + i)
-    for sk, (b, col) in EDITION_FX.items():   # 1905 Genesis (gold dust), 1906 Quantum (blue lightning)
-        body = _entrance_body(spec, H, ex, "aura", 1904 + sk - 7, tint=col)
+    for sk, (b, col) in EDITION_FX.items():   # 1905 Divine (gold), 1906 QuantumAI (blue): powering up on the spot
+        body = _entrance_body(spec, H, ex, "aura", EDITION_ENTRANCE[sk], tint=col)
         for old, off in (("anim = 3196", 0), ("anim = 3192", 1), ("anim = 3198", 2), ("anim = 3272", 3)):
             body = body.replace(old, f"anim = {b + off}")
-        out += body.replace("(aura)", "(Genesis Edition: gold dust)" if sk == 8 else "(Quantum Edition: blue lightning)")
+        out += body.replace("(aura)", "(Divine Edition: gold power-up)" if sk == 2 else "(QuantumAI Edition: blue power-up)")
     if rv:
         out += """; ── Rival stare-down (only when facing a rival) ──
 [Statedef 1904]
@@ -3065,7 +3150,7 @@ flag = Intro
             + flash(13, "200, 190, 140", 18) + shake(12, 14, 4) + snd(12, "S5, 2") + done)
 
 def edition_win(ex, H):
-    """Win-pose extras for edition skins (8 Genesis: gold dust and a gold glow, 9 Quantum: blue lightning) and their own win quote."""
+    """Win-pose extras for the editions (2 Divine: gold, 1 QuantumAI: blue) and their own win quote."""
     out = ""
     for sk, (b, col) in EDITION_FX.items():
         c = f"map(arena_skin) = {sk}"
@@ -3553,23 +3638,7 @@ var(25) = 0
 [State -3, normal damage]
 type = AttackMulSet
 trigger1 = var(20) = 0 && var(24) = 0 && RoundState <= 2
-value = ifelse((GameMode = "arcade" || GameMode = "training") && map(arena_skin) = 8, 1.03, ifelse((GameMode = "arcade" || GameMode = "training") && map(arena_skin) = 9, 1.05, 1))
-
-; Edition perk (Arcade and Training only, never in Versus): a little extra meter on the first hit of each move
-[State -3, edition meter]
-type = PowerAdd
-trigger1 = (GameMode = "arcade" || GameMode = "training") && (map(arena_skin) = 8 || map(arena_skin) = 9) && MoveHit = 1 && var(26) != StateNo
-value = ifelse(map(arena_skin) = 9, 30, 20)
-
-[State -3, edition meter lock]
-type = VarSet
-trigger1 = (GameMode = "arcade" || GameMode = "training") && (map(arena_skin) = 8 || map(arena_skin) = 9) && MoveHit = 1 && var(26) != StateNo
-var(26) = StateNo
-
-[State -3, edition meter reset]
-type = VarSet
-trigger1 = MoveType != A && var(26) != 0
-var(26) = 0
+value = 1
 
 [State -3, rage aura]
 type = PalFX
@@ -3613,8 +3682,8 @@ trigger1 = var(10) = 1 && map(arena_finko) = 0
 map = "arena_finko"
 value = 1
 
-; ── Vault skins (equipped in the Vault, set by the game before each match) ──
-""" + skins + brawl_minus3(H)
+; ── Editions (equipped in the Vault, set by the game before each match) ──
+""" + skins + edition_aura(H) + brawl_minus3(H)
     marker = "; ── Effects (charforge)"
     i = text.find(marker)
     if i < 0:
@@ -3653,6 +3722,7 @@ b = 1
 c = 1
 
 [Arcade]
+ending.storyboard = ending.def
 """)
 
 SPECIAL3_DESC = {"balanced": "slow projectile", "grappler": "charge, walks through projectiles",
