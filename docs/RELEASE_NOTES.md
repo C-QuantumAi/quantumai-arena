@@ -14,9 +14,18 @@ Each file has a `.sha256` next to it to check the download.
 - Physics-driven hit reactions: fighters recoil, get launched, bounce off the floor and get back up with momentum; capes, wings and robes trail behind their moves
 - 17 HD painted stages (new: Splitting The Red Sea, Sodom & Gomorrah, The Walls of Jericho, Ayin Soph), and the Brawl Room (up to 4 players) with 11 stages
 - Music on every menu and every stage (tracks by Tanner Helland, CC BY 4.0)
-- Arcade, Versus, Training, Survival, Time Attack, and the Story Tower (14 chapters)
+- Arcade, Versus, Online, Training, Survival, Time Attack, the Story Tower (14 chapters) and Boss Rush
 - Controller support (PlayStation, Xbox, Switch pads); Cross / A confirms, Circle / B goes back
 - Import your own MUGEN / Ikemen fighters and stages (400+ supported on the select screen)
+
+**New in this build**
+- **QuantumAI Edition and Divine Edition:** every fighter fights powered up the whole match, with a blue (QuantumAI) or gold (Divine) aura burning around them, a burst and shock ring when it lights, and rising sparks. QuantumAI Edition is free for everyone; Divine Edition costs 500 QAI Credits per fighter, or is free for every fighter with a linked $QAI holder wallet. The Plain look is still there. The old colour skins were retired and their credits refunded.
+- **Online play:** Online → Host a Match / Join a Match, with rollback netcode: Online Versus, Online Arcade (Co-op) and Online Survival (Co-op). See `ONLINE.md` in the download.
+- **Boss Rush:** the five archangels against the powers of darkness, five bouts with no continues. The first clear unlocks the Divine Edition for all five archangels.
+- **Arcade endings** for all 19 fighters.
+- **Announcer:** "Choose your character", "Prepare yourself" and the mode names (Kenney, CC0).
+- **Training:** F10 shows hitboxes, and five combo trials to clear.
+- **Smaller download:** fighter sprites are stored with 256-colour palettes, which cuts the fighters from about 800 MB to about 350 MB with no visible change.
 
 **Fixed in this build**
 - Fighters use about half the video memory they did. A run of arcade matches could run out of memory: "Insufficient system resources" when loading a fighter, black boxes in place of a fighter, or another fighter's picture flashing in. The game also no longer loads the next opponent in the background during a match.

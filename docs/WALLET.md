@@ -1,5 +1,16 @@
 # Wallet link, $QAI holder skins and NFT skins
 
+> **Changed in the editions update.** Every fighter now has three looks: Plain,
+> the **QuantumAI Edition** (blue power-up aura, free) and the **Divine Edition**
+> (gold power-up aura). A linked wallet that holds a $QAI holder tier
+> (1,000 QAI or more) unlocks the Divine Edition for every fighter, and an Arena
+> edition NFT (Genesis or Quantum, from earlier builds or the Arena Shop)
+> unlocks the Divine Edition of its fighter. The colour skins (Cardano Blue,
+> Abyss, Genesis and Quantum tints) and personal NFT skins are no longer applied
+> in the game, and the wallet page no longer offers NFT imports. The rest of
+> this page describes the wallet link and the Arena Shop server, which are
+> unchanged.
+
 QuantumAI Arena can link a player's own wallet to unlock skins. Everything is
 opt-in, the game never sees a key or seed phrase, and the game works fully
 without a wallet.

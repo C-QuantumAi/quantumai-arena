@@ -56,6 +56,7 @@ input{font:inherit;background:var(--bg);border:1px solid var(--line);border-radi
 .ed-skin{height:100%;width:100%}
 a{color:var(--accent)}
 .note{color:var(--muted);font-size:12.5px;margin-top:12px}
+  [hidden] { display: none !important; }
 </style>
 </head>
 <body>
@@ -69,11 +70,11 @@ a{color:var(--accent)}
   <div class="grid">
     <section class="card" id="cardanoCard">
       <h2>Cardano wallet</h2>
-      <p class="sub">Holds your $QAI and Arena edition skins. Linking signs a message — no transaction, no fee.</p>
+      <p class="sub">Holds your $QAI and Arena edition NFTs. Holding 1,000 QAI or more unlocks the Divine Edition for every fighter. Linking signs a message — no transaction, no fee.</p>
       <div id="cardanoBody"></div>
     </section>
 
-    <section class="card" id="ethCard">
+    <section class="card" id="ethCard" hidden><!-- NFT skins were retired for the two editions -->
       <h2>Ethereum wallet <span class="badge">optional</span></h2>
       <p class="sub">Link it to use Ethereum NFTs (ERC-721 / ERC-1155) as fighter skins.</p>
       <div id="ethBody"></div>
@@ -81,11 +82,11 @@ a{color:var(--accent)}
 
     <section class="card full" id="shopCard">
       <h2>Arena editions</h2>
-      <p class="sub">Exclusive on-chain skins, minted to your wallet as an NFT in the same transaction you pay with. Equip them in the game's Vault.</p>
+      <p class="sub">Each edition NFT unlocks that fighter's Divine Edition (the gold power-up) in the game. It is minted to your wallet in the same transaction you pay with.</p>
       <div id="shopBody"><p class="empty">Loading…</p></div>
     </section>
 
-    <section class="card full" id="nftCard">
+    <section class="card full" id="nftCard" hidden>
       <h2>Your NFTs as skins</h2>
       <p class="sub" id="nftSub">Any NFT with a picture can become a skin: the fighter takes on its colours and the Vault shows its art.</p>
       <div id="nftBody"></div>

@@ -839,6 +839,41 @@ do
 	end
 end
 
+-- ── Announcer voice (data/arena/voice.snd, tools/voiceforge.py; Kenney CC0) ──
+-- "Choose your character" on the select screen, "Prepare yourself" on the Versus screen,
+-- and the mode's name when it starts. The round calls ("Round 1", "Fight", "K.O.", "Perfect")
+-- are the fight screen's own (data/fight.snd).
+do
+	local vsnd, frame, seen = nil, 0, {}
+	local function voice(n)
+		if vsnd == nil then
+			local ok, s = pcall(sndNew, 'data/arena/voice.snd')
+			vsnd = (ok and s) or false
+		end
+		if vsnd then pcall(sndPlay, vsnd, 0, n) end
+	end
+	arena.voice = voice
+	local SCREEN = { select = 0, versus = 1 }
+	local origRefresh = refresh
+	if type(origRefresh) == 'function' then
+		refresh = function(...)
+			frame = frame + 1
+			local tag = arena.screenTag
+			if tag and SCREEN[tag] then
+				if frame - (seen[tag] or -1000) > 30 then voice(SCREEN[tag]) end   -- the screen just opened
+				seen[tag] = frame
+			end
+			return origRefresh(...)
+		end
+	end
+	local MODE = { arcade = 3, teamarcade = 3, survival = 5, survivalcoop = 5, tower = 4, bossrush = 1 }
+	hook.add('main.t_itemname', 'arena.voice', function(t, item)
+		local it = t and t[item]
+		local n = it and MODE[it.itemname]
+		if n then voice(n) end
+	end)
+end
+
 -- every screen calls refresh() once per frame: keep the menu music going there
 do
 	local origRefresh = refresh

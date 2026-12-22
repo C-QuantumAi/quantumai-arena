@@ -52,3 +52,9 @@ name = tower
 displayname = The Tower
 path = data/arena/tower.lua
 unlock = true
+
+; Boss Rush: the five archangels against the powers of darkness, no continues (data/arena/bossrush.lua)
+name = bossrush
+displayname = Boss Rush
+path = data/arena/bossrush.lua
+unlock = true

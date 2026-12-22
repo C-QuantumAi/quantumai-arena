@@ -85,7 +85,7 @@ The interface is "volcanic ruins":
 - **Select:** the fighters as a strip along the bottom, big portraits with "P1 / P2" and carved names, and a FIGHTERS tab.
 - **Versus:** big portraits on each side with carved names.
 
-Everything is 16:9 and made for 1920×1080: menus and stages are 427×240 units (1 unit = 4.5 px at 1080p), and 4K screens get a smooth 2× upscale. The game opens full screen at 1920×1080; change it in Options → Video Settings. All the art is procedural (`tools/uiforge.py`, `tools/stageforge.py`, `tools/brawlforge.py`). Stage art is drawn through `tools/hdraw.py` at 4.5 px per unit. Headings use **Cinzel** (SIL OFL). The title menu is grouped into Arcade, Story Tower, Versus (One vs One / Team / Brawl Room), Training, The Vault, Extras (Survival, Watch, Add Fighters), Settings (Controls / Options) and Quit.
+Everything is 16:9 and made for 1920×1080: menus and stages are 427×240 units (1 unit = 4.5 px at 1080p), and 4K screens get a smooth 2× upscale. The game opens full screen at 1920×1080; change it in Options → Video Settings. All the art is procedural (`tools/uiforge.py`, `tools/stageforge.py`, `tools/brawlforge.py`). Stage art is drawn through `tools/hdraw.py` at 4.5 px per unit. Headings use **Cinzel** (SIL OFL). The title menu is grouped into Arcade, Story Tower (The Tower / Boss Rush), Versus (One vs One / Team / Brawl Room), Online (Host / Join), Training, The Vault, Extras (Survival, Time Attack, Watch, Add Fighters), Settings (Controls / Options) and Quit.
 
 ## Arcade
 
@@ -95,7 +95,19 @@ Pick your fighter on the select screen, then **choose every opponent yourself**:
 
 **Story Tower** (title menu) is a fourteen-chapter story: a forked signal turns the fighters against each other, and each chapter puts you in a fighter's place (AXIS → Volt → Cipher → Bulwark → Yosef → Lior → Nephilim → General Theodore → Israel → Archangel Gabriel at Sodom & Gomorrah → Archangel Michael at the Walls of Jericho → Archangel Uriel at the Red Sea → Metatron in Ayin Soph → Yosef), ending in the Vault. Lose and you can continue. The script is `data/arena/tower.lua`, declared in `data/select.def [StoryMode]`.
 
-**The Vault** spends **QAI Credits** on fighter skins (Shadow, Frost, Crimson, Ember, Gold, Holo, 100–600 credits each), per fighter. Credits are earned in every mode except Training and Watch:
+**Boss Rush** (inside Story Tower) sends the five archangels against the powers of darkness, one bout after another with no continues: Gabriel vs the Nephilim on Mount Sinai, Raphael vs the Angel of Death in Eden, Uriel vs the Sitra Achra at Sodom & Gomorrah, Metatron vs The Satan in Ayin Soph, and Michael vs The Satan at Heaven's Gates. The CPU gets stronger each bout. The first clear pays 400 QAI Credits and unlocks the Divine Edition for all five archangels; the Vault keeps your best time. Script: `data/arena/bossrush.lua`.
+
+**Arcade endings:** clearing Arcade plays the fighter's own ending: their portrait over their home stage and two short typed paragraphs, then THE END. Built by `tools/endingforge.py` into `chars/<id>/ending.def` + `ending.sff` (any button advances the text).
+
+**The Vault** is where you choose each fighter's look. There are three:
+
+| Look | What it is | How to get it |
+|---|---|---|
+| **Plain** | the fighter as drawn, no aura | always |
+| **QuantumAI Edition** (default) | a blue power-up aura that burns around the fighter the whole match, with a burst when it lights, a shock ring and rising sparks, blue-lit colours, a blue entrance and its own victory quote | free, for everyone |
+| **Divine Edition** | the same power-up in gold | 500 QAI Credits per fighter, or free for every fighter with a linked $QAI holder wallet; the five archangels also unlock it by clearing Boss Rush |
+
+The aura is cosmetic: every look has the same damage and meter. CPU fighters wear the QuantumAI Edition. In a mirror match where both sides wear the same look, the second side switches to the other edition so the two can be told apart. Online matches use the Plain look on both sides so the two machines stay in sync. Credits are earned in every mode except Training and Watch (online matches don't pay credits):
 
 | | Credits |
 |---|---|
@@ -106,8 +118,17 @@ Pick your fighter on the select screen, then **choose every opponent yourself**:
 | Parry | +2 each (up to 20 per match) |
 | Story Tower chapter, first clear | +60 |
 | Story Tower conquered | +250 |
+| Boss Rush, first clear | +400 |
 
-Equipped skins are worn by the human-controlled side. The Vault also shows your record. Credits are an **in-game currency saved on this computer** (`save/arena_vault.lua`): they are not tokens, have no cash value and are not on-chain. Linking the Vault to a $QAI wallet on Cardano is planned for Phase 2. Code: `data/arena/vault.lua`.
+The colour skins of earlier builds (Shadow, Frost, Crimson, Ember, Gold, Holo) were retired for the two editions; credits spent on them are refunded the first time the new build opens the Vault. The Vault also shows your record. Credits are an **in-game currency saved on this computer** (`save/arena_vault.lua`): they are not tokens, have no cash value and are not on-chain. Code: `data/arena/vault.lua`; the aura is written into every fighter by `tools/charforge.py` (`edition_aura`).
+
+## Online play
+
+**Online → Host a Match** waits for a friend; **Online → Join a Match** connects to a host's address (saved addresses are listed; **Add an Address** saves a new one). Once connected, both players are in the online menu: **Online Versus**, **Online Arcade (Co-op)** or **Online Survival (Co-op)**. The engine's rollback netcode is on by default. The host needs port **7500** open (TCP and UDP), or both players can join the same virtual LAN (Tailscale, ZeroTier, Radmin VPN) and use that address. Details: [docs/ONLINE.md](docs/ONLINE.md).
+
+## Announcer
+
+The select screen says "Choose your character", the Versus screen "Prepare yourself", and Arcade, Survival, Story Tower and Boss Rush announce themselves when they start. The lines are from Kenney's Voiceover Pack (Fighter), CC0, packed into `data/arena/voice.snd` by `tools/voiceforge.py`. The round calls ("Round 1", "Fight", "K.O.") are the fight screen's own.
 
 ## Brawl Room (4-player free-for-all)
 
@@ -140,13 +161,9 @@ Equipped skins are worn by the human-controlled side. The Vault also shows your 
 
 How it's built: engine patch 0006 (`src/arena_brawl.go`) adds the rules (everyone-hits-everyone, damage %, knockback, blast zones, respawns, the CPU edge guard), switches on the engine's projectile platforms, lets stage hazards hit every fighter and tells the stage which platform each fighter stands on. `tools/brawlstages.py` describes the eleven stages (art, platforms, hazard) and `tools/brawlforge.py` builds each one with its attached stage character, which places and moves the platforms, runs the hazard and drops the items, plus the stage-select previews (`data/arena/brawlstages.sff`, `brawl_stages.lua`). Ten stages have an HD painted backdrop (`art/brawl-hd/`, `tools/hdbrawl.py`): the painting fills the screen at every zoom, with its own lights animated and particles drifting; the platforms, hazards and items are unchanged. The fighters' throw and hold code comes from `tools/charforge.py`, and the room and its display are in `data/arena/brawl.lua`.
 
-## Wallet link, $QAI holder skins and NFT skins
+## Wallet link
 
-**The Vault → Wallet & NFTs** opens a page in the player's browser where they link a Cardano wallet (any CIP-30 wallet) and, optionally, an Ethereum wallet by signing a message. No transaction, no keys shared. Linked wallets unlock:
-
-- **$QAI holder skins:** Cardano Blue at 1,000 QAI and Abyss at 100,000 QAI, for every fighter.
-- **Arena editions:** Genesis and Quantum Edition skins per fighter, sold as Cardano NFTs for QAI by the Arena Shop. Paying and minting happen in one transaction.
-- **Your own NFTs as skins:** any Cardano or Ethereum NFT with a picture, for a 1 QAI import fee. The fighter takes the NFT's colours and the Vault shows its art.
+**The Vault → Wallet** opens a page in the player's browser where they link a Cardano wallet (any CIP-30 wallet) by signing a message. No transaction, no keys shared. A linked wallet that holds a $QAI holder tier (1,000 QAI or more) unlocks the **Divine Edition for every fighter**, and a fighter's Arena edition NFT from earlier builds unlocks that fighter's Divine Edition.
 
 It runs on **Cardano preprod** (testnet) until the shop goes live. Setup, the shop server (`tools/arena-shop/`) and the mainnet checklist are in [docs/WALLET.md](docs/WALLET.md).
 
@@ -220,8 +237,11 @@ tools/motifforge.py builds system.sff + menu.sff (with tools/uiforge.py); tools/
 build/             assemble.sh (engine + content → game folder), Windows launcher
 save/config.ini    boots the Arena motif at 1920×1080 (16:9, full screen) with the Arena control layout
 data/arena/arena.lua  menu module (hexagon title menu, Controls, Arena defaults, controller auto-detection, Add Fighters)
-data/arena/vault.lua  QAI Credits, the Vault screen, skins applied in matches
+data/arena/vault.lua  QAI Credits, the Vault screen, editions applied in matches
 data/arena/tower.lua  Story Tower chapters
+data/arena/bossrush.lua  Boss Rush
+data/arena/voice.snd  announcer lines (tools/voiceforge.py, Kenney CC0)
+chars/<id>/ending.def  Arcade endings (tools/endingforge.py)
 data/arena/brawl.lua  Brawl Room: setup, in-match display, results (+ brawl_match.lua)
 data/arena/selstrip.lua  the select screen's fighter strip, shared by Arcade's opponent pick and the Brawl Room
 stages/<brawl stage>/  the 11 Brawl Room stages, each with its stage character kit/ (platforms, hazard, items) — tools/brawlforge.py + brawlstages.py
