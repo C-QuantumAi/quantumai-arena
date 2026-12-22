@@ -29,3 +29,4 @@ b = 1
 c = 1
 
 [Arcade]
+ending.storyboard = ending.def
