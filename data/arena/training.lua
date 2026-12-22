@@ -6,6 +6,9 @@
 --                      act again, and frame advantage on hit / block (+ is good for Player 1).
 --   * Combo readout  : hits and damage of the current combo, the best combo so far, and the meter.
 --
+--   * Hitboxes       : F10 shows the collision boxes (red = attack, blue = hurtbox, green = push box).
+--   * Combo trials   : five goals (a 3-hit chain up to a 10-hit, 300-damage combo), ticked off as you land them.
+--
 -- F9 cycles: everything -> inputs only -> frame data only -> off. It only draws in Training mode.
 -- Everything runs inside pcall: if anything here misbehaves the fight carries on without the overlay.
 
@@ -144,13 +147,37 @@ local function trackCombo(s2)
 	end
 end
 
-local keyDown = false
+local TRIALS = {
+	{ text = '3-hit chain', hits = 3 },
+	{ text = '5-hit combo', hits = 5 },
+	{ text = '150-damage combo', dmg = 150 },
+	{ text = '8-hit combo', hits = 8 },
+	{ text = '10 hits, 300 damage', hits = 10, dmg = 300 },
+}
+local trialsDone = {}
+local function trackTrials()
+	for i, t in ipairs(TRIALS) do
+		if not trialsDone[i] and combo.hits >= (t.hits or 0) and combo.dmg >= (t.dmg or 0) and combo.hits > 0 then
+			trialsDone[i] = true
+			if arena.notify then pcall(arena.notify, 'Trial cleared: ' .. t.text) end
+		end
+	end
+end
+
+local keyDown, boxDown, boxes = false, false, false
 local function toggle()
 	local down = false
 	local ok, v = pcall(getKey, 'F9')
 	if ok and v then down = true end
 	if down and not keyDown then tr.mode = (tr.mode + 3) % 4 end   -- 3 -> 2 -> 1 -> 0 -> 3
 	keyDown = down
+	local ok2, b = pcall(getKey, 'F10')
+	b = ok2 and b or false
+	if b and not boxDown then
+		boxes = not boxes
+		pcall(toggleClsnDisplay, boxes)
+	end
+	boxDown = b
 end
 
 local function draw()
@@ -184,12 +211,20 @@ local function draw()
 		put(hud.r, 'COMBO', x, 178, .26, 150, 160, 190)
 		put(hud.r, combo.hits .. ' hits   ' .. combo.dmg .. ' dmg', x, 188, .34, 255, 244, 200)
 		put(hud.r, 'best ' .. combo.best .. ' hits / ' .. combo.bestdmg .. ' dmg', x, 199, .26, 170, 176, 196)
+		local done, nextT = 0, nil
+		for i, t in ipairs(TRIALS) do
+			if trialsDone[i] then done = done + 1 elseif not nextT then nextT = t end
+		end
+		put(hud.r, 'TRIALS ' .. done .. ' / ' .. #TRIALS .. '   hitboxes F10', x, 100, .26, 150, 160, 190)
+		put(hud.r, nextT and ('next: ' .. nextT.text) or 'all trials cleared', x, 110, .3, nextT and 240 or 120, nextT and 244 or 230, nextT and 255 or 150)
 	end
 end
 
 hook.add('loop', 'arena.training', function()
 	if not gameMode('training') then
 		if #hist > 0 or fd.last then hist, fd, combo = {}, { }, { hits = 0, dmg = 0, start = 0, best = 0, bestdmg = 0 } end
+		if boxes then boxes = false; pcall(toggleClsnDisplay, false) end
+		if next(trialsDone) then trialsDone = {} end
 		return
 	end
 	pcall(function()
@@ -205,6 +240,7 @@ hook.add('loop', 'arena.training', function()
 		if s1 then
 			trackFrames(s1, s2)
 			trackCombo(s2)
+			trackTrials()
 		end
 		if tr.mode > 0 then draw() end
 	end)

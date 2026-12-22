@@ -59,6 +59,19 @@ menu.itemname.menuversus.versus = One vs One
 menu.itemname.menuversus.teamversus = Team Versus
 menu.itemname.menuversus.brawl = Brawl Room
 menu.itemname.menuversus.back = Back
+; Online play (the engine's netplay, rollback netcode; ports in Options > Netplay Settings).
+; The host forwards TCP and UDP port 7500 on their router; the other player joins by IP.
+menu.itemname.menunetwork = Online
+menu.itemname.menunetwork.serverhost = Host a Match
+menu.itemname.menunetwork.serverjoin = Join a Match
+menu.itemname.menunetwork.serverjoin.joinadd = Add an Address
+menu.itemname.menunetwork.serverjoin.back = Back
+menu.itemname.menunetwork.back = Back
+; what both players see once connected (a hidden group: the engine opens it itself)
+menu.itemname.server.netplayversus = Online Versus
+menu.itemname.server.netplayteamcoop = Online Arcade (Co-op)
+menu.itemname.server.netplaysurvivalcoop = Online Survival (Co-op)
+menu.itemname.server.back = Leave
 menu.itemname.training = Training Mode
 menu.itemname.vault = The Vault
 menu.itemname.extras = Extras

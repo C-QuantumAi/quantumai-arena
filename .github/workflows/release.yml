@@ -261,7 +261,7 @@ jobs:
           cp -r arena/chars arena/stages arena/font arena/sound "$out"/
           cp -r arena/external/* "$out"/external/
           mkdir -p "$out"/save && cp arena/save/config.ini "$out"/save/
-          cp arena/README.md arena/LICENSE arena/docs/CREDITS.md arena/docs/CONTROLS.md "$out"/
+          cp arena/README.md arena/LICENSE arena/docs/CREDITS.md arena/docs/CONTROLS.md arena/docs/ONLINE.md "$out"/
           cp engine/LICENCE.txt "$out"/LICENSE-Ikemen-GO.txt
           rm -rf "$out"/chars/*/_frames
           if [ "$RUNNER_OS" = "Windows" ]; then cp arena/build/QuantumAI-Arena.bat "$out"/; fi
