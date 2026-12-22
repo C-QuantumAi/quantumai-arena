@@ -1,0 +1,96 @@
+; Rossella - Arcade ending (tools/endingforge.py). Any button advances the text.
+
+[Info]
+name = Rossella ending
+localcoord = 427, 240
+
+[SceneDef]
+spr = ending.sff
+font1 = Open_Sans.def
+font2 = Cinzel_Black.def
+startscene = 0
+key.skip = a, b, c, x, y, z, s
+stopmusic = 1
+
+[Scene 0]
+fadein.time = 40
+fadein.col = 0, 0, 0
+bgm = sound/faith.ogg
+bgm.loop = 1
+end.time = 390
+fadeout.time = 16
+fadeout.col = 0, 0, 0
+clearcolor = 0, 0, 0
+layerall.pos = 0, 0
+layer0.spr = 0, 0
+layer0.offset = 0, 0
+layer0.scale = 0.5, 0.5
+layer0.layerno = 0
+layer1.spr = 1, 0
+layer1.offset = 6, 240
+layer1.scale = 0.3821, 0.3821
+layer1.layerno = 1
+layer2.text = ROSSELLA
+layer2.font = 2, 0, 1, 238, 196, 92, 255, -1
+layer2.offset = 196, 93
+layer2.scale = 0.5, 0.5
+layer2.textdelay = 0
+layer2.textwindow = 0, 0, 427, 240
+layer2.layerno = 2
+layer3.text = The ruins are quiet now. Rossella wipes her\nknives clean and counts the challengers she left\nbehind.
+layer3.font = 1, 0, 1, 236, 240, 250, 255, -1
+layer3.offset = 196, 111
+layer3.scale = 0.34, 0.34
+layer3.textdelay = 1.5
+layer3.textspacing = 0, 10.2
+layer3.textwindow = 196, 0, 427, 240
+layer3.starttime = 24
+layer3.layerno = 2
+
+[Scene 1]
+fadein.time = 12
+fadein.col = 0, 0, 0
+end.time = 376
+fadeout.time = 16
+fadeout.col = 0, 0, 0
+clearcolor = 0, 0, 0
+layerall.pos = 0, 0
+layer0.spr = 0, 0
+layer0.offset = 0, 0
+layer0.scale = 0.5, 0.5
+layer0.layerno = 0
+layer1.spr = 1, 0
+layer1.offset = 6, 240
+layer1.scale = 0.3821, 0.3821
+layer1.layerno = 1
+layer2.text = All of them. She does not wait for applause. By\nthe time anyone looks for her, she is gone.
+layer2.font = 1, 0, 1, 236, 240, 250, 255, -1
+layer2.offset = 196, 107
+layer2.scale = 0.34, 0.34
+layer2.textdelay = 1.5
+layer2.textspacing = 0, 10.2
+layer2.textwindow = 196, 0, 427, 240
+layer2.starttime = 24
+layer2.layerno = 2
+
+[Scene 2]
+fadein.time = 30
+fadein.col = 0, 0, 0
+end.time = 300
+fadeout.time = 60
+fadeout.col = 0, 0, 0
+clearcolor = 0, 0, 0
+layerall.pos = 213, 0
+layer0.text = THE END
+layer0.font = 2, 0, 0, 238, 196, 92, 255, -1
+layer0.offset = 0, 116
+layer0.scale = .8, .8
+layer0.textdelay = 0
+layer0.textwindow = 0, 0, 427, 240
+layer1.text = Thank you for playing QuantumAI Arena
+layer1.font = 1, 0, 0, 170, 180, 205, 255, -1
+layer1.offset = 0, 140
+layer1.scale = .3, .3
+layer1.textdelay = 0
+layer1.textwindow = 0, 0, 427, 240
+layer1.starttime = 50
