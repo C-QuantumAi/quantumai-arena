@@ -417,7 +417,7 @@ def FX(kind, ticks, clsn1=None, clsn2=None, frame=0, tint=None):
     """A non-skeleton sprite frame (projectile, beam, banner…): (None, ticks, None, "", fxinfo). tint = (r, g, b) recolours it."""
     return (None, ticks, None, "", dict(kind=kind, clsn1=clsn1, clsn2=clsn2, frame=frame, tint=tint))
 
-# Editions (map(arena_skin): 0 Plain, 1 QuantumAI Edition, 2 Divine Edition). Each edition has
+# Editions (map(arena_skin): 0 Plain, 1 QuantumAI Edition, 2 Divine Edition, 7 own NFT). Each edition has
 # its own coloured effects: anim numbers base+0.. (3320 blue for QuantumAI, 3300 gold for Divine):
 # +0 aura, +1 burst, +2 ring, +3 motes, +4/+5 projectiles, +6 beam, +7 zoner beam
 EDITION_FX = {2: (3300, (255, 205, 70)), 1: (3320, (90, 190, 255))}
@@ -2607,6 +2607,9 @@ ASSIST_STATE = {"balanced": 1200, "grappler": 1200, "zoner": 1000, "rushdown": 1
 SKINS = {   # editions: map(arena_skin) = n -> a glow on the painted sprites (with the aura below)
     1: ("QuantumAI Edition", "color = 256\nmul = 236, 246, 256\nadd = 14, 34, 78\nsinadd = 22, 34, 62, 50"),
     2: ("Divine Edition", "color = 256\nmul = 256, 248, 230\nadd = 62, 46, 8\nsinadd = 44, 34, 8, 50"),
+    # 7: a player's own NFT (no aura): colours worked out by the game from the NFT's picture (data/arena/vault.lua)
+    7: ("NFT", "color = map(arena_sat)\nmul = map(arena_mr), map(arena_mg), map(arena_mb)\n"
+               "add = map(arena_ar), map(arena_ag), map(arena_ab)\nsinadd = map(arena_sr), map(arena_sg), map(arena_sb), 80"),
 }
 
 def edition_aura(H):

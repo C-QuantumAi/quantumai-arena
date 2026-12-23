@@ -99,15 +99,16 @@ Pick your fighter on the select screen, then **choose every opponent yourself**:
 
 **Arcade endings:** clearing Arcade plays the fighter's own ending: their portrait over their home stage and two short typed paragraphs, then THE END. Built by `tools/endingforge.py` into `chars/<id>/ending.def` + `ending.sff` (any button advances the text).
 
-**The Vault** is where you choose each fighter's look. There are three:
+**The Vault** is where you choose each fighter's look:
 
 | Look | What it is | How to get it |
 |---|---|---|
 | **Plain** | the fighter as drawn, no aura | always |
 | **QuantumAI Edition** (default) | a blue power-up aura that burns around the fighter the whole match, with a burst when it lights, a shock ring and rising sparks, blue-lit colours, a blue entrance and its own victory quote | free, for everyone |
 | **Divine Edition** | the same power-up in gold | 500 QAI Credits per fighter, or free for every fighter with a linked $QAI holder wallet; the five archangels also unlock it by clearing Boss Rush |
+| **Your own NFT** | the fighter is tinted in your NFT's colours and the Vault shows its picture (no aura) | import a Cardano or Ethereum NFT from The Vault → Wallet & NFTs; see [Wallet link and NFT skins](#wallet-link-and-nft-skins) |
 
-The aura is cosmetic: every look has the same damage and meter. CPU fighters wear the QuantumAI Edition. In a mirror match where both sides wear the same look, the second side switches to the other edition so the two can be told apart. Online matches use the Plain look on both sides so the two machines stay in sync. Credits are earned in every mode except Training and Watch (online matches don't pay credits):
+The aura is cosmetic: every look has the same damage and meter. CPU fighters wear the QuantumAI Edition. In a mirror match where both sides wear the same look, the second side switches to another edition so the two can be told apart. Online matches use the Plain look on both sides so the two machines stay in sync. Credits are earned in every mode except Training and Watch (online matches don't pay credits):
 
 | | Credits |
 |---|---|
@@ -161,9 +162,11 @@ The select screen says "Choose your character", the Versus screen "Prepare yours
 
 How it's built: engine patch 0006 (`src/arena_brawl.go`) adds the rules (everyone-hits-everyone, damage %, knockback, blast zones, respawns, the CPU edge guard), switches on the engine's projectile platforms, lets stage hazards hit every fighter and tells the stage which platform each fighter stands on. `tools/brawlstages.py` describes the eleven stages (art, platforms, hazard) and `tools/brawlforge.py` builds each one with its attached stage character, which places and moves the platforms, runs the hazard and drops the items, plus the stage-select previews (`data/arena/brawlstages.sff`, `brawl_stages.lua`). Ten stages have an HD painted backdrop (`art/brawl-hd/`, `tools/hdbrawl.py`): the painting fills the screen at every zoom, with its own lights animated and particles drifting; the platforms, hazards and items are unchanged. The fighters' throw and hold code comes from `tools/charforge.py`, and the room and its display are in `data/arena/brawl.lua`.
 
-## Wallet link
+## Wallet link and NFT skins
 
-**The Vault → Wallet** opens a page in the player's browser where they link a Cardano wallet (any CIP-30 wallet) by signing a message. No transaction, no keys shared. A linked wallet that holds a $QAI holder tier (1,000 QAI or more) unlocks the **Divine Edition for every fighter**, and a fighter's Arena edition NFT from earlier builds unlocks that fighter's Divine Edition.
+**The Vault → Wallet & NFTs** opens a page in the player's browser where they link a Cardano wallet (any CIP-30 wallet) or an Ethereum wallet by signing a message. No transaction, no keys shared. A linked wallet that holds a $QAI holder tier (1,000 QAI or more) unlocks the **Divine Edition for every fighter**, and a fighter's Arena edition NFT from earlier builds unlocks that fighter's Divine Edition.
+
+**Your own NFTs as skins:** on the same page, "Use as skin" imports any Cardano or Ethereum NFT that has a picture, for the import fee paid in QAI. The NFT then appears in the Vault's list for every fighter. It works while a linked wallet holds the NFT; if it is sold or the wallet is unlinked, the fighter goes back to the QuantumAI Edition.
 
 It runs on **Cardano preprod** (testnet) until the shop goes live. Setup, the shop server (`tools/arena-shop/`) and the mainnet checklist are in [docs/WALLET.md](docs/WALLET.md).
 
@@ -213,7 +216,7 @@ Fighters listed in the build but missing from it are reported in `import/import-
 
 Unpacking is sandboxed: no paths outside the folder, no links, and an unpacked-size limit of 12× the archive (minimum 600 MB). Password-protected RARs are reported rather than opened. The import runs in the background, so the window stays responsive and the title bar shows progress (427 fighters took a few seconds). Two different downloads that use the same folder name are installed side by side (`ryu`, `ryu-2`). Imported fighters use their own inputs; the one-button Throw is for Arena fighters.
 
-Adding MUGEN fighters is free. QuantumAI doesn't host, bundle or sell third-party characters: players bring their own, as with MUGEN itself. The QAI fee applies only to NFT-character imports (planned for a later phase).
+Adding MUGEN fighters is free. QuantumAI doesn't host, bundle or sell third-party characters: players bring their own, as with MUGEN itself. The QAI import fee applies only to using an NFT as a skin (see [Wallet link and NFT skins](#wallet-link-and-nft-skins)).
 
 ## Controls
 

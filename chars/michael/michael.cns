@@ -4663,6 +4663,16 @@ mul = 256, 248, 230
 add = 62, 46, 8
 sinadd = 44, 34, 8, 50
 
+[State -3, skin 7 NFT]
+type = PalFX
+trigger1 = map(arena_skin) = 7 && var(20) = 0 && movetype != H && GameTime % 4 = 0
+trigger1 = !(stateno = [3000, 3199])
+time = 5
+color = map(arena_sat)
+mul = map(arena_mr), map(arena_mg), map(arena_mb)
+add = map(arena_ar), map(arena_ag), map(arena_ab)
+sinadd = map(arena_sr), map(arena_sg), map(arena_sb), 80
+
 [State -3, edition burst]
 type = Explod
 trigger1 = (map(arena_skin) = 1 || map(arena_skin) = 2) && RoundState >= 1 && RoundState <= 3 && Alive && StateType != L && NumExplod(3390) = 0

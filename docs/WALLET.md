@@ -1,15 +1,14 @@
 # Wallet link, $QAI holder skins and NFT skins
 
-> **Changed in the editions update.** Every fighter now has three looks: Plain,
-> the **QuantumAI Edition** (blue power-up aura, free) and the **Divine Edition**
+> **Changed in the editions update.** Every fighter now has a Plain look, the
+> **QuantumAI Edition** (blue power-up aura, free) and the **Divine Edition**
 > (gold power-up aura). A linked wallet that holds a $QAI holder tier
 > (1,000 QAI or more) unlocks the Divine Edition for every fighter, and an Arena
 > edition NFT (Genesis or Quantum, from earlier builds or the Arena Shop)
-> unlocks the Divine Edition of its fighter. The colour skins (Cardano Blue,
-> Abyss, Genesis and Quantum tints) and personal NFT skins are no longer applied
-> in the game, and the wallet page no longer offers NFT imports. The rest of
-> this page describes the wallet link and the Arena Shop server, which are
-> unchanged.
+> unlocks the Divine Edition of its fighter. The old colour tints (Cardano Blue,
+> Abyss, Genesis and Quantum) are no longer applied in the game. **Your own NFTs
+> as skins work as before:** import them on the wallet page and equip them in the
+> Vault. The wallet link and the Arena Shop server are unchanged.
 
 QuantumAI Arena can link a player's own wallet to unlock skins. Everything is
 opt-in, the game never sees a key or seed phrase, and the game works fully
@@ -17,15 +16,15 @@ without a wallet.
 
 | What | Needs | How it's checked |
 |---|---|---|
-| **Holder skins**: Cardano Blue (hold ≥ 1,000 QAI), Abyss (hold ≥ 100,000 QAI) | a linked Cardano wallet | the wallet's $QAI balance, read from the chain on link and on Refresh |
-| **Arena editions**: Genesis Edition, Quantum Edition, one per fighter | an edition NFT in the linked Cardano wallet | NFTs under the Arena skins policy named `ARENA-<fighter>-<edition>-<serial>` |
+| **Divine Edition for every fighter**: any $QAI holder tier (hold ≥ 1,000 QAI) | a linked Cardano wallet | the wallet's $QAI balance, read from the chain on link and on Refresh |
+| **Divine Edition for one fighter**: that fighter's Arena edition NFT (Genesis or Quantum) | an edition NFT in the linked Cardano wallet | NFTs under the Arena skins policy named `ARENA-<fighter>-<edition>-<serial>` |
 | **Your own NFTs as skins**: any Cardano or Ethereum NFT with a PNG / JPEG / GIF / WebP picture | the NFT in a linked wallet, plus the import fee (priced in dollars, $0.75 by default, paid in QAI at the live price) | Cardano: in the linked wallet; Ethereum: `ownerOf` / `balanceOf`; the fee: a receipt signed by the Arena Shop |
 
 Thresholds, edition names and the fee are settings (`data/arena/chain.json`,
 `tools/arena-shop/shop.json`).
 
 A skin stops working when the wallet no longer qualifies (NFT sold, QAI below
-the tier, wallet unlinked); the fighter then goes back to its normal look.
+the tier, wallet unlinked); the fighter then goes back to the QuantumAI Edition.
 
 ## For players
 
@@ -191,7 +190,7 @@ before a release.
   - Lua functions `arenaWalletOpen`, `arenaWalletState`, `arenaWalletRefresh`,
     `arenaWalletRemoveNft`.
 - `data/arena/vault.lua` shows the wallet rows and new skins, and applies them
-  at the start of a match (skin ids 7–11 in `tools/charforge.py` `SKINS`).
+  at the start of a match (looks 1, 2 and 7 in `tools/charforge.py` `SKINS`).
 - The player's link is saved in `save/arena_wallet.json`; a log is in
   `save/arena_wallet.log`.
 
