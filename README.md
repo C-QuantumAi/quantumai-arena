@@ -106,7 +106,7 @@ Pick your fighter on the select screen, then **choose every opponent yourself**:
 | **Plain** | the fighter as drawn, no aura | always |
 | **QuantumAI Edition** (default) | a blue power-up aura that burns around the fighter the whole match, with a burst when it lights, a shock ring and rising sparks, blue-lit colours, a blue entrance and its own victory quote | free, for everyone |
 | **Divine Edition** | the same power-up in gold | 500 QAI Credits per fighter, or free for every fighter with a linked $QAI holder wallet; the five archangels also unlock it by clearing Boss Rush |
-| **Your own NFT** | the fighter is tinted in your NFT's colours and the Vault shows its picture (no aura) | import a Cardano or Ethereum NFT from The Vault → Wallet & NFTs; see [Wallet link and NFT skins](#wallet-link-and-nft-skins) |
+| **Your own NFT** | the same power-up aura in your NFT's own colours; the Vault shows its picture | import a Cardano or Ethereum NFT from The Vault → Wallet & NFTs; see [Wallet link and NFT skins](#wallet-link-and-nft-skins) |
 
 The aura is cosmetic: every look has the same damage and meter. CPU fighters wear the QuantumAI Edition. In a mirror match where both sides wear the same look, the second side switches to another edition so the two can be told apart. Online matches use the Plain look on both sides so the two machines stay in sync. Credits are earned in every mode except Training and Watch (online matches don't pay credits):
 
@@ -166,7 +166,7 @@ How it's built: engine patch 0006 (`src/arena_brawl.go`) adds the rules (everyon
 
 **The Vault → Wallet & NFTs** opens a page in the player's browser where they link a Cardano wallet (any CIP-30 wallet) or an Ethereum wallet by signing a message. No transaction, no keys shared. A linked wallet that holds a $QAI holder tier (1,000 QAI or more) unlocks the **Divine Edition for every fighter**, and a fighter's Arena edition NFT from earlier builds unlocks that fighter's Divine Edition.
 
-**Your own NFTs as skins:** on the same page, "Use as skin" imports any Cardano or Ethereum NFT that has a picture, for the import fee paid in QAI. The NFT then appears in the Vault's list for every fighter. It works while a linked wallet holds the NFT; if it is sold or the wallet is unlinked, the fighter goes back to the QuantumAI Edition.
+**Your own NFTs as skins:** on the same page, "Use as skin" imports any Cardano or Ethereum NFT that has a picture. **Importing is free during the beta** (no Arena Shop needed); on mainnet there is an import fee paid in QAI. The NFT then appears in the Vault's list for every fighter. It works while a linked wallet holds the NFT; if it is sold or the wallet is unlinked, the fighter goes back to the QuantumAI Edition.
 
 It runs on **Cardano preprod** (testnet) until the shop goes live. Setup, the shop server (`tools/arena-shop/`) and the mainnet checklist are in [docs/WALLET.md](docs/WALLET.md).
 

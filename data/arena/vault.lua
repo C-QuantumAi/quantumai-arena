@@ -11,7 +11,7 @@
 --   2  Divine Edition     a gold power-up aura and glow the whole match, unlocked per fighter
 --                         with QAI Credits, or for free with a linked Cardano wallet that holds
 --                         a $QAI holder tier or one of that fighter's Arena edition NFTs
---   7  the player's own NFT  the fighter takes the NFT's colours and the Vault shows its picture
+--   7  the player's own NFT  a power-up aura and glow in the NFT's own colours; the Vault shows its picture
 --                         (imported on the wallet page; usable while a linked wallet holds the NFT)
 -- Editions are cosmetic only. CPU fighters wear the QuantumAI Edition; in a mirror match
 -- (both sides the same fighter in the same look) the second side switches edition.
@@ -217,15 +217,36 @@ function vault.skinAvailable(fid, skin, nftId)
 	return false
 end
 
--- PalFX numbers for an NFT skin, from the two colours the engine picked from its picture
+-- a glow colour from one of the NFT's colours, bright enough to see (a dark picture would give
+-- an aura nobody can see); nil when the colour is close to grey
+local function glowOf(r, g, b)
+	r, g, b = tonumber(r) or 0, tonumber(g) or 0, tonumber(b) or 0
+	local mx, mn = math.max(r, g, b), math.min(r, g, b)
+	if mx < 1 or (mx - mn) / mx < .15 then return nil end
+	local cut = mn * .7
+	local k = 255 / (mx - cut)
+	local c = { (r - cut) * k, (g - cut) * k, (b - cut) * k }
+	local luma = .3 * c[1] + .59 * c[2] + .11 * c[3]
+	local t = luma < 125 and (125 - luma) / (255 - luma) or 0
+	for i = 1, 3 do c[i] = c[i] + (255 - c[i]) * t end
+	return c
+end
+
+-- numbers for an NFT skin, from the two colours the engine picked from its picture:
+-- x* the aura (charforge edition_aura), m* a* s* the body glow, which pulses towards the
+-- second colour (charforge SKINS 7). A black-and-white NFT glows silver.
 local function nftTint(n)
-	local function ch(c) return math.floor(150 + (tonumber(c) or 200) * 0.42) end
-	local function ad(c) return math.floor((tonumber(c) or 0) * 0.12) end
-	local function sn(a, b) return math.floor(((tonumber(b) or 0) - (tonumber(a) or 0)) * 0.18) end
-	return {
-		sat = 150, mr = ch(n.r), mg = ch(n.g), mb = ch(n.b), ar = ad(n.r), ag = ad(n.g), ab = ad(n.b),
-		sr = sn(n.r, n.r2), sg = sn(n.g, n.g2), sb = sn(n.b, n.b2),
-	}
+	local c1, c2 = glowOf(n.r, n.g, n.b), glowOf(n.r2, n.g2, n.b2)
+	c1 = c1 or c2 or { 215, 225, 245 }
+	c2 = c2 or c1
+	local out = { sat = 225 }
+	for i, k in ipairs({ 'r', 'g', 'b' }) do
+		out['x' .. k] = math.floor(c1[i] * 1.45 + .5)   -- 1.45: the aura art is about 70% bright once turned grey
+		out['m' .. k] = math.floor(215 + c1[i] * .16)
+		out['a' .. k] = math.floor(c1[i] * .22)
+		out['s' .. k] = math.floor(c2[i] * .14)
+	end
+	return out
 end
 
 -- ── during matches: apply skins, count results ──

@@ -18,7 +18,7 @@ without a wallet.
 |---|---|---|
 | **Divine Edition for every fighter**: any $QAI holder tier (hold ≥ 1,000 QAI) | a linked Cardano wallet | the wallet's $QAI balance, read from the chain on link and on Refresh |
 | **Divine Edition for one fighter**: that fighter's Arena edition NFT (Genesis or Quantum) | an edition NFT in the linked Cardano wallet | NFTs under the Arena skins policy named `ARENA-<fighter>-<edition>-<serial>` |
-| **Your own NFTs as skins**: any Cardano or Ethereum NFT with a PNG / JPEG / GIF / WebP picture | the NFT in a linked wallet, plus the import fee (priced in dollars, $0.75 by default, paid in QAI at the live price) | Cardano: in the linked wallet; Ethereum: `ownerOf` / `balanceOf`; the fee: a receipt signed by the Arena Shop |
+| **Your own NFTs as skins**: any Cardano or Ethereum NFT with a PNG / JPEG / GIF / WebP picture | the NFT in a linked wallet. **Free during the beta**; on mainnet, plus the import fee (priced in dollars, $0.75 by default, paid in QAI at the live price) | Cardano: in the linked wallet; Ethereum: `ownerOf` / `balanceOf`; the fee: a receipt signed by the Arena Shop |
 
 Thresholds, edition names and the fee are settings (`data/arena/chain.json`,
 `tools/arena-shop/shop.json`).
@@ -40,13 +40,14 @@ the tier, wallet unlinked); the fighter then goes back to the QuantumAI Edition.
 4. **Buy an edition:** "Buy · 500 QAI". Your wallet shows one transaction:
    you pay the QAI, and the NFT is minted straight to you in the same
    transaction. It appears in the game once the block is confirmed (about a minute).
-5. **Use your own NFT:** "Use as skin" → approve the import fee (shown in QAI) in your wallet.
+5. **Use your own NFT:** "Use as skin". It is free during the beta; when there is a fee,
+   your wallet asks you to approve it (shown in QAI) first.
    The game downloads the NFT's picture, picks its two main colours and makes a
    skin; the Vault shows the picture next to it.
 6. Back in the Vault, pick a fighter (Left / Right) and equip the skin.
 
-What a personal NFT skin is: the fighter is tinted in the NFT's colours, and the
-NFT's art is shown in the Vault. An NFT picture is a single still image, so it
+What a personal NFT skin is: the fighter is tinted and powered up (aura, burst,
+sparks) in the NFT's colours, and the NFT's art is shown in the Vault. An NFT picture is a single still image, so it
 can't become a whole new animated fighter automatically. A full-body character
 NFT can be turned into a playable fighter by the art pipeline (`tools/rigforge.py`)
 as a separate, hand-checked job.
@@ -83,6 +84,18 @@ same transaction that mints the NFT.
 8. `python3 shop.py serve` — the shop on `http://127.0.0.1:8787`. Start the
    game (it reads `chain.json`), open the Vault → Wallet & NFTs with a wallet
    set to preprod, and buy.
+
+### The import fee and the beta
+
+`import_fee_qai` in `data/arena/chain.json` decides whether importing an NFT costs
+anything on that network. `"0"` means free: the game asks for no receipt and the
+wallet page doesn't contact the shop for it. Preprod is set to `"0"` for the beta, so
+testers can import without a running shop. The mainnet block is set to `"1"`, so
+the fee comes back when `network` is switched to mainnet (the amount charged is
+the shop's price). To test the fee itself on preprod, set preprod back to `"1"`.
+
+While the game is on preprod, Cardano NFTs are read from the preprod testnet;
+Ethereum NFTs are always read from Ethereum mainnet.
 
 ### Prices in dollars (live QAI price)
 

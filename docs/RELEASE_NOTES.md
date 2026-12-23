@@ -19,7 +19,7 @@ Each file has a `.sha256` next to it to check the download.
 - Import your own MUGEN / Ikemen fighters and stages (400+ supported on the select screen)
 
 **New in this build**
-- **QuantumAI Edition and Divine Edition:** every fighter fights powered up the whole match, with a blue (QuantumAI) or gold (Divine) aura burning around them, a burst and shock ring when it lights, and rising sparks. QuantumAI Edition is free for everyone; Divine Edition costs 500 QAI Credits per fighter, or is free for every fighter with a linked $QAI holder wallet. The Plain look is still there, and so are your own NFTs as skins (The Vault → Wallet & NFTs). The old colour skins were retired and their credits refunded.
+- **QuantumAI Edition and Divine Edition:** every fighter fights powered up the whole match, with a blue (QuantumAI) or gold (Divine) aura burning around them, a burst and shock ring when it lights, and rising sparks. QuantumAI Edition is free for everyone; Divine Edition costs 500 QAI Credits per fighter, or is free for every fighter with a linked $QAI holder wallet. The Plain look is still there, and so are your own NFTs as skins (The Vault → Wallet & NFTs): they power up in the NFT's own colours, and importing is free during the beta. The old colour skins were retired and their credits refunded.
 - **Online play:** Online → Host a Match / Join a Match, with rollback netcode: Online Versus, Online Arcade (Co-op) and Online Survival (Co-op). See `ONLINE.md` in the download.
 - **Boss Rush:** the five archangels against the powers of darkness, five bouts with no continues. The first clear unlocks the Divine Edition for all five archangels.
 - **Arcade endings** for all 19 fighters.
