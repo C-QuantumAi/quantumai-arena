@@ -2604,26 +2604,37 @@ removetime = -2
 
 # Arena-wide systems (all generated fighters): Parry, Rage + Rage Art, Tag assist, Vault skins.
 ASSIST_STATE = {"balanced": 1200, "grappler": 1200, "zoner": 1000, "rushdown": 1100}
-SKINS = {   # editions: map(arena_skin) = n -> a glow on the painted sprites (with the aura below)
-    1: ("QuantumAI Edition", "color = 256\nmul = 236, 246, 256\nadd = 14, 34, 78\nsinadd = 22, 34, 62, 50"),
-    2: ("Divine Edition", "color = 256\nmul = 256, 248, 230\nadd = 62, 46, 8\nsinadd = 44, 34, 8, 50"),
-    # 7: a player's own NFT (no aura): colours worked out by the game from the NFT's picture (data/arena/vault.lua)
+# The body glow breathes over about a second. It is worked out from GameTime because PalFX sinadd
+# restarts its cycle each time the controller runs (every 4 ticks), which only gives a flicker.
+_PULSE = "(0.5 + 0.5 * sin(GameTime * 0.1257))"
+def _glow_add(base, amp):
+    return "add = " + ", ".join(f"{b} + {a} * {_PULSE}" for b, a in zip(base, amp))
+SKINS = {   # map(arena_skin) = n -> a glow on the painted sprites (with the aura below)
+    1: ("QuantumAI Edition", "color = 256\nmul = 236, 246, 256\n" + _glow_add((14, 34, 78), (16, 24, 44))),
+    2: ("Divine Edition", "color = 256\nmul = 256, 248, 230\n" + _glow_add((62, 46, 8), (32, 24, 6))),
+    # 7: a player's own NFT (aura in the NFT's colour, below): colours worked out by the game from the
+    # NFT's picture (data/arena/vault.lua)
     7: ("NFT", "color = map(arena_sat)\nmul = map(arena_mr), map(arena_mg), map(arena_mb)\n"
-               "add = map(arena_ar), map(arena_ag), map(arena_ab)\nsinadd = map(arena_sr), map(arena_sg), map(arena_sb), 80"),
+               + _glow_add(("map(arena_ar)", "map(arena_ag)", "map(arena_ab)"), ("map(arena_sr)", "map(arena_sg)", "map(arena_sb)"))),
 }
 
 def edition_aura(H):
     """QuantumAI (blue) and Divine (gold) Editions: powered up the whole match, like a fighter in
     a super form. A looping aura round the body, motes rising off it, a burst and a ring each time
     the aura lights (round start, and again after getting up), and the glow above.
+    A player's own NFT (7) powers up too: the blue effects are turned grey and multiplied by the
+    NFT's glow colour (map arena_xr/xg/xb, worked out in data/arena/vault.lua), so no extra art.
     Explod id 3390 (7300 is the Brawl Room's held item)."""
-    on = "(map(arena_skin) = 1 || map(arena_skin) = 2)"
+    on = "(map(arena_skin) = 1 || map(arena_skin) = 2 || map(arena_skin) = 7)"
+    nft = ("palfx.time = ifelse(map(arena_skin) = 7, -1, 0)\npalfx.color = 0\n"
+           "palfx.mul = map(arena_xr), map(arena_xg), map(arena_xb)")
     live = f"{on} && RoundState >= 1 && RoundState <= 3 && Alive && StateType != L"
     sc = max(0.8, min(1.3, H / 125.0))
     return f"""[State -3, edition burst]
 type = Explod
 trigger1 = {live} && NumExplod(3390) = 0
 anim = ifelse(map(arena_skin) = 2, 3301, 3321)
+{nft}
 postype = p1
 pos = 0, -{round(H * 0.55)}
 bindtime = 1
@@ -2638,6 +2649,7 @@ ignorehitpause = 1
 type = Explod
 trigger1 = {live} && NumExplod(3390) = 0
 anim = ifelse(map(arena_skin) = 2, 3302, 3322)
+{nft}
 postype = p1
 pos = 0, 0
 bindtime = 1
@@ -2651,6 +2663,7 @@ ignorehitpause = 1
 type = Explod
 trigger1 = {live} && NumExplod(3390) = 0
 anim = ifelse(map(arena_skin) = 2, 3300, 3320)
+{nft}
 id = 3390
 postype = p1
 pos = 0, 0
@@ -2675,6 +2688,7 @@ ignorehitpause = 1
 type = Explod
 trigger1 = {live} && GameTime % 20 = 0
 anim = ifelse(map(arena_skin) = 2, 3303, 3323)
+{nft}
 postype = p1
 pos = 0, -{round(H * 0.15)}
 bindtime = 1

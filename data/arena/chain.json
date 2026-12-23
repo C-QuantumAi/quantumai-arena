@@ -20,7 +20,7 @@
       "skins_policy": "",
       "shop_url": "http://localhost:8787",
       "receipt_pubkey": "",
-      "import_fee_qai": "1",
+      "import_fee_qai": "0",
       "explorer": "https://preprod.cardanoscan.io/transaction/",
       "eth_rpc": "https://ethereum-rpc.publicnode.com",
       "eth_chain_id": 1,

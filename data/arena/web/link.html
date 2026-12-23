@@ -88,7 +88,7 @@ a{color:var(--accent)}
 
     <section class="card full" id="nftCard">
       <h2>Your NFTs as skins</h2>
-      <p class="sub" id="nftSub">Any NFT with a picture can become a skin: the fighter takes on its colours and the Vault shows its art.</p>
+      <p class="sub" id="nftSub">Any NFT with a picture can become a skin: the fighter powers up in its colours and the Vault shows its art.</p>
       <div id="nftBody"></div>
     </section>
   </div>
@@ -273,10 +273,15 @@ async function buyEdition(fighter, edition, price) {
     refreshSoon();
   } catch (e) { status(esc(walletError(e)), 'err'); }
 }
+// what importing an NFT costs: free when the game's chain.json says 0, else the Arena Shop's live price
+function importFee() {
+  if (!S.import_fee_qai || String(S.import_fee_qai) === '0') return '0';
+  return (catalog && catalog.import_fee != null) ? String(catalog.import_fee) : String(S.import_fee_qai);
+}
 async function importNft(nft) {
   try {
     let receipt = '';
-    const fee = (catalog && catalog.import_fee != null) ? String(catalog.import_fee) : S.import_fee_qai;   // live price from the Arena Shop
+    const fee = importFee();
     if (fee && fee !== '0') {
       if (!S.cardano_stake) throw new Error('The import fee is paid in QAI: link your Cardano wallet first.');
       const res = await walletPay('import-fee', {nft: nft.id}, `the ${fee} QAI import fee for ${nft.name}`);
@@ -320,10 +325,10 @@ function renderShop() {
 // ── NFTs ──
 function renderNfts() {
   const el = $('nftBody');
-  const liveFee = (catalog && catalog.import_fee != null) ? String(catalog.import_fee) : S.import_fee_qai;
+  const liveFee = importFee();
   const usdNote = (catalog && catalog.usd && catalog.usd.import) ? ` (about $${catalog.usd.import})` : '';
-  const fee = liveFee && liveFee !== '0' ? ` Importing one costs ${esc(liveFee)} QAI${usdNote}.` : '';
-  $('nftSub').textContent = 'Any NFT with a picture can become a skin: the fighter takes on its colours and the Vault shows its art.' + (fee ? fee.replace(/&amp;/g, '&') : '');
+  const fee = liveFee !== '0' ? ` Importing one costs ${esc(liveFee)} QAI${usdNote}.` : ' Importing is free during the beta.';
+  $('nftSub').textContent = 'Any NFT with a picture can become a skin: the fighter powers up in its colours and the Vault shows its art.' + (fee ? fee.replace(/&amp;/g, '&') : '');
   const nfts = S.nfts || [];
   if (!S.cardano_stake && !S.eth_address) { el.innerHTML = '<p class="empty">Link a wallet to see your NFTs.</p>'; return; }
   if (!nfts.length) { el.innerHTML = `<p class="empty">${S.busy ? 'Reading your wallet…' : 'No NFTs found yet. Ethereum NFTs are added with the form above.'}</p>`; return; }

@@ -4414,8 +4414,7 @@ trigger1 = !(stateno = [3000, 3199])
 time = 5
 color = 256
 mul = 236, 246, 256
-add = 14, 34, 78
-sinadd = 22, 34, 62, 50
+add = 14 + 16 * (0.5 + 0.5 * sin(GameTime * 0.1257)), 34 + 24 * (0.5 + 0.5 * sin(GameTime * 0.1257)), 78 + 44 * (0.5 + 0.5 * sin(GameTime * 0.1257))
 
 [State -3, skin 2 Divine Edition]
 type = PalFX
@@ -4424,8 +4423,7 @@ trigger1 = !(stateno = [3000, 3199])
 time = 5
 color = 256
 mul = 256, 248, 230
-add = 62, 46, 8
-sinadd = 44, 34, 8, 50
+add = 62 + 32 * (0.5 + 0.5 * sin(GameTime * 0.1257)), 46 + 24 * (0.5 + 0.5 * sin(GameTime * 0.1257)), 8 + 6 * (0.5 + 0.5 * sin(GameTime * 0.1257))
 
 [State -3, skin 7 NFT]
 type = PalFX
@@ -4434,13 +4432,15 @@ trigger1 = !(stateno = [3000, 3199])
 time = 5
 color = map(arena_sat)
 mul = map(arena_mr), map(arena_mg), map(arena_mb)
-add = map(arena_ar), map(arena_ag), map(arena_ab)
-sinadd = map(arena_sr), map(arena_sg), map(arena_sb), 80
+add = map(arena_ar) + map(arena_sr) * (0.5 + 0.5 * sin(GameTime * 0.1257)), map(arena_ag) + map(arena_sg) * (0.5 + 0.5 * sin(GameTime * 0.1257)), map(arena_ab) + map(arena_sb) * (0.5 + 0.5 * sin(GameTime * 0.1257))
 
 [State -3, edition burst]
 type = Explod
-trigger1 = (map(arena_skin) = 1 || map(arena_skin) = 2) && RoundState >= 1 && RoundState <= 3 && Alive && StateType != L && NumExplod(3390) = 0
+trigger1 = (map(arena_skin) = 1 || map(arena_skin) = 2 || map(arena_skin) = 7) && RoundState >= 1 && RoundState <= 3 && Alive && StateType != L && NumExplod(3390) = 0
 anim = ifelse(map(arena_skin) = 2, 3301, 3321)
+palfx.time = ifelse(map(arena_skin) = 7, -1, 0)
+palfx.color = 0
+palfx.mul = map(arena_xr), map(arena_xg), map(arena_xb)
 postype = p1
 pos = 0, -64
 bindtime = 1
@@ -4453,8 +4453,11 @@ ignorehitpause = 1
 
 [State -3, edition ring]
 type = Explod
-trigger1 = (map(arena_skin) = 1 || map(arena_skin) = 2) && RoundState >= 1 && RoundState <= 3 && Alive && StateType != L && NumExplod(3390) = 0
+trigger1 = (map(arena_skin) = 1 || map(arena_skin) = 2 || map(arena_skin) = 7) && RoundState >= 1 && RoundState <= 3 && Alive && StateType != L && NumExplod(3390) = 0
 anim = ifelse(map(arena_skin) = 2, 3302, 3322)
+palfx.time = ifelse(map(arena_skin) = 7, -1, 0)
+palfx.color = 0
+palfx.mul = map(arena_xr), map(arena_xg), map(arena_xb)
 postype = p1
 pos = 0, 0
 bindtime = 1
@@ -4466,8 +4469,11 @@ ignorehitpause = 1
 
 [State -3, edition aura]
 type = Explod
-trigger1 = (map(arena_skin) = 1 || map(arena_skin) = 2) && RoundState >= 1 && RoundState <= 3 && Alive && StateType != L && NumExplod(3390) = 0
+trigger1 = (map(arena_skin) = 1 || map(arena_skin) = 2 || map(arena_skin) = 7) && RoundState >= 1 && RoundState <= 3 && Alive && StateType != L && NumExplod(3390) = 0
 anim = ifelse(map(arena_skin) = 2, 3300, 3320)
+palfx.time = ifelse(map(arena_skin) = 7, -1, 0)
+palfx.color = 0
+palfx.mul = map(arena_xr), map(arena_xg), map(arena_xb)
 id = 3390
 postype = p1
 pos = 0, 0
@@ -4484,14 +4490,17 @@ ignorehitpause = 1
 [State -3, edition aura off]
 type = RemoveExplod
 trigger1 = NumExplod(3390) > 0
-trigger1 = !(map(arena_skin) = 1 || map(arena_skin) = 2) || !Alive || StateType = L || RoundState >= 4
+trigger1 = !(map(arena_skin) = 1 || map(arena_skin) = 2 || map(arena_skin) = 7) || !Alive || StateType = L || RoundState >= 4
 id = 3390
 ignorehitpause = 1
 
 [State -3, edition motes]
 type = Explod
-trigger1 = (map(arena_skin) = 1 || map(arena_skin) = 2) && RoundState >= 1 && RoundState <= 3 && Alive && StateType != L && GameTime % 20 = 0
+trigger1 = (map(arena_skin) = 1 || map(arena_skin) = 2 || map(arena_skin) = 7) && RoundState >= 1 && RoundState <= 3 && Alive && StateType != L && GameTime % 20 = 0
 anim = ifelse(map(arena_skin) = 2, 3303, 3323)
+palfx.time = ifelse(map(arena_skin) = 7, -1, 0)
+palfx.color = 0
+palfx.mul = map(arena_xr), map(arena_xg), map(arena_xb)
 postype = p1
 pos = 0, -18
 bindtime = 1
