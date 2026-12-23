@@ -8,8 +8,8 @@
     { "id": "quantum", "name": "Quantum Edition", "skin": 9 }
   ],
   "holder_tiers": [
-    { "name": "QAI Holder", "min_qai": 1000, "skin": 10, "perk": "Cardano Blue skin for every fighter" },
-    { "name": "QAI Whale", "min_qai": 100000, "skin": 11, "perk": "Abyss skin for every fighter" }
+    { "name": "QAI Holder", "min_qai": 1000, "skin": 10, "perk": "Divine Edition for every fighter" },
+    { "name": "QAI Whale", "min_qai": 100000, "skin": 11, "perk": "Divine Edition for every fighter (same as QAI Holder)" }
   ],
   "networks": {
     "preprod": {

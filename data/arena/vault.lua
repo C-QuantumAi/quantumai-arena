@@ -5,12 +5,14 @@
 -- Credits are an in-game currency saved on this computer (save/arena_vault.lua);
 -- they are not tokens and are not on-chain.
 --
--- Every fighter has three looks ("arena_skin"):
+-- Every fighter has these looks ("arena_skin"):
 --   0  Plain              the fighter as drawn
 --   1  QuantumAI Edition  a blue power-up aura and glow the whole match (free, the default)
 --   2  Divine Edition     a gold power-up aura and glow the whole match, unlocked per fighter
 --                         with QAI Credits, or for free with a linked Cardano wallet that holds
 --                         a $QAI holder tier or one of that fighter's Arena edition NFTs
+--   7  the player's own NFT  the fighter takes the NFT's colours and the Vault shows its picture
+--                         (imported on the wallet page; usable while a linked wallet holds the NFT)
 -- Editions are cosmetic only. CPU fighters wear the QuantumAI Edition; in a mirror match
 -- (both sides the same fighter in the same look) the second side switches edition.
 --
@@ -48,7 +50,7 @@ vault.FIGHTERS = {
 	{ id = 'uriel', name = 'Archangel Uriel' },
 	{ id = 'metatron', name = 'Metatron' },
 }
--- look ids match charforge SKINS / EDITION_FX (0 Plain, 1 QuantumAI Edition, 2 Divine Edition)
+-- look ids match charforge SKINS / EDITION_FX (0 Plain, 1 QuantumAI Edition, 2 Divine Edition, 7 own NFT)
 vault.SKINS = {
 	{ id = 1, name = 'QuantumAI Edition', cost = 0 },
 	{ id = 2, name = 'Divine Edition', cost = 500 },
@@ -111,9 +113,9 @@ function vault.load()
 				s.credits = s.credits + refund
 				s.owned = {}
 				for fid, sk in pairs(s.equipped) do
-					s.equipped[fid] = (tonumber(sk) == 0) and 0 or vault.DEFAULT_SKIN
+					sk = tonumber(sk)
+					s.equipped[fid] = (sk == 0 or sk == 7) and sk or vault.DEFAULT_SKIN   -- imported NFTs stay equipped
 				end
-				s.equippedNft = {}
 				s.editions = 2
 				s.refunded = refund
 				migrated = true
@@ -204,10 +206,14 @@ end
 vault.walletDivine = function(fid) return walletDivine(vault.wallet(), fid) end
 
 -- can this fighter wear this look right now?
-function vault.skinAvailable(fid, skin)
+function vault.skinAvailable(fid, skin, nftId)
 	skin = tonumber(skin) or 0
 	if skin == 0 or skin == 1 then return true end
 	if skin == 2 then return vault.owned(fid, 2) or walletDivine(vault.wallet(), fid) end
+	if skin == 7 then
+		local n = importedById(vault.wallet(), nftId)
+		return n ~= nil and n.owned == true
+	end
 	return false
 end
 
@@ -254,27 +260,34 @@ local function prepareMatch()
 	eachPlayer(function(i)
 		mapSet('arena_finko', 0)
 		mapSet('arena_parries', 0)
-		local skin = vault.DEFAULT_SKIN
+		local skin, nft = vault.DEFAULT_SKIN, nil
 		local okn, nm = pcall(name)
 		local f = okn and fighterByName(nm) or nil
 		if human[i] and f then
 			skin = vault.equippedSkin(f.id)
-			if not vault.skinAvailable(f.id, skin) then skin = vault.DEFAULT_SKIN end   -- wallet unlinked
+			nft = vault.state.equippedNft[f.id]
+			if not vault.skinAvailable(f.id, skin, nft) then skin = vault.DEFAULT_SKIN end   -- wallet unlinked / NFT sold
 		end
-		looks[i] = { skin = skin, name = okn and nm or '', side = sideOf(i) }
+		looks[i] = { skin = skin, nft = nft, name = okn and nm or '', side = sideOf(i) }
 	end)
 	-- mirror match: the same fighter in the same look on both sides -> the second side switches
 	for i, a in pairs(looks) do
 		if a.side == 2 then
 			for j, b in pairs(looks) do
 				if b.side == 1 and b.name == a.name and b.skin == a.skin then
-					a.skin = (a.skin == 2) and 1 or 2
+					a.skin = (a.skin == 2 or a.skin == 7) and 1 or 2
 				end
 			end
 		end
 	end
 	eachPlayer(function(i)
-		if looks[i] then mapSet('arena_skin', looks[i].skin) end
+		local l = looks[i]
+		if not l then return end
+		if l.skin == 7 then   -- the NFT's colours, read by the fighter's "skin 7" state
+			local n = importedById(vault.wallet(true), l.nft)
+			for k, v in pairs(nftTint(n or {})) do mapSet('arena_' .. k, v) end
+		end
+		mapSet('arena_skin', l.skin)
 	end)
 end
 
@@ -440,7 +453,7 @@ end
 local function vaultItems(fi)
 	local f = vault.FIGHTERS[fi]
 	local w = vault.wallet(true)
-	local eq = vault.equippedSkin(f.id)
+	local eq, eqNft = vault.equippedSkin(f.id), vault.state.equippedNft[f.id]
 	local t = {}
 	local function row(r) t[#t + 1] = r end
 	row({ itemname = 'fighter', displayname = '< ' .. f.name .. ' >', vardisplay = '' })
@@ -454,12 +467,17 @@ local function vaultItems(fi)
 		row({ itemname = 'skin' .. sk.id, displayname = sk.name, vardisplay = status, skin = sk.id, cost = sk.cost })
 	end
 	if w then
+		for _, n in ipairs(w.imported or {}) do
+			local status = (eq == 7 and eqNft == n.id and n.owned) and 'Equipped' or (n.owned and 'Your NFT' or 'Not in wallet')
+			local label = #n.name > 22 and (n.name:sub(1, 20) .. '...') or n.name
+			row({ itemname = 'nft', displayname = label, vardisplay = status, skin = 7, nft = n, wallet = 'nft', ok = n.owned })
+		end
 		local wl
 		if w.busy ~= '' then wl = 'Reading…'
 		elseif w.linked then wl = fmtQAI(w) .. (w.tier and (' · ' .. w.tier.name) or '')
 		elseif w.eth ~= '' then wl = 'Ethereum linked'
 		else wl = 'Link' end
-		row({ itemname = 'wallet', displayname = 'Wallet', vardisplay = wl })
+		row({ itemname = 'wallet', displayname = 'Wallet & NFTs', vardisplay = wl })
 		if w.linked or w.eth ~= '' then
 			row({ itemname = 'walletrefresh', displayname = 'Refresh Wallet', vardisplay = '' })
 		end
@@ -510,11 +528,12 @@ local function openWallet(frag)
 		return
 	end
 	local w = vault.wallet(true)
-	message('WALLET', {
+	message('WALLET & NFTs', {
 		'The wallet page has opened in your web browser.',
 		'',
-		'There you can link your Cardano wallet. A wallet that holds a',
-		'$QAI holder tier unlocks the Divine Edition for every fighter' .. ((w and w.network ~= 'mainnet') and (' (' .. w.network .. ' testnet).') or '.'),
+		'There you can link your Cardano or Ethereum wallet and turn your',
+		'own NFTs into fighter skins. A wallet that holds a $QAI holder',
+		'tier unlocks the Divine Edition for every fighter' .. ((w and w.network ~= 'mainnet') and (' (' .. w.network .. ' testnet).') or '.'),
 		'',
 		'If nothing opened, type this address into your browser',
 		'(it only works while the game is open):',
@@ -642,6 +661,7 @@ function vault.screen()
 					'QuantumAI Edition: a blue power-up aura the whole match (free).',
 					string.format('Divine Edition: a gold power-up aura, %d credits per fighter,', vault.SKINS[2].cost),
 					'or free for every fighter with a linked $QAI holder wallet.',
+					'Your own NFTs: import them from "Wallet & NFTs".',
 					'',
 					'QAI Credits are earned by playing and saved on this computer.',
 					'They are not tokens, have no cash value and are not on-chain.',
