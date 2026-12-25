@@ -3195,8 +3195,9 @@ ownpal = 1
 {"" if "removetime" in extra else "removetime = -2"}
 {extra}
 """
-    # spec "win": "power" -> always the power-up (aura) win; default: one of the three at random
-    win_pick = {"power": "182", "arms": "180", "fist": "181"}.get(spec.get("win", ""), "180 + Random % 3")
+    # spec "win": "power" -> always the power-up (aura) win; "power_pose" -> powers up, then settles into
+    # one of the three win poses with the aura still burning; default: one of the three at random
+    win_pick = {"power": "182", "power_pose": "182", "arms": "180", "fist": "181"}.get(spec.get("win", ""), "180 + Random % 3")
     o = entrance_state(spec, H, ex) + f"""; ── Win poses (three, picked at random) ──
 [Statedef 180]
 type = S
@@ -3211,7 +3212,12 @@ type = ChangeAnim
 trigger1 = Time = 0
 value = {win_pick}
 
-{ex(180, "sparks", "(Anim = 180 || Anim = 181) && Time % 20 = 8", 3199, pos="0, -10", prio=4, extra="trans = add")}
+{"""[State 180, pose]
+type = ChangeAnim
+trigger1 = Time = 46 && Random % 3 != 2
+value = 180 + Random % 2
+
+""" if spec.get("win") == "power_pose" else ""}{ex(180, "sparks", "(Anim = 180 || Anim = 181) && Time % 20 = 8", 3199, pos="0, -10", prio=4, extra="trans = add")}
 {ex(180, "burst", "Anim = 181 && Time = 16", 3192, pos=f"0, -{round(H * 0.6)}", prio=4, extra="trans = add")}
 {ex(180, "aura back", "Anim = 182 && Time = 6", 3196, prio=-1, extra="trans = add\nbindtime = -1\nremovetime = -1")}
 {ex(180, "aura front", "Anim = 182 && Time = 6", 3196, prio=4, extra="trans = addalpha\nalpha = 90, 256\nbindtime = -1\nremovetime = -1")}
@@ -4545,11 +4551,14 @@ def build(spec, out_root, write_png_dump=False):
     # drawn key frames: spec "drawn": {"220-2": {"image": ..., "ppu": px per unit, "ground": y, "axis_x": x}}
     # A key may list several frames ("210-1,210-2") or a whole action ("5000" = every frame);
     # "tilt" leans the picture back (+) or forward (-) by that many degrees about the feet
-    # (hit recoil, guard). Frames that share one picture share one sprite.
-    drawn = {}
+    # (hit recoil, guard); with "pivot": N it turns about a point N units up instead (tumbling).
+    # "reach": [x0, y0, x1, y1] (units from the feet, y up is negative) is the blade / fist / boot in
+    # the picture: attack frames hit there instead of where the posed limb was.
+    # spec "loops": {"20": [{image..., "ticks": 5}, ...]} replaces a whole animation, frame for frame.
+    drawn, reach = {}, {}
     _dimg = {}
-    for dk, dd in (spec.get("drawn") or {}).items():
-        ck = (dd["image"], float(dd["ppu"]), float(dd["ground"]), float(dd["axis_x"]), float(dd.get("tilt", 0)))
+    def drawn_image(dd):
+        ck = (dd["image"], float(dd["ppu"]), float(dd["ground"]), float(dd["axis_x"]), float(dd.get("tilt", 0)), float(dd.get("pivot", 0)))
         if ck not in _dimg:
             root_ = os.path.join(os.path.dirname(os.path.abspath(__file__)), "..")
             im_ = Image.open(os.path.join(root_, dd["image"])).convert("RGBA")
@@ -4563,21 +4572,32 @@ def build(spec, out_root, write_png_dump=False):
                 big_ = Image.new("RGBA", (im_.width + 2 * pad, im_.height + 2 * pad), (0, 0, 0, 0))
                 big_.paste(im_, (pad, pad))
                 cx_, cy_ = axd[0] + pad, axd[1] + pad
-                big_ = big_.rotate(t_, resample=Image.BICUBIC, center=(cx_, cy_))
+                py_ = cy_ - float(dd.get("pivot", 0)) * RIG_OUT
+                big_ = big_.rotate(t_, resample=Image.BICUBIC, center=(cx_, py_))
                 bb_ = big_.getbbox() or (0, 0, big_.width, big_.height)
                 im_ = big_.crop(bb_)
                 axd = (cx_ - bb_[0], cy_ - bb_[1])
             _dimg[ck] = (im_, axd, ("drawn",) + ck)
+        return _dimg[ck]
+    for no_, frs in (spec.get("loops") or {}).items():
+        base_ = table[int(no_)]
+        table[int(no_)] = [(base_[min(i_, len(base_) - 1)][0], fr_["ticks"], None, "") for i_, fr_ in enumerate(frs)]
+        for i_, fr_ in enumerate(frs):
+            drawn[f"{no_}-{i_}"] = drawn_image(fr_)
+    for dk, dd in (spec.get("drawn") or {}).items():
+        pic = drawn_image(dd)
         for part in dk.split(","):
             part = part.strip()
             if not part:
                 continue
             if "-" in part and not part.endswith("-*"):
-                drawn[part] = _dimg[ck]
+                drawn[part] = pic
+                if dd.get("reach"):
+                    reach[part] = dd["reach"]
             else:
                 no_ = int(part.split("-")[0])
                 for i_ in range(len(table.get(no_, []))):
-                    drawn.setdefault("%d-%d" % (no_, i_), _dimg[ck])
+                    drawn.setdefault("%d-%d" % (no_, i_), pic)
     # 9000,0 portrait small; 9000,1 large portrait
     for no in sorted(table):
         for i, fr in enumerate(table[no]):
@@ -4600,6 +4620,8 @@ def build(spec, out_root, write_png_dump=False):
                     # a hand-drawn key frame from the fighter's own art replaces the posed
                     # sprite (hit and hurt boxes stay those of the pose, so the move plays the same)
                     img, ax, key = drawn[dk]
+                    if atk and dk in reach:
+                        boxes[(no, i)] = (hurt, tuple(v * RIG_OUT for v in reach[dk]))
                 if key in seen:           # identical pose: reuse the sprite
                     frame_index[(no, i)] = seen[key]
                     continue
