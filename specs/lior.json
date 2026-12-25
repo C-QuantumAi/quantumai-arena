@@ -175,11 +175,1258 @@
   "finisher_style": "light_pillar",
   "theme": "holy",
   "drawn": {
-    "220-2": {
-      "image": "art/lior/swing-side.png",
-      "ppu": 9.95,
-      "ground": 1171,
-      "axis_x": 475
+    "5-0,188-0": {
+      "image": "art/lior/v3/frames/stand1-hd.webp",
+      "ppu": 4.65,
+      "ground": 664.5,
+      "axis_x": 205.0
+    },
+    "5-1,12-1,47-1,188-1,186-3,190-4,193-15,191-14,5200-3,5900": {
+      "image": "art/lior/v3/frames/stand2-hd.webp",
+      "ppu": 4.65,
+      "ground": 648.5,
+      "axis_x": 208.0
+    },
+    "6,10,12-0,40-0,47-0,197-2,420-2,440-0,440-2,3000-7,5120-3,5200-2": {
+      "image": "art/lior/v3/frames/crouch-hd.webp",
+      "ppu": 4.5,
+      "ground": 472.5,
+      "axis_x": 290.3
+    },
+    "40-1,187": {
+      "image": "art/lior/v3/frames/jump1-hd.webp",
+      "ppu": 4.5,
+      "ground": 668.4,
+      "axis_x": 275.8
+    },
+    "105": {
+      "image": "art/lior/v3/frames/jump3-hd.webp",
+      "ppu": 4.5,
+      "ground": 709.4,
+      "axis_x": 280.6,
+      "tilt": 6.0
+    },
+    "120,130,131,193-14,191-13,200-3,220-3,710,5005-2,5015-2": {
+      "image": "art/lior/v3/frames/guard-hd.webp",
+      "ppu": 4.5,
+      "ground": 581.4,
+      "axis_x": 246.8
+    },
+    "140": {
+      "image": "art/lior/v3/frames/guardlow-hd.webp",
+      "ppu": 4.5,
+      "ground": 519.4,
+      "axis_x": 300.0
+    },
+    "150": {
+      "image": "art/lior/v3/frames/guard-hd.webp",
+      "ppu": 4.5,
+      "ground": 581.4,
+      "axis_x": 246.8,
+      "tilt": 5.0
+    },
+    "151": {
+      "image": "art/lior/v3/frames/guard-hd.webp",
+      "ppu": 4.5,
+      "ground": 581.4,
+      "axis_x": 246.8,
+      "tilt": 2.0
+    },
+    "152": {
+      "image": "art/lior/v3/frames/guardlow-hd.webp",
+      "ppu": 4.5,
+      "ground": 519.4,
+      "axis_x": 300.0,
+      "tilt": 5.0
+    },
+    "153": {
+      "image": "art/lior/v3/frames/guardlow-hd.webp",
+      "ppu": 4.5,
+      "ground": 519.4,
+      "axis_x": 300.0,
+      "tilt": 2.0
+    },
+    "154,155": {
+      "image": "art/lior/v3/frames/rise2-hd.webp",
+      "ppu": 4.5,
+      "ground": 845.9,
+      "axis_x": 275.8,
+      "reach": [
+        1.1,
+        -139.1,
+        50.3,
+        -66.0
+      ]
+    },
+    "170,175": {
+      "image": "art/lior/v3/frames/timeover-hd.webp",
+      "ppu": 4.5,
+      "ground": 562.5,
+      "axis_x": 198.4
+    },
+    "186-0,186-2,190-3": {
+      "image": "art/lior/v3/frames/enter2-hd.webp",
+      "ppu": 4.5,
+      "ground": 597.5,
+      "axis_x": 280.6
+    },
+    "186-1": {
+      "image": "art/lior/v3/frames/win1-hd.webp",
+      "ppu": 4.5,
+      "ground": 734.4,
+      "axis_x": 217.7
+    },
+    "190-0,190-1,192,1200-0,1200-1,1200-2": {
+      "image": "art/lior/v3/frames/wrap-hd.webp",
+      "ppu": 4.5,
+      "ground": 646.7,
+      "axis_x": 150.0
+    },
+    "190-2,1200-3,1200-4": {
+      "image": "art/lior/v3/frames/open-hd.webp",
+      "ppu": 4.5,
+      "ground": 647.8,
+      "axis_x": 401.6
+    },
+    "193-0,193-3,193-6,193-9": {
+      "image": "art/lior/v3/frames/enter1-hd.webp",
+      "ppu": 4.5,
+      "ground": 618.5,
+      "axis_x": 251.6
+    },
+    "193-1,193-7": {
+      "image": "art/lior/v3/frames/walk2-hd.webp",
+      "ppu": 4.6128,
+      "ground": 658.5,
+      "axis_x": 230.1
+    },
+    "193-2,193-8": {
+      "image": "art/lior/v3/frames/walk3-hd.webp",
+      "ppu": 4.5,
+      "ground": 631.5,
+      "axis_x": 253.5
+    },
+    "193-4,193-10": {
+      "image": "art/lior/v3/frames/walk4-hd.webp",
+      "ppu": 4.5,
+      "ground": 633.5,
+      "axis_x": 246.8
+    },
+    "193-5,193-11": {
+      "image": "art/lior/v3/frames/walk1-hd.webp",
+      "ppu": 4.6128,
+      "ground": 657.5,
+      "axis_x": 233.1
+    },
+    "193-12,220-0,260-1": {
+      "image": "art/lior/v3/frames/hp1-hd.webp",
+      "ppu": 4.5,
+      "ground": 715.2,
+      "axis_x": 277.7
+    },
+    "193-13,220-2,260-2,260-3,3000-3,3100-3,3110-3": {
+      "image": "art/lior/v3/frames/hp3-hd.webp",
+      "ppu": 4.5,
+      "ground": 584.2,
+      "axis_x": 275.8,
+      "reach": [
+        31.2,
+        -68.7,
+        98.9,
+        -30.0
+      ]
+    },
+    "194": {
+      "image": "art/lior/v3/frames/rush-hd.webp",
+      "ppu": 4.5,
+      "ground": 576.9,
+      "axis_x": 280.6
+    },
+    "197-0,197-1": {
+      "image": "art/lior/v3/frames/dash-hd.webp",
+      "ppu": 4.5,
+      "ground": 560.4,
+      "axis_x": 280.6
+    },
+    "200-0,200-1,260-0": {
+      "image": "art/lior/v3/frames/lp1-hd.webp",
+      "ppu": 4.5,
+      "ground": 609.4,
+      "axis_x": 188.7
+    },
+    "200-2,3000-1,3110-0": {
+      "image": "art/lior/v3/frames/lp2-hd.webp",
+      "ppu": 4.5,
+      "ground": 590.4,
+      "axis_x": 275.8,
+      "reach": [
+        46.2,
+        -127.6,
+        110.8,
+        -86.8
+      ]
+    },
+    "210-0,210-1,210-3": {
+      "image": "art/lior/v3/frames/mp1-hd.webp",
+      "ppu": 4.5,
+      "ground": 586.4,
+      "axis_x": 271.0
+    },
+    "210-2,3000-2,3110-1": {
+      "image": "art/lior/v3/frames/mp2-hd.webp",
+      "ppu": 4.5,
+      "ground": 584.4,
+      "axis_x": 256.5,
+      "reach": [
+        18.3,
+        -104.6,
+        68.8,
+        -86.3
+      ]
+    },
+    "220-1,700,3110-7": {
+      "image": "art/lior/v3/frames/hp2-hd.webp",
+      "ppu": 4.5,
+      "ground": 703.2,
+      "axis_x": 266.1,
+      "reach": [
+        31.2,
+        -116.8,
+        90.3,
+        -63.1
+      ]
+    },
+    "230-0,230-1,230-3": {
+      "image": "art/lior/v3/frames/lk1-hd.webp",
+      "ppu": 4.8128,
+      "ground": 673.5,
+      "axis_x": 229.8
+    },
+    "230-2": {
+      "image": "art/lior/v3/frames/lk2-hd.webp",
+      "ppu": 4.8128,
+      "ground": 672.5,
+      "axis_x": 253.6,
+      "reach": [
+        37.6,
+        -59.4,
+        74.2,
+        -31.5
+      ]
+    },
+    "240-0,240-1,240-3": {
+      "image": "art/lior/v3/frames/mk1-hd.webp",
+      "ppu": 4.8128,
+      "ground": 673.5,
+      "axis_x": 253.6
+    },
+    "240-2,3000-4,3110-2": {
+      "image": "art/lior/v3/frames/mk2-hd.webp",
+      "ppu": 4.8128,
+      "ground": 662.5,
+      "axis_x": 310.5,
+      "reach": [
+        38.7,
+        -82.1,
+        81.9,
+        -50.9
+      ]
+    },
+    "250-0,250-1,270-1,1100-0": {
+      "image": "art/lior/v3/frames/hk1-hd.webp",
+      "ppu": 4.6965,
+      "ground": 640.5,
+      "axis_x": 277.8
+    },
+    "250-2,270-2,1100-1,3110-5": {
+      "image": "art/lior/v3/frames/hk2-hd.webp",
+      "ppu": 4.6965,
+      "ground": 632.5,
+      "axis_x": 315.1,
+      "reach": [
+        31.8,
+        -121.0,
+        78.5,
+        -65.1
+      ]
+    },
+    "250-3,270-3,1100-2": {
+      "image": "art/lior/v3/frames/hk3-hd.webp",
+      "ppu": 4.6965,
+      "ground": 613.5,
+      "axis_x": 277.8
+    },
+    "270-0,450-0,450-2": {
+      "image": "art/lior/v3/frames/sweep1-hd.webp",
+      "ppu": 4.5,
+      "ground": 463.2,
+      "axis_x": 300.0
+    },
+    "400-0,400-2,410-0,410-2,420-0,430-0,430-2": {
+      "image": "art/lior/v3/frames/upper1-hd.webp",
+      "ppu": 4.5,
+      "ground": 477.2,
+      "axis_x": 275.8
+    },
+    "400-1,3110-6": {
+      "image": "art/lior/v3/frames/clp-hd.webp",
+      "ppu": 4.5,
+      "ground": 493.2,
+      "axis_x": 271.0,
+      "reach": [
+        34.4,
+        -79.5,
+        96.6,
+        -47.2
+      ]
+    },
+    "410-1": {
+      "image": "art/lior/v3/frames/clp-hd.webp",
+      "ppu": 4.5,
+      "ground": 493.2,
+      "axis_x": 271.0,
+      "tilt": -4.0,
+      "reach": [
+        34.4,
+        -79.5,
+        96.6,
+        -47.2
+      ]
+    },
+    "420-1,3000-5,3110-9": {
+      "image": "art/lior/v3/frames/upper2-hd.webp",
+      "ppu": 4.5,
+      "ground": 837.2,
+      "axis_x": 290.3,
+      "reach": [
+        0.0,
+        -163.0,
+        41.7,
+        -69.4
+      ]
+    },
+    "430-1,440-1,450-1": {
+      "image": "art/lior/v3/frames/sweep2-hd.webp",
+      "ppu": 4.5,
+      "ground": 446.2,
+      "axis_x": 309.7,
+      "reach": [
+        23.7,
+        -28.2,
+        76.8,
+        0.4
+      ]
+    },
+    "600-0,600-2,610-2,630-0,630-2,640-2,3000-6,5040-6,5040-7,5210-6,5210-7": {
+      "image": "art/lior/v3/frames/jump3-hd.webp",
+      "ppu": 4.5,
+      "ground": 709.4,
+      "axis_x": 280.6
+    },
+    "600-1": {
+      "image": "art/lior/v3/frames/airp-hd.webp",
+      "ppu": 4.5,
+      "ground": 688.2,
+      "axis_x": 280.6,
+      "reach": [
+        32.3,
+        -120.7,
+        87.7,
+        -66.9
+      ]
+    },
+    "610-0,3110-10": {
+      "image": "art/lior/v3/frames/final-hd.webp",
+      "ppu": 4.5,
+      "ground": 633.9,
+      "axis_x": 280.6
+    },
+    "610-1,3110-11": {
+      "image": "art/lior/v3/frames/airh-hd.webp",
+      "ppu": 4.5,
+      "ground": 680.2,
+      "axis_x": 232.3,
+      "reach": [
+        28.0,
+        -60.8,
+        81.1,
+        0.2
+      ]
+    },
+    "630-1,640-1": {
+      "image": "art/lior/v3/frames/airk-hd.webp",
+      "ppu": 4.5,
+      "ground": 617.2,
+      "axis_x": 338.7,
+      "reach": [
+        21.5,
+        -66.2,
+        75.7,
+        -29.6
+      ]
+    },
+    "640-0,5040-4,5040-5,5210-4,5210-5": {
+      "image": "art/lior/v3/frames/jump2-hd.webp",
+      "ppu": 4.5,
+      "ground": 660.4,
+      "axis_x": 309.7
+    },
+    "800,810-0": {
+      "image": "art/lior/v3/frames/grab-hd.webp",
+      "ppu": 4.5,
+      "ground": 538.9,
+      "axis_x": 275.8
+    },
+    "810-1,810-2,1000-3,3110-4": {
+      "image": "art/lior/v3/frames/toss-hd.webp",
+      "ppu": 4.5,
+      "ground": 544.9,
+      "axis_x": 285.5,
+      "reach": [
+        26.9,
+        -86.7,
+        66.0,
+        -58.7
+      ]
+    },
+    "1000-0,3100-1": {
+      "image": "art/lior/v3/frames/proj1-hd.webp",
+      "ppu": 4.5,
+      "ground": 630.8,
+      "axis_x": 290.3
+    },
+    "1000-1,1000-2": {
+      "image": "art/lior/v3/frames/proj2-hd.webp",
+      "ppu": 4.5,
+      "ground": 544.9,
+      "axis_x": 314.5
+    },
+    "3000-0,3100-0,191-1,191-3,191-5,191-7,191-9,191-11": {
+      "image": "art/lior/v3/frames/power-hd.webp",
+      "ppu": 4.5,
+      "ground": 532.9,
+      "axis_x": 263.2
+    },
+    "3100-2": {
+      "image": "art/lior/v3/frames/flame-hd.webp",
+      "ppu": 4.5,
+      "ground": 909.7,
+      "axis_x": 295.2
+    },
+    "3110-8": {
+      "image": "art/lior/v3/frames/rise1-hd.webp",
+      "ppu": 4.5,
+      "ground": 444.9,
+      "axis_x": 319.4
+    },
+    "3110-12,5120-2,5200-1": {
+      "image": "art/lior/v3/frames/getup-hd.webp",
+      "ppu": 4.65,
+      "ground": 511.5,
+      "axis_x": 300.0
+    },
+    "5000-0,5002-1": {
+      "image": "art/lior/v3/frames/hithigh-hd.webp",
+      "ppu": 4.6965,
+      "ground": 621.5,
+      "axis_x": 257.6,
+      "tilt": 4.0
+    },
+    "5000-1,5000-2,5005-0": {
+      "image": "art/lior/v3/frames/hithigh-hd.webp",
+      "ppu": 4.6965,
+      "ground": 621.5,
+      "axis_x": 257.6,
+      "tilt": 2.0
+    },
+    "5001-0": {
+      "image": "art/lior/v3/frames/hithigh-hd.webp",
+      "ppu": 4.6965,
+      "ground": 621.5,
+      "axis_x": 257.6,
+      "tilt": 6.0
+    },
+    "5001-1": {
+      "image": "art/lior/v3/frames/hithigh-hd.webp",
+      "ppu": 4.6965,
+      "ground": 621.5,
+      "axis_x": 257.6,
+      "tilt": 3.0
+    },
+    "5002-0": {
+      "image": "art/lior/v3/frames/hithigh-hd.webp",
+      "ppu": 4.6965,
+      "ground": 621.5,
+      "axis_x": 257.6,
+      "tilt": 8.0
+    },
+    "5005-1": {
+      "image": "art/lior/v3/frames/hithigh-hd.webp",
+      "ppu": 4.6965,
+      "ground": 621.5,
+      "axis_x": 257.6,
+      "tilt": -3.0
+    },
+    "5010-0,5012-1": {
+      "image": "art/lior/v3/frames/hitlow-hd.webp",
+      "ppu": 4.6965,
+      "ground": 590.5,
+      "axis_x": 252.5,
+      "tilt": -4.0
+    },
+    "5010-1,5010-2": {
+      "image": "art/lior/v3/frames/hitlow-hd.webp",
+      "ppu": 4.6965,
+      "ground": 590.5,
+      "axis_x": 252.5,
+      "tilt": -2.0
+    },
+    "5011-0": {
+      "image": "art/lior/v3/frames/hitlow-hd.webp",
+      "ppu": 4.6965,
+      "ground": 590.5,
+      "axis_x": 252.5,
+      "tilt": -6.0
+    },
+    "5011-1": {
+      "image": "art/lior/v3/frames/hitlow-hd.webp",
+      "ppu": 4.6965,
+      "ground": 590.5,
+      "axis_x": 252.5,
+      "tilt": -3.0
+    },
+    "5012-0": {
+      "image": "art/lior/v3/frames/hitlow-hd.webp",
+      "ppu": 4.6965,
+      "ground": 590.5,
+      "axis_x": 252.5,
+      "tilt": -8.0
+    },
+    "5015-0": {
+      "image": "art/lior/v3/frames/hitlow-hd.webp",
+      "ppu": 4.6965,
+      "ground": 590.5,
+      "axis_x": 252.5,
+      "tilt": -1.0
+    },
+    "5015-1": {
+      "image": "art/lior/v3/frames/hitlow-hd.webp",
+      "ppu": 4.6965,
+      "ground": 590.5,
+      "axis_x": 252.5,
+      "tilt": 2.0
+    },
+    "5020-0,5025-0": {
+      "image": "art/lior/v3/frames/getup-hd.webp",
+      "ppu": 4.65,
+      "ground": 511.5,
+      "axis_x": 300.0,
+      "tilt": 7.0
+    },
+    "5020-1,5021,5022,5025-1": {
+      "image": "art/lior/v3/frames/getup-hd.webp",
+      "ppu": 4.65,
+      "ground": 511.5,
+      "axis_x": 300.0,
+      "tilt": 3.0
+    },
+    "5030-0": {
+      "image": "art/lior/v3/frames/launched-hd.webp",
+      "ppu": 4.5105,
+      "ground": 634.5,
+      "axis_x": 354.1
+    },
+    "5030-1,5040-2,5040-3,5210-2,5210-3": {
+      "image": "art/lior/v3/frames/launched-hd.webp",
+      "ppu": 4.5105,
+      "ground": 634.5,
+      "axis_x": 354.1,
+      "tilt": 8.0,
+      "pivot": 62
+    },
+    "5035-0": {
+      "image": "art/lior/v3/frames/launched-hd.webp",
+      "ppu": 4.5105,
+      "ground": 634.5,
+      "axis_x": 354.1,
+      "tilt": 14.0,
+      "pivot": 62
+    },
+    "5035-1,5040-0,5040-1,5210-0,5210-1": {
+      "image": "art/lior/v3/frames/launched-hd.webp",
+      "ppu": 4.5105,
+      "ground": 634.5,
+      "axis_x": 354.1,
+      "tilt": 20.0,
+      "pivot": 62
+    },
+    "5035-2": {
+      "image": "art/lior/v3/frames/launched-hd.webp",
+      "ppu": 4.5105,
+      "ground": 634.5,
+      "axis_x": 354.1,
+      "tilt": 26.0,
+      "pivot": 62
+    },
+    "5050-0": {
+      "image": "art/lior/v3/frames/launched-hd.webp",
+      "ppu": 4.5105,
+      "ground": 634.5,
+      "axis_x": 354.1,
+      "tilt": 32.0,
+      "pivot": 62
+    },
+    "5050-1": {
+      "image": "art/lior/v3/frames/launched-hd.webp",
+      "ppu": 4.5105,
+      "ground": 634.5,
+      "axis_x": 354.1,
+      "tilt": 38.0,
+      "pivot": 62
+    },
+    "5050-2": {
+      "image": "art/lior/v3/frames/launched-hd.webp",
+      "ppu": 4.5105,
+      "ground": 634.5,
+      "axis_x": 354.1,
+      "tilt": 44.0,
+      "pivot": 62
+    },
+    "5050-3": {
+      "image": "art/lior/v3/frames/launched-hd.webp",
+      "ppu": 4.5105,
+      "ground": 634.5,
+      "axis_x": 354.1,
+      "tilt": 40.0,
+      "pivot": 62
+    },
+    "5051-0": {
+      "image": "art/lior/v3/frames/launched-hd.webp",
+      "ppu": 4.5105,
+      "ground": 634.5,
+      "axis_x": 354.1,
+      "tilt": 48.0,
+      "pivot": 62
+    },
+    "5051-1": {
+      "image": "art/lior/v3/frames/launched-hd.webp",
+      "ppu": 4.5105,
+      "ground": 634.5,
+      "axis_x": 354.1,
+      "tilt": 54.0,
+      "pivot": 62
+    },
+    "5070-0": {
+      "image": "art/lior/v3/frames/hitlow-hd.webp",
+      "ppu": 4.6965,
+      "ground": 590.5,
+      "axis_x": 252.5,
+      "tilt": 8.0
+    },
+    "5070-1,5080-1": {
+      "image": "art/lior/v3/frames/launched-hd.webp",
+      "ppu": 4.5105,
+      "ground": 634.5,
+      "axis_x": 354.1,
+      "tilt": 30.0,
+      "pivot": 62
+    },
+    "5070-2,5080-2": {
+      "image": "art/lior/v3/frames/launched-hd.webp",
+      "ppu": 4.5105,
+      "ground": 634.5,
+      "axis_x": 354.1,
+      "tilt": 50.0,
+      "pivot": 62
+    },
+    "5080-0": {
+      "image": "art/lior/v3/frames/launched-hd.webp",
+      "ppu": 4.5105,
+      "ground": 634.5,
+      "axis_x": 354.1,
+      "tilt": 10.0,
+      "pivot": 62
+    },
+    "5090": {
+      "image": "art/lior/v3/frames/launched-hd.webp",
+      "ppu": 4.5105,
+      "ground": 634.5,
+      "axis_x": 354.1,
+      "tilt": 24.0,
+      "pivot": 62
+    },
+    "5160": {
+      "image": "art/lior/v3/frames/launched-hd.webp",
+      "ppu": 4.5105,
+      "ground": 634.5,
+      "axis_x": 354.1,
+      "tilt": 62.0,
+      "pivot": 62
+    },
+    "5100,5170": {
+      "image": "art/lior/v3/frames/lying-hd.webp",
+      "ppu": 4.65,
+      "ground": 218.9,
+      "axis_x": 340.0
+    },
+    "5101-0": {
+      "image": "art/lior/v3/frames/lying-hd.webp",
+      "ppu": 4.65,
+      "ground": 214.3,
+      "axis_x": 340.0
+    },
+    "5101-1,5110,5150,5120-0": {
+      "image": "art/lior/v3/frames/lying-hd.webp",
+      "ppu": 4.65,
+      "ground": 205.0,
+      "axis_x": 340.0
+    },
+    "5120-1,5200-0": {
+      "image": "art/lior/v3/frames/defeated-hd.webp",
+      "ppu": 4.65,
+      "ground": 463.0,
+      "axis_x": 280.0
+    },
+    "191-0,191-2,191-4,191-6,191-8,191-10,191-12": {
+      "image": "art/lior/v3/frames/power-hd.webp",
+      "ppu": 4.5,
+      "ground": 537.4,
+      "axis_x": 263.2
     }
+  },
+  "loops": {
+    "0": [
+      {
+        "image": "art/lior/v3/frames/stand2-hd.webp",
+        "ppu": 4.65,
+        "ground": 648.5,
+        "axis_x": 208.0,
+        "ticks": 8
+      },
+      {
+        "image": "art/lior/v3/frames/stand2-b1.webp",
+        "ppu": 4.65,
+        "ground": 649.5,
+        "axis_x": 209.0,
+        "ticks": 8
+      },
+      {
+        "image": "art/lior/v3/frames/stand2-b2.webp",
+        "ppu": 4.65,
+        "ground": 651.5,
+        "axis_x": 210.0,
+        "ticks": 8
+      },
+      {
+        "image": "art/lior/v3/frames/stand2-b3.webp",
+        "ppu": 4.65,
+        "ground": 653.5,
+        "axis_x": 211.0,
+        "ticks": 10
+      },
+      {
+        "image": "art/lior/v3/frames/stand2-b2.webp",
+        "ppu": 4.65,
+        "ground": 651.5,
+        "axis_x": 210.0,
+        "ticks": 8
+      },
+      {
+        "image": "art/lior/v3/frames/stand2-b1.webp",
+        "ppu": 4.65,
+        "ground": 649.5,
+        "axis_x": 209.0,
+        "ticks": 8
+      }
+    ],
+    "11": [
+      {
+        "image": "art/lior/v3/frames/crouch-hd.webp",
+        "ppu": 4.5,
+        "ground": 472.5,
+        "axis_x": 290.3,
+        "ticks": 9
+      },
+      {
+        "image": "art/lior/v3/frames/crouch-b1.webp",
+        "ppu": 4.5,
+        "ground": 473.5,
+        "axis_x": 292.3,
+        "ticks": 9
+      },
+      {
+        "image": "art/lior/v3/frames/crouch-b2.webp",
+        "ppu": 4.5,
+        "ground": 475.5,
+        "axis_x": 294.3,
+        "ticks": 9
+      },
+      {
+        "image": "art/lior/v3/frames/crouch-b3.webp",
+        "ppu": 4.5,
+        "ground": 477.5,
+        "axis_x": 295.3,
+        "ticks": 11
+      },
+      {
+        "image": "art/lior/v3/frames/crouch-b2.webp",
+        "ppu": 4.5,
+        "ground": 475.5,
+        "axis_x": 294.3,
+        "ticks": 9
+      },
+      {
+        "image": "art/lior/v3/frames/crouch-b1.webp",
+        "ppu": 4.5,
+        "ground": 473.5,
+        "axis_x": 292.3,
+        "ticks": 9
+      }
+    ],
+    "20": [
+      {
+        "image": "art/lior/v3/frames/walk1-hd.webp",
+        "ppu": 4.6128,
+        "ground": 657.5,
+        "axis_x": 233.1,
+        "ticks": 5
+      },
+      {
+        "image": "art/lior/v3/frames/walk2-hd.webp",
+        "ppu": 4.6128,
+        "ground": 658.5,
+        "axis_x": 230.1,
+        "ticks": 5
+      },
+      {
+        "image": "art/lior/v3/frames/walk3-hd.webp",
+        "ppu": 4.5,
+        "ground": 631.5,
+        "axis_x": 253.5,
+        "ticks": 5
+      },
+      {
+        "image": "art/lior/v3/frames/walk4-hd.webp",
+        "ppu": 4.5,
+        "ground": 633.5,
+        "axis_x": 246.8,
+        "ticks": 5
+      }
+    ],
+    "21": [
+      {
+        "image": "art/lior/v3/frames/walk4-hd.webp",
+        "ppu": 4.5,
+        "ground": 633.5,
+        "axis_x": 246.8,
+        "ticks": 6
+      },
+      {
+        "image": "art/lior/v3/frames/walk3-hd.webp",
+        "ppu": 4.5,
+        "ground": 631.5,
+        "axis_x": 253.5,
+        "ticks": 6
+      },
+      {
+        "image": "art/lior/v3/frames/walk2-hd.webp",
+        "ppu": 4.6128,
+        "ground": 658.5,
+        "axis_x": 230.1,
+        "ticks": 6
+      },
+      {
+        "image": "art/lior/v3/frames/walk1-hd.webp",
+        "ppu": 4.6128,
+        "ground": 657.5,
+        "axis_x": 233.1,
+        "ticks": 6
+      }
+    ],
+    "41": [
+      {
+        "image": "art/lior/v3/frames/jump1-hd.webp",
+        "ppu": 4.5,
+        "ground": 668.4,
+        "axis_x": 275.8,
+        "ticks": 10
+      },
+      {
+        "image": "art/lior/v3/frames/jump2-hd.webp",
+        "ppu": 4.5,
+        "ground": 660.4,
+        "axis_x": 309.7,
+        "ticks": -1
+      }
+    ],
+    "42": [
+      {
+        "image": "art/lior/v3/frames/jump1-hd.webp",
+        "ppu": 4.5,
+        "ground": 668.4,
+        "axis_x": 275.8,
+        "ticks": 10
+      },
+      {
+        "image": "art/lior/v3/frames/jump2-hd.webp",
+        "ppu": 4.5,
+        "ground": 660.4,
+        "axis_x": 309.7,
+        "ticks": -1
+      }
+    ],
+    "43": [
+      {
+        "image": "art/lior/v3/frames/jump1-hd.webp",
+        "ppu": 4.5,
+        "ground": 668.4,
+        "axis_x": 275.8,
+        "ticks": 10
+      },
+      {
+        "image": "art/lior/v3/frames/jump2-hd.webp",
+        "ppu": 4.5,
+        "ground": 660.4,
+        "axis_x": 309.7,
+        "ticks": -1
+      }
+    ],
+    "44": [
+      {
+        "image": "art/lior/v3/frames/jump2-hd.webp",
+        "ppu": 4.5,
+        "ground": 660.4,
+        "axis_x": 309.7,
+        "ticks": 6
+      },
+      {
+        "image": "art/lior/v3/frames/jump3-hd.webp",
+        "ppu": 4.5,
+        "ground": 709.4,
+        "axis_x": 280.6,
+        "ticks": -1
+      }
+    ],
+    "45": [
+      {
+        "image": "art/lior/v3/frames/jump2-hd.webp",
+        "ppu": 4.5,
+        "ground": 660.4,
+        "axis_x": 309.7,
+        "ticks": 6
+      },
+      {
+        "image": "art/lior/v3/frames/jump3-hd.webp",
+        "ppu": 4.5,
+        "ground": 709.4,
+        "axis_x": 280.6,
+        "ticks": -1
+      }
+    ],
+    "46": [
+      {
+        "image": "art/lior/v3/frames/jump3-hd.webp",
+        "ppu": 4.5,
+        "ground": 709.4,
+        "axis_x": 280.6,
+        "ticks": -1
+      }
+    ],
+    "100": [
+      {
+        "image": "art/lior/v3/frames/dash-hd.webp",
+        "ppu": 4.5,
+        "ground": 560.4,
+        "axis_x": 280.6,
+        "ticks": 3
+      },
+      {
+        "image": "art/lior/v3/frames/dash-b1.webp",
+        "ppu": 4.5,
+        "ground": 568.9,
+        "axis_x": 282.6,
+        "ticks": 3
+      },
+      {
+        "image": "art/lior/v3/frames/dash-b2.webp",
+        "ppu": 4.5,
+        "ground": 577.4,
+        "axis_x": 284.6,
+        "ticks": 3
+      },
+      {
+        "image": "art/lior/v3/frames/dash-b3.webp",
+        "ppu": 4.5,
+        "ground": 581.4,
+        "axis_x": 285.6,
+        "ticks": 4
+      },
+      {
+        "image": "art/lior/v3/frames/dash-b2.webp",
+        "ppu": 4.5,
+        "ground": 572.9,
+        "axis_x": 284.6,
+        "ticks": 3
+      },
+      {
+        "image": "art/lior/v3/frames/dash-b1.webp",
+        "ppu": 4.5,
+        "ground": 564.4,
+        "axis_x": 282.6,
+        "ticks": 3
+      }
+    ],
+    "180": [
+      {
+        "image": "art/lior/v3/frames/win1-hd.webp",
+        "ppu": 4.5,
+        "ground": 734.4,
+        "axis_x": 217.7,
+        "ticks": 9
+      },
+      {
+        "image": "art/lior/v3/frames/win1-b1.webp",
+        "ppu": 4.5,
+        "ground": 731.4,
+        "axis_x": 219.7,
+        "ticks": 9
+      },
+      {
+        "image": "art/lior/v3/frames/win1-b2.webp",
+        "ppu": 4.5,
+        "ground": 738.4,
+        "axis_x": 220.7,
+        "ticks": 9
+      },
+      {
+        "image": "art/lior/v3/frames/win1-b3.webp",
+        "ppu": 4.5,
+        "ground": 735.4,
+        "axis_x": 222.7,
+        "ticks": 11
+      },
+      {
+        "image": "art/lior/v3/frames/win1-b2.webp",
+        "ppu": 4.5,
+        "ground": 738.4,
+        "axis_x": 220.7,
+        "ticks": 9
+      },
+      {
+        "image": "art/lior/v3/frames/win1-b1.webp",
+        "ppu": 4.5,
+        "ground": 731.4,
+        "axis_x": 219.7,
+        "ticks": 9
+      }
+    ],
+    "181": [
+      {
+        "image": "art/lior/v3/frames/win2-hd.webp",
+        "ppu": 4.5,
+        "ground": 665.4,
+        "axis_x": 237.1,
+        "ticks": 9
+      },
+      {
+        "image": "art/lior/v3/frames/win2-b1.webp",
+        "ppu": 4.5,
+        "ground": 667.4,
+        "axis_x": 239.1,
+        "ticks": 9
+      },
+      {
+        "image": "art/lior/v3/frames/win2-b2.webp",
+        "ppu": 4.5,
+        "ground": 669.4,
+        "axis_x": 242.1,
+        "ticks": 9
+      },
+      {
+        "image": "art/lior/v3/frames/win2-b3.webp",
+        "ppu": 4.5,
+        "ground": 670.4,
+        "axis_x": 244.1,
+        "ticks": 11
+      },
+      {
+        "image": "art/lior/v3/frames/win2-b2.webp",
+        "ppu": 4.5,
+        "ground": 669.4,
+        "axis_x": 242.1,
+        "ticks": 9
+      },
+      {
+        "image": "art/lior/v3/frames/win2-b1.webp",
+        "ppu": 4.5,
+        "ground": 667.4,
+        "axis_x": 239.1,
+        "ticks": 9
+      }
+    ],
+    "182": [
+      {
+        "image": "art/lior/v3/frames/stand2-hd.webp",
+        "ppu": 4.65,
+        "ground": 648.5,
+        "axis_x": 208.0,
+        "ticks": 6
+      },
+      {
+        "image": "art/lior/v3/frames/power-hd.webp",
+        "ppu": 4.5,
+        "ground": 537.4,
+        "axis_x": 263.2,
+        "ticks": 4
+      },
+      {
+        "image": "art/lior/v3/frames/power-hd.webp",
+        "ppu": 4.5,
+        "ground": 532.9,
+        "axis_x": 263.2,
+        "ticks": 4
+      },
+      {
+        "image": "art/lior/v3/frames/power-hd.webp",
+        "ppu": 4.5,
+        "ground": 537.4,
+        "axis_x": 263.2,
+        "ticks": 4
+      },
+      {
+        "image": "art/lior/v3/frames/power-hd.webp",
+        "ppu": 4.5,
+        "ground": 532.9,
+        "axis_x": 263.2,
+        "ticks": 4
+      },
+      {
+        "image": "art/lior/v3/frames/power-hd.webp",
+        "ppu": 4.5,
+        "ground": 537.4,
+        "axis_x": 263.2,
+        "ticks": 4
+      },
+      {
+        "image": "art/lior/v3/frames/power-hd.webp",
+        "ppu": 4.5,
+        "ground": 532.9,
+        "axis_x": 263.2,
+        "ticks": 4
+      },
+      {
+        "image": "art/lior/v3/frames/power-hd.webp",
+        "ppu": 4.5,
+        "ground": 537.4,
+        "axis_x": 263.2,
+        "ticks": 4
+      },
+      {
+        "image": "art/lior/v3/frames/power-hd.webp",
+        "ppu": 4.5,
+        "ground": 532.9,
+        "axis_x": 263.2,
+        "ticks": 4
+      },
+      {
+        "image": "art/lior/v3/frames/power-hd.webp",
+        "ppu": 4.5,
+        "ground": 537.4,
+        "axis_x": 263.2,
+        "ticks": 4
+      },
+      {
+        "image": "art/lior/v3/frames/power-hd.webp",
+        "ppu": 4.5,
+        "ground": 532.9,
+        "axis_x": 263.2,
+        "ticks": 4
+      },
+      {
+        "image": "art/lior/v3/frames/taunt-hd.webp",
+        "ppu": 4.5,
+        "ground": 633.5,
+        "axis_x": 232.3,
+        "ticks": 34
+      },
+      {
+        "image": "art/lior/v3/frames/win3-hd.webp",
+        "ppu": 4.5,
+        "ground": 642.4,
+        "axis_x": 198.4,
+        "ticks": -1
+      }
+    ],
+    "195": [
+      {
+        "image": "art/lior/v3/frames/guard-hd.webp",
+        "ppu": 4.5,
+        "ground": 581.4,
+        "axis_x": 246.8,
+        "ticks": 3
+      },
+      {
+        "image": "art/lior/v3/frames/power-hd.webp",
+        "ppu": 4.5,
+        "ground": 532.9,
+        "axis_x": 263.2,
+        "ticks": 3
+      },
+      {
+        "image": "art/lior/v3/frames/power-hd.webp",
+        "ppu": 4.5,
+        "ground": 537.4,
+        "axis_x": 263.2,
+        "ticks": 3
+      }
+    ],
+    "196": [
+      {
+        "image": "art/lior/v3/frames/power-hd.webp",
+        "ppu": 4.5,
+        "ground": 537.4,
+        "axis_x": 263.2,
+        "ticks": 3
+      },
+      {
+        "image": "art/lior/v3/frames/power-hd.webp",
+        "ppu": 4.5,
+        "ground": 532.9,
+        "axis_x": 263.2,
+        "ticks": 3
+      }
+    ],
+    "5300": [
+      {
+        "image": "art/lior/v3/frames/dizzy-hd.webp",
+        "ppu": 4.5803,
+        "ground": 604.5,
+        "axis_x": 241.3,
+        "tilt": 2.0,
+        "ticks": 9
+      },
+      {
+        "image": "art/lior/v3/frames/dizzy-hd.webp",
+        "ppu": 4.5803,
+        "ground": 604.5,
+        "axis_x": 241.3,
+        "ticks": 7
+      },
+      {
+        "image": "art/lior/v3/frames/dizzy-hd.webp",
+        "ppu": 4.5803,
+        "ground": 604.5,
+        "axis_x": 241.3,
+        "tilt": -2.0,
+        "ticks": 9
+      },
+      {
+        "image": "art/lior/v3/frames/dizzy-hd.webp",
+        "ppu": 4.5803,
+        "ground": 604.5,
+        "axis_x": 241.3,
+        "ticks": 7
+      }
+    ]
   }
 }

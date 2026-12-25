@@ -15,8 +15,15 @@ art/<id>/v3/poses.json says what is on the sheets:
     gaps    {pose: [[x, y], ...]}  paper showing through gaps closed off by the outline (cut-out pixels
             before trimming, i.e. from the figure's box on the sheet)
     reach   {pose: [x0, y0, x1, y1]}  the blade / fist / boot that hits (same units as axis)
+  and, for fighters who carry light with them (all optional, same units as axis):
+    blade   {pose: [hilt x, hilt y, tip x, tip y]}
+    fire    {"still": file, "swing": file, "axis": [hilt, tip in the file], "swings": {pose: 1 / -1}, "size": {pose: n}}
+            painted fire laid along the blade; "swing" is the fire with a trail, on the side given
+    halo    {pose: [x, y of the crown, tilt of the head in degrees (+ = bowed)]}
+    sway    {pose: [{"root": [x, y], "deg": n, "poly": [...]}]}  wings that beat with the breath
 MOVES below says which drawing plays in which animation frame; it is the same for every fighter on
-the checklist, and "moves" in poses.json can replace single frames.
+the checklist. "moves" in poses.json replaces single frames (null = the fighter has no such frame) and
+"loops" whole animations.
 """
 import json, os, sys
 import cv2, numpy as np
@@ -68,11 +75,14 @@ def cut_figure(a, lab, fig, others, gaps=(), pad=6):
             left = [g for g in left if g not in hit]
     if left:
         print("   gap not found:", left)
-    k = cv2.getStructuringElement(cv2.MORPH_ELLIPSE, (7, 7))
+    k3 = np.ones((3, 3), np.uint8)
     al = np.ones_like(d); al[bg] = 0
-    ink = cv2.dilate(d, k)               # the outline's colour nearby: what a solid edge pixel looks like
-    edge = (cv2.dilate(bg.astype(np.uint8), k) > 0) & ~bg
-    al[edge] = np.clip((d[edge] - 6) / np.maximum(ink[edge] * .92 - 6, 12), 0, 1)
+    ink = cv2.dilate(d, np.ones((5, 5), np.uint8))      # the outline's colour nearby: what a solid edge pixel looks like
+    ring = bg.astype(np.uint8); outer = np.zeros_like(d)
+    for _ in range(3):      # from the paper inwards; whatever lies behind the ink line is solid, however light it is
+        grown = cv2.dilate(ring, k3); now = (grown > 0) & (ring == 0)
+        al[now] = np.maximum(np.clip((d[now] - 6) / np.maximum(ink[now] * .92 - 6, 12), 0, 1), outer[now])
+        lvl = np.where(now, al, 0).astype(np.float32); outer = cv2.dilate(np.where(lvl > .75, 1, lvl).astype(np.float32), k3); ring = grown
     rgb = np.clip(np.where(al[..., None] > .03, (c - (1 - al[..., None]) * 255) / np.maximum(al[..., None], .03), 0), 0, 255)
     _, l, st, _ = cv2.connectedComponentsWithStats((al > .12).astype(np.uint8), connectivity=8)
     al[l != 1 + int(np.argmax(st[1:, 4]))] = 0
@@ -80,9 +90,10 @@ def cut_figure(a, lab, fig, others, gaps=(), pad=6):
     ys, xs = np.nonzero(out[..., 3] > 8)
     return Image.fromarray(out[ys.min():ys.max() + 1, xs.min():xs.max() + 1], "RGBA")
 
-def breathe(im, waist, k, depth, sway):
+def breathe(im, waist, k, depth, sway, wings=()):
     """The same drawing at another point of the breath: everything above the waist rises by up to
-    `depth` px and the hem of the cape (blue / white cloth) swings by up to `sway` px."""
+    `depth` px, the hem of the cape (blue cloth) swings by up to `sway` px and `wings` turn a little
+    about their root."""
     a = np.asarray(im).astype(np.uint8); h, w = a.shape[:2]
     yy, xx = np.mgrid[0:h, 0:w].astype(np.float32)
     t = np.clip((waist - yy) / max(waist * .55, 1), 0, 1); rise = t * t * (3 - 2 * t) * depth * k
@@ -93,12 +104,73 @@ def breathe(im, waist, k, depth, sway):
     low = np.clip((yy - waist * .55) / max(h - waist * .55, 1), 0, 1)
     swing = cloth * low * sway * k
     pm = a.astype(np.float32); pm[..., :3] *= pm[..., 3:] / 255
-    pad = int(depth + 3); pm = cv2.copyMakeBorder(pm, pad, 0, pad, pad, cv2.BORDER_CONSTANT)
+    beat = max([np.sin(np.radians(abs(g) * k)) * max(np.hypot(x - r[0], y - r[1]) for x, y in q) for r, g, q in wings] or [0])
+    pad = int(depth + 3 + beat); pm = cv2.copyMakeBorder(pm, pad, 0, pad, pad, cv2.BORDER_CONSTANT)
     H, W = pm.shape[:2]; gy, gx = np.mgrid[0:H, 0:W].astype(np.float32)
+    for root, deg, poly in wings:
+        m = np.zeros((h, w), np.float32); cv2.fillPoly(m, [np.int32(poly)], 1.0); m = cv2.GaussianBlur(m, (0, 0), 9)
+        r = np.radians(deg * k); ux, uy = xx - root[0], yy - root[1]
+        swing += m * ((np.cos(r) - 1) * ux + np.sin(r) * uy); rise += m * (-np.sin(r) * ux + (np.cos(r) - 1) * uy)
     dx = cv2.copyMakeBorder(swing, pad, 0, pad, pad, cv2.BORDER_REPLICATE); dy = cv2.copyMakeBorder(rise, pad, 0, pad, pad, cv2.BORDER_REPLICATE)
     o = cv2.remap(pm, gx + dx, gy + dy, cv2.INTER_CUBIC, borderMode=cv2.BORDER_CONSTANT)
     o = np.clip(o, 0, 255); al = o[..., 3:]; o[..., :3] = np.where(al > 1, np.clip(o[..., :3] * 255 / np.maximum(al, 1), 0, 255), 0)
-    return Image.fromarray(o.round().astype(np.uint8), "RGBA"), pad
+    o = o.round().astype(np.uint8)
+    if not wings:
+        return Image.fromarray(o, "RGBA"), pad, pad
+    ys, xs = np.nonzero(o[..., 3] > 6); y0, x0 = int(ys.min()), int(xs.min())
+    return Image.fromarray(o[y0:ys.max() + 1, x0:xs.max() + 1], "RGBA"), pad - x0, pad - y0
+
+# ── light: burning blades and halos ───────────────────────────────────────────
+_files = {}
+def _premul(path):
+    if path not in _files:
+        a = np.asarray(Image.open(path).convert("RGBA")).astype(np.float32); a[..., :3] *= a[..., 3:] / 255; _files[path] = a
+    return _files[path]
+
+def _halo(r):
+    """A golden ring seen from just below, `r` px from the middle to the side, with a soft glow (premultiplied)."""
+    q = 4; n = int(r * 1.5); c = n * q
+    ring = np.zeros((2 * c, 2 * c), np.uint8); cv2.ellipse(ring, (c, c), (int(r * q), int(r * .235 * q)), 0, 0, 360, 255, max(1, int(r * .125 * q)), cv2.LINE_AA)
+    core = np.zeros_like(ring); cv2.ellipse(core, (c, c), (int(r * q), int(r * .235 * q)), 0, 0, 360, 255, max(1, int(r * .05 * q)), cv2.LINE_AA)
+    ring, core = (cv2.resize(x, (2 * n, 2 * n), interpolation=cv2.INTER_AREA).astype(np.float32) / 255 for x in (ring, core))
+    glow = np.clip(cv2.GaussianBlur(ring, (0, 0), r * .13) * .8, 0, .5)
+    al = np.maximum(ring, glow)[..., None]; hot = cv2.GaussianBlur(core, (0, 0), .8)[..., None]
+    col = np.float32([246, 206, 104]) * (1 - hot) + np.float32([255, 246, 206]) * hot
+    return np.dstack([col * al, al * 255]), n
+
+def dress(im, cfg, d, name, s, step):
+    """Lays the fire along the blade and the halo over the head. `s` = px of this drawing per px of the
+    first pose; `step` picks one of four shapes of the fire so it flickers. Returns image, padding x, y."""
+    fire, blade = cfg.get("fire"), cfg.get("blade", {}).get(name); halo = cfg.get("halo", {}).get(name)
+    if not (fire and blade) and not halo:
+        return im, 0, 0
+    P = int(max(170 * s, .9 * np.hypot(blade[2] - blade[0], blade[3] - blade[1]) * s if blade else 0))
+    a = np.asarray(im).astype(np.float32); a[..., :3] *= a[..., 3:] / 255
+    a = cv2.copyMakeBorder(a, P, P, P, P, cv2.BORDER_CONSTANT); H, W = a.shape[:2]
+    def over(b):
+        a[:] = b + a * (1 - b[..., 3:] / 255)
+    if fire and blade:
+        side = fire.get("swings", {}).get(name); size = fire.get("size", {}).get(name, 1.0)
+        src = _premul(os.path.join(d, fire["swing" if side else "still"])); hx, hy, tx, _ = fire["axis"]; L = tx - hx
+        flip = side or (1 if step % 2 == 0 else -1); wide = size * (1.0 if step < 2 else 1.16)
+        G = np.float32(blade[:2]) * s + P; D = (np.float32(blade[2:]) - np.float32(blade[:2])) * s / L; N = np.float32([-D[1], D[0]]) * flip * wide
+        M = np.float32([[D[0], N[0], 0], [D[1], N[1], 0]]); M[:, 2] = G - M[:, :2] @ np.float32([hx, hy])
+        if np.hypot(*D) < .7:       # shrinking a lot: soften first so the flames don't sparkle
+            src = cv2.GaussianBlur(src, (0, 0), .35 / np.hypot(*D))
+        f = np.clip(cv2.warpAffine(src, M, (W, H), flags=cv2.INTER_LINEAR), 0, 255)
+        near = cv2.GaussianBlur(cv2.resize(f[..., 3] / 255, None, fx=.25, fy=.25, interpolation=cv2.INTER_AREA), (0, 0), 6 * s)
+        near = np.clip(cv2.resize(near, (W, H), interpolation=cv2.INTER_LINEAR) * .55, 0, .3)[..., None]
+        body = a[..., 3:] / 255     # firelight on the robe
+        a[..., :3] = a[..., :3] * (1 - near) + np.minimum(a[..., :3] * np.float32([1.06, .88, .62]) + np.float32([22, 6, 0]) * body, 255 * body) * near
+        over(f)
+    if halo:
+        r, n = _halo(42 * s); t = np.radians(halo[2]); cx, cy = halo[0] * s + P, halo[1] * s + P
+        cx, cy = cx + (np.sin(t) * 20 - np.cos(t) * 6) * s, cy + (-np.cos(t) * 20 - np.sin(t) * 6) * s
+        M = cv2.getRotationMatrix2D((n, n), 7 - halo[2], 1.0); M[0, 2] += cx - n; M[1, 2] += cy - n
+        over(np.clip(cv2.warpAffine(r, M, (W, H), flags=cv2.INTER_LINEAR), 0, 255))
+    al = a[..., 3:]; a[..., :3] = np.where(al > 1, np.clip(a[..., :3] * 255 / np.maximum(al, 1), 0, 255), 0)
+    ys, xs = np.nonzero(al[..., 0] > 6); y0, y1, x0, x1 = ys.min(), ys.max() + 1, xs.min(), xs.max() + 1
+    return Image.fromarray(a[y0:y1, x0:x1].round().astype(np.uint8), "RGBA"), P - int(x0), P - int(y0)
 
 # ── which drawing plays where ────────────────────────────────────────────────
 # pose names: see the pose sheet checklist. "pose~N" tilts it N degrees back (+) or forward (-) about the
@@ -221,8 +293,9 @@ def cmd_scale(cid):
 def cmd_spec(cid):
     d, cfg = load(cid)
     unit, scale = cfg["unit"], cfg["scale"]
-    moves = dict(MOVES, **cfg.get("moves", {})); loops = dict(LOOPS, **{k: [tuple(f) for f in v] for k, v in cfg.get("loops", {}).items()})
-    made = {}
+    split = lambda m: {k: v for keys, v in m.items() for k in keys.split(",")}
+    moves = {k: v for k, v in dict(split(MOVES), **split(cfg.get("moves", {}))).items() if v}; loops = dict(LOOPS, **{k: [tuple(f) for f in v] for k, v in cfg.get("loops", {}).items()})
+    made = {}; order = [p for sh in cfg["sheets"] for p in sh["poses"]]
     def drawing(ref):
         """'pose', 'pose~tilt', 'pose@tumble', 'pose^lift', 'pose*breath' -> charforge drawn entry"""
         name, extra = ref, {}
@@ -231,24 +304,29 @@ def cmd_spec(cid):
                 name, v = name.split(ch); extra[key] = float(v)
         s = scale[name]; step = int(extra.get("breath", 0)); fn = name + (f"-b{step}" if step else "")
         if fn not in made:
-            im = Image.open(os.path.join(d, name + ".webp")).convert("RGBA"); pad = 0; k = 1.0
+            im = Image.open(os.path.join(d, name + ".webp")).convert("RGBA"); px = py = 0; k = 1.0; h = im.height
             if unit * s < OUT:     # a figure drawn small: enlarge it cleanly instead of leaving that to the game
-                k = OUT / (unit * s); im = SC.hd_upscale(im, k)
+                k = OUT / (unit * s); im = SC.hd_upscale(im, k); h = im.height
+            plain = im; im, px, py = dress(im, cfg, d, name, s * k, step if "breath" in extra else order.index(name) % 4)
+            lit = im is not plain
             if step:
-                im, pad = breathe(im, cfg["waist"][name] * s * k, step / 3, 5.0 * s * k, 5.0 * s * k)
-            if k != 1.0 or step:
+                at = lambda q: (q[0] * s * k + px, q[1] * s * k + py)
+                wings = [(at(w["root"]), w["deg"], [at(q) for q in w["poly"]]) for w in cfg.get("sway", {}).get(name, ())]
+                im, bx, by = breathe(im, cfg["waist"][name] * s * k + py, step / 3, 5.0 * s * k, 5.0 * s * k, wings); px += bx; py += by
+            if k != 1.0 or step or lit:
                 fn_ = fn + ("" if step else "-hd"); im.save(os.path.join(d, "frames", fn_ + ".webp"), quality=96, method=5, alpha_quality=100); path = f"frames/{fn_}.webp"
             else:
                 path = name + ".webp"
-            made[fn] = (path, k, pad, im.height)
-        path, k, pad, h = made[fn]
-        ground = cfg.get("ground", {}).get(name)
-        ground = ground * s * k + pad if ground is not None else h - 1.5 * k
-        e = dict(image=f"art/{cid}/v3/{path}", ppu=round(unit * s * k, 4), ground=round(ground + extra.get("lift", 0) * unit * s * k, 1), axis_x=round(cfg["axis"][name] * s * k + pad, 1))
+            made[fn] = (path, k, px, py, h)
+        path, k, px, py, h = made[fn]
+        floor = cfg.get("ground", {}).get(name)
+        floor = floor * s * k if floor is not None else h - 1.5 * k
+        ground = floor + py
+        e = dict(image=f"art/{cid}/v3/{path}", ppu=round(unit * s * k, 4), ground=round(ground + extra.get("lift", 0) * unit * s * k, 1), axis_x=round(cfg["axis"][name] * s * k + px, 1))
         if extra.get("tilt"): e["tilt"] = extra["tilt"]
         if extra.get("tumble"): e["tilt"] = extra["tumble"]; e["pivot"] = 62      # turn about the waist, 62 units up
         if name in cfg.get("reach", {}):
-            x0, y0, x1, y1 = cfg["reach"][name]; g = ground / (s * k); ax = cfg["axis"][name]
+            x0, y0, x1, y1 = cfg["reach"][name]; g = floor / (s * k); ax = cfg["axis"][name]
             e["reach"] = [round((x0 - ax) / unit, 1), round((y0 - g) / unit, 1), round((x1 - ax) / unit, 1), round((y1 - g) / unit, 1)]
         return e
     os.makedirs(os.path.join(d, "frames"), exist_ok=True)
