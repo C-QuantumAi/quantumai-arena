@@ -3591,6 +3591,11 @@ type = ChangeAnim
 trigger1 = Time = 0
 value = 182
 
+[State 180, pose]
+type = ChangeAnim
+trigger1 = Time = 46 && Random % 3 != 2
+value = 180 + Random % 2
+
 [State 180, sparks]
 type = Explod
 trigger1 = (Anim = 180 || Anim = 181) && Time % 20 = 8

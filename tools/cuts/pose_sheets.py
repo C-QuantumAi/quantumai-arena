@@ -1,0 +1,269 @@
+#!/usr/bin/env python3
+"""Pose sheets -> in-game frames, for fighters drawn on the 58-pose checklist.
+
+    python3 tools/cuts/pose_sheets.py cut <id>       cut every figure out (art/<id>/v3/<pose>.webp)
+    python3 tools/cuts/pose_sheets.py scale <id>     work out how big each figure is drawn, relative to the first
+    python3 tools/cuts/pose_sheets.py spec <id>      write specs/<id>.json "drawn", "loops" and "reach"
+
+art/<id>/v3/poses.json says what is on the sheets:
+    sheets  [{"file": "sheet-1-movement.jpg", "poses": [names in reading order]}, ...]
+    unit    pixels per game unit of the first pose
+    scale   {pose: drawn size relative to the first pose}   (from "scale", corrected by hand if needed)
+    axis    {pose: x of the fighter's centre line}          } in pixels of the cut-out divided by
+    ground  {pose: y of the floor, if not the lowest pixel} } the pose's scale
+    waist   {pose: y of the belt, for poses that breathe}   }
+    gaps    {pose: [[x, y], ...]}  paper showing through gaps closed off by the outline (cut-out pixels
+            before trimming, i.e. from the figure's box on the sheet)
+    reach   {pose: [x0, y0, x1, y1]}  the blade / fist / boot that hits (same units as axis)
+MOVES below says which drawing plays in which animation frame; it is the same for every fighter on
+the checklist, and "moves" in poses.json can replace single frames.
+"""
+import json, os, sys
+import cv2, numpy as np
+from PIL import Image
+
+ROOT = os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "..")
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+import sheet_cells as SC
+
+OUT = 4.5    # px per game unit in the sprite file (charforge RIG_OUT)
+
+# ── cutting ──────────────────────────────────────────────────────────────────
+def figures(a):
+    """Boxes of the figures on a white sheet in reading order: [(component id, x, y, w, h)], labels"""
+    fg = cv2.morphologyEx(SC._fg(a, "white"), cv2.MORPH_OPEN, np.ones((2, 2), np.uint8))
+    n, lab, st, _ = cv2.connectedComponentsWithStats(fg, 8)
+    big = [i for i in range(1, n) if st[i, 4] > 20000]
+    big.sort(key=lambda i: st[i, 1] + st[i, 3])
+    rows = []
+    for i in big:       # figures of one row stand on about the same line
+        foot = st[i, 1] + st[i, 3]
+        if rows and abs(foot - np.median([st[j, 1] + st[j, 3] for j in rows[-1]])) < 0.1 * a.shape[0]:
+            rows[-1].append(i)
+        else:
+            rows.append([i])
+    return [(i, *map(int, st[i, :4])) for r in rows for i in sorted(r, key=lambda i: st[i, 0])], lab
+
+def cut_figure(a, lab, fig, others, gaps=(), pad=6):
+    """One figure as RGBA: only its own pixels, paper made clear, edge pixels unmixed from white."""
+    me, x, y, w, h = fig
+    H, W = a.shape[:2]
+    x0, y0, x1, y1 = max(0, x - pad), max(0, y - pad), min(W, x + w + pad), min(H, y + h + pad)
+    c = a[y0:y1, x0:x1].astype(np.float32); L = lab[y0:y1, x0:x1]
+    mine = cv2.dilate((L == me).astype(np.uint8), np.ones((5, 5), np.uint8)) > 0
+    near_other = cv2.dilate(np.isin(L, others).astype(np.uint8), np.ones((7, 7), np.uint8)) > 0
+    c[near_other & ~mine] = 255
+    d = 255 - c.min(2); sat = c.max(2) - c.min(2)
+    near = (d < 22) & (sat < 22)
+    _, l = cv2.connectedComponents(near.astype(np.uint8), connectivity=4)
+    border = set(np.unique(np.concatenate([l[0], l[-1], l[:, 0], l[:, -1]]))) - {0}
+    bg = np.isin(l, list(border)) & near
+    n, l, st, _ = cv2.connectedComponentsWithStats(((d < 14) & (sat < 10) & ~bg).astype(np.uint8), connectivity=8)
+    left = [tuple(g) for g in gaps]
+    for i in range(1, n):
+        gx, gy = x0 + st[i, 0] + st[i, 2] // 2 - x, y0 + st[i, 1] + st[i, 3] // 2 - y
+        hit = [g for g in left if abs(gx - g[0]) <= 7 and abs(gy - g[1]) <= 7]
+        if hit and st[i, 4] >= 14:
+            bg |= (cv2.dilate((l == i).astype(np.uint8), np.ones((3, 3), np.uint8)) > 0) & (d < 40)
+            left = [g for g in left if g not in hit]
+    if left:
+        print("   gap not found:", left)
+    k = cv2.getStructuringElement(cv2.MORPH_ELLIPSE, (7, 7))
+    al = np.ones_like(d); al[bg] = 0
+    ink = cv2.dilate(d, k)               # the outline's colour nearby: what a solid edge pixel looks like
+    edge = (cv2.dilate(bg.astype(np.uint8), k) > 0) & ~bg
+    al[edge] = np.clip((d[edge] - 6) / np.maximum(ink[edge] * .92 - 6, 12), 0, 1)
+    rgb = np.clip(np.where(al[..., None] > .03, (c - (1 - al[..., None]) * 255) / np.maximum(al[..., None], .03), 0), 0, 255)
+    _, l, st, _ = cv2.connectedComponentsWithStats((al > .12).astype(np.uint8), connectivity=8)
+    al[l != 1 + int(np.argmax(st[1:, 4]))] = 0
+    out = np.dstack([rgb, al * 255]).round().astype(np.uint8)
+    ys, xs = np.nonzero(out[..., 3] > 8)
+    return Image.fromarray(out[ys.min():ys.max() + 1, xs.min():xs.max() + 1], "RGBA")
+
+def breathe(im, waist, k, depth, sway):
+    """The same drawing at another point of the breath: everything above the waist rises by up to
+    `depth` px and the hem of the cape (blue / white cloth) swings by up to `sway` px."""
+    a = np.asarray(im).astype(np.uint8); h, w = a.shape[:2]
+    yy, xx = np.mgrid[0:h, 0:w].astype(np.float32)
+    t = np.clip((waist - yy) / max(waist * .55, 1), 0, 1); rise = t * t * (3 - 2 * t) * depth * k
+    hsv = cv2.cvtColor(a[..., :3], cv2.COLOR_RGB2HSV)
+    blue = ((hsv[..., 0] > 98) & (hsv[..., 0] < 125) & (hsv[..., 1] > 90) & (a[..., 3] > 128)).astype(np.uint8)
+    blue = cv2.morphologyEx(blue, cv2.MORPH_OPEN, np.ones((5, 5), np.uint8))
+    cloth = cv2.GaussianBlur(cv2.dilate(blue, np.ones((25, 25), np.uint8)).astype(np.float32), (0, 0), 10)
+    low = np.clip((yy - waist * .55) / max(h - waist * .55, 1), 0, 1)
+    swing = cloth * low * sway * k
+    pm = a.astype(np.float32); pm[..., :3] *= pm[..., 3:] / 255
+    pad = int(depth + 3); pm = cv2.copyMakeBorder(pm, pad, 0, pad, pad, cv2.BORDER_CONSTANT)
+    H, W = pm.shape[:2]; gy, gx = np.mgrid[0:H, 0:W].astype(np.float32)
+    dx = cv2.copyMakeBorder(swing, pad, 0, pad, pad, cv2.BORDER_REPLICATE); dy = cv2.copyMakeBorder(rise, pad, 0, pad, pad, cv2.BORDER_REPLICATE)
+    o = cv2.remap(pm, gx + dx, gy + dy, cv2.INTER_CUBIC, borderMode=cv2.BORDER_CONSTANT)
+    o = np.clip(o, 0, 255); al = o[..., 3:]; o[..., :3] = np.where(al > 1, np.clip(o[..., :3] * 255 / np.maximum(al, 1), 0, 255), 0)
+    return Image.fromarray(o.round().astype(np.uint8), "RGBA"), pad
+
+# ── which drawing plays where ────────────────────────────────────────────────
+# pose names: see the pose sheet checklist. "pose~N" tilts it N degrees back (+) or forward (-) about the
+# feet, "pose@N" about the waist (tumbling in the air), "pose^N" lifts it N units, "pose*k" is step k of
+# its breath (0-3).
+MOVES = {
+    "5-0": "stand1", "5-1": "stand2", "6": "crouch", "10": "crouch", "12-0": "crouch", "12-1": "stand2",
+    "40-0": "crouch", "40-1": "jump1", "47-0": "crouch", "47-1": "stand2", "105": "jump3~6",
+    "120": "guard", "130": "guard", "131": "guard", "140": "guardlow", "150": "guard~5", "151": "guard~2",
+    "152": "guardlow~5", "153": "guardlow~2", "154": "rise2", "155": "rise2", "170": "timeover", "175": "timeover",
+    "187": "jump1", "188-0": "stand1", "188-1": "stand2",
+    # entrances: lion salute, dash in, march and slam, hero landing, power up
+    "186-0": "enter2", "186-1": "win1", "186-2": "enter2", "186-3": "stand2",
+    "190-0": "getup", "190-1": "crouch", "190-2": "taunt", "190-3": "stand1", "190-4": "stand2",
+    "192": "jump3", "193-0,193-3,193-6,193-9": "enter1", "193-1,193-7": "walk2", "193-2,193-8": "walk3",
+    "193-4,193-10": "walk4", "193-5,193-11": "walk1", "193-12": "hp1", "193-13": "hp3", "193-14": "guard", "193-15": "stand2",
+    "194": "rush", "197-0": "dash", "197-1": "dash", "197-2": "crouch",
+    "191-13": "guard", "191-14": "stand2",
+    # normals
+    "200-0,200-1": "lp1", "200-2": "lp2", "200-3": "guard",
+    "210-0,210-1": "mp1", "210-2": "mp2", "210-3": "mp1",
+    "220-0": "hp1", "220-1": "hp2", "220-2": "hp3", "220-3": "guard",
+    "230-0,230-1,230-3": "lk1", "230-2": "lk2", "240-0,240-1,240-3": "mk1", "240-2": "mk2",
+    "250-0,250-1": "hk1", "250-2": "hk2", "250-3": "hk3",
+    "260-0": "lp1", "260-1": "hp1", "260-2,260-3": "hp3",
+    "270-0": "sweep1", "270-1": "hk1", "270-2": "hk2", "270-3": "hk3",
+    "400-0,400-2": "upper1", "400-1": "clp", "410-0,410-2": "upper1", "410-1": "clp~-4",
+    "420-0": "upper1", "420-1": "upper2", "420-2": "crouch",
+    "430-0,430-2": "upper1", "430-1": "sweep2", "440-0,440-2": "crouch", "440-1": "sweep2",
+    "450-0": "sweep1", "450-1": "sweep2", "450-2": "sweep1",
+    "600-0,600-2": "jump3", "600-1": "airp", "610-0": "final", "610-1": "airh", "610-2": "jump3",
+    "630-0,630-2": "jump3", "630-1": "airk", "640-0": "jump2", "640-1": "airk", "640-2": "jump3",
+    "700": "hp2", "710": "guard",
+    # throw, specials, super, finisher
+    "800": "grab", "810-0": "grab", "810-1,810-2": "toss",
+    "1000-0": "rise1", "1000-1": "rise2", "1000-2,1000-3": "upper2", "1000-4": "jump3", "1000-5": "crouch",
+    "1100-0": "hk1", "1100-1": "hk2", "1100-2": "hk3",
+    "1200-0,1200-1": "proj1", "1200-2": "proj2", "1200-3": "proj1",
+    "3000-0": "power", "3000-1": "lp2", "3000-2": "mp2", "3000-3": "hp3", "3000-4": "mk2", "3000-5": "upper2", "3000-6": "jump3", "3000-7": "crouch",
+    "3100-0": "power", "3100-1": "rush", "3100-2": "final", "3100-3": "hp3", "3100-4": "guard",
+    "3110-0": "lp2", "3110-1": "mp2", "3110-2": "mk2", "3110-3": "hp3", "3110-4": "toss", "3110-5": "hk2", "3110-6": "clp", "3110-7": "hp2",
+    "3110-8": "rise1", "3110-9": "upper2", "3110-10": "final", "3110-11": "airh", "3110-12": "getup",
+    # getting hit
+    "5000-0": "hithigh~4", "5000-1,5000-2": "hithigh~2", "5001-0": "hithigh~6", "5001-1": "hithigh~3", "5002-0": "hithigh~8", "5002-1": "hithigh~4",
+    "5005-0": "hithigh~2", "5005-1": "hithigh~-3", "5005-2": "guard",
+    "5010-0": "hitlow~-4", "5010-1,5010-2": "hitlow~-2", "5011-0": "hitlow~-6", "5011-1": "hitlow~-3", "5012-0": "hitlow~-8", "5012-1": "hitlow~-4",
+    "5015-0": "hitlow~-1", "5015-1": "hitlow~2", "5015-2": "guard",
+    "5020-0,5025-0": "getup~7", "5020-1,5021,5022,5025-1": "getup~3",
+    "5030-0": "launched", "5030-1": "launched@8", "5035-0": "launched@14", "5035-1": "launched@20", "5035-2": "launched@26",
+    "5050-0": "launched@32", "5050-1": "launched@38", "5050-2": "launched@44", "5050-3": "launched@40", "5051-0": "launched@48", "5051-1": "launched@54",
+    "5040-0,5040-1": "launched@20", "5040-2,5040-3": "launched@8", "5040-4,5040-5": "jump2", "5040-6,5040-7": "jump3",
+    "5210-0,5210-1": "launched@20", "5210-2,5210-3": "launched@8", "5210-4,5210-5": "jump2", "5210-6,5210-7": "jump3",
+    "5070-0": "hitlow~8", "5070-1": "launched@30", "5070-2": "launched@50", "5080-0": "launched@10", "5080-1": "launched@30", "5080-2": "launched@50",
+    "5090": "launched@24", "5160": "launched@62",
+    "5100": "lying^3", "5170": "lying^3", "5101-0": "lying^2", "5101-1": "lying", "5110": "lying", "5150": "lying",
+    "5120-0": "lying", "5120-1": "defeated", "5120-2": "getup", "5120-3": "crouch",
+    "5200-0": "defeated", "5200-1": "getup", "5200-2": "crouch", "5200-3": "stand2",
+    "5900": "stand2",
+}
+# animations whose frames are replaced outright: [(pose, ticks), ...]; -1 = hold
+def _breath(p, t):
+    return [(f"{p}*0", t), (f"{p}*1", t), (f"{p}*2", t), (f"{p}*3", t + 2), (f"{p}*2", t), (f"{p}*1", t)]
+LOOPS = {
+    "0": _breath("stand2", 8), "11": _breath("crouch", 9),
+    "20": [("walk1", 5), ("walk2", 5), ("walk3", 5), ("walk4", 5)],
+    "21": [("walk4", 6), ("walk3", 6), ("walk2", 6), ("walk1", 6)],
+    "41": [("jump1", 10), ("jump2", -1)], "42": [("jump1", 10), ("jump2", -1)], "43": [("jump1", 10), ("jump2", -1)],
+    "44": [("jump2", 6), ("jump3", -1)], "45": [("jump2", 6), ("jump3", -1)], "46": [("jump3", -1)],
+    "100": [("dash", 4), ("rush^2", 4), ("dash^1", 4), ("rush^3", 4)],
+    "180": _breath("win1", 9), "181": _breath("win2", 9),
+    # powering up, then the third win pose
+    "182": [("stand2", 6)] + [("power" if i % 2 else "power^1", 4) for i in range(10)] + [("win3", -1)],
+    "195": [("guard", 3), ("power", 3), ("power^1", 3)], "196": [("power^1", 3), ("power", 3)],
+    "5300": [("dizzy~2", 9), ("dizzy", 7), ("dizzy~-2", 9), ("dizzy", 7)],
+}
+for _i in range(13):
+    MOVES[f"191-{_i}"] = "power" if _i % 2 else "power^1"
+
+# ── commands ─────────────────────────────────────────────────────────────────
+def load(cid):
+    d = os.path.join(ROOT, "art", cid, "v3")
+    return d, json.load(open(os.path.join(d, "poses.json")))
+
+def cmd_cut(cid):
+    d, cfg = load(cid)
+    for sh in cfg["sheets"]:
+        a = np.asarray(Image.open(os.path.join(d, sh["file"])).convert("RGB"))
+        figs, lab = figures(a)
+        if len(figs) != len(sh["poses"]):
+            sys.exit(f"{sh['file']}: found {len(figs)} figures, poses.json names {len(sh['poses'])}")
+        for f, name in zip(figs, sh["poses"]):
+            im = cut_figure(a, lab, f, [g[0] for g in figs if g[0] != f[0]], cfg.get("gaps", {}).get(name, ()))
+            im.save(os.path.join(d, name + ".webp"), quality=96, method=5, alpha_quality=100)
+            print(name, im.size)
+
+def cmd_scale(cid):
+    """Every pair of drawings votes on their relative size (matching armour and face details)."""
+    d, cfg = load(cid)
+    names = [p for s in cfg["sheets"] for p in s["poses"]]
+    sift = cv2.SIFT_create(3000, contrastThreshold=0.02); F = {}
+    for n in names:
+        im = Image.open(os.path.join(d, n + ".webp")).convert("RGBA"); g = Image.new("RGBA", im.size, (128, 128, 128, 255)); g.alpha_composite(im)
+        F[n] = sift.detectAndCompute(np.asarray(g.convert("L")), (np.asarray(im)[:, :, 3] > 128).astype(np.uint8) * 255)
+    bf = cv2.FlannBasedMatcher(dict(algorithm=1, trees=4), dict(checks=48)); R, Y, W = [], [], []
+    for i in range(len(names)):
+        for j in range(i + 1, len(names)):
+            (ka, da), (kb, db) = F[names[i]], F[names[j]]
+            g = [m for m, n in bf.knnMatch(da, db, k=2) if m.distance < .75 * n.distance]
+            if len(g) < 14: continue
+            M, inl = cv2.estimateAffinePartial2D(np.float32([ka[m.queryIdx].pt for m in g]), np.float32([kb[m.trainIdx].pt for m in g]), ransacReprojThreshold=7, maxIters=3000)
+            s = np.hypot(M[0, 0], M[1, 0]) if M is not None else 0
+            if s < .5 or s > 2 or inl.sum() < 14: continue
+            r = np.zeros(len(names)); r[j], r[i] = 1, -1; R.append(r); Y.append(np.log(s)); W.append(np.sqrt(inl.sum()))
+    R, Y, W = np.array(R), np.array(Y), np.array(W)
+    A = np.vstack([R * W[:, None], np.eye(len(names))[:1] * 1e3]); b = np.append(Y * W, 0); w = np.ones(len(b))
+    for _ in range(15):
+        x = np.linalg.lstsq(A * w[:, None], b * w, rcond=None)[0]; w[:-1] = 1 / np.maximum(np.abs(R @ x - Y), .01) ** .5
+    print(json.dumps({n: round(float(np.exp(v)), 3) for n, v in zip(names, x)}))
+
+def cmd_spec(cid):
+    d, cfg = load(cid)
+    unit, scale = cfg["unit"], cfg["scale"]
+    moves = dict(MOVES, **cfg.get("moves", {})); loops = dict(LOOPS, **{k: [tuple(f) for f in v] for k, v in cfg.get("loops", {}).items()})
+    made = {}
+    def drawing(ref):
+        """'pose', 'pose~tilt', 'pose@tumble', 'pose^lift', 'pose*breath' -> charforge drawn entry"""
+        name, extra = ref, {}
+        for ch, key in (("~", "tilt"), ("@", "tumble"), ("^", "lift"), ("*", "breath")):
+            if ch in name:
+                name, v = name.split(ch); extra[key] = float(v)
+        s = scale[name]; step = int(extra.get("breath", 0)); fn = name + (f"-b{step}" if step else "")
+        if fn not in made:
+            im = Image.open(os.path.join(d, name + ".webp")).convert("RGBA"); pad = 0; k = 1.0
+            if unit * s < OUT:     # a figure drawn small: enlarge it cleanly instead of leaving that to the game
+                k = OUT / (unit * s); im = SC.hd_upscale(im, k)
+            if step:
+                im, pad = breathe(im, cfg["waist"][name] * s * k, step / 3, 5.0 * s * k, 5.0 * s * k)
+            if k != 1.0 or step:
+                fn_ = fn + ("" if step else "-hd"); im.save(os.path.join(d, "frames", fn_ + ".webp"), quality=96, method=5, alpha_quality=100); path = f"frames/{fn_}.webp"
+            else:
+                path = name + ".webp"
+            made[fn] = (path, k, pad, im.height)
+        path, k, pad, h = made[fn]
+        ground = cfg.get("ground", {}).get(name)
+        ground = ground * s * k + pad if ground is not None else h - 1.5 * k
+        e = dict(image=f"art/{cid}/v3/{path}", ppu=round(unit * s * k, 4), ground=round(ground + extra.get("lift", 0) * unit * s * k, 1), axis_x=round(cfg["axis"][name] * s * k + pad, 1))
+        if extra.get("tilt"): e["tilt"] = extra["tilt"]
+        if extra.get("tumble"): e["tilt"] = extra["tumble"]; e["pivot"] = 62      # turn about the waist, 62 units up
+        if name in cfg.get("reach", {}):
+            x0, y0, x1, y1 = cfg["reach"][name]; g = ground / (s * k); ax = cfg["axis"][name]
+            e["reach"] = [round((x0 - ax) / unit, 1), round((y0 - g) / unit, 1), round((x1 - ax) / unit, 1), round((y1 - g) / unit, 1)]
+        return e
+    os.makedirs(os.path.join(d, "frames"), exist_ok=True)
+    for f in os.listdir(os.path.join(d, "frames")): os.remove(os.path.join(d, "frames", f))
+    drawn, by = {}, {}
+    for keys, ref in moves.items():
+        by.setdefault(ref, []).append(keys)
+    for ref, keys in by.items():
+        drawn[",".join(keys)] = drawing(ref)
+    spec_path = os.path.join(ROOT, "specs", cid + ".json"); spec = json.load(open(spec_path))
+    spec["drawn"] = drawn
+    spec["loops"] = {no: [dict(drawing(ref), ticks=t) for ref, t in fr] for no, fr in loops.items()}
+    json.dump(spec, open(spec_path, "w"), indent=2, ensure_ascii=False); open(spec_path, "a").write("\n")
+    used = {r.split("~")[0].split("@")[0].split("^")[0].split("*")[0] for r in list(moves.values()) + [f[0] for v in loops.values() for f in v]}
+    print(f"{cid}: {len(drawn)} drawn entries, {len(spec['loops'])} loops; poses not used:", sorted(set(cfg["axis"]) - used) or "none")
+
+if __name__ == "__main__":
+    {"cut": cmd_cut, "scale": cmd_scale, "spec": cmd_spec}[sys.argv[1]](sys.argv[2])
