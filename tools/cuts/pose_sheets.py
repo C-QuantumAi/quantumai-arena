@@ -14,11 +14,13 @@ art/<id>/v3/poses.json says what is on the sheets:
     waist   {pose: y of the belt, for poses that breathe}   }
     gaps    {pose: [[x, y], ...]}  paper showing through gaps closed off by the outline (cut-out pixels
             before trimming, i.e. from the figure's box on the sheet)
+    pale    {pose: [[x, y], ...]}  soft grey paper between dark shapes, thinned out instead of cut (as gaps)
     reach   {pose: [x0, y0, x1, y1]}  the blade / fist / boot that hits (same units as axis)
   and, for fighters who carry light with them (all optional, same units as axis):
     blade   {pose: [hilt x, hilt y, tip x, tip y]}
     fire    {"still": file, "swing": file, "axis": [hilt, tip in the file], "swings": {pose: 1 / -1}, "size": {pose: n}}
             painted fire laid along the blade; "swing" is the fire with a trail, on the side given
+    far     0-1, how much darker to make the far wing and limbs that are drawn faded towards the paper
     halo    {pose: [x, y of the crown, tilt of the head in degrees (+ = bowed)]}
     sway    {pose: [{"root": [x, y], "deg": n, "poly": [...]}]}  wings that beat with the breath
 MOVES below says which drawing plays in which animation frame; it is the same for every fighter on
@@ -51,7 +53,7 @@ def figures(a):
             rows.append([i])
     return [(i, *map(int, st[i, :4])) for r in rows for i in sorted(r, key=lambda i: st[i, 0])], lab
 
-def cut_figure(a, lab, fig, others, gaps=(), pad=6):
+def cut_figure(a, lab, fig, others, gaps=(), pad=6, pale=()):
     """One figure as RGBA: only its own pixels, paper made clear, edge pixels unmixed from white."""
     me, x, y, w, h = fig
     H, W = a.shape[:2]
@@ -83,7 +85,18 @@ def cut_figure(a, lab, fig, others, gaps=(), pad=6):
         grown = cv2.dilate(ring, k3); now = (grown > 0) & (ring == 0)
         al[now] = np.maximum(np.clip((d[now] - 6) / np.maximum(ink[now] * .92 - 6, 12), 0, 1), outer[now])
         lvl = np.where(now, al, 0).astype(np.float32); outer = cv2.dilate(np.where(lvl > .75, 1, lvl).astype(np.float32), k3); ring = grown
+    if len(pale):
+        al = np.maximum(al, cv2.morphologyEx(al.astype(np.float32), cv2.MORPH_CLOSE, k3) * ~bg)     # pinholes in bright steel
     rgb = np.clip(np.where(al[..., None] > .03, (c - (1 - al[..., None]) * 255) / np.maximum(al[..., None], .03), 0), 0, 255)
+    if len(pale):       # paper under a soft shadow, or a feather fading out: the dark colour next to it, thinned by how pale it is
+        _, l = cv2.connectedComponents(((d < 100) & (sat < 34)).astype(np.uint8), connectivity=8)
+        ids, disc = set(), np.zeros(d.shape, np.uint8)
+        for gx, gy in pale:
+            u, v = int(gx + x - x0), int(gy + y - y0); w = l[max(0, v - 3):v + 4, max(0, u - 3):u + 4]
+            ids |= {int(np.bincount(w[w > 0]).argmax())} if (w > 0).any() else set(); cv2.circle(disc, (u, v), 24, 1, -1)
+        soft = np.isin(l, list(ids)) & ((cv2.dilate(bg.astype(np.uint8), np.ones((25, 25), np.uint8)) > 0) | (disc > 0))
+        dark = np.minimum(cv2.erode(c, np.ones((5, 5), np.uint8)), np.float32([112, 118, 130])); ds = cv2.GaussianBlur(d, (0, 0), .8)
+        al[soft] = np.clip((ds[soft] - 10) / (245 - dark.min(2)[soft]), 0, 1); rgb[soft] = dark[soft]
     _, l, st, _ = cv2.connectedComponentsWithStats((al > .12).astype(np.uint8), connectivity=8)
     al[l != 1 + int(np.argmax(st[1:, 4]))] = 0
     out = np.dstack([rgb, al * 255]).round().astype(np.uint8)
@@ -119,6 +132,17 @@ def breathe(im, waist, k, depth, sway, wings=()):
         return Image.fromarray(o, "RGBA"), pad, pad
     ys, xs = np.nonzero(o[..., 3] > 6); y0, x0 = int(ys.min()), int(xs.min())
     return Image.fromarray(o[y0:ys.max() + 1, x0:xs.max() + 1], "RGBA"), pad - x0, pad - y0
+
+def deepen(im, far, blade, s):
+    """Far wings and limbs are drawn faded towards the white paper; on a dark stage they would shine.
+    `far` = how much darker the faded, bluish parts get (0-1). The blade is left alone."""
+    a = np.asarray(im).astype(np.float32); al = a[..., 3] / 255; w = cv2.GaussianBlur(al, (0, 0), 2.5 * s) + 1e-3
+    lum = cv2.GaussianBlur(a[..., :3].mean(2) * al, (0, 0), 2.5 * s) / w; blue = cv2.GaussianBlur((a[..., 2] - a[..., 0]) * al, (0, 0), 2.5 * s) / w
+    t = np.clip((lum - 62) / 34, 0, 1) * np.clip((blue - 4) / 7, 0, 1)
+    if blade:
+        m = np.zeros(al.shape, np.uint8); g, q = [tuple(int(v * s) for v in blade[i:i + 2]) for i in (0, 2)]; cv2.line(m, g, q, 255, int(44 * s)); t *= 1 - cv2.GaussianBlur(m, (0, 0), 4 * s) / 255.
+    a[..., :3] *= 1 - (far * t)[..., None]
+    return Image.fromarray(a.round().astype(np.uint8), "RGBA")
 
 # ── light: burning blades and halos ───────────────────────────────────────────
 _files = {}
@@ -262,7 +286,7 @@ def cmd_cut(cid):
         if len(figs) != len(sh["poses"]):
             sys.exit(f"{sh['file']}: found {len(figs)} figures, poses.json names {len(sh['poses'])}")
         for f, name in zip(figs, sh["poses"]):
-            im = cut_figure(a, lab, f, [g[0] for g in figs if g[0] != f[0]], cfg.get("gaps", {}).get(name, ()))
+            im = cut_figure(a, lab, f, [g[0] for g in figs if g[0] != f[0]], cfg.get("gaps", {}).get(name, ()), pale=cfg.get("pale", {}).get(name, ()))
             im.save(os.path.join(d, name + ".webp"), quality=96, method=5, alpha_quality=100)
             print(name, im.size)
 
@@ -307,8 +331,10 @@ def cmd_spec(cid):
             im = Image.open(os.path.join(d, name + ".webp")).convert("RGBA"); px = py = 0; k = 1.0; h = im.height
             if unit * s < OUT:     # a figure drawn small: enlarge it cleanly instead of leaving that to the game
                 k = OUT / (unit * s); im = SC.hd_upscale(im, k); h = im.height
+            if cfg.get("far"):
+                im = deepen(im, cfg["far"], cfg.get("blade", {}).get(name), s * k)
             plain = im; im, px, py = dress(im, cfg, d, name, s * k, step if "breath" in extra else order.index(name) % 4)
-            lit = im is not plain
+            lit = im is not plain or bool(cfg.get("far"))
             if step:
                 at = lambda q: (q[0] * s * k + px, q[1] * s * k + py)
                 wings = [(at(w["root"]), w["deg"], [at(q) for q in w["poly"]]) for w in cfg.get("sway", {}).get(name, ())]
