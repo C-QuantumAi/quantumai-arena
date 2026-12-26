@@ -15,6 +15,9 @@ art/<id>/v3/poses.json says what is on the sheets:
     gaps    {pose: [[x, y], ...]}  paper showing through gaps closed off by the outline (cut-out pixels
             before trimming, i.e. from the figure's box on the sheet)
     pale    {pose: [[x, y], ...]}  soft grey paper between dark shapes, thinned out instead of cut (as gaps)
+    erase   {pose: [[[x, y], ...], ...]}  outlines around faded, smudged bits to drop (as gaps)
+    flip    [poses]  drawn the wrong way round (mirrored after cutting)
+    graft   {new pose: {"base": pose, "parts": [...]}}  a drawing made from two others (see graft)
     reach   {pose: [x0, y0, x1, y1]}  the blade / fist / boot that hits (same units as axis)
   and, for fighters who carry light with them (all optional, same units as axis):
     blade   {pose: [hilt x, hilt y, tip x, tip y]}
@@ -53,7 +56,7 @@ def figures(a):
             rows.append([i])
     return [(i, *map(int, st[i, :4])) for r in rows for i in sorted(r, key=lambda i: st[i, 0])], lab
 
-def cut_figure(a, lab, fig, others, gaps=(), pad=6, pale=()):
+def cut_figure(a, lab, fig, others, gaps=(), pad=6, pale=(), erase=()):
     """One figure as RGBA: only its own pixels, paper made clear, edge pixels unmixed from white."""
     me, x, y, w, h = fig
     H, W = a.shape[:2]
@@ -72,9 +75,14 @@ def cut_figure(a, lab, fig, others, gaps=(), pad=6, pale=()):
     for i in range(1, n):
         gx, gy = x0 + st[i, 0] + st[i, 2] // 2 - x, y0 + st[i, 1] + st[i, 3] // 2 - y
         hit = [g for g in left if abs(gx - g[0]) <= 7 and abs(gy - g[1]) <= 7]
-        if hit and st[i, 4] >= 14:
+        if hit and st[i, 4] >= 6:
             bg |= (cv2.dilate((l == i).astype(np.uint8), np.ones((3, 3), np.uint8)) > 0) & (d < 40)
             left = [g for g in left if g not in hit]
+    for g in list(left):        # greyer than paper: a small light patch at that very spot
+        u, v = int(g[0] + x - x0), int(g[1] + y - y0); _, q, sq, _ = cv2.connectedComponentsWithStats(((d < 64) & (sat < 30) & ~bg).astype(np.uint8), connectivity=8)
+        w = q[max(0, v - 4):v + 5, max(0, u - 4):u + 5]; w = w[w > 0]
+        if w.size and sq[int(np.bincount(w).argmax()), 4] < 500:
+            bg |= q == int(np.bincount(w).argmax()); left.remove(g)
     if left:
         print("   gap not found:", left)
     k3 = np.ones((3, 3), np.uint8)
@@ -97,11 +105,42 @@ def cut_figure(a, lab, fig, others, gaps=(), pad=6, pale=()):
         soft = np.isin(l, list(ids)) & ((cv2.dilate(bg.astype(np.uint8), np.ones((25, 25), np.uint8)) > 0) | (disc > 0))
         dark = np.minimum(cv2.erode(c, np.ones((5, 5), np.uint8)), np.float32([112, 118, 130])); ds = cv2.GaussianBlur(d, (0, 0), .8)
         al[soft] = np.clip((ds[soft] - 10) / (245 - dark.min(2)[soft]), 0, 1); rgb[soft] = dark[soft]
+    for poly in erase:      # a far limb the painter left smudged: only its faded grey goes, never the dark inks around it
+        m = np.zeros(d.shape, np.uint8); cv2.fillPoly(m, [np.int32(poly) + [x - x0, y - y0]], 1); q = (m > 0) & (cv2.GaussianBlur(c.min(2), (0, 0), 1) > 58); al[cv2.dilate(q.astype(np.uint8), k3) * m > 0] = 0
     _, l, st, _ = cv2.connectedComponentsWithStats((al > .12).astype(np.uint8), connectivity=8)
     al[l != 1 + int(np.argmax(st[1:, 4]))] = 0
     out = np.dstack([rgb, al * 255]).round().astype(np.uint8)
     ys, xs = np.nonzero(out[..., 3] > 8)
     return Image.fromarray(out[ys.min():ys.max() + 1, xs.min():xs.max() + 1], "RGBA")
+
+def graft(d, base, parts):
+    """A drawing the sheets do not have, made from two that they do: painted pieces (`poly` cut from `pose`) laid
+    behind or over `base`, each from its `root` to `to`, pointing `dir` degrees (0 = forward, + = down), stretched."""
+    a = np.asarray(Image.open(os.path.join(d, base + ".webp")).convert("RGBA")).astype(np.float32); a[..., :3] *= a[..., 3:] / 255; h, w = a.shape[:2]
+    R = max(int(g["to"][0] + g["reach"] * 1.35) for g in parts) + 8; T = max(0, max(int(g["reach"] * .8 - g["to"][1]) for g in parts)); B = 60
+    pad = lambda x: cv2.copyMakeBorder(x, T, B, 0, max(0, R - w), cv2.BORDER_CONSTANT); body = pad(a); H, W = body.shape[:2]; out = np.zeros_like(body)
+    over = lambda x, y: y + x * (1 - y[..., 3:] / 255)
+    for front in (False, True):
+        for g in [q for q in parts if bool(q.get("front")) == front]:
+            q = np.asarray(Image.open(os.path.join(d, g["pose"] + ".webp")).convert("RGBA")).astype(np.float32); q[..., :3] *= q[..., 3:] / 255
+            m = np.zeros(q.shape[:2], np.uint8); cv2.fillPoly(m, [np.int32(g["poly"])], 255, cv2.LINE_AA); q *= cv2.GaussianBlur(m, (0, 0), .7)[..., None] / 255.
+            r, t = np.float32(g["root"]), np.float32(g["tip"]); u = (t - r) / np.hypot(*(t - r)); v = np.float32([-u[1], u[0]]) * (-1 if g.get("flip") else 1)
+            k = g["reach"] / np.hypot(*(t - r)); e = np.radians(g["dir"]); U = np.float32([np.cos(e), np.sin(e)]); V = np.float32([-U[1], U[0]])
+            A = k * np.outer(U, u) + g.get("wide", k) * np.outer(V, v); M = np.float32(np.hstack([A, (np.float32(g["to"]) + [0, T] - A @ r)[:, None]]))
+            out = over(out, np.clip(cv2.warpAffine(q, M, (W, H), flags=cv2.INTER_CUBIC), 0, 255))
+        if not front: out = over(out, body)
+    al = out[..., 3:]; out[..., :3] = np.where(al > 1, np.clip(out[..., :3] * 255 / np.maximum(al, 1), 0, 255), 0); ys, xs = np.nonzero(al[..., 0] > 6); x0, y0 = int(xs.min()), int(ys.min())
+    return Image.fromarray(out[y0:ys.max() + 1, x0:xs.max() + 1].round().astype(np.uint8), "RGBA"), -x0, T - y0
+
+def sunk(im, floor, ax, deep, u):
+    """The figure `deep` px into the floor: what is below it is gone, and a pool of shadow lies where it stands. `u` = px per unit."""
+    a = np.asarray(im).astype(np.float32); a[..., :3] *= a[..., 3:] / 255; line = int(round(floor - deep)); rx, ry = int(50 * u), int(6.5 * u)
+    L, Rr = max(0, int(rx * 1.25 - ax)), max(0, int(ax + rx * 1.25 - a.shape[1])); a = a[:max(1, min(a.shape[0], line + int(2 * u)))]
+    a = cv2.copyMakeBorder(a, max(0, int(ry * 1.6) - line), max(0, line + int(ry * 1.7) - a.shape[0]), L, Rr, cv2.BORDER_CONSTANT); T = max(0, int(ry * 1.6) - line)
+    yy, xx = np.mgrid[0:a.shape[0], 0:a.shape[1]].astype(np.float32); cy, cx = line + T, ax + L; f = np.clip((cy + 1.5 * u - yy) / (4 * u), 0, 1)[..., None]
+    pool = np.clip(1.25 - np.hypot((xx - cx) / rx, (yy - cy) / ry), 0, 1); pool = (np.clip(pool * 2.2, 0, 1) * .92)[..., None] * 255; a = a * f; a = a + np.concatenate([pool * 0 + pool * .035] * 3 + [pool], 2) * (1 - a[..., 3:] / 255)
+    al = a[..., 3:]; a[..., :3] = np.where(al > 1, np.clip(a[..., :3] * 255 / np.maximum(al, 1), 0, 255), 0)
+    return Image.fromarray(a.round().astype(np.uint8), "RGBA"), L, T
 
 def breathe(im, waist, k, depth, sway, wings=()):
     """The same drawing at another point of the breath: everything above the waist rises by up to
@@ -199,7 +238,7 @@ def dress(im, cfg, d, name, s, step):
 # ── which drawing plays where ────────────────────────────────────────────────
 # pose names: see the pose sheet checklist. "pose~N" tilts it N degrees back (+) or forward (-) about the
 # feet, "pose@N" about the waist (tumbling in the air), "pose^N" lifts it N units, "pose*k" is step k of
-# its breath (0-3).
+# its breath (0-3), "pose%N" sinks it N units into its own shadow.
 MOVES = {
     "5-0": "stand1", "5-1": "stand2", "6": "crouch", "10": "crouch", "12-0": "crouch", "12-1": "stand2",
     "40-0": "crouch", "40-1": "jump1", "47-0": "crouch", "47-1": "stand2", "105": "jump3~6",
@@ -286,9 +325,13 @@ def cmd_cut(cid):
         if len(figs) != len(sh["poses"]):
             sys.exit(f"{sh['file']}: found {len(figs)} figures, poses.json names {len(sh['poses'])}")
         for f, name in zip(figs, sh["poses"]):
-            im = cut_figure(a, lab, f, [g[0] for g in figs if g[0] != f[0]], cfg.get("gaps", {}).get(name, ()), pale=cfg.get("pale", {}).get(name, ()))
+            im = cut_figure(a, lab, f, [g[0] for g in figs if g[0] != f[0]], cfg.get("gaps", {}).get(name, ()), pale=cfg.get("pale", {}).get(name, ()), erase=cfg.get("erase", {}).get(name, ()))
             im.save(os.path.join(d, name + ".webp"), quality=96, method=5, alpha_quality=100)
             print(name, im.size)
+    for name in cfg.get("flip", ()):
+        f = os.path.join(d, name + ".webp"); Image.open(f).transpose(Image.FLIP_LEFT_RIGHT).save(f, quality=96, method=5, alpha_quality=100)
+    for name, g in cfg.get("graft", {}).items():
+        im, dx, dy = graft(d, g["base"], g["parts"]); im.save(os.path.join(d, name + ".webp"), quality=96, method=5, alpha_quality=100); print(name, im.size, "offset", dx, dy)
 
 def cmd_scale(cid):
     """Every pair of drawings votes on their relative size (matching armour and face details)."""
@@ -319,14 +362,14 @@ def cmd_spec(cid):
     unit, scale = cfg["unit"], cfg["scale"]
     split = lambda m: {k: v for keys, v in m.items() for k in keys.split(",")}
     moves = {k: v for k, v in dict(split(MOVES), **split(cfg.get("moves", {}))).items() if v}; loops = dict(LOOPS, **{k: [tuple(f) for f in v] for k, v in cfg.get("loops", {}).items()})
-    made = {}; order = [p for sh in cfg["sheets"] for p in sh["poses"]]
+    made = {}; order = [p for sh in cfg["sheets"] for p in sh["poses"]] + list(cfg.get("graft", {}))
     def drawing(ref):
         """'pose', 'pose~tilt', 'pose@tumble', 'pose^lift', 'pose*breath' -> charforge drawn entry"""
         name, extra = ref, {}
-        for ch, key in (("~", "tilt"), ("@", "tumble"), ("^", "lift"), ("*", "breath")):
+        for ch, key in (("%", "sink"), ("~", "tilt"), ("@", "tumble"), ("^", "lift"), ("*", "breath")):
             if ch in name:
                 name, v = name.split(ch); extra[key] = float(v)
-        s = scale[name]; step = int(extra.get("breath", 0)); fn = name + (f"-b{step}" if step else "")
+        s = scale[name]; step = int(extra.get("breath", 0)); deep = extra.get("sink", 0); fn = name + (f"-b{step}" if step else "") + (f"-s{int(deep)}" if deep else "")
         if fn not in made:
             im = Image.open(os.path.join(d, name + ".webp")).convert("RGBA"); px = py = 0; k = 1.0; h = im.height
             if unit * s < OUT:     # a figure drawn small: enlarge it cleanly instead of leaving that to the game
@@ -339,15 +382,17 @@ def cmd_spec(cid):
                 at = lambda q: (q[0] * s * k + px, q[1] * s * k + py)
                 wings = [(at(w["root"]), w["deg"], [at(q) for q in w["poly"]]) for w in cfg.get("sway", {}).get(name, ())]
                 im, bx, by = breathe(im, cfg["waist"][name] * s * k + py, step / 3, 5.0 * s * k, 5.0 * s * k, wings); px += bx; py += by
-            if k != 1.0 or step or lit:
-                fn_ = fn + ("" if step else "-hd"); im.save(os.path.join(d, "frames", fn_ + ".webp"), quality=96, method=5, alpha_quality=100); path = f"frames/{fn_}.webp"
+            if deep:
+                fl = cfg.get("ground", {}).get(name); fl = fl * s * k if fl is not None else h - 1.5 * k; im, bx, by = sunk(im, fl + py, cfg["axis"][name] * s * k + px, deep * unit * s * k, unit * s * k); px += bx; py += by
+            if k != 1.0 or step or lit or deep:
+                fn_ = fn + ("" if step or deep else "-hd"); im.save(os.path.join(d, "frames", fn_ + ".webp"), quality=96, method=5, alpha_quality=100); path = f"frames/{fn_}.webp"
             else:
                 path = name + ".webp"
             made[fn] = (path, k, px, py, h)
         path, k, px, py, h = made[fn]
         floor = cfg.get("ground", {}).get(name)
         floor = floor * s * k if floor is not None else h - 1.5 * k
-        ground = floor + py
+        ground = floor + py - deep * unit * s * k
         e = dict(image=f"art/{cid}/v3/{path}", ppu=round(unit * s * k, 4), ground=round(ground + extra.get("lift", 0) * unit * s * k, 1), axis_x=round(cfg["axis"][name] * s * k + px, 1))
         if extra.get("tilt"): e["tilt"] = extra["tilt"]
         if extra.get("tumble"): e["tilt"] = extra["tumble"]; e["pivot"] = 62      # turn about the waist, 62 units up
@@ -366,7 +411,7 @@ def cmd_spec(cid):
     spec["drawn"] = drawn
     spec["loops"] = {no: [dict(drawing(ref), ticks=t) for ref, t in fr] for no, fr in loops.items()}
     json.dump(spec, open(spec_path, "w"), indent=2, ensure_ascii=False); open(spec_path, "a").write("\n")
-    used = {r.split("~")[0].split("@")[0].split("^")[0].split("*")[0] for r in list(moves.values()) + [f[0] for v in loops.values() for f in v]}
+    used = {r.split("~")[0].split("@")[0].split("^")[0].split("*")[0].split("%")[0] for r in list(moves.values()) + [f[0] for v in loops.values() for f in v]}
     print(f"{cid}: {len(drawn)} drawn entries, {len(spec['loops'])} loops; poses not used:", sorted(set(cfg["axis"]) - used) or "none")
 
 if __name__ == "__main__":

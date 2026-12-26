@@ -2476,19 +2476,13 @@ type = S
 movetype = I
 physics = S
 ctrl = 0
-anim = 188
+anim = 190
 velset = 0, 0
 
 [State 1901, intro]
 type = AssertSpecial
 trigger1 = 1
 flag = Intro
-
-[State 190, fade in]
-type = Trans
-trigger1 = Time < 50
-trans = addalpha
-alpha = floor(256 * (Time - 8) / 42) * (Time >= 8), 256 - floor(256 * (Time - 8) / 42) * (Time >= 8)
 
 [State 1901, smoke]
 type = Explod

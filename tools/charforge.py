@@ -3137,8 +3137,8 @@ flag = Intro
                 + ex(st, "embers", "Time = 14 || Time = 26 || Time = 40", 3292, pos=f"0, -{H // 3}", prio=4, extra="scale = 1.6, 1.6")
                 + _sc("molten", "PalFX", "Time = 14", time=30, add="140, 50, 0", mul="256, 256, 256")
                 + shake(0, 34, 3, 90) + snd(0, "S20, 0") + snd(14, "S5, 2") + done)
-    if th == "shadow":
-        return (head(188) + fadein(8, 50) + ex(st, "smoke", "Time = 0", 3183, prio=-1, extra="removetime = 64")
+    if th == "shadow":     # spec "rises": animation 190 itself shows him coming up out of the pool, so no fade
+        return ((head(190) if spec.get("rises") else head(188) + fadein(8, 50)) + ex(st, "smoke", "Time = 0", 3183, prio=-1, extra="removetime = 64")
                 + ex(st, "smoke front", "Time = 0", 3183, prio=4, extra="removetime = 40\ntrans = addalpha\nalpha = 140, 256")
                 + _sc("dark", "PalFX", "Time = 0", time=54, mul="70, 50, 70", add="0, 0, 0")
                 + ex(st, "black fire", "Time = 24 || Time = 44", 3292, pos=f"0, -{H // 2}", prio=4, extra="scale = 1.5, 1.5")
