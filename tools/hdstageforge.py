@@ -19,7 +19,9 @@ import os, sys, math, random
 import numpy as np
 from PIL import Image, ImageDraw, ImageFilter, ImageFont
 sys.path.insert(0, os.path.dirname(__file__))
+import charforge
 from charforge import write_sffv2
+charforge.SPRITE_COLORS = 0    # the 256-colour saving is for fighters: paintings and shader data stay exact
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 PX = 1438 / 262               # pixels per unit: the whole painting height is the view plus a little camera travel
@@ -256,6 +258,16 @@ def rock_floor(img, w, h, spec):
     a_ = np.asarray(im).copy(); a_[:, :, 3] = (alpha * 255).astype(np.uint8)
     return Image.fromarray(a_, "RGBA"), top
 
+def lens_streak(W, H, spots, col=(150, 205, 255), size=1.0):
+    """anamorphic lens flare: a thin bright line across the picture with a small hot core (additive)"""
+    yy, xx = np.mgrid[0:H, 0:W].astype(np.float32); I = np.zeros((H, W), np.float32); C = I.copy()
+    for x, y, k in spots:
+        dx, dy = np.abs(xx - x) / size, np.abs(yy - y) / size
+        I += k * (.80 * np.exp(-dx / 330) * np.exp(-(dy / 3.2) ** 2) + .30 * np.exp(-dx / 210) * np.exp(-dy / 11)); C += k * np.exp(-(dx ** 2 + (dy * 1.6) ** 2) / 700)
+    al = np.clip(I + C, 0, 1); hot = np.clip(C * 1.2 + (I > .6) * .3, 0, 1)[..., None]
+    rgb = np.float32(col) * (1 - hot) + 255 * hot
+    return Image.fromarray(np.dstack([np.where((al > .012)[..., None], rgb, 0), np.where(al > .012, al * 255, 0)]).astype(np.uint8), "RGBA")
+
 # ── the stages ──
 def spec_ledger(img, a):
     core = mask_white(a, 0.86, 0.45) * 1.0
@@ -460,16 +472,51 @@ def spec_jericho(img, a):
     )
 
 def spec_redsea(img, a):
-    H, W = a.shape[:2]
-    foam = mask_white(a, 0.8, 0.22) * region((H, W), (0.0, 0.1, 1.0, 0.7))
+    """The living sea: walls of water, storm and light moved on the graphics card (tools/stagefx.py)"""
+    import stagefx as F, cv2
+    H, W = a.shape[:2]; rgb = np.asarray(img.convert("RGB"))
     bolt = mask_white(a, 0.75, 0.35) * (region((H, W), (0.36, 0.1, 0.45, 0.22)) + region((H, W), (0.68, 0.16, 0.75, 0.26)))
+    # the sky without its two painted bolts (they are drawn by the flashes instead, so they strike rather than hang)
+    calm = cv2.inpaint(cv2.cvtColor(rgb, cv2.COLOR_RGB2BGR), cv2.dilate((bolt > .10).astype(np.uint8), np.ones((7, 7), np.uint8)), 7, cv2.INPAINT_TELEA)
+    P = lambda *pts: F.poly((H, W), pts)
+    left = P((0,236),(180,205),(330,190),(560,185),(700,250),(800,330),(900,360),(1010,365),(1080,350),(1190,425),(1330,425),(1400,475),(1500,500),(1580,525),(1586,610),(1520,630),(1400,655),(1345,700),(1330,760),(1225,790),(1190,815),(1120,838),(1010,850),(880,868),(800,905),(765,945),(745,935),(748,880),(716,808),(560,822),(478,832),(330,868),(215,806),(150,792),(95,758),(0,752))
+    right = P((1592,520),(1650,470),(1740,430),(1850,375),(1950,330),(2060,285),(2120,225),(2250,205),(2420,215),(2576,185),(2576,868),(2480,872),(2400,884),(2290,925),(2210,985),(2060,985),(1960,1000),(1800,985),(1850,945),(1760,912),(1660,893),(1720,865),(1850,842),(1800,805),(1745,785),(1735,755),(1640,705),(1585,680),(1566,650),(1600,620))
+    moses = P((505,612),(560,628),(585,608),(628,606),(655,630),(688,556),(716,564),(706,662),(668,782),(656,780),(660,850),(552,856),(530,808),(492,776),(512,728),(544,690),(534,650))
+    rock = P((1775,900),(1850,846),(1920,828),(2005,860),(2042,882),(1995,912),(1850,922))
+    rock2 = P((1215,790),(1270,770),(1330,790),(1335,812),(1215,812))
+    solid = cv2.dilate(np.clip(moses + rock + rock2, 0, 1), np.ones((7, 7), np.uint8))
+    water = np.clip(left + right, 0, 1) * (1 - solid); water = cv2.GaussianBlur(cv2.erode(water, np.ones((3, 3), np.uint8)), (0, 0), 2.2) * (1 - solid)
+    sky = P((0,0),(2576,0),(2576,175),(2420,190),(2250,175),(2110,200),(2050,262),(1940,308),(1850,350),(1740,405),(1650,445),(1590,490),(1500,475),(1410,450),(1330,400),(1200,395),(1090,320),(1010,335),(900,330),(810,300),(720,200),(570,130),(330,150),(180,175),(0,205))
+    sky = cv2.GaussianBlur(cv2.erode(sky, np.ones((5, 5), np.uint8)), (0, 0), 7) * (1 - np.clip(water * 3, 0, 1))
+    g = [(120,560,20,-42),(260,420,28,-46),(450,430,52,-34),(330,640,18,-30),(560,300,62,18),(300,255,46,10),(680,330,74,60),(790,440,34,118),(830,560,20,150),(940,470,26,168),(1000,600,22,172),(1070,560,16,150),(960,720,30,120),(1080,740,64,26),(1200,760,42,8),
+         (650,560,-20,46),(730,680,-26,52),(600,740,22,14),(800,810,30,6),(1000,820,34,4),(1130,440,18,70),(1220,560,-10,-30),(1330,620,14,40),(1400,560,4,84),(1470,580,6,70),(250,790,6,-34),(60,680,16,-16)]
+    h = [(2480,520,-20,-40),(2330,460,-34,-44),(2420,330,-46,-6),(2230,300,-58,22),(2120,360,-62,66),(2010,440,-26,128),(1900,520,-12,166),(1840,620,-8,160),(1950,640,-4,120),(1860,740,-50,30),(1760,740,-46,14),(2090,560,26,40),(2060,700,20,44),(2200,660,-14,-34),(2350,680,-18,-30),
+         (1690,520,-4,96),(1640,560,-4,84),(1730,620,-10,60),(2100,860,-30,6),(1950,960,-26,10),(2250,850,-24,-10),(2420,840,-10,-32)]
+    s_ = [(100,80,9,1),(500,90,12,-2),(800,60,14,2),(900,250,12,3),(1100,200,13,-3),(1250,130,16,-8),(1400,60,24,-8),(1600,40,26,2),(1800,90,20,16),(1840,200,2,22),(1720,300,-18,14),(1560,350,-22,2),(1380,320,-20,-10),(1280,240,-8,-20),(1560,200,4,2),(2050,120,12,4),(2350,100,10,2),(1150,350,10,4),(1550,440,8,0)]
+    # what stands in front of the far vapor: Moses and the rocks he stands on
+    front = np.clip(moses + P((0,752),(95,758),(215,806),(330,868),(478,832),(560,822),(716,808),(748,880),(745,960),(840,1020),(700,1060),(0,1100)), 0, 1)
+    U, V = F.flow(rgb, [(left * (1 - solid), g, .85), (right * (1 - solid), h, .85), (sky * (1 - np.clip(water * 2, 0, 1)), s_, .55)])
+    glow = cv2.resize(np.clip((np.asarray(img.convert("L")).astype(np.float32) / 255 - .34) / .4, 0, 1), (W // F.DS, H // F.DS), interpolation=cv2.INTER_AREA) * cv2.GaussianBlur(P((880,120),(1220,130),(1230,380),(900,360)), (0, 0), 16)
+    enc = lambda x: .50196 + x / F.VMAX / 2
+    data = [(900, 0, F.pack(enc(U), enc(V), water)), (900, 1, F.pack(sky, glow, cv2.GaussianBlur(front, (0, 0), .8))), (900, 2, F.tiling_noise())]
+    spots = [(300,800,.9),(200,790,.6),(790,900,.55),(1100,790,.8),(960,800,.6),(1850,770,.75),(2330,900,.95),(2230,960,.6),(640,250,.75),(1130,400,.5),(2100,300,.75),(1480,610,.35),(1650,700,.35),(2480,870,.7)]
+    em = np.zeros((1, 16, 4), np.uint8); em[..., 3] = 255
+    for i, (x, y, pw) in enumerate(spots): em[0, i, :3] = round(x / W * 255), round(y / H * 255), round(pw * 255)
+    data.append((900, 3, np.repeat(np.repeat(em, 8, 0), 8, 1)))
+    light = (1062 / W, 205 / H)
+    vapor = lambda dens, drift, mid, half, size, col, shade, behind=0: ("vapor", [W / H, dens, light[0], light[1], drift, mid, half, size, *col, shade, behind], (900, 2), (900, 1) if behind else None)
     return dict(
         title="Splitting The Red Sea", gy=1250, floor=None, refl=0,
-        pulses=[("foam", overlay(img, foam, blur=8, gain=1.1), 60, 10, 90)],
+        base=Image.fromarray(cv2.cvtColor(calm, cv2.COLOR_BGR2RGB)), data=data,
+        living=("living", [light[0], light[1], 2.5, 6.5, W, H, 1, 1, 1.0, .95, .78], (900, 0), (900, 1)),
+        pulses=[],
         flashes=[("bolt", overlay(img, bolt, blur=0, gain=1.6), "bolt"),
-                 ("boltglow", overlay(img, bolt, blur=40, gain=2.0), "bolt")],
-        drift=[("spray", particles(W, H, 140, (225, 240, 245), 131, 0.8, 2.4, streak=2), (0.6, 0.25), 0.8, 190),
-               ("mist", smoke(W, H, 132, col=(190, 205, 210), amax=45), (0.45, 0), 0.7, 255)],
+                 ("boltglow", overlay(img, bolt, blur=40, gain=2.0), "bolt"),
+                 ("streak", lens_streak(W, H, [(1050, 205, 1.0), (1830, 285, .8)]), "bolt")],
+        veils=[("farvapor", vapor(1.0, .020, .52, .085, 1.0, (.62, .74, .76), .45, 1), (BG_DX, .3)),
+               ("spray", ("spray", [W, H, len(spots), 70, .78, .88, .90, 560], (900, 3), None), (BG_DX, .3)),
+               ("nearvapor", vapor(.55, .045, .73, .10, 1.5, (.66, .73, .74), .5), (.34, .4))],
+        drift=[("droplets", particles(W, H, 110, (225, 240, 245), 131, 0.7, 1.7, streak=2), (0.6, 0.25), 0.8, 150)],
     )
 
 def spec_coliseum(img, a):
@@ -510,7 +557,7 @@ HEAD = """; {title} — QuantumAI Arena stage (tools/hdstageforge.py from art/st
 [Info]
 name = "{title}"
 displayname = "{title}"
-versiondate = 12,02,2026
+versiondate = 12,26,2026
 mugenversion = 1.1
 author = "QuantumAI"
 
@@ -524,8 +571,8 @@ boundlow = 0
 tension = 50
 floortension = 0
 verticalfollow = .2
-overdrawhigh = 0
-overdrawlow = 0
+overdrawhigh = 30
+overdrawlow = 30
 cuthigh = 0
 cutlow = 0
 zoomout = 1
@@ -596,6 +643,22 @@ def flash_action(no, seed):
             lines.append(f"{no},0, 0,0, {t}, , AS{a}D256")
     return lines
 
+def shade(kind, params, t1, t2):
+    """the lines that hang a shader on a layer. The names are listed in data/arena/stagefx/stagefx.def, which the game
+    loads only while Stage Effects are on (data/arena/arena.lua); without it every layer shows its plain picture"""
+    return f"shader.name = {kind}\n" + "".join(f"shader.param{i} = {round(float(v), 5)}\n" for i, v in enumerate(params)) + "".join(f"shader.tex{i + 1}.spr = {t[0]}, {t[1]}\n" for i, t in enumerate((t1, t2)) if t)
+
+def more_light(sp, living, img, a):
+    """lens streaks on the brightest lights (breathing), and streaks or a lit sky on the lightning flashes"""
+    if not living: return
+    H, W = a.shape[:2]; f = living["flash"]
+    for i, (spots, col, period) in enumerate(living["flares"]): sp["pulses"].append((f"flare{i or ''}", lens_streak(W, H, spots, col, W / 2576), period, 70, 215))
+    if isinstance(f, str):      # lightning behind the clouds: the sky's own light, for a moment much brighter
+        import cv2
+        sky = cv2.resize(living["data"][1][2][..., 0], (W, H)).astype(np.float32) / 255; lum = a.max(2) / 255
+        sp["flashes"].append(("skyflash", overlay(img, sky * np.clip(lum * 1.3 - .1, 0, .75), blur=10), "bolt"))
+    elif f: sp["flashes"].append(("streak", lens_streak(W, H, f), "bolt"))
+
 def build(only=None):
     out_dir = os.path.join(ROOT, "stages")
     for sid, src, defpath, spec_fn, blurb in STAGES:
@@ -607,6 +670,11 @@ def build(only=None):
         W, H = img.size
         a = arr(img)
         sp = spec_fn(img, a)
+        import livingstages
+        living = livingstages.make(livingstages.ARCADE, sid, img, a)
+        for k, v in living.items():
+            if k not in ("flash", "flares"): sp[k] = v
+        more_light(sp, living, img, a)
         gy = sp["gy"]
         ax = W // 2
         sprites, bgs, actions = [], [], []
@@ -617,8 +685,14 @@ def build(only=None):
             bgs.append(f"[BG {name}]\ntype = anim\nactionno = {no}\nstart = 0, {ZOFF}\ndelta = {delta[0]}, {delta[1]}\nscalestart = {s}, {s}\nmask = 1\nlayerno = 0\n{extra}")
         bgd = (BG_DX, 0.3)
         # 0: the painting itself, untouched
-        sprites.append((0, 0, img.convert("RGBA"), ax, gy))
-        bg_normal("painting", 0, bgd)
+        sprites.append((0, 0, sp.get("base", img).convert("RGBA"), ax, gy))
+        for grp, num, px in sp.get("data", ()): sprites.append((grp, num, Image.fromarray(px, "RGBA"), 0, 0))
+        bg_normal("painting", 0, bgd, shade(*sp["living"]) if sp.get("living") else "")
+        # mirrored strips above the sky and below the ground, so a hard screen shake never shows black at the edge
+        whole = sp.get("base", img)
+        for k, (name, box, axy) in enumerate((("skyabove", (0, 0, W, 130), gy + 129), ("groundbelow", (0, H - 110, W, H), gy - H + 1))):
+            sprites.append((0, 1 + k, whole.crop(box).transpose(Image.FLIP_TOP_BOTTOM).convert("RGBA"), ax, axy))
+            bgs.insert(0, f"[BG {name}]\ntype = normal\nspriteno = 0, {1 + k}\nstart = 0, {ZOFF}\ndelta = {bgd[0]}, {bgd[1]}\nscalestart = {SC}, {SC}\nmask = 1\nlayerno = 0\n")
         no = 100
         # breathing glows (additive copies of the painting's own light)
         for name, ov, period, amin, amax in sp["pulses"]:
@@ -661,12 +735,19 @@ def build(only=None):
             bg_anim(name, no, bgd)
             actions.append(f"[Begin Action {no}]\n" + "\n".join(seq) + "\n")
             no += 1
+        # vapor and spray: an empty sheet over the whole painting, filled in by its shader
+        if sp.get("veils"):
+            sprites.append((901, 0, Image.new("RGBA", (W // 32, H // 32), (0, 0, 0, 0)), 0, 0))
+            for name, sh, delta in sp["veils"]:
+                delta = delta or bgd
+                sx, sy = SC * W / (W // 32), SC * H / (H // 32)
+                bgs.append(f"[BG {name}]\ntype = normal\nspriteno = 901, 0\nstart = {round(-ax * SC, 3)}, {round(ZOFF - gy * SC, 3)}\ndelta = {delta[0]}, {delta[1]}\nscalestart = {round(sx, 6)}, {round(sy, 6)}\nmask = 1\nlayerno = 0\n" + shade(*sh))
         # drifting layers: embers, ash, data rain, smoke (tiled, moving)
         g = 1
         for name, tex, vel, dx, alpha in sp["drift"]:
             sprites.append((g, 0, tex, tex.width // 2, tex.height // 2))
             trans = "trans = add\n" if name != "smoke" else ""
-            bg_normal(name, g, (dx, 0.5), f"tile = 1,1\nvelocity = {vel[0]}, {vel[1]}\n{trans}" + (f"alpha = {alpha},256\n" if name != "smoke" and alpha < 255 else ""))
+            bg_normal(name, g, (dx, 0.5), f"tile = 1,1\nvelocity = {vel[0]}, {vel[1]}\n{trans}" + (f"alpha = {alpha},256\n" if name != "smoke" and alpha < 255 else "") + (shade("rest", (), None, None) if name in sp.get("rest", ()) else ""))
             g += 1
         # glass floor for paintings without ground
         if sp["floor"]:

@@ -143,6 +143,20 @@ SPECS = dict(skyledger=sp_skyledger, bastion=sp_bastion, canopy=sp_canopy, citad
              magmacore=sp_magmacore, paperisle=sp_paperisle, starhull=sp_starhull,
              neonexchange=sp_neonexchange, crystalrift=sp_crystalrift, voidterminal=sp_voidterminal)
 
+def sheet(name, sh, W, Hh, SC, vw=80, vh=44):
+    """a transparent sheet (sprite 901,0) over the whole picture, filled in by its shader"""
+    return f"[BG {name}]\ntype = normal\nspriteno = 901, 0\nstart = 0, 122\ndelta = {DX}, {DY}\nzoomdelta = {ZD}, {ZD}\nscalestart = {round(SC * W / vw, 6)}, {round(SC * Hh / vh, 6)}\nmask = 1\nlayerno = 0\n" + H.shade(*sh)
+
+def light(st, folder_dir, sprites):
+    """beams, haze and particles for a Brawl stage that is drawn in layers instead of painted (Block Run)"""
+    import livingstages
+    sid, fold = st["id"], st["folder"]; img = Image.new("RGB", (W0, H0)); liv = livingstages.make(livingstages.DRAWN, sid, img, H.arr(img)); SC = UNITS_H / H0
+    sprites = list(sprites) + [(g, n, Image.fromarray(px, "RGBA"), 0, 0) for g, n, px in liv["data"]] + [(901, 0, Image.new("RGBA", (80, 44), (0, 0, 0, 0)), 40, 22)]
+    H.write_sffv2(os.path.join(folder_dir, fold + ".sff"), sprites); dpath = os.path.join(folder_dir, fold + ".def"); txt = open(dpath).read()
+    txt = txt.replace("[BG layer 2]", sheet("beams", liv["living"], W0, H0, SC) + "\n[BG layer 2]", 1)
+    open(dpath, "w").write(txt.rstrip("\n") + "\n\n" + "\n".join(sheet(n, sh, W0, H0, SC) for n, sh, _ in liv["veils"]))
+    print(f"{sid}: light and particles over {len(sprites)} sprites")
+
 def apply(st, folder_dir):
     """replace the stage's background (its .sff and the [BG] part of its .def); the kit is untouched"""
     sid, fold = st["id"], st["folder"]
@@ -150,6 +164,10 @@ def apply(st, folder_dir):
     W, Hh = img.size
     a = H.arr(img)
     sp = SPECS[sid](img, a)
+    import livingstages
+    living = livingstages.make(livingstages.BRAWL, sid, img, a)      # moving sky, water and fire, beams, mist, particles, lens streaks
+    lit = dict(pulses=sp["pulses"], flashes=[]); H.more_light(lit, living, img, a)
+    sp["flashes"] = list(sp.get("flashes", [])) + [(n, ov) for n, ov, _ in lit["flashes"]]
     K = Hh / UNITS_H
     SC = round(1 / K, 6)
     ax, ay = W // 2, Hh // 2
@@ -157,8 +175,9 @@ def apply(st, folder_dir):
     def bg(name, body, scale=1):
         s = round(SC * scale, 6)
         bgs.append(f"[BG {name}]\n{body}start = 0, 122\ndelta = {DX}, {DY}\nzoomdelta = {ZD}, {ZD}\nscalestart = {s}, {s}\nmask = 1\nlayerno = 0\n")
-    sprites.append((0, 0, img.convert("RGBA"), ax, ay))
-    bg("painting", "type = normal\nspriteno = 0, 0\n")
+    sprites.append((0, 0, living.get("base", img).convert("RGBA"), ax, ay))
+    for grp, num, px in living.get("data", ()): sprites.append((grp, num, Image.fromarray(px, "RGBA"), 0, 0))
+    bg("painting", "type = normal\nspriteno = 0, 0\n" + (H.shade(*living["living"]) if living else ""))
     no = 100
     def add_overlay(name, ov, lines):
         nonlocal no
@@ -185,11 +204,15 @@ def apply(st, folder_dir):
         bg("twinkle", f"type = anim\nactionno = {no}\n")
         actions.append(f"[Begin Action {no}]\n" + "\n".join(f"{no},{k}, 0,0, 9, , AS{v}D256" for k in range(3) for v in (0, 120, 255, 120)) + "\n")
         no += 1
+    # mist, particles and splashes: an empty sheet over the whole painting, filled in by its shader
+    if living.get("veils"):
+        vw, vh = 80, 44; sprites.append((901, 0, Image.new("RGBA", (vw, vh), (0, 0, 0, 0)), vw // 2, vh // 2))
+        for name, sh, delta in living["veils"]: bgs.append(sheet(name, sh, W, Hh, SC, vw, vh))
     g = 1
     for name, tex, vel, d, alpha in sp["drift"]:
         sprites.append((g, 0, tex, tex.width // 2, tex.height // 2))
         add = "trans = add\n" + (f"alpha = {alpha},256\n" if alpha < 255 else "") if "steam" not in name and "mist" not in name else ""
-        bgs.append(f"[BG {name}]\ntype = normal\nspriteno = {g}, 0\nstart = 0, 122\ndelta = {d}, {d}\nzoomdelta = {ZD}, {ZD}\nscalestart = {SC}, {SC}\nmask = 1\nlayerno = 0\ntile = 1,1\nvelocity = {vel[0]}, {vel[1]}\n{add}")
+        bgs.append(f"[BG {name}]\ntype = normal\nspriteno = {g}, 0\nstart = 0, 122\ndelta = {d}, {d}\nzoomdelta = {ZD}, {ZD}\nscalestart = {SC}, {SC}\nmask = 1\nlayerno = 0\ntile = 1,1\nvelocity = {vel[0]}, {vel[1]}\n{add}" + (H.shade("rest", (), None, None) if name in living.get("rest", ()) else ""))
         g += 1
     H.write_sffv2(os.path.join(folder_dir, fold + ".sff"), sprites)
     dpath = os.path.join(folder_dir, fold + ".def")

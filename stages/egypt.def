@@ -3,7 +3,7 @@
 [Info]
 name = "Sands of Egypt"
 displayname = "Sands of Egypt"
-versiondate = 12,02,2026
+versiondate = 12,26,2026
 mugenversion = 1.1
 author = "QuantumAI"
 
@@ -17,8 +17,8 @@ boundlow = 0
 tension = 50
 floortension = 0
 verticalfollow = .2
-overdrawhigh = 0
-overdrawlow = 0
+overdrawhigh = 30
+overdrawlow = 30
 cuthigh = 0
 cutlow = 0
 zoomout = 1
@@ -70,6 +70,24 @@ bgmvolume = 100
 spr = egypt.sff
 debugbg = 0
 
+[BG groundbelow]
+type = normal
+spriteno = 0, 2
+start = 0, 205
+delta = 0.17, 0.3
+scalestart = 0.180814, 0.180814
+mask = 1
+layerno = 0
+
+[BG skyabove]
+type = normal
+spriteno = 0, 1
+start = 0, 205
+delta = 0.17, 0.3
+scalestart = 0.180814, 0.180814
+mask = 1
+layerno = 0
+
 [BG painting]
 type = normal
 spriteno = 0, 0
@@ -78,6 +96,25 @@ delta = 0.17, 0.3
 scalestart = 0.180814, 0.180814
 mask = 1
 layerno = 0
+shader.name = living
+shader.param0 = 0.18245
+shader.param1 = -0.0207
+shader.param2 = 1.2
+shader.param3 = 0.0
+shader.param4 = 2576.0
+shader.param5 = 1449.0
+shader.param6 = 1.0
+shader.param7 = 1.0
+shader.param8 = 1.0
+shader.param9 = 0.9
+shader.param10 = 0.7
+shader.param11 = 1.2
+shader.param12 = 3.4
+shader.param13 = 0.0
+shader.param14 = 0.0
+shader.param15 = 300.0
+shader.tex1.spr = 900, 0
+shader.tex2.spr = 900, 1
 
 [BG fires]
 type = anim
@@ -97,6 +134,142 @@ scalestart = 0.361628, 0.361628
 mask = 1
 layerno = 0
 
+[BG flare]
+type = anim
+actionno = 102
+start = 0, 205
+delta = 0.17, 0.3
+scalestart = 0.180814, 0.180814
+mask = 1
+layerno = 0
+
+[BG vapor0]
+type = normal
+spriteno = 901, 0
+start = -232.888, -19.209
+delta = 0.17, 0.3
+scalestart = 5.822211, 5.822211
+mask = 1
+layerno = 0
+shader.name = vapor
+shader.param0 = 1.77778
+shader.param1 = 0.5
+shader.param2 = 0.18245
+shader.param3 = -0.0207
+shader.param4 = 0.03
+shader.param5 = 0.4
+shader.param6 = 0.06
+shader.param7 = 1.0
+shader.param8 = 0.93
+shader.param9 = 0.82
+shader.param10 = 0.64
+shader.param11 = 0.45
+shader.param12 = 0.0
+shader.param13 = 0.0
+shader.tex1.spr = 900, 2
+
+[BG vapor1]
+type = normal
+spriteno = 901, 0
+start = -232.888, -19.209
+delta = 0.17, 0.3
+scalestart = 5.822211, 5.822211
+mask = 1
+layerno = 0
+shader.name = vapor
+shader.param0 = 1.77778
+shader.param1 = 0.7
+shader.param2 = 0.18245
+shader.param3 = -0.0207
+shader.param4 = 0.15
+shader.param5 = 0.72
+shader.param6 = 0.045
+shader.param7 = 1.2
+shader.param8 = 0.84
+shader.param9 = 0.68
+shader.param10 = 0.47
+shader.param11 = 0.45
+shader.param12 = 0.0
+shader.param13 = 0.0
+shader.tex1.spr = 900, 2
+
+[BG vapor2]
+type = normal
+spriteno = 901, 0
+start = -232.888, -19.209
+delta = 0.34, 0.4
+scalestart = 5.822211, 5.822211
+mask = 1
+layerno = 0
+shader.name = vapor
+shader.param0 = 1.77778
+shader.param1 = 0.75
+shader.param2 = 0.18245
+shader.param3 = -0.0207
+shader.param4 = 0.3
+shader.param5 = 0.9
+shader.param6 = 0.06
+shader.param7 = 1.5
+shader.param8 = 0.84
+shader.param9 = 0.68
+shader.param10 = 0.47
+shader.param11 = 0.45
+shader.param12 = 0.0
+shader.param13 = 0.0
+shader.tex1.spr = 900, 2
+
+[BG motes3]
+type = normal
+spriteno = 901, 0
+start = -232.888, -19.209
+delta = 0.17, 0.3
+scalestart = 5.822211, 5.822211
+mask = 1
+layerno = 0
+shader.name = motes
+shader.param0 = 2576.0
+shader.param1 = 1449.0
+shader.param2 = 480.0
+shader.param3 = 20.0
+shader.param4 = 100.0
+shader.param5 = 1.3
+shader.param6 = 0.5
+shader.param7 = 1.0
+shader.param8 = 1.0
+shader.param9 = 0.86
+shader.param10 = 0.62
+shader.param11 = 0.5
+shader.param12 = 0.2
+shader.param13 = 3.0
+shader.param14 = 0.6
+shader.param15 = 0.55
+
+[BG motes4]
+type = normal
+spriteno = 901, 0
+start = -232.888, -19.209
+delta = 0.17, 0.3
+scalestart = 5.822211, 5.822211
+mask = 1
+layerno = 0
+shader.name = motes
+shader.param0 = 2576.0
+shader.param1 = 1449.0
+shader.param2 = 90.0
+shader.param3 = -90.0
+shader.param4 = 170.0
+shader.param5 = 3.0
+shader.param6 = 0.32
+shader.param7 = 0.0
+shader.param8 = 1.0
+shader.param9 = 0.64
+shader.param10 = 0.26
+shader.param11 = 0.9
+shader.param12 = 0.55
+shader.param13 = 4.0
+shader.param14 = 0.0
+shader.param15 = 0.85
+
 [BG sand]
 type = normal
 spriteno = 1, 0
@@ -109,6 +282,7 @@ tile = 1,1
 velocity = 1.4, 0.05
 trans = add
 alpha = 190,256
+shader.name = rest
 
 [BG dust]
 type = normal
@@ -121,6 +295,7 @@ layerno = 0
 tile = 1,1
 velocity = 0.6, 0
 trans = add
+shader.name = rest
 
 [Begin Action 100]
 100,0, 0,0, 1, , AS0D256
@@ -157,3 +332,21 @@ trans = add
 101,0, 0,0, 3, , AS50D256
 101,0, 0,0, 3, , AS34D256
 101,0, 0,0, 3, , AS23D256
+
+[Begin Action 102]
+102,0, 0,0, 3, , AS70D256
+102,0, 0,0, 3, , AS75D256
+102,0, 0,0, 3, , AS91D256
+102,0, 0,0, 3, , AS114D256
+102,0, 0,0, 3, , AS142D256
+102,0, 0,0, 3, , AS170D256
+102,0, 0,0, 3, , AS193D256
+102,0, 0,0, 3, , AS209D256
+102,0, 0,0, 3, , AS215D256
+102,0, 0,0, 3, , AS209D256
+102,0, 0,0, 3, , AS193D256
+102,0, 0,0, 3, , AS170D256
+102,0, 0,0, 3, , AS142D256
+102,0, 0,0, 3, , AS114D256
+102,0, 0,0, 3, , AS91D256
+102,0, 0,0, 3, , AS75D256

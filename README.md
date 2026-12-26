@@ -106,7 +106,7 @@ Pick your fighter on the select screen, then **choose every opponent yourself**:
 | Look | What it is | How to get it |
 |---|---|---|
 | **Plain** | the fighter as drawn, no aura | always |
-| **QuantumAI Edition** (default) | a blue power-up aura that burns around the fighter the whole match, with a burst when it lights, a shock ring and rising sparks, blue-lit colours, a blue entrance and its own victory quote | free, for everyone |
+| **QuantumAI Edition** (default) | a blue power-up aura that burns around the fighter the whole match, with a burst when it lights, a shock ring and rising sparks, a blue entrance and its own victory quote; the fighter keeps the colours it was painted in | free, for everyone |
 | **Divine Edition** | the same power-up in gold | 500 QAI Credits per fighter, or free for every fighter with a linked $QAI holder wallet; the five archangels also unlock it by clearing Boss Rush |
 | **Your own NFT** | the same power-up aura in your NFT's own colours; the Vault shows its picture | import a Cardano or Ethereum NFT from The Vault → Wallet & NFTs; see [Wallet link and NFT skins](#wallet-link-and-nft-skins) |
 
@@ -188,7 +188,21 @@ It runs on **Cardano preprod** (testnet) until the shop goes live. Setup, the sh
 
 All nine stages are painted HD scenes (`art/stages-hd/`) turned into stages by `tools/hdstageforge.py`: the painting is the backdrop, shown no larger than its own resolution (5.5 px per unit, so at 1080p it is slightly reduced, never stretched), and everything that moves is made from the painting itself: additive copies of its own glowing areas that breathe, flicker or flash, plus embers, ash, smoke, data rain and, where the painting has no ground, a glass floor with reflections. The file names stayed the same, so fighters' home stages, the Tower and saved settings still work.
 
+**Living stages:** every arcade stage and every Brawl Room stage moves, each with its own version of six effects, drawn on the graphics card by the shaders in `data/arena/stagefx/`:
+
+| Effect | What it does |
+|---|---|
+| **Ocean waves and flowing things** (`living.frag`) | the painting's own water, lava, fire, falling dust and accretion discs are carried along a flow map, and open water rises and falls on a six-wave ocean spectrum |
+| **Volumetric clouds** (`living.frag`) | skies, smoke and nebulae drift inside their own outlines; painted lightning is taken out of the sky and strikes instead |
+| **God rays** (`living.frag`) | beams from the painting's own light, let through or shut off by the moving clouds |
+| **Vapor** (`vapor.frag`) | ray-marched mist, smoke, haze or blown sand, lit from the same light |
+| **Particle simulation** (`spray.frag`, `motes.frag`, `data/arena/qfx/`) | spray, lava splashes and sparks; embers, rain, sand, petals, feathers and stars; water or dust thrown up by heavy hits |
+| **Anamorphic lens** (`tools/hdstageforge.py`, `data/arena/qfx/`) | light streaks on the brightest lights, on lightning, heavy hits and supers |
+
+`tools/livingstages.py` says what moves in each painting and how, `tools/stagefx.py` makes the flow maps and masks, and `tools/hdstageforge.py` / `tools/hdbrawl.py` put them into the stages. **Options → Video Settings → Stage Effects** switches them off for slower PCs: the shaders are then not loaded at all and every stage shows its painting with the simple glows. If a PC stays under about 44 frames a second for ten seconds of fighting, the game switches them off by itself from the next match on, once, and says so; after the player has set the switch by hand it is never touched again. They need the OpenGL renderer (the default); on Vulkan the stages show without them.
+
 **Effects:**
+- heavy hits throw up dust (water at the Red Sea) with a light streak, blocked hits spark, supers open with a lens flare: `data/arena/impact.zss`, `tools/fxforge.py`, for every fighter;
 - camera zoom on supers and finishers;
 - afterimage trails on rushes, charges and supers;
 - the fighter's own accent-coloured spark on heavy hits;

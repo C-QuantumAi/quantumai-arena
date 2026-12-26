@@ -3,7 +3,7 @@
 [Info]
 name = "Sodom & Gomorrah"
 displayname = "Sodom & Gomorrah"
-versiondate = 12,02,2026
+versiondate = 12,26,2026
 mugenversion = 1.1
 author = "QuantumAI"
 
@@ -17,8 +17,8 @@ boundlow = 0
 tension = 50
 floortension = 0
 verticalfollow = .2
-overdrawhigh = 0
-overdrawlow = 0
+overdrawhigh = 30
+overdrawlow = 30
 cuthigh = 0
 cutlow = 0
 zoomout = 1
@@ -70,6 +70,24 @@ bgmvolume = 100
 spr = sodom.sff
 debugbg = 0
 
+[BG groundbelow]
+type = normal
+spriteno = 0, 2
+start = 0, 205
+delta = 0.17, 0.3
+scalestart = 0.180814, 0.180814
+mask = 1
+layerno = 0
+
+[BG skyabove]
+type = normal
+spriteno = 0, 1
+start = 0, 205
+delta = 0.17, 0.3
+scalestart = 0.180814, 0.180814
+mask = 1
+layerno = 0
+
 [BG painting]
 type = normal
 spriteno = 0, 0
@@ -78,6 +96,25 @@ delta = 0.17, 0.3
 scalestart = 0.180814, 0.180814
 mask = 1
 layerno = 0
+shader.name = living
+shader.param0 = 0.74728
+shader.param1 = 0.16563
+shader.param2 = 1.7
+shader.param3 = 0.0
+shader.param4 = 2576.0
+shader.param5 = 1449.0
+shader.param6 = 1.0
+shader.param7 = 1.0
+shader.param8 = 1.0
+shader.param9 = 0.84
+shader.param10 = 0.5
+shader.param11 = 0.0
+shader.param12 = 1.0
+shader.param13 = 0.0
+shader.param14 = 0.0
+shader.param15 = 300.0
+shader.tex1.spr = 900, 0
+shader.tex2.spr = 900, 1
 
 [BG city]
 type = anim
@@ -106,6 +143,117 @@ scalestart = 0.361628, 0.361628
 mask = 1
 layerno = 0
 
+[BG flare]
+type = anim
+actionno = 103
+start = 0, 205
+delta = 0.17, 0.3
+scalestart = 0.180814, 0.180814
+mask = 1
+layerno = 0
+
+[BG vapor0]
+type = normal
+spriteno = 901, 0
+start = -232.888, -21.018
+delta = 0.17, 0.3
+scalestart = 5.822211, 5.822211
+mask = 1
+layerno = 0
+shader.name = vapor
+shader.param0 = 1.77778
+shader.param1 = 0.4
+shader.param2 = 0.74728
+shader.param3 = 0.16563
+shader.param4 = 0.02
+shader.param5 = 0.43
+shader.param6 = 0.07
+shader.param7 = 1.0
+shader.param8 = 0.4
+shader.param9 = 0.23
+shader.param10 = 0.17
+shader.param11 = 0.3
+shader.param12 = 0.0
+shader.param13 = 0.0
+shader.tex1.spr = 900, 2
+
+[BG vapor1]
+type = normal
+spriteno = 901, 0
+start = -232.888, -21.018
+delta = 0.17, 0.3
+scalestart = 5.822211, 5.822211
+mask = 1
+layerno = 0
+shader.name = vapor
+shader.param0 = 1.77778
+shader.param1 = 0.6
+shader.param2 = 0.74728
+shader.param3 = 0.16563
+shader.param4 = 0.045
+shader.param5 = 0.84
+shader.param6 = 0.07
+shader.param7 = 1.4
+shader.param8 = 0.42
+shader.param9 = 0.31
+shader.param10 = 0.27
+shader.param11 = 0.45
+shader.param12 = 0.0
+shader.param13 = 0.0
+shader.tex1.spr = 900, 2
+
+[BG motes2]
+type = normal
+spriteno = 901, 0
+start = -232.888, -21.018
+delta = 0.17, 0.3
+scalestart = 5.822211, 5.822211
+mask = 1
+layerno = 0
+shader.name = motes
+shader.param0 = 2576.0
+shader.param1 = 1449.0
+shader.param2 = -150.0
+shader.param3 = 620.0
+shader.param4 = 250.0
+shader.param5 = 1.9
+shader.param6 = 0.34
+shader.param7 = 1.0
+shader.param8 = 1.0
+shader.param9 = 0.52
+shader.param10 = 0.17
+shader.param11 = 0.4
+shader.param12 = 0.2
+shader.param13 = 3.0
+shader.param14 = 0.0
+shader.param15 = 0.0
+
+[BG motes3]
+type = normal
+spriteno = 901, 0
+start = -232.888, -21.018
+delta = 0.17, 0.3
+scalestart = 5.822211, 5.822211
+mask = 1
+layerno = 0
+shader.name = motes
+shader.param0 = 2576.0
+shader.param1 = 1449.0
+shader.param2 = 45.0
+shader.param3 = -85.0
+shader.param4 = 170.0
+shader.param5 = 3.6
+shader.param6 = 0.5
+shader.param7 = 0.0
+shader.param8 = 1.0
+shader.param9 = 0.52
+shader.param10 = 0.14
+shader.param11 = 0.9
+shader.param12 = 0.55
+shader.param13 = 4.0
+shader.param14 = 0.0
+shader.param15 = 0.12
+
 [BG smoke]
 type = normal
 spriteno = 1, 0
@@ -116,6 +264,7 @@ mask = 1
 layerno = 0
 tile = 1,1
 velocity = -0.3, 0
+shader.name = rest
 
 [BG embers]
 type = normal
@@ -129,6 +278,7 @@ tile = 1,1
 velocity = 0.15, -0.5
 trans = add
 alpha = 230,256
+shader.name = rest
 
 [Begin Action 100]
 100,0, 0,0, 1, , AS20D256
@@ -183,3 +333,21 @@ alpha = 230,256
 102,0, 0,0, 8, , AS21D256
 102,0, 0,0, 8, , AS10D256
 102,0, 0,0, 8, , AS2D256
+
+[Begin Action 103]
+103,0, 0,0, 8, , AS70D256
+103,0, 0,0, 8, , AS75D256
+103,0, 0,0, 8, , AS91D256
+103,0, 0,0, 8, , AS114D256
+103,0, 0,0, 8, , AS142D256
+103,0, 0,0, 8, , AS170D256
+103,0, 0,0, 8, , AS193D256
+103,0, 0,0, 8, , AS209D256
+103,0, 0,0, 8, , AS215D256
+103,0, 0,0, 8, , AS209D256
+103,0, 0,0, 8, , AS193D256
+103,0, 0,0, 8, , AS170D256
+103,0, 0,0, 8, , AS142D256
+103,0, 0,0, 8, , AS114D256
+103,0, 0,0, 8, , AS91D256
+103,0, 0,0, 8, , AS75D256

@@ -3,7 +3,7 @@
 [Info]
 name = "The Walls of Jericho"
 displayname = "The Walls of Jericho"
-versiondate = 12,02,2026
+versiondate = 12,26,2026
 mugenversion = 1.1
 author = "QuantumAI"
 
@@ -17,8 +17,8 @@ boundlow = 0
 tension = 50
 floortension = 0
 verticalfollow = .2
-overdrawhigh = 0
-overdrawlow = 0
+overdrawhigh = 30
+overdrawlow = 30
 cuthigh = 0
 cutlow = 0
 zoomout = 1
@@ -70,6 +70,24 @@ bgmvolume = 100
 spr = jericho.sff
 debugbg = 0
 
+[BG groundbelow]
+type = normal
+spriteno = 0, 2
+start = 0, 205
+delta = 0.17, 0.3
+scalestart = 0.180814, 0.180814
+mask = 1
+layerno = 0
+
+[BG skyabove]
+type = normal
+spriteno = 0, 1
+start = 0, 205
+delta = 0.17, 0.3
+scalestart = 0.180814, 0.180814
+mask = 1
+layerno = 0
+
 [BG painting]
 type = normal
 spriteno = 0, 0
@@ -78,6 +96,25 @@ delta = 0.17, 0.3
 scalestart = 0.180814, 0.180814
 mask = 1
 layerno = 0
+shader.name = living
+shader.param0 = 0.08929
+shader.param1 = -0.0207
+shader.param2 = 1.7
+shader.param3 = 0.0
+shader.param4 = 2576.0
+shader.param5 = 1449.0
+shader.param6 = 1.0
+shader.param7 = 1.0
+shader.param8 = 1.0
+shader.param9 = 0.93
+shader.param10 = 0.78
+shader.param11 = 0.0
+shader.param12 = 1.0
+shader.param13 = 0.0
+shader.param14 = 0.0
+shader.param15 = 300.0
+shader.tex1.spr = 900, 0
+shader.tex2.spr = 900, 1
 
 [BG ark]
 type = anim
@@ -106,6 +143,110 @@ scalestart = 0.361628, 0.361628
 mask = 1
 layerno = 0
 
+[BG flare]
+type = anim
+actionno = 103
+start = 0, 205
+delta = 0.17, 0.3
+scalestart = 0.180814, 0.180814
+mask = 1
+layerno = 0
+
+[BG vapor0]
+type = normal
+spriteno = 901, 0
+start = -232.888, -19.209
+delta = 0.17, 0.3
+scalestart = 5.822211, 5.822211
+mask = 1
+layerno = 0
+shader.name = vapor
+shader.param0 = 1.77778
+shader.param1 = 0.95
+shader.param2 = 0.08929
+shader.param3 = -0.0207
+shader.param4 = 0.025
+shader.param5 = 0.62
+shader.param6 = 0.08
+shader.param7 = 1.0
+shader.param8 = 0.86
+shader.param9 = 0.73
+shader.param10 = 0.56
+shader.param11 = 0.45
+shader.param12 = 0.0
+shader.param13 = 0.0
+shader.tex1.spr = 900, 2
+
+[BG vapor1]
+type = normal
+spriteno = 901, 0
+start = -232.888, -19.209
+delta = 0.17, 0.3
+scalestart = 5.822211, 5.822211
+mask = 1
+layerno = 0
+shader.name = vapor
+shader.param0 = 1.77778
+shader.param1 = 0.65
+shader.param2 = 0.08929
+shader.param3 = -0.0207
+shader.param4 = 0.07
+shader.param5 = 0.82
+shader.param6 = 0.07
+shader.param7 = 1.4
+shader.param8 = 0.82
+shader.param9 = 0.68
+shader.param10 = 0.5
+shader.param11 = 0.45
+shader.param12 = 0.0
+shader.param13 = 0.0
+shader.tex1.spr = 900, 2
+
+[BG motes2]
+type = normal
+spriteno = 901, 0
+start = -232.888, -19.209
+delta = 0.17, 0.3
+scalestart = 5.822211, 5.822211
+mask = 1
+layerno = 0
+shader.name = motes
+shader.param0 = 2576.0
+shader.param1 = 1449.0
+shader.param2 = 14.0
+shader.param3 = 230.0
+shader.param4 = 260.0
+shader.param5 = 3.6
+shader.param6 = 0.2
+shader.param7 = 2.0
+shader.param8 = 0.52
+shader.param9 = 0.4
+shader.param10 = 0.29
+shader.param11 = 0.5
+shader.param12 = 0.0
+shader.param13 = 3.0
+shader.param14 = 1.0
+shader.param15 = -0.35
+
+[BG spray3]
+type = normal
+spriteno = 901, 0
+start = -232.888, -19.209
+delta = 0.17, 0.3
+scalestart = 5.822211, 5.822211
+mask = 1
+layerno = 0
+shader.name = spray
+shader.param0 = 2576.0
+shader.param1 = 1449.0
+shader.param2 = 4.0
+shader.param3 = 0.0
+shader.param4 = 0.8
+shader.param5 = 0.67
+shader.param6 = 0.5
+shader.param7 = 640.0
+shader.tex1.spr = 900, 3
+
 [BG dust]
 type = normal
 spriteno = 1, 0
@@ -117,6 +258,7 @@ layerno = 0
 tile = 1,1
 velocity = 0.5, 0
 trans = add
+shader.name = rest
 
 [BG debris]
 type = normal
@@ -130,6 +272,7 @@ tile = 1,1
 velocity = 0.05, 0.6
 trans = add
 alpha = 210,256
+shader.name = rest
 
 [Begin Action 100]
 100,0, 0,0, 4, , AS20D256
@@ -184,3 +327,21 @@ alpha = 210,256
 102,0, 0,0, 10, , AS18D256
 102,0, 0,0, 10, , AS8D256
 102,0, 0,0, 10, , AS2D256
+
+[Begin Action 103]
+103,0, 0,0, 8, , AS70D256
+103,0, 0,0, 8, , AS75D256
+103,0, 0,0, 8, , AS91D256
+103,0, 0,0, 8, , AS114D256
+103,0, 0,0, 8, , AS142D256
+103,0, 0,0, 8, , AS170D256
+103,0, 0,0, 8, , AS193D256
+103,0, 0,0, 8, , AS209D256
+103,0, 0,0, 8, , AS215D256
+103,0, 0,0, 8, , AS209D256
+103,0, 0,0, 8, , AS193D256
+103,0, 0,0, 8, , AS170D256
+103,0, 0,0, 8, , AS142D256
+103,0, 0,0, 8, , AS114D256
+103,0, 0,0, 8, , AS91D256
+103,0, 0,0, 8, , AS75D256

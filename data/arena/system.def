@@ -109,8 +109,8 @@ bgclearcolor = 4, 7, 13
 [TitleBG 1]
 type = normal
 spriteno = 0, 0
-scalestart = 0.165761, 0.165761
-start = -213.5, 0
+scalestart = 0.167, 0.167
+start = -215.1, 0
 layerno = 0
 
 [TitleBG logo]
@@ -212,8 +212,8 @@ bgclearcolor = 8, 8, 10
 [SelectBG 1]
 type = normal
 spriteno = 0, 1
-scalestart = 0.165761, 0.165761
-start = -213.5, 0
+scalestart = 0.167, 0.167
+start = -215.1, 0
 layerno = 0
 
 [SelectBG p1lab]
@@ -324,6 +324,8 @@ menu.boxbg.visible = 0
 menu.boxbg.col = 12, 16, 24
 menu.boxbg.alpha = 0, 200
 menu.done.key = a, b, c, x, y, z, s
+; Video Settings: the stock list plus the Arena's own switch (arena.lua)
+menu.itemname.menuvideo.stageeffects = Stage Effects
 ; Controls (stock "Input Settings", reordered and extended by arena.lua)
 menu.itemname.menuinput = Controls
 menu.itemname.menuinput.keyboard = Keyboard
@@ -382,8 +384,8 @@ bgclearcolor = 4, 7, 13
 [OptionBG 1]
 type = normal
 spriteno = 0, 3
-scalestart = 0.165761, 0.165761
-start = -213.5, 0
+scalestart = 0.167, 0.167
+start = -215.1, 0
 layerno = 0
 
 [Pause Menu]

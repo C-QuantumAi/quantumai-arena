@@ -78,9 +78,29 @@ debugbg = 0
 bgclearcolor = 43, 49, 61
 
 
+
 [BG painting]
 type = normal
 spriteno = 0, 0
+shader.name = living
+shader.param0 = 0.20186
+shader.param1 = 0.44506
+shader.param2 = 0.9
+shader.param3 = 0.0
+shader.param4 = 2576.0
+shader.param5 = 1438.0
+shader.param6 = 1.0
+shader.param7 = 1.0
+shader.param8 = 0.35
+shader.param9 = 0.66
+shader.param10 = 1.0
+shader.param11 = 0.0
+shader.param12 = 1.0
+shader.param13 = 1.0
+shader.param14 = 0.0
+shader.param15 = 300.0
+shader.tex1.spr = 900, 0
+shader.tex2.spr = 900, 1
 start = 0, 122
 delta = 0.04, 0.02
 zoomdelta = 0.04, 0.04
@@ -108,7 +128,7 @@ scalestart = 0.194715, 0.194715
 mask = 1
 layerno = 0
 
-[BG sparks]
+[BG flare]
 type = anim
 actionno = 102
 start = 0, 122
@@ -118,7 +138,7 @@ scalestart = 0.194715, 0.194715
 mask = 1
 layerno = 0
 
-[BG twinkle]
+[BG sparks]
 type = anim
 actionno = 103
 start = 0, 122
@@ -127,6 +147,142 @@ zoomdelta = 0.04, 0.04
 scalestart = 0.194715, 0.194715
 mask = 1
 layerno = 0
+
+[BG twinkle]
+type = anim
+actionno = 104
+start = 0, 122
+delta = 0.04, 0.02
+zoomdelta = 0.04, 0.04
+scalestart = 0.194715, 0.194715
+mask = 1
+layerno = 0
+
+[BG vapor0]
+type = normal
+spriteno = 901, 0
+start = 0, 122
+delta = 0.04, 0.02
+zoomdelta = 0.04, 0.04
+scalestart = 6.269823, 6.36364
+mask = 1
+layerno = 0
+shader.name = vapor
+shader.param0 = 1.79138
+shader.param1 = 0.35
+shader.param2 = 0.20186
+shader.param3 = 0.44506
+shader.param4 = -0.03
+shader.param5 = 0.66
+shader.param6 = 0.1
+shader.param7 = 1.0
+shader.param8 = 0.3
+shader.param9 = 0.38
+shader.param10 = 0.46
+shader.param11 = 0.45
+shader.param12 = 0.0
+shader.param13 = 0.0
+shader.tex1.spr = 900, 2
+
+[BG vapor1]
+type = normal
+spriteno = 901, 0
+start = 0, 122
+delta = 0.04, 0.02
+zoomdelta = 0.04, 0.04
+scalestart = 6.269823, 6.36364
+mask = 1
+layerno = 0
+shader.name = vapor
+shader.param0 = 1.79138
+shader.param1 = 0.4
+shader.param2 = 0.20186
+shader.param3 = 0.44506
+shader.param4 = -0.06
+shader.param5 = 0.92
+shader.param6 = 0.08
+shader.param7 = 1.3
+shader.param8 = 0.24
+shader.param9 = 0.31
+shader.param10 = 0.4
+shader.param11 = 0.45
+shader.param12 = 0.0
+shader.param13 = 0.0
+shader.tex1.spr = 900, 2
+
+[BG motes2]
+type = normal
+spriteno = 901, 0
+start = 0, 122
+delta = 0.04, 0.02
+zoomdelta = 0.04, 0.04
+scalestart = 6.269823, 6.36364
+mask = 1
+layerno = 0
+shader.name = motes
+shader.param0 = 2576.0
+shader.param1 = 1438.0
+shader.param2 = -820.0
+shader.param3 = 0.0
+shader.param4 = 150.0
+shader.param5 = 1.2
+shader.param6 = 0.22
+shader.param7 = 1.0
+shader.param8 = 0.55
+shader.param9 = 0.68
+shader.param10 = 0.85
+shader.param11 = 0.2
+shader.param12 = 0.2
+shader.param13 = 3.0
+shader.param14 = 0.0
+shader.param15 = 0.0
+
+[BG motes3]
+type = normal
+spriteno = 901, 0
+start = 0, 122
+delta = 0.04, 0.02
+zoomdelta = 0.04, 0.04
+scalestart = 6.269823, 6.36364
+mask = 1
+layerno = 0
+shader.name = motes
+shader.param0 = 2576.0
+shader.param1 = 1438.0
+shader.param2 = -20.0
+shader.param3 = 0.0
+shader.param4 = 140.0
+shader.param5 = 1.8
+shader.param6 = 0.4
+shader.param7 = 0.0
+shader.param8 = 0.86
+shader.param9 = 0.92
+shader.param10 = 1.0
+shader.param11 = 0.05
+shader.param12 = 1.0
+shader.param13 = 2.0
+shader.param14 = 0.0
+shader.param15 = 0.0
+
+[BG spray4]
+type = normal
+spriteno = 901, 0
+start = 0, 122
+delta = 0.04, 0.02
+zoomdelta = 0.04, 0.04
+scalestart = 6.269823, 6.36364
+mask = 1
+layerno = 0
+shader.name = spray
+shader.param0 = 2576.0
+shader.param1 = 1438.0
+shader.param2 = 3.0
+shader.param3 = 0.0
+shader.param4 = 1.0
+shader.param5 = 0.72
+shader.param6 = 0.34
+shader.param7 = 560.0
+shader.tex1.spr = 900, 3
 
 [BG stars]
 type = normal
@@ -141,6 +297,7 @@ tile = 1,1
 velocity = -0.6, 0
 trans = add
 alpha = 180,256
+shader.name = rest
 
 [Begin Action 100]
 100,0, 0,0, 1, , AS50D256
@@ -179,45 +336,63 @@ alpha = 180,256
 101,0, 0,0, 3, , AS5D256
 
 [Begin Action 102]
-102,0, 0,0, 79, , AS0D256
-102,0, 0,0, 3, , AS256D256
-102,0, 0,0, 2, , AS40D256
-102,0, 0,0, 2, , AS256D256
-102,0, 0,0, 3, , AS180D256
-102,0, 0,0, 4, , AS90D256
-102,0, 0,0, 5, , AS30D256
-102,0, 0,0, 170, , AS0D256
-102,0, 0,0, 3, , AS256D256
-102,0, 0,0, 2, , AS40D256
-102,0, 0,0, 2, , AS256D256
-102,0, 0,0, 3, , AS180D256
-102,0, 0,0, 4, , AS90D256
-102,0, 0,0, 5, , AS30D256
-102,0, 0,0, 138, , AS0D256
-102,0, 0,0, 3, , AS256D256
-102,0, 0,0, 2, , AS40D256
-102,0, 0,0, 2, , AS256D256
-102,0, 0,0, 3, , AS180D256
-102,0, 0,0, 4, , AS90D256
-102,0, 0,0, 5, , AS30D256
-102,0, 0,0, 116, , AS0D256
-102,0, 0,0, 3, , AS256D256
-102,0, 0,0, 2, , AS40D256
-102,0, 0,0, 2, , AS256D256
-102,0, 0,0, 3, , AS180D256
-102,0, 0,0, 4, , AS90D256
-102,0, 0,0, 5, , AS30D256
+102,0, 0,0, 2, , AS70D256
+102,0, 0,0, 2, , AS75D256
+102,0, 0,0, 2, , AS91D256
+102,0, 0,0, 2, , AS114D256
+102,0, 0,0, 2, , AS142D256
+102,0, 0,0, 2, , AS170D256
+102,0, 0,0, 2, , AS193D256
+102,0, 0,0, 2, , AS209D256
+102,0, 0,0, 2, , AS215D256
+102,0, 0,0, 2, , AS209D256
+102,0, 0,0, 2, , AS193D256
+102,0, 0,0, 2, , AS170D256
+102,0, 0,0, 2, , AS142D256
+102,0, 0,0, 2, , AS114D256
+102,0, 0,0, 2, , AS91D256
+102,0, 0,0, 2, , AS75D256
 
 [Begin Action 103]
-103,0, 0,0, 9, , AS0D256
-103,0, 0,0, 9, , AS120D256
-103,0, 0,0, 9, , AS255D256
-103,0, 0,0, 9, , AS120D256
-103,1, 0,0, 9, , AS0D256
-103,1, 0,0, 9, , AS120D256
-103,1, 0,0, 9, , AS255D256
-103,1, 0,0, 9, , AS120D256
-103,2, 0,0, 9, , AS0D256
-103,2, 0,0, 9, , AS120D256
-103,2, 0,0, 9, , AS255D256
-103,2, 0,0, 9, , AS120D256
+103,0, 0,0, 79, , AS0D256
+103,0, 0,0, 3, , AS256D256
+103,0, 0,0, 2, , AS40D256
+103,0, 0,0, 2, , AS256D256
+103,0, 0,0, 3, , AS180D256
+103,0, 0,0, 4, , AS90D256
+103,0, 0,0, 5, , AS30D256
+103,0, 0,0, 170, , AS0D256
+103,0, 0,0, 3, , AS256D256
+103,0, 0,0, 2, , AS40D256
+103,0, 0,0, 2, , AS256D256
+103,0, 0,0, 3, , AS180D256
+103,0, 0,0, 4, , AS90D256
+103,0, 0,0, 5, , AS30D256
+103,0, 0,0, 138, , AS0D256
+103,0, 0,0, 3, , AS256D256
+103,0, 0,0, 2, , AS40D256
+103,0, 0,0, 2, , AS256D256
+103,0, 0,0, 3, , AS180D256
+103,0, 0,0, 4, , AS90D256
+103,0, 0,0, 5, , AS30D256
+103,0, 0,0, 116, , AS0D256
+103,0, 0,0, 3, , AS256D256
+103,0, 0,0, 2, , AS40D256
+103,0, 0,0, 2, , AS256D256
+103,0, 0,0, 3, , AS180D256
+103,0, 0,0, 4, , AS90D256
+103,0, 0,0, 5, , AS30D256
+
+[Begin Action 104]
+104,0, 0,0, 9, , AS0D256
+104,0, 0,0, 9, , AS120D256
+104,0, 0,0, 9, , AS255D256
+104,0, 0,0, 9, , AS120D256
+104,1, 0,0, 9, , AS0D256
+104,1, 0,0, 9, , AS120D256
+104,1, 0,0, 9, , AS255D256
+104,1, 0,0, 9, , AS120D256
+104,2, 0,0, 9, , AS0D256
+104,2, 0,0, 9, , AS120D256
+104,2, 0,0, 9, , AS255D256
+104,2, 0,0, 9, , AS120D256

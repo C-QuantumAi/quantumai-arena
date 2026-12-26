@@ -4,6 +4,7 @@ save/logs/
 save/replays/
 save/stats.json
 save/arena-controllers.lua
+save/arena-effects.lua
 chars/*/_frames/
 dist/
 engine/

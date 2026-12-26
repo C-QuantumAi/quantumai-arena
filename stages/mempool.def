@@ -3,7 +3,7 @@
 [Info]
 name = "Mempool Station"
 displayname = "Mempool Station"
-versiondate = 12,02,2026
+versiondate = 12,26,2026
 mugenversion = 1.1
 author = "QuantumAI"
 
@@ -17,8 +17,8 @@ boundlow = 0
 tension = 50
 floortension = 0
 verticalfollow = .2
-overdrawhigh = 0
-overdrawlow = 0
+overdrawhigh = 30
+overdrawlow = 30
 cuthigh = 0
 cutlow = 0
 zoomout = 1
@@ -70,6 +70,24 @@ bgmvolume = 100
 spr = mempool.sff
 debugbg = 0
 
+[BG groundbelow]
+type = normal
+spriteno = 0, 2
+start = 0, 205
+delta = 0.17, 0.3
+scalestart = 0.195377, 0.195377
+mask = 1
+layerno = 0
+
+[BG skyabove]
+type = normal
+spriteno = 0, 1
+start = 0, 205
+delta = 0.17, 0.3
+scalestart = 0.195377, 0.195377
+mask = 1
+layerno = 0
+
 [BG painting]
 type = normal
 spriteno = 0, 0
@@ -78,6 +96,25 @@ delta = 0.17, 0.3
 scalestart = 0.195377, 0.195377
 mask = 1
 layerno = 0
+shader.name = living
+shader.param0 = 0.53261
+shader.param1 = 0.44743
+shader.param2 = 1.4
+shader.param3 = 0.0
+shader.param4 = 2576.0
+shader.param5 = 1341.0
+shader.param6 = 1.0
+shader.param7 = 1.0
+shader.param8 = 0.62
+shader.param9 = 0.92
+shader.param10 = 1.0
+shader.param11 = 0.0
+shader.param12 = 1.0
+shader.param13 = 0.0
+shader.param14 = 0.55
+shader.param15 = 560.0
+shader.tex1.spr = 900, 0
+shader.tex2.spr = 900, 1
 
 [BG signs]
 type = anim
@@ -106,6 +143,91 @@ scalestart = 0.195377, 0.195377
 mask = 1
 layerno = 0
 
+[BG flare]
+type = anim
+actionno = 103
+start = 0, 205
+delta = 0.17, 0.3
+scalestart = 0.195377, 0.195377
+mask = 1
+layerno = 0
+
+[BG vapor0]
+type = normal
+spriteno = 901, 0
+start = -251.646, -21.637
+delta = 0.17, 0.3
+scalestart = 6.291139, 6.390257
+mask = 1
+layerno = 0
+shader.name = vapor
+shader.param0 = 1.92095
+shader.param1 = 0.4
+shader.param2 = 0.53261
+shader.param3 = 0.44743
+shader.param4 = 0.012
+shader.param5 = 0.62
+shader.param6 = 0.14
+shader.param7 = 0.9
+shader.param8 = 0.4
+shader.param9 = 0.62
+shader.param10 = 0.72
+shader.param11 = 0.45
+shader.param12 = 0.0
+shader.param13 = 0.0
+shader.tex1.spr = 900, 2
+
+[BG vapor1]
+type = normal
+spriteno = 901, 0
+start = -251.646, -21.637
+delta = 0.17, 0.3
+scalestart = 6.291139, 6.390257
+mask = 1
+layerno = 0
+shader.name = vapor
+shader.param0 = 1.92095
+shader.param1 = 0.8
+shader.param2 = 0.53261
+shader.param3 = 0.44743
+shader.param4 = 0.045
+shader.param5 = 0.86
+shader.param6 = 0.08
+shader.param7 = 1.4
+shader.param8 = 0.46
+shader.param9 = 0.66
+shader.param10 = 0.76
+shader.param11 = 0.45
+shader.param12 = 0.0
+shader.param13 = 0.0
+shader.tex1.spr = 900, 2
+
+[BG motes2]
+type = normal
+spriteno = 901, 0
+start = -251.646, -21.637
+delta = 0.17, 0.3
+scalestart = 6.291139, 6.390257
+mask = 1
+layerno = 0
+shader.name = motes
+shader.param0 = 2576.0
+shader.param1 = 1341.0
+shader.param2 = 16.0
+shader.param3 = 9.0
+shader.param4 = 200.0
+shader.param5 = 2.4
+shader.param6 = 0.6
+shader.param7 = 0.0
+shader.param8 = 0.62
+shader.param9 = 0.92
+shader.param10 = 1.0
+shader.param11 = 1.0
+shader.param12 = 0.6
+shader.param13 = 4.0
+shader.param14 = 0.0
+shader.param15 = 0.0
+
 [BG rain]
 type = normal
 spriteno = 1, 0
@@ -131,6 +253,7 @@ tile = 1,1
 velocity = 0.1, -0.05
 trans = add
 alpha = 150,256
+shader.name = rest
 
 [Begin Action 100]
 100,0, 0,0, 4, , AS20D256
@@ -185,3 +308,21 @@ alpha = 150,256
 102,0, 0,0, 2, , AS46D256
 102,0, 0,0, 2, , AS21D256
 102,0, 0,0, 2, , AS5D256
+
+[Begin Action 103]
+103,0, 0,0, 8, , AS70D256
+103,0, 0,0, 8, , AS75D256
+103,0, 0,0, 8, , AS91D256
+103,0, 0,0, 8, , AS114D256
+103,0, 0,0, 8, , AS142D256
+103,0, 0,0, 8, , AS170D256
+103,0, 0,0, 8, , AS193D256
+103,0, 0,0, 8, , AS209D256
+103,0, 0,0, 8, , AS215D256
+103,0, 0,0, 8, , AS209D256
+103,0, 0,0, 8, , AS193D256
+103,0, 0,0, 8, , AS170D256
+103,0, 0,0, 8, , AS142D256
+103,0, 0,0, 8, , AS114D256
+103,0, 0,0, 8, , AS91D256
+103,0, 0,0, 8, , AS75D256

@@ -3,7 +3,7 @@
 [Info]
 name = "On the Ledger"
 displayname = "On the Ledger"
-versiondate = 12,02,2026
+versiondate = 12,26,2026
 mugenversion = 1.1
 author = "QuantumAI"
 
@@ -17,8 +17,8 @@ boundlow = 0
 tension = 50
 floortension = 0
 verticalfollow = .2
-overdrawhigh = 0
-overdrawlow = 0
+overdrawhigh = 30
+overdrawlow = 30
 cuthigh = 0
 cutlow = 0
 zoomout = 1
@@ -70,6 +70,24 @@ bgmvolume = 100
 spr = ledger.sff
 debugbg = 0
 
+[BG groundbelow]
+type = normal
+spriteno = 0, 2
+start = 0, 205
+delta = 0.17, 0.3
+scalestart = 0.182197, 0.182197
+mask = 1
+layerno = 0
+
+[BG skyabove]
+type = normal
+spriteno = 0, 1
+start = 0, 205
+delta = 0.17, 0.3
+scalestart = 0.182197, 0.182197
+mask = 1
+layerno = 0
+
 [BG painting]
 type = normal
 spriteno = 0, 0
@@ -78,6 +96,25 @@ delta = 0.17, 0.3
 scalestart = 0.182197, 0.182197
 mask = 1
 layerno = 0
+shader.name = living
+shader.param0 = 0.23214
+shader.param1 = 0.65925
+shader.param2 = 0.9
+shader.param3 = 0.0
+shader.param4 = 2576.0
+shader.param5 = 1438.0
+shader.param6 = 1.0
+shader.param7 = 1.0
+shader.param8 = 0.35
+shader.param9 = 0.85
+shader.param10 = 1.0
+shader.param11 = 0.0
+shader.param12 = 1.0
+shader.param13 = 1.0
+shader.param14 = 1.1
+shader.param15 = 420.0
+shader.tex1.spr = 900, 0
+shader.tex2.spr = 900, 1
 
 [BG cores]
 type = anim
@@ -96,6 +133,91 @@ delta = 0.17, 0.3
 scalestart = 0.182197, 0.182197
 mask = 1
 layerno = 0
+
+[BG flare]
+type = anim
+actionno = 102
+start = 0, 205
+delta = 0.17, 0.3
+scalestart = 0.182197, 0.182197
+mask = 1
+layerno = 0
+
+[BG vapor0]
+type = normal
+spriteno = 901, 0
+start = -234.67, -18.738
+delta = 0.17, 0.3
+scalestart = 5.866743, 5.954529
+mask = 1
+layerno = 0
+shader.name = vapor
+shader.param0 = 1.79138
+shader.param1 = 0.45
+shader.param2 = 0.23214
+shader.param3 = 0.65925
+shader.param4 = 0.012
+shader.param5 = 0.6
+shader.param6 = 0.2
+shader.param7 = 0.8
+shader.param8 = 0.08
+shader.param9 = 0.3
+shader.param10 = 0.44
+shader.param11 = 0.35
+shader.param12 = 0.0
+shader.param13 = 0.9
+shader.tex1.spr = 900, 2
+
+[BG vapor1]
+type = normal
+spriteno = 901, 0
+start = -234.67, -18.738
+delta = 0.17, 0.3
+scalestart = 5.866743, 5.954529
+mask = 1
+layerno = 0
+shader.name = vapor
+shader.param0 = 1.79138
+shader.param1 = 0.7
+shader.param2 = 0.23214
+shader.param3 = 0.65925
+shader.param4 = 0.04
+shader.param5 = 0.78
+shader.param6 = 0.07
+shader.param7 = 1.4
+shader.param8 = 0.12
+shader.param9 = 0.4
+shader.param10 = 0.52
+shader.param11 = 0.45
+shader.param12 = 0.0
+shader.param13 = 0.6
+shader.tex1.spr = 900, 2
+
+[BG motes2]
+type = normal
+spriteno = 901, 0
+start = -234.67, -18.738
+delta = 0.17, 0.3
+scalestart = 5.866743, 5.954529
+mask = 1
+layerno = 0
+shader.name = motes
+shader.param0 = 2576.0
+shader.param1 = 1438.0
+shader.param2 = 18.0
+shader.param3 = -62.0
+shader.param4 = 190.0
+shader.param5 = 3.0
+shader.param6 = 0.55
+shader.param7 = 0.0
+shader.param8 = 0.35
+shader.param9 = 0.9
+shader.param10 = 1.0
+shader.param11 = 0.6
+shader.param12 = 0.7
+shader.param13 = 4.0
+shader.param14 = 0.0
+shader.param15 = 0.1
 
 [BG rain]
 type = normal
@@ -122,6 +244,7 @@ tile = 1,1
 velocity = 0.05, -0.25
 trans = add
 alpha = 220,256
+shader.name = rest
 
 [BG deck]
 type = normal
@@ -167,3 +290,21 @@ layerno = 0
 101,0, 0,0, 9, , AS37D256
 101,0, 0,0, 9, , AS17D256
 101,0, 0,0, 9, , AS4D256
+
+[Begin Action 102]
+102,0, 0,0, 9, , AS70D256
+102,0, 0,0, 9, , AS75D256
+102,0, 0,0, 9, , AS91D256
+102,0, 0,0, 9, , AS114D256
+102,0, 0,0, 9, , AS142D256
+102,0, 0,0, 9, , AS170D256
+102,0, 0,0, 9, , AS193D256
+102,0, 0,0, 9, , AS209D256
+102,0, 0,0, 9, , AS215D256
+102,0, 0,0, 9, , AS209D256
+102,0, 0,0, 9, , AS193D256
+102,0, 0,0, 9, , AS170D256
+102,0, 0,0, 9, , AS142D256
+102,0, 0,0, 9, , AS114D256
+102,0, 0,0, 9, , AS91D256
+102,0, 0,0, 9, , AS75D256

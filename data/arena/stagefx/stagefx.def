@@ -1,0 +1,8 @@
+; QuantumAI Arena: the moving parts of the stages (tools/livingstages.py, tools/stagefx.py).
+; Loaded for every stage while Options > Stage Effects is on; data/arena/arena.lua sets it in [Common] Shaders1.
+[Shaders]
+living = arena/stagefx/living.frag
+vapor  = arena/stagefx/vapor.frag
+spray  = arena/stagefx/spray.frag
+motes  = arena/stagefx/motes.frag
+rest   = arena/stagefx/rest.frag

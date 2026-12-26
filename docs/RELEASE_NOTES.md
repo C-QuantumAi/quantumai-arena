@@ -19,6 +19,8 @@ Each file has a `.sha256` next to it to check the download.
 - Import your own MUGEN / Ikemen fighters and stages (400+ supported on the select screen)
 
 **New in this build**
+- **Living stages:** all 17 arcade stages and all 11 Brawl Room stages now move. Seas, waterfalls and lava flow, storms and smoke drift, fires burn, light beams break through the clouds, mist rolls by, and embers, rain, sand, petals or stars fill the air. Heavy hits throw up dust, or water at the Red Sea, with a flash of light. On a slower PC, turn it off in Options → Video Settings → Stage Effects; the game also turns it off by itself if your PC cannot keep up.
+- **Power-ups without the paint:** the QuantumAI and Divine Editions no longer tint the fighter blue or gold. The fighters keep their own colours, and a new, bigger flame aura burns behind them the whole match, blue or gold.
 - **Yosef ben Ephraim is fully redrawn:** 58 hand-drawn poses replace his old cut-out sprites in every move: stance, walk, dash, jumps, each punch and kick, throw, specials, finisher, hits, knockdown, entrances and three victory poses. His hits now land where the blade, fist or boot is drawn, so his sword and kicks reach further than before.
 - **Lior ben Iftah is fully redrawn:** 61 hand-drawn poses replace his old cut-out sprites in every move, with his flaming sword and halo in all of them. He now comes down from the sky wrapped in his wings, glides instead of running, vanishes behind his wings for Wings of Passage, and points at the loser after a power-up win. His hits land where the blade, fist or boot is drawn.
 - **The Angel of Death is fully redrawn:** 60 hand-drawn poses replace his old cut-out sprites in every move, with his burning sword in all of them. Reaper's Dive is now a real dive, blade first; Wing Veil closes his wings around him before he vanishes; he arrives wrapped in his wings and glides instead of running.
@@ -32,6 +34,9 @@ Each file has a `.sha256` next to it to check the download.
 - **Smaller download:** fighter sprites are stored with 256-colour palettes, which cuts the fighters from about 800 MB to about 350 MB with no visible change.
 
 **Fixed in this build**
+- Six music tracks never played (Assault On Mist Castle, Cyaron's Gate, Deeper, Destiny, Find You, King of the Desert): the title menu, the options and the victory screen now have music, and Sodom & Gomorrah, Desert Storm, Sky Ledger and Bastion Spire play their own track, not the stand-in.
+- Supers no longer flash the whole fighter bright blue.
+- No more thin black strip at the edge of the screen when a hard hit shakes an arcade stage, or along the bottom of the menus.
 - Fighters use about half the video memory they did. A run of arcade matches could run out of memory: "Insufficient system resources" when loading a fighter, black boxes in place of a fighter, or another fighter's picture flashing in. The game also no longer loads the next opponent in the background during a match.
 
 Free to play and works offline. Wallet features are optional.

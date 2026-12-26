@@ -1216,6 +1216,8 @@ def build(out_root, data_dir=None, only=None):
             if hdbrawl.has(st):
                 hdbrawl.apply(st, d)
                 layers = hdbrawl.preview_layers(st)
+            else:
+                hdbrawl.light(st, d, [(i, 0, img, HD.px(BS.AX), HD.px(BS.AY)) for i, (img, _, _) in enumerate(layers)])
         except ImportError:
             pass
         spr, air = kit_art(st)

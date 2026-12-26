@@ -1879,9 +1879,8 @@ ownpal = 1
 [State 3100, glow]
 type = PalFX
 trigger1 = Time = 0
-time = 70
-add = 80, 140, 255
-sinadd = 40, 40, 40, 12
+time = 9
+add = 96, 96, 96
 
 [State 3100, ring]
 type = Explod
@@ -2380,9 +2379,8 @@ ownpal = 1
 [State 3000, flash]
 type = PalFX
 trigger1 = Time = 0
-time = 40
-add = 60, 120, 255
-sinadd = 0, 0, 0, 0
+time = 9
+add = 96, 96, 96
 
 [State 3000, step]
 type = VelSet
@@ -2609,19 +2607,24 @@ ASSIST_STATE = {"balanced": 1200, "grappler": 1200, "zoner": 1000, "rushdown": 1
 _PULSE = "(0.5 + 0.5 * sin(GameTime * 0.1257))"
 def _glow_add(base, amp):
     return "add = " + ", ".join(f"{b} + {a} * {_PULSE}" for b, a in zip(base, amp))
-SKINS = {   # map(arena_skin) = n -> a glow on the painted sprites (with the aura below)
-    1: ("QuantumAI Edition", "color = 256\nmul = 236, 246, 256\n" + _glow_add((14, 34, 78), (16, 24, 44))),
-    2: ("Divine Edition", "color = 256\nmul = 256, 248, 230\n" + _glow_add((62, 46, 8), (32, 24, 6))),
+# The QuantumAI and Divine Editions never recolour the fighter: the painting stays as drawn and the power-up burns
+# around it (edition_aura). Only a player's own NFT also lends the body its colours.
+SKINS = {
     # 7: a player's own NFT (aura in the NFT's colour, below): colours worked out by the game from the
     # NFT's picture (data/arena/vault.lua)
     7: ("NFT", "color = map(arena_sat)\nmul = map(arena_mr), map(arena_mg), map(arena_mb)\n"
                + _glow_add(("map(arena_ar)", "map(arena_ag)", "map(arena_ab)"), ("map(arena_sr)", "map(arena_sg)", "map(arena_sb)"))),
 }
 
+def aura_scale(H):
+    """the power-up flames (drawn for a fighter 102 units tall in the specs) sized to this fighter"""
+    return f"{max(0.85, min(1.7, H / 102.0)):.2f}"
+
 def edition_aura(H):
     """QuantumAI (blue) and Divine (gold) Editions: powered up the whole match, like a fighter in
-    a super form. A looping aura round the body, motes rising off it, a burst and a ring each time
-    the aura lights (round start, and again after getting up), and the glow above.
+    a super form. A looping sheath of flame behind the body (QF300 blue, QF310 gold: tools/fxforge.py),
+    motes rising off it, a burst and a ring each time the aura lights (round start, and again after getting up).
+    The fighter itself keeps its own colours.
     A player's own NFT (7) powers up too: the blue effects are turned grey and multiplied by the
     NFT's glow colour (map arena_xr/xg/xb, worked out in data/arena/vault.lua), so no extra art.
     Explod id 3390 (7300 is the Brawl Room's held item)."""
@@ -2662,7 +2665,7 @@ ignorehitpause = 1
 [State -3, edition aura]
 type = Explod
 trigger1 = {live} && NumExplod(3390) = 0
-anim = ifelse(map(arena_skin) = 2, 3300, 3320)
+anim = QF(ifelse(map(arena_skin) = 2, 310, 300))
 {nft}
 id = 3390
 postype = p1
@@ -2672,9 +2675,7 @@ removetime = -1
 removeongethit = 0
 sprpriority = -1
 ownpal = 1
-trans = addalpha
-alpha = 210, 256
-scale = {sc:.2f}, {sc:.2f}
+scale = {aura_scale(H)}, {aura_scale(H)}
 ignorehitpause = 1
 
 [State -3, edition aura off]
@@ -2693,7 +2694,7 @@ postype = p1
 pos = 0, -{round(H * 0.15)}
 bindtime = 1
 removetime = -2
-sprpriority = 3
+sprpriority = -1
 ownpal = 1
 trans = add
 ignorehitpause = 1
@@ -3083,10 +3084,11 @@ flag = Intro
         end = lambda t: _sc("done", "ChangeState", f"Time >= {t}", value=0)
         return (head(191) + ex(st, "rubble", "Time = 4 || Time = 24 || Time = 44", 3272, prio=4, extra="removetime = 40")
                 + ex(st, "crack", "Time = 6 || Time = 30 || Time = 54", 3230, pos="0, 0", prio=-1, extra="scale = 1.2, 1")
-                + ex(st, "aura back", "Time = 10", 3196, prio=-1, extra="trans = add\nbindtime = 100\nremovetime = 100")
-                + ex(st, "aura front", "Time = 10", 3196, prio=4, extra="trans = addalpha\nalpha = 90, 256\nbindtime = 100\nremovetime = 100")
+                + ("" if tint else      # the editions already burn (edition_aura) and keep the painting's colours
+                   ex(st, "aura back", "Time = 10", 3196, prio=-1, extra="trans = add\nbindtime = 100\nremovetime = 100")
+                   + ex(st, "aura front", "Time = 10", 3196, prio=4, extra="trans = addalpha\nalpha = 90, 256\nbindtime = 100\nremovetime = 100"))
                 + ex(st, "ring", "Time = 10 || Time = 34 || Time = 58", 3198, prio=-1, extra="trans = add\nscale = 1.2, 1.2")
-                + _sc("glow", "PalFX", "Time = 10", time=90, add=aura_glow, sinadd=f"{acc[0] // 5}, {acc[1] // 5}, {acc[2] // 5}, 10")
+                + ("" if tint else _sc("glow", "PalFX", "Time = 10", time=90, add=aura_glow, sinadd=f"{acc[0] // 5}, {acc[1] // 5}, {acc[2] // 5}, 10"))
                 + shake(0, 20, 1, 60) + shake(20, 28, 2, 60) + shake(48, 40, 4, 70)
                 + _sc("pose", "ChangeAnim", "Time = 60", value=190, elem=3)
                 + flash(62, "230, 230, 230", 14) + ex(st, "burst", "Time = 62", 3192, pos=f"0, -{round(H * 0.6)}", prio=4, extra="trans = add\nscale = 1.5, 1.5")
@@ -3174,8 +3176,7 @@ def edition_win(ex, H):
         out += ex(180, f"edition {sk} motes", f"{c} && (Anim = 180 || Anim = 181 || Anim = 182) && Time % 14 = 4", b + 3, pos="0, -10", prio=5, extra="trans = add")
         out += ex(180, f"edition {sk} burst", f"{c} && Time = 12", b + 1, pos=f"0, -{round(H * 0.6)}", prio=5, extra="trans = add\nscale = 1.4, 1.4")
         out += ex(180, f"edition {sk} ring", f"{c} && (Time = 10 || Time = 40)", b + 2, prio=-1, extra="trans = add")
-        out += ex(180, f"edition {sk} aura", f"{c} && Time = 14", b, prio=-1, extra="trans = add\nbindtime = -1\nremovetime = -1")
-        out += _sc(f"edition {sk} glow", "PalFX", f"{c} && Time = 8", time=-1, add=f"{col[0] // 8}, {col[1] // 8}, {col[2] // 8}", sinadd=f"{col[0] // 6}, {col[1] // 6}, {col[2] // 6}, 24")
+        out += ex(180, f"edition {sk} aura", f"{c} && Time = 14", f"QF{ {1: 300, 2: 310}[sk] }", prio=-1, extra=f"bindtime = -1\nremovetime = -1\nscale = {aura_scale(H)}, {aura_scale(H)}")
         out += _sc(f"edition {sk} quote", "VictoryQuote", f"{c} && Time = 0", value=EDITION_QUOTE[sk])
     return out
 

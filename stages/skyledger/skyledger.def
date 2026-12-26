@@ -78,9 +78,29 @@ debugbg = 0
 bgclearcolor = 19, 22, 34
 
 
+
 [BG painting]
 type = normal
 spriteno = 0, 0
+shader.name = living
+shader.param0 = 0.45225
+shader.param1 = 0.36509
+shader.param2 = 1.0
+shader.param3 = 0.0
+shader.param4 = 2576.0
+shader.param5 = 1438.0
+shader.param6 = 1.0
+shader.param7 = 1.0
+shader.param8 = 0.72
+shader.param9 = 0.52
+shader.param10 = 1.0
+shader.param11 = 0.0
+shader.param12 = 1.0
+shader.param13 = 1.0
+shader.param14 = 0.0
+shader.param15 = 300.0
+shader.tex1.spr = 900, 0
+shader.tex2.spr = 900, 1
 start = 0, 122
 delta = 0.04, 0.02
 zoomdelta = 0.04, 0.04
@@ -98,7 +118,7 @@ scalestart = 0.38943, 0.38943
 mask = 1
 layerno = 0
 
-[BG twinkle]
+[BG flare]
 type = anim
 actionno = 101
 start = 0, 122
@@ -107,6 +127,95 @@ zoomdelta = 0.04, 0.04
 scalestart = 0.194715, 0.194715
 mask = 1
 layerno = 0
+
+[BG twinkle]
+type = anim
+actionno = 102
+start = 0, 122
+delta = 0.04, 0.02
+zoomdelta = 0.04, 0.04
+scalestart = 0.194715, 0.194715
+mask = 1
+layerno = 0
+
+[BG vapor0]
+type = normal
+spriteno = 901, 0
+start = 0, 122
+delta = 0.04, 0.02
+zoomdelta = 0.04, 0.04
+scalestart = 6.269823, 6.36364
+mask = 1
+layerno = 0
+shader.name = vapor
+shader.param0 = 1.79138
+shader.param1 = 0.5
+shader.param2 = 0.45225
+shader.param3 = 0.36509
+shader.param4 = 0.008
+shader.param5 = 0.62
+shader.param6 = 0.26
+shader.param7 = 0.7
+shader.param8 = 0.4
+shader.param9 = 0.16
+shader.param10 = 0.34
+shader.param11 = 0.3
+shader.param12 = 0.0
+shader.param13 = 1.0
+shader.tex1.spr = 900, 2
+
+[BG vapor1]
+type = normal
+spriteno = 901, 0
+start = 0, 122
+delta = 0.04, 0.02
+zoomdelta = 0.04, 0.04
+scalestart = 6.269823, 6.36364
+mask = 1
+layerno = 0
+shader.name = vapor
+shader.param0 = 1.79138
+shader.param1 = 0.4
+shader.param2 = 0.45225
+shader.param3 = 0.36509
+shader.param4 = 0.012
+shader.param5 = 0.78
+shader.param6 = 0.2
+shader.param7 = 0.8
+shader.param8 = 0.1
+shader.param9 = 0.3
+shader.param10 = 0.36
+shader.param11 = 0.3
+shader.param12 = 0.0
+shader.param13 = 1.0
+shader.tex1.spr = 900, 2
+
+[BG motes2]
+type = normal
+spriteno = 901, 0
+start = 0, 122
+delta = 0.04, 0.02
+zoomdelta = 0.04, 0.04
+scalestart = 6.269823, 6.36364
+mask = 1
+layerno = 0
+shader.name = motes
+shader.param0 = 2576.0
+shader.param1 = 1438.0
+shader.param2 = -4.0
+shader.param3 = 1.0
+shader.param4 = 130.0
+shader.param5 = 2.2
+shader.param6 = 0.6
+shader.param7 = 0.0
+shader.param8 = 0.86
+shader.param9 = 0.92
+shader.param10 = 1.0
+shader.param11 = 0.05
+shader.param12 = 1.0
+shader.param13 = 2.0
+shader.param14 = 0.0
+shader.param15 = 0.0
 
 [BG dust]
 type = normal
@@ -121,6 +230,7 @@ tile = 1,1
 velocity = -0.12, 0.03
 trans = add
 alpha = 150,256
+shader.name = rest
 
 [Begin Action 100]
 100,0, 0,0, 9, , AS10D256
@@ -141,15 +251,33 @@ alpha = 150,256
 100,0, 0,0, 9, , AS13D256
 
 [Begin Action 101]
-101,0, 0,0, 9, , AS0D256
-101,0, 0,0, 9, , AS120D256
-101,0, 0,0, 9, , AS255D256
-101,0, 0,0, 9, , AS120D256
-101,1, 0,0, 9, , AS0D256
-101,1, 0,0, 9, , AS120D256
-101,1, 0,0, 9, , AS255D256
-101,1, 0,0, 9, , AS120D256
-101,2, 0,0, 9, , AS0D256
-101,2, 0,0, 9, , AS120D256
-101,2, 0,0, 9, , AS255D256
-101,2, 0,0, 9, , AS120D256
+101,0, 0,0, 9, , AS70D256
+101,0, 0,0, 9, , AS75D256
+101,0, 0,0, 9, , AS91D256
+101,0, 0,0, 9, , AS114D256
+101,0, 0,0, 9, , AS142D256
+101,0, 0,0, 9, , AS170D256
+101,0, 0,0, 9, , AS193D256
+101,0, 0,0, 9, , AS209D256
+101,0, 0,0, 9, , AS215D256
+101,0, 0,0, 9, , AS209D256
+101,0, 0,0, 9, , AS193D256
+101,0, 0,0, 9, , AS170D256
+101,0, 0,0, 9, , AS142D256
+101,0, 0,0, 9, , AS114D256
+101,0, 0,0, 9, , AS91D256
+101,0, 0,0, 9, , AS75D256
+
+[Begin Action 102]
+102,0, 0,0, 9, , AS0D256
+102,0, 0,0, 9, , AS120D256
+102,0, 0,0, 9, , AS255D256
+102,0, 0,0, 9, , AS120D256
+102,1, 0,0, 9, , AS0D256
+102,1, 0,0, 9, , AS120D256
+102,1, 0,0, 9, , AS255D256
+102,1, 0,0, 9, , AS120D256
+102,2, 0,0, 9, , AS0D256
+102,2, 0,0, 9, , AS120D256
+102,2, 0,0, 9, , AS255D256
+102,2, 0,0, 9, , AS120D256

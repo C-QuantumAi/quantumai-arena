@@ -7,8 +7,8 @@
 --
 -- Every fighter has these looks ("arena_skin"):
 --   0  Plain              the fighter as drawn
---   1  QuantumAI Edition  a blue power-up aura and glow the whole match (free, the default)
---   2  Divine Edition     a gold power-up aura and glow the whole match, unlocked per fighter
+--   1  QuantumAI Edition  a blue power-up aura the whole match, the fighter in its own colours (free, the default)
+--   2  Divine Edition     a gold power-up aura the whole match, unlocked per fighter
 --                         with QAI Credits, or for free with a linked Cardano wallet that holds
 --                         a $QAI holder tier or one of that fighter's Arena edition NFTs
 --   7  the player's own NFT  a power-up aura and glow in the NFT's own colours; the Vault shows its picture

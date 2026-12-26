@@ -1,0 +1,9 @@
+; QuantumAI Arena shared effects (tools/fxforge.py). Registered by data/arena/arena.lua, [Common] Fx1.
+[Info]
+prefix = QF
+fx.scale = 1
+localcoord = 427, 240
+
+[Files]
+sff = qfx.sff
+air = qfx.air

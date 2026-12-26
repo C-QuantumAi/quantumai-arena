@@ -1,0 +1,28 @@
+# QuantumAI Arena: what a blow does to the world around it, for every fighter.
+# A heavy hit flings up whatever the stage is made of (water by the sea, dust everywhere else) and
+# flashes a lens streak; a blocked blow gives a small streak; a super opens with a lens flare.
+# Drawings: data/arena/qfx (tools/fxforge.py).
+[Statedef -4]
+
+ignoreHitPause if !isHelper && roundState = 2 {
+	if !moveContact {
+		if map(qfxDone) { mapSet{map: "qfxDone"; value: 0} }
+	} else if !map(qfxDone) {
+		mapSet{map: "qfxDone"; value: 1}
+		if moveHit {
+			let hard = hitDefVar(hitdamage) >= 55 || (stateNo >= 1000 && stateNo < 3200);
+			if $hard {
+				explod{anim: QF100; postype: p2; pos: -6, -62; sprpriority: 7; ownpal: 1; removetime: -2; ignorehitpause: 1; pausemovetime: -1; supermovetime: -1; scale: .8, 1.1}
+				explod{
+					anim: QF(ifElse(stageVar(info.name) = "Splitting The Red Sea", 200, 210));
+					postype: p2; pos: 0, -58; facing: 1; scale: 1.45, 1.45; sprpriority: 6; ownpal: 1; removetime: -2; ignorehitpause: 1; pausemovetime: -1; supermovetime: -1
+				}
+			}
+		} else if moveGuarded {
+			explod{anim: QF110; postype: p2; pos: -14, -66; sprpriority: 7; ownpal: 1; removetime: -2; ignorehitpause: 1; pausemovetime: -1; supermovetime: -1; scale: .8, .8}
+		}
+	}
+	if (stateNo = 3000 || stateNo = 3100) && time = 2 {
+		explod{anim: QF101; postype: p1; pos: 8, -74; sprpriority: 7; ownpal: 1; removetime: -2; ignorehitpause: 1; pausemovetime: -1; supermovetime: -1; scale: .8, .8}
+	}
+}

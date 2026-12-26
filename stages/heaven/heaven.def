@@ -3,7 +3,7 @@
 [Info]
 name = "Heaven's Gates"
 displayname = "Heaven's Gates"
-versiondate = 12,02,2026
+versiondate = 12,26,2026
 mugenversion = 1.1
 author = "QuantumAI"
 
@@ -17,8 +17,8 @@ boundlow = 0
 tension = 50
 floortension = 0
 verticalfollow = .2
-overdrawhigh = 0
-overdrawlow = 0
+overdrawhigh = 30
+overdrawlow = 30
 cuthigh = 0
 cutlow = 0
 zoomout = 1
@@ -70,6 +70,24 @@ bgmvolume = 100
 spr = heaven.sff
 debugbg = 0
 
+[BG groundbelow]
+type = normal
+spriteno = 0, 2
+start = 0, 205
+delta = 0.17, 0.3
+scalestart = 0.182197, 0.182197
+mask = 1
+layerno = 0
+
+[BG skyabove]
+type = normal
+spriteno = 0, 1
+start = 0, 205
+delta = 0.17, 0.3
+scalestart = 0.182197, 0.182197
+mask = 1
+layerno = 0
+
 [BG painting]
 type = normal
 spriteno = 0, 0
@@ -78,6 +96,25 @@ delta = 0.17, 0.3
 scalestart = 0.182197, 0.182197
 mask = 1
 layerno = 0
+shader.name = living
+shader.param0 = 0.5
+shader.param1 = 0.26078
+shader.param2 = 1.7
+shader.param3 = 5.0
+shader.param4 = 2576.0
+shader.param5 = 1438.0
+shader.param6 = 1.0
+shader.param7 = 1.0
+shader.param8 = 1.0
+shader.param9 = 0.92
+shader.param10 = 0.7
+shader.param11 = 0.0
+shader.param12 = 1.0
+shader.param13 = 1.0
+shader.param14 = 0.0
+shader.param15 = 300.0
+shader.tex1.spr = 900, 0
+shader.tex2.spr = 900, 1
 
 [BG rays]
 type = anim
@@ -97,6 +134,117 @@ scalestart = 0.364394, 0.364394
 mask = 1
 layerno = 0
 
+[BG flare]
+type = anim
+actionno = 102
+start = 0, 205
+delta = 0.17, 0.3
+scalestart = 0.182197, 0.182197
+mask = 1
+layerno = 0
+
+[BG vapor0]
+type = normal
+spriteno = 901, 0
+start = -234.67, -20.924
+delta = 0.17, 0.3
+scalestart = 5.866743, 5.954529
+mask = 1
+layerno = 0
+shader.name = vapor
+shader.param0 = 1.79138
+shader.param1 = 0.6
+shader.param2 = 0.5
+shader.param3 = 0.26078
+shader.param4 = 0.018
+shader.param5 = 0.7
+shader.param6 = 0.045
+shader.param7 = 1.0
+shader.param8 = 1.0
+shader.param9 = 0.97
+shader.param10 = 0.95
+shader.param11 = 0.85
+shader.param12 = 0.0
+shader.param13 = 0.0
+shader.tex1.spr = 900, 2
+
+[BG vapor1]
+type = normal
+spriteno = 901, 0
+start = -234.67, -20.924
+delta = 0.17, 0.3
+scalestart = 5.866743, 5.954529
+mask = 1
+layerno = 0
+shader.name = vapor
+shader.param0 = 1.79138
+shader.param1 = 0.7
+shader.param2 = 0.5
+shader.param3 = 0.26078
+shader.param4 = 0.035
+shader.param5 = 0.86
+shader.param6 = 0.08
+shader.param7 = 1.4
+shader.param8 = 1.0
+shader.param9 = 0.97
+shader.param10 = 0.95
+shader.param11 = 0.88
+shader.param12 = 0.0
+shader.param13 = 0.0
+shader.tex1.spr = 900, 2
+
+[BG motes2]
+type = normal
+spriteno = 901, 0
+start = -234.67, -20.924
+delta = 0.17, 0.3
+scalestart = 5.866743, 5.954529
+mask = 1
+layerno = 0
+shader.name = motes
+shader.param0 = 2576.0
+shader.param1 = 1438.0
+shader.param2 = 4.0
+shader.param3 = -26.0
+shader.param4 = 200.0
+shader.param5 = 3.2
+shader.param6 = 0.55
+shader.param7 = 0.0
+shader.param8 = 1.0
+shader.param9 = 0.95
+shader.param10 = 0.74
+shader.param11 = 0.8
+shader.param12 = 0.9
+shader.param13 = 4.0
+shader.param14 = 0.0
+shader.param15 = 0.0
+
+[BG motes3]
+type = normal
+spriteno = 901, 0
+start = -234.67, -20.924
+delta = 0.17, 0.3
+scalestart = 5.866743, 5.954529
+mask = 1
+layerno = 0
+shader.name = motes
+shader.param0 = 2576.0
+shader.param1 = 1438.0
+shader.param2 = 18.0
+shader.param3 = 52.0
+shader.param4 = 360.0
+shader.param5 = 7.5
+shader.param6 = 0.36
+shader.param7 = 2.0
+shader.param8 = 1.0
+shader.param9 = 0.99
+shader.param10 = 0.97
+shader.param11 = 1.0
+shader.param12 = 0.0
+shader.param13 = 3.0
+shader.param14 = 1.0
+shader.param15 = 0.0
+
 [BG sparkles]
 type = normal
 spriteno = 1, 0
@@ -109,6 +257,7 @@ tile = 1,1
 velocity = 0.04, -0.3
 trans = add
 alpha = 230,256
+shader.name = rest
 
 [BG mist]
 type = normal
@@ -121,6 +270,7 @@ layerno = 0
 tile = 1,1
 velocity = 0.12, 0
 trans = add
+shader.name = rest
 
 [Begin Action 100]
 100,0, 0,0, 9, , AS0D256
@@ -157,3 +307,21 @@ trans = add
 101,0, 0,0, 4, , AS21D256
 101,0, 0,0, 4, , AS10D256
 101,0, 0,0, 4, , AS2D256
+
+[Begin Action 102]
+102,0, 0,0, 12, , AS70D256
+102,0, 0,0, 12, , AS75D256
+102,0, 0,0, 12, , AS91D256
+102,0, 0,0, 12, , AS114D256
+102,0, 0,0, 12, , AS142D256
+102,0, 0,0, 12, , AS170D256
+102,0, 0,0, 12, , AS193D256
+102,0, 0,0, 12, , AS209D256
+102,0, 0,0, 12, , AS215D256
+102,0, 0,0, 12, , AS209D256
+102,0, 0,0, 12, , AS193D256
+102,0, 0,0, 12, , AS170D256
+102,0, 0,0, 12, , AS142D256
+102,0, 0,0, 12, , AS114D256
+102,0, 0,0, 12, , AS91D256
+102,0, 0,0, 12, , AS75D256

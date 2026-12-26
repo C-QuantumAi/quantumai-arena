@@ -771,6 +771,74 @@ hook.add('loop', 'arena.music', function()
 	if not bgmPlaying() then pcall(playBgm, { bgm = FIGHT_FALLBACK, interrupt = true }) end
 end)
 
+-- ── Stage Effects (Options > Video Settings > Stage Effects) ──
+-- The stages' moving seas, skies, fire, light beams, mist and particles are drawn by the graphics card
+-- (data/arena/stagefx). The engine loads them with each stage from [Common] Shaders1; with the setting off nothing is
+-- loaded and every stage shows its painting with the simple glows, as before. The hit effects (dust, water, lens
+-- streaks: data/arena/impact.zss and qfx) cost next to nothing and are always on.
+-- The setting is kept in save/arena-effects.lua and put into the engine's options at every start, so players who
+-- already have a save/config.ini get it too.
+local FX_FILE = 'save/arena-effects.lua'
+arena.effects = { on = true, chosen = false }
+do
+	local f = loadfile and loadfile(FX_FILE)
+	local ok, t = false, nil
+	if f then ok, t = pcall(f) end
+	if ok and type(t) == 'table' then
+		arena.effects.on = (t.on ~= false)
+		arena.effects.chosen = (t.chosen == true)
+	end
+end
+function arena.applyEffects(save)
+	local e = arena.effects
+	pcall(modifyGameOption, 'Common.States1', { 'data/arena/impact.zss' })
+	pcall(modifyGameOption, 'Common.Fx1', { 'data/arena/qfx/qfx.def' })
+	pcall(modifyGameOption, 'Common.Shaders1', e.on and { 'data/arena/stagefx/stagefx.def' } or {})
+	if save then
+		pcall(main.f_fileWrite, FX_FILE, 'return { on = ' .. tostring(e.on) .. ', chosen = ' .. tostring(e.chosen) .. ' }\n')
+	end
+end
+arena.applyEffects(false)
+options.t_itemname['stageeffects'] = function(t, item)
+	if addSubtract() ~= 0 then
+		moveSnd()
+		arena.effects.on = not arena.effects.on
+		arena.effects.chosen = true          -- the player decided: never switched off for them again
+		arena.applyEffects(true)
+		changed(t, item, 'stageeffects')
+	end
+	return true
+end
+options.t_vardisplay['stageeffects'] = function()
+	return options.f_boolDisplay(arena.effects.on)
+end
+-- A PC that cannot keep up is helped once: after about ten slow seconds of fighting the effects are switched off
+-- from the next match on, and the player is told where to switch them back.
+local slow = 0
+hook.add('launchFight', 'arena.effects', function()
+	slow = 0
+	local okn, online = pcall(netPlay)       -- the engine copies the host's options for an online match:
+	if okn and online then arena.applyEffects(false) end   -- whether effects run stays this player's own choice
+end)
+hook.add('loop', 'arena.effects', function()
+	local e = arena.effects
+	if not e.on or e.chosen or slow < 0 then return end
+	pcall(function()
+		if roundState() ~= 2 or gameTime() % 60 ~= 0 or gameOption('Options.GameSpeed') < 0 then return end
+		local okn, online = pcall(netPlay)
+		if okn and online then return end
+		local fps = getGameFPS()
+		if fps > 0 and fps < 44 then slow = slow + 1 elseif slow > 0 then slow = slow - 1 end
+		if slow >= 10 then
+			slow = -1
+			e.on = false
+			arena.applyEffects(true)
+			arena.notify('Stage effects are off from the next match: this PC was running slow')
+			arena.notify('Turn them back on in Options > Video Settings > Stage Effects')
+		end
+	end)
+end)
+
 -- ── The Vault (QAI Credits, skins) and Story Tower helpers: data/arena/vault.lua ──
 function arena.notify(msg) table.insert(toast.queue, msg) end
 do

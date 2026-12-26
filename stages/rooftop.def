@@ -3,7 +3,7 @@
 [Info]
 name = "Event Horizon"
 displayname = "Event Horizon"
-versiondate = 12,02,2026
+versiondate = 12,26,2026
 mugenversion = 1.1
 author = "QuantumAI"
 
@@ -17,8 +17,8 @@ boundlow = 0
 tension = 50
 floortension = 0
 verticalfollow = .2
-overdrawhigh = 0
-overdrawlow = 0
+overdrawhigh = 30
+overdrawlow = 30
 cuthigh = 0
 cutlow = 0
 zoomout = 1
@@ -70,6 +70,24 @@ bgmvolume = 100
 spr = rooftop.sff
 debugbg = 0
 
+[BG groundbelow]
+type = normal
+spriteno = 0, 2
+start = 0, 205
+delta = 0.17, 0.3
+scalestart = 0.182197, 0.182197
+mask = 1
+layerno = 0
+
+[BG skyabove]
+type = normal
+spriteno = 0, 1
+start = 0, 205
+delta = 0.17, 0.3
+scalestart = 0.182197, 0.182197
+mask = 1
+layerno = 0
+
 [BG painting]
 type = normal
 spriteno = 0, 0
@@ -78,6 +96,25 @@ delta = 0.17, 0.3
 scalestart = 0.182197, 0.182197
 mask = 1
 layerno = 0
+shader.name = living
+shader.param0 = 0.52601
+shader.param1 = 0.48679
+shader.param2 = 0.9
+shader.param3 = 0.0
+shader.param4 = 2576.0
+shader.param5 = 1438.0
+shader.param6 = 1.0
+shader.param7 = 1.0
+shader.param8 = 1.0
+shader.param9 = 0.58
+shader.param10 = 0.28
+shader.param11 = 0.0
+shader.param12 = 1.0
+shader.param13 = 1.0
+shader.param14 = 0.0
+shader.param15 = 300.0
+shader.tex1.spr = 900, 0
+shader.tex2.spr = 900, 1
 
 [BG disc]
 type = anim
@@ -97,7 +134,7 @@ scalestart = 0.182197, 0.182197
 mask = 1
 layerno = 0
 
-[BG stars]
+[BG flare]
 type = anim
 actionno = 102
 start = 0, 205
@@ -105,6 +142,92 @@ delta = 0.17, 0.3
 scalestart = 0.182197, 0.182197
 mask = 1
 layerno = 0
+
+[BG stars]
+type = anim
+actionno = 103
+start = 0, 205
+delta = 0.17, 0.3
+scalestart = 0.182197, 0.182197
+mask = 1
+layerno = 0
+
+[BG vapor0]
+type = normal
+spriteno = 901, 0
+start = -234.67, -17.645
+delta = 0.17, 0.3
+scalestart = 5.866743, 5.954529
+mask = 1
+layerno = 0
+shader.name = vapor
+shader.param0 = 1.79138
+shader.param1 = 0.32
+shader.param2 = 0.52601
+shader.param3 = 0.48679
+shader.param4 = 0.008
+shader.param5 = 0.45
+shader.param6 = 0.42
+shader.param7 = 0.7
+shader.param8 = 0.32
+shader.param9 = 0.18
+shader.param10 = 0.42
+shader.param11 = 0.3
+shader.param12 = 0.0
+shader.param13 = 1.0
+shader.tex1.spr = 900, 2
+
+[BG motes1]
+type = normal
+spriteno = 901, 0
+start = -234.67, -17.645
+delta = 0.17, 0.3
+scalestart = 5.866743, 5.954529
+mask = 1
+layerno = 0
+shader.name = motes
+shader.param0 = 2576.0
+shader.param1 = 1438.0
+shader.param2 = -7.0
+shader.param3 = 2.0
+shader.param4 = 150.0
+shader.param5 = 2.0
+shader.param6 = 0.55
+shader.param7 = 0.0
+shader.param8 = 0.86
+shader.param9 = 0.92
+shader.param10 = 1.0
+shader.param11 = 0.1
+shader.param12 = 1.0
+shader.param13 = 2.0
+shader.param14 = 0.0
+shader.param15 = 0.0
+
+[BG motes2]
+type = normal
+spriteno = 901, 0
+start = -234.67, -17.645
+delta = 0.17, 0.3
+scalestart = 5.866743, 5.954529
+mask = 1
+layerno = 0
+shader.name = motes
+shader.param0 = 2576.0
+shader.param1 = 1438.0
+shader.param2 = 70.0
+shader.param3 = -22.0
+shader.param4 = 230.0
+shader.param5 = 2.8
+shader.param6 = 0.4
+shader.param7 = 0.0
+shader.param8 = 1.0
+shader.param9 = 0.66
+shader.param10 = 0.34
+shader.param11 = 0.7
+shader.param12 = 0.5
+shader.param13 = 3.0
+shader.param14 = 0.0
+shader.param15 = 0.0
 
 [BG dust]
 type = normal
@@ -118,6 +241,7 @@ tile = 1,1
 velocity = -0.3, 0.05
 trans = add
 alpha = 160,256
+shader.name = rest
 
 [BG deck]
 type = normal
@@ -165,15 +289,33 @@ layerno = 0
 101,0, 0,0, 4, , AS6D256
 
 [Begin Action 102]
-102,0, 0,0, 9, , AS0D256
-102,0, 0,0, 9, , AS120D256
-102,0, 0,0, 9, , AS255D256
-102,0, 0,0, 9, , AS120D256
-102,1, 0,0, 9, , AS0D256
-102,1, 0,0, 9, , AS120D256
-102,1, 0,0, 9, , AS255D256
-102,1, 0,0, 9, , AS120D256
-102,2, 0,0, 9, , AS0D256
-102,2, 0,0, 9, , AS120D256
-102,2, 0,0, 9, , AS255D256
-102,2, 0,0, 9, , AS120D256
+102,0, 0,0, 9, , AS70D256
+102,0, 0,0, 9, , AS75D256
+102,0, 0,0, 9, , AS91D256
+102,0, 0,0, 9, , AS114D256
+102,0, 0,0, 9, , AS142D256
+102,0, 0,0, 9, , AS170D256
+102,0, 0,0, 9, , AS193D256
+102,0, 0,0, 9, , AS209D256
+102,0, 0,0, 9, , AS215D256
+102,0, 0,0, 9, , AS209D256
+102,0, 0,0, 9, , AS193D256
+102,0, 0,0, 9, , AS170D256
+102,0, 0,0, 9, , AS142D256
+102,0, 0,0, 9, , AS114D256
+102,0, 0,0, 9, , AS91D256
+102,0, 0,0, 9, , AS75D256
+
+[Begin Action 103]
+103,0, 0,0, 9, , AS0D256
+103,0, 0,0, 9, , AS120D256
+103,0, 0,0, 9, , AS255D256
+103,0, 0,0, 9, , AS120D256
+103,1, 0,0, 9, , AS0D256
+103,1, 0,0, 9, , AS120D256
+103,1, 0,0, 9, , AS255D256
+103,1, 0,0, 9, , AS120D256
+103,2, 0,0, 9, , AS0D256
+103,2, 0,0, 9, , AS120D256
+103,2, 0,0, 9, , AS255D256
+103,2, 0,0, 9, , AS120D256

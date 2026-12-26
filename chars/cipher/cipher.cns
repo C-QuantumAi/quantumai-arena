@@ -1405,9 +1405,8 @@ ownpal = 1
 [State 3100, glow]
 type = PalFX
 trigger1 = Time = 0
-time = 70
-add = 80, 140, 255
-sinadd = 40, 40, 40, 12
+time = 9
+add = 96, 96, 96
 
 [State 3100, ring]
 type = Explod
@@ -1582,9 +1581,8 @@ ownpal = 1
 [State 3000, flash]
 type = PalFX
 trigger1 = Time = 0
-time = 40
-add = 60, 120, 255
-sinadd = 0, 0, 0, 0
+time = 9
+add = 96, 96, 96
 
 [State 3000, step]
 type = VelSet
@@ -2729,31 +2727,6 @@ sprpriority = -1
 ownpal = 1
 removetime = -2
 scale = 1.2, 1
-[State 1905, aura back]
-type = Explod
-trigger1 = Time = 10
-anim = 3300
-postype = p1
-pos = 0, 0
-sprpriority = -1
-ownpal = 1
-
-trans = add
-bindtime = 100
-removetime = 100
-[State 1905, aura front]
-type = Explod
-trigger1 = Time = 10
-anim = 3300
-postype = p1
-pos = 0, 0
-sprpriority = 4
-ownpal = 1
-
-trans = addalpha
-alpha = 90, 256
-bindtime = 100
-removetime = 100
 [State 1905, ring]
 type = Explod
 trigger1 = Time = 10 || Time = 34 || Time = 58
@@ -2765,13 +2738,6 @@ ownpal = 1
 removetime = -2
 trans = add
 scale = 1.2, 1.2
-[State 190, glow]
-type = PalFX
-trigger1 = Time = 10
-time = 90
-add = 51, 41, 14
-sinadd = 51, 41, 14, 10
-
 [State 190, shake 0]
 type = EnvShake
 trigger1 = Time = 0
@@ -2884,31 +2850,6 @@ sprpriority = -1
 ownpal = 1
 removetime = -2
 scale = 1.2, 1
-[State 1906, aura back]
-type = Explod
-trigger1 = Time = 10
-anim = 3320
-postype = p1
-pos = 0, 0
-sprpriority = -1
-ownpal = 1
-
-trans = add
-bindtime = 100
-removetime = 100
-[State 1906, aura front]
-type = Explod
-trigger1 = Time = 10
-anim = 3320
-postype = p1
-pos = 0, 0
-sprpriority = 4
-ownpal = 1
-
-trans = addalpha
-alpha = 90, 256
-bindtime = 100
-removetime = 100
 [State 1906, ring]
 type = Explod
 trigger1 = Time = 10 || Time = 34 || Time = 58
@@ -2920,13 +2861,6 @@ ownpal = 1
 removetime = -2
 trans = add
 scale = 1.2, 1.2
-[State 190, glow]
-type = PalFX
-trigger1 = Time = 10
-time = 90
-add = 18, 38, 51
-sinadd = 18, 38, 51, 10
-
 [State 190, shake 0]
 type = EnvShake
 trigger1 = Time = 0
@@ -3174,22 +3108,15 @@ trans = add
 [State 180, edition 2 aura]
 type = Explod
 trigger1 = map(arena_skin) = 2 && Time = 14
-anim = 3300
+anim = QF310
 postype = p1
 pos = 0, 0
 sprpriority = -1
 ownpal = 1
 
-trans = add
 bindtime = -1
 removetime = -1
-[State 190, edition 2 glow]
-type = PalFX
-trigger1 = map(arena_skin) = 2 && Time = 8
-time = -1
-add = 31, 25, 8
-sinadd = 42, 34, 11, 24
-
+scale = 0.99, 0.99
 [State 190, edition 2 quote]
 type = VictoryQuote
 trigger1 = map(arena_skin) = 2 && Time = 0
@@ -3229,22 +3156,15 @@ trans = add
 [State 180, edition 1 aura]
 type = Explod
 trigger1 = map(arena_skin) = 1 && Time = 14
-anim = 3320
+anim = QF300
 postype = p1
 pos = 0, 0
 sprpriority = -1
 ownpal = 1
 
-trans = add
 bindtime = -1
 removetime = -1
-[State 190, edition 1 glow]
-type = PalFX
-trigger1 = map(arena_skin) = 1 && Time = 8
-time = -1
-add = 11, 23, 31
-sinadd = 15, 31, 42, 24
-
+scale = 0.99, 0.99
 [State 190, edition 1 quote]
 type = VictoryQuote
 trigger1 = map(arena_skin) = 1 && Time = 0
@@ -3857,24 +3777,6 @@ map = "arena_finko"
 value = 1
 
 ; ── Editions (equipped in the Vault, set by the game before each match) ──
-[State -3, skin 1 QuantumAI Edition]
-type = PalFX
-trigger1 = map(arena_skin) = 1 && var(20) = 0 && movetype != H && GameTime % 4 = 0
-trigger1 = !(stateno = [3000, 3199])
-time = 5
-color = 256
-mul = 236, 246, 256
-add = 14 + 16 * (0.5 + 0.5 * sin(GameTime * 0.1257)), 34 + 24 * (0.5 + 0.5 * sin(GameTime * 0.1257)), 78 + 44 * (0.5 + 0.5 * sin(GameTime * 0.1257))
-
-[State -3, skin 2 Divine Edition]
-type = PalFX
-trigger1 = map(arena_skin) = 2 && var(20) = 0 && movetype != H && GameTime % 4 = 0
-trigger1 = !(stateno = [3000, 3199])
-time = 5
-color = 256
-mul = 256, 248, 230
-add = 62 + 32 * (0.5 + 0.5 * sin(GameTime * 0.1257)), 46 + 24 * (0.5 + 0.5 * sin(GameTime * 0.1257)), 8 + 6 * (0.5 + 0.5 * sin(GameTime * 0.1257))
-
 [State -3, skin 7 NFT]
 type = PalFX
 trigger1 = map(arena_skin) = 7 && var(20) = 0 && movetype != H && GameTime % 4 = 0
@@ -3920,7 +3822,7 @@ ignorehitpause = 1
 [State -3, edition aura]
 type = Explod
 trigger1 = (map(arena_skin) = 1 || map(arena_skin) = 2 || map(arena_skin) = 7) && RoundState >= 1 && RoundState <= 3 && Alive && StateType != L && NumExplod(3390) = 0
-anim = ifelse(map(arena_skin) = 2, 3300, 3320)
+anim = QF(ifelse(map(arena_skin) = 2, 310, 300))
 palfx.time = ifelse(map(arena_skin) = 7, -1, 0)
 palfx.color = 0
 palfx.mul = map(arena_xr), map(arena_xg), map(arena_xb)
@@ -3932,9 +3834,7 @@ removetime = -1
 removeongethit = 0
 sprpriority = -1
 ownpal = 1
-trans = addalpha
-alpha = 210, 256
-scale = 0.81, 0.81
+scale = 0.99, 0.99
 ignorehitpause = 1
 
 [State -3, edition aura off]
@@ -3955,7 +3855,7 @@ postype = p1
 pos = 0, -15
 bindtime = 1
 removetime = -2
-sprpriority = 3
+sprpriority = -1
 ownpal = 1
 trans = add
 ignorehitpause = 1
