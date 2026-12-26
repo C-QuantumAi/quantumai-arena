@@ -850,13 +850,13 @@ def write_cmd(path, spec):
     # Rage Art: once per round while in Rage (life <= 25%), free, cancels like a super
     change(3050, "rageart", ["triggerall = var(20) = 1 && var(21) = 0", "trigger1 = statetype != A && ctrl"] + cancel_into_super)
     # Modern controls (same moves, one button)
+    one_grenade = "triggerall = NumHelper(1410) = 0 && NumHelper(1411) = 0"
+    if m.get("special5"):      # ahead of Down + Special (the Super): its motion ends with Down held too
+        change(1400, "m_s5", [one_grenade, "trigger1 = statetype != A && ctrl", f"trigger2 = {GROUND_NORMALS} && movecontact"])
     change(3100, "m_fin", ["triggerall = power >= 3000", "trigger1 = statetype != A && ctrl"] + cancel_into_super)
     change(3000, "m_sup", ["triggerall = power >= 1000", "trigger1 = statetype != A && ctrl"] + cancel_into_super)
     if m.get("special4"):
         change(1300, "m_s4", ["trigger1 = statetype != A && ctrl", f"trigger2 = {GROUND_NORMALS} && movecontact"])
-    one_grenade = "triggerall = NumHelper(1410) = 0 && NumHelper(1411) = 0"
-    if m.get("special5"):
-        change(1400, "m_s5", [one_grenade, "trigger1 = statetype != A && ctrl", f"trigger2 = {GROUND_NORMALS} && movecontact"])
     for st, name in ((1100, "m_s2"), (1200, "m_s3"), (1000, "m_s1")):
         change(st, name, ["trigger1 = statetype != A && ctrl", f"trigger2 = {GROUND_NORMALS} && movecontact"])
     # Parry: on the ground, from neutral (throws beat it)

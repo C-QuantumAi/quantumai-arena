@@ -361,6 +361,15 @@ trigger1 = statetype != A && ctrl
 trigger2 = (stateno = [200,270] || stateno = [400,450]) && movecontact
 trigger3 = (stateno = 1000 || stateno = 1100 || stateno = 1200) && movehit
 
+[State -1, 1400]
+type = ChangeState
+value = 1400
+triggerall = command = "m_s5"
+triggerall = roundstate = 2
+triggerall = NumHelper(1410) = 0 && NumHelper(1411) = 0
+trigger1 = statetype != A && ctrl
+trigger2 = (stateno = [200,270] || stateno = [400,450]) && movecontact
+
 [State -1, 3100]
 type = ChangeState
 value = 3100
@@ -386,15 +395,6 @@ type = ChangeState
 value = 1300
 triggerall = command = "m_s4"
 triggerall = roundstate = 2
-trigger1 = statetype != A && ctrl
-trigger2 = (stateno = [200,270] || stateno = [400,450]) && movecontact
-
-[State -1, 1400]
-type = ChangeState
-value = 1400
-triggerall = command = "m_s5"
-triggerall = roundstate = 2
-triggerall = NumHelper(1410) = 0 && NumHelper(1411) = 0
 trigger1 = statetype != A && ctrl
 trigger2 = (stateno = [200,270] || stateno = [400,450]) && movecontact
 
