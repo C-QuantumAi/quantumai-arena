@@ -13,6 +13,7 @@
 --                         a $QAI holder tier or one of that fighter's Arena edition NFTs
 --   7  the player's own NFT  a power-up aura and glow in the NFT's own colours; the Vault shows its picture
 --                         (imported on the wallet page; usable while a linked wallet holds the NFT)
+-- A fighter marked `look = true` below also changes appearance with editions 1 and 2 (same moves and hit boxes).
 -- Editions are cosmetic only. CPU fighters wear the QuantumAI Edition; in a mirror match
 -- (both sides the same fighter in the same look) the second side switches edition.
 --
@@ -38,7 +39,7 @@ vault.FIGHTERS = {
 	{ id = 'lior', name = 'Lior ben Iftah' },
 	{ id = 'israel', name = 'Israel' },
 	{ id = 'stuntz', name = 'Super Stuntz' },
-	{ id = 'rossella', name = 'Rossella' },
+	{ id = 'rossella', name = 'Rossella', look = true },   -- look: her editions have their own drawings and portrait
 	{ id = 'sitra', name = 'The Sitra Achra' },
 	{ id = 'satan', name = 'The Satan' },
 	{ id = 'nephilim', name = 'Nephilim' },
@@ -249,6 +250,88 @@ local function nftTint(n)
 	return out
 end
 
+-- ── editions with their own look: portraits ──
+-- Sprites 9010,0 and 9010,1 of such a fighter are the face and big portrait of the edition look. In a fight the
+-- fighter swaps its own sprites (charforge edition_look); here every menu picture follows the same rule as
+-- prepareMatch: people wear what they equipped, CPU fighters the default edition, and online everyone is plain.
+-- vault.viewer says whose fighter is being drawn: nil = a person's, 'cpu', or 'mirror' (the second of two alike).
+if preloadListChar then
+	preloadListChar(9010, 0)
+	preloadListChar(9010, 1)
+end
+local plainPicture = animGetPreloadedCharData
+
+function vault.lookOn(ref, viewer)
+	local ok, nm = pcall(getCharName, ref)
+	local f = ok and fighterByName(nm) or nil
+	if not f or not f.look then return false end
+	local okn, online = pcall(netPlay)
+	if okn and online then return false end
+	if viewer == 'mirror' then return true end
+	local skin = vault.DEFAULT_SKIN
+	if viewer ~= 'cpu' then
+		skin = vault.equippedSkin(f.id)
+		if not vault.skinAvailable(f.id, skin, vault.state.equippedNft[f.id]) then skin = vault.DEFAULT_SKIN end
+	end
+	return skin == 1 or skin == 2
+end
+
+function animGetPreloadedCharData(ref, group, number, ...)
+	if group == 9000 and (number == 0 or number == 1) then
+		local ok, on = pcall(vault.lookOn, ref, vault.viewer)
+		if ok and on then
+			local a = plainPicture(ref, 9010, number, ...)
+			if a then return a end
+		end
+	end
+	return plainPicture(ref, group, number, ...)
+end
+
+-- select, Versus and victory screens: the side tells who is playing
+if type(start) == 'table' and type(start.f_animGet) == 'function' then
+	local orig = start.f_animGet
+	start.f_animGet = function(ref, side, ...)
+		local prev = vault.viewer
+		vault.viewer = nil
+		if main.cpuSide and main.cpuSide[side] then
+			vault.viewer = 'cpu'
+		elseif side == 2 and start.p and start.p[1] and start.p[1].t_selected and start.p[1].t_selected[1]
+			and start.p[1].t_selected[1].ref == ref then
+			vault.viewer = 'mirror'
+		end
+		local r = { pcall(orig, ref, side, ...) }
+		vault.viewer = prev
+		if not r[1] then error(r[2], 0) end
+		return r[2]
+	end
+end
+
+-- the faces in the select screen's strip are made once by the engine: make them again when the look changes
+local lookRows, lookCount = {}, -1
+local function refreshCells()
+	local rows = main.t_selChars or {}
+	if #rows ~= lookCount then
+		lookCount, lookRows = #rows, {}
+		for row, ch in ipairs(rows) do
+			if ch.char_ref ~= nil then
+				local ok, nm = pcall(getCharName, ch.char_ref)
+				local f = ok and fighterByName(nm) or nil
+				if f and f.look then lookRows[#lookRows + 1] = { row = row, ch = ch } end
+			end
+		end
+	end
+	for _, r in ipairs(lookRows) do
+		local on = vault.lookOn(r.ch.char_ref)
+		if r.on ~= on and r.ch.cell_data_ready then
+			r.ch.cell_data_ready = false
+			if main.f_materializeCharCell(r.row) then
+				r.on = on
+				start.needUpdateDrawList = true
+			end
+		end
+	end
+end
+
 -- ── during matches: apply skins, count results ──
 local EXCLUDED = { training = true, watch = true, demo = true, replay = true, brawl = true }   -- brawl pays out in brawl.lua
 local match = { prepared = false, awarded = false }
@@ -399,6 +482,7 @@ end
 function vault.drawScreenBadges(tag)
 	local W = arena.W or 427
 	if tag == 'select' then
+		pcall(refreshCells)
 		local sk = walletTierSkin()
 		if sk then drawBadge(sk, W - 8, 10, -1, 1) end
 	elseif tag == 'versus' then
@@ -431,7 +515,7 @@ hook.add('loop', 'arena.badges', function()
 				sk = ok and tonumber(sk) or 0
 				if vault.BADGES[sk] then
 					local side = sideOf(i)
-					drawBadge(sk, side == 1 and 8 or (W - 8), 40, side == 1 and 1 or -1, a)
+					drawBadge(sk, side == 1 and 8 or (W - 8), 58, side == 1 and 1 or -1, a)
 				end
 			end
 		end
@@ -444,7 +528,9 @@ hook.add('loop', 'arena.vault', function()
 	local ok, err = pcall(function()
 		local rs, rn = roundState(), roundNo()
 		if rs <= 1 and rn <= 1 then
-			if not match.prepared then
+			-- round state 0 always prepares: a match left during its intro (skipping the title demo) must not
+			-- leave this flag set and the next match without its looks
+			if rs == 0 or not match.prepared then
 				prepareMatch()
 				match.prepared, match.awarded = true, false
 			end
@@ -538,6 +624,32 @@ local function drawEmblem(n)
 	end
 end
 
+-- the fighter in the look the cursor is on, beside the list
+local previews = {}
+local function drawPreview(f, skin)
+	local key = f.id .. ((f.look and (skin == 1 or skin == 2)) and ':edition' or '')
+	local e = previews[key]
+	if e == nil then
+		for _, ch in ipairs(main.t_selChars or {}) do
+			local ok, nm = pcall(getCharName, ch.char_ref)
+			if ok and fighterByName(nm) == f then
+				local a = plainPicture(ch.char_ref, key == f.id and 9000 or 9010, 1)
+				if a then
+					local k = 1.05 * (ch.portraitscale or 1) * 320 / (ch.localcoord or 320)
+					animSetScale(a, k, k)
+					e = a
+				end
+				break
+			end
+		end
+		if e == nil then return end   -- still loading: try again on the next frame
+		previews[key] = e
+	end
+	animSetPos(e, 246, 90)   -- anims: 320x240 frame centred on the screen
+	animUpdate(e)
+	animDraw(e)
+end
+
 local function openWallet(frag)
 	if not HAS_WALLET then
 		message('WALLET', { 'Linking a wallet needs the Arena engine build (patch 0004).' })
@@ -593,7 +705,9 @@ function vault.screen()
 		local bg = motif.optionbgdef
 		clearColor(bg.bgclearcolor[1], bg.bgclearcolor[2], bg.bgclearcolor[3])
 		main.f_menuCommonDraw(t, item, cursorPosY, moveTxt, motif.option_info, bg, true)
-		if t[item] and t[item].nft then drawEmblem(t[item].nft) end
+		if t[item] and t[item].nft then drawEmblem(t[item].nft)
+		elseif t[item] and t[item].skin then pcall(drawPreview, vault.FIGHTERS[fi], t[item].skin)
+		elseif t[item] and t[item].itemname == 'fighter' then pcall(drawPreview, vault.FIGHTERS[fi], vault.equippedSkin(vault.FIGHTERS[fi].id)) end
 		if t[item] and t[item].skin and vault.BADGES[t[item].skin] then drawBadge(t[item].skin, 8, 226, 1, 1) end
 		local wsk = walletTierSkin()
 		if wsk then drawBadge(wsk, (arena.W or 427) - 8, 226, -1, 1) end
@@ -682,6 +796,7 @@ function vault.screen()
 					'QuantumAI Edition: a blue power-up aura the whole match (free).',
 					string.format('Divine Edition: a gold power-up aura, %d credits per fighter,', vault.SKINS[2].cost),
 					'or free for every fighter with a linked $QAI holder wallet.',
+					'Rossella also has her own look in both editions; Plain keeps the original.',
 					'Your own NFTs: import them from "Wallet & NFTs".',
 					'',
 					'QAI Credits are earned by playing and saved on this computer.',

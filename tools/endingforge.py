@@ -109,8 +109,8 @@ def background(stage):
     im = Image.composite(Image.new("RGB", (bw, bh), (6, 8, 14)), im, shade)
     return im.convert("RGBA")
 
-def portrait(cid):
-    p = Image.open(os.path.join(ROOT, "art", cid, "portrait.png")).convert("RGBA")
+def portrait(cid, edition=False):
+    p = Image.open(os.path.join(ROOT, "art", cid, *(["edition"] if edition else []), "portrait.png")).convert("RGBA")
     # fade the bottom edge so the portrait sits in the scene
     a = p.getchannel("A")
     fade = Image.new("L", p.size, 255)
@@ -133,18 +133,18 @@ def scene_text(name, paras):
                        "end": int(n * DELAY) + 40 + 200})
     return scenes
 
-def write_ending(cid, name, stage, preview_dir=None):
+def write_ending(cid, name, stage, preview_dir=None, edition=False):
     paras = ENDINGS[cid]
     outdir = os.path.join(ROOT, "chars", cid)
-    bg, por = background(stage), portrait(cid)
+    bg, por = background(stage), portrait(cid, edition); out = "ending-edition" if edition else "ending"     # edition: the look of the QuantumAI and Divine Editions
     psc = 214 / por.height                      # portrait about 214 units tall
-    write_sffv2(os.path.join(outdir, "ending.sff"),
+    write_sffv2(os.path.join(outdir, out + ".sff"),
                 [(0, 0, bg, 0, 0), (1, 0, por, 0, por.height)])
     sc = scene_text(name, paras)
     L = []
     L.append(f"; {name} - Arcade ending (tools/endingforge.py). Any button advances the text.\n")
     L.append("[Info]\nname = %s ending\nlocalcoord = %d, %d\n" % (name, W, H))
-    L.append("[SceneDef]\nspr = ending.sff\nfont1 = Open_Sans.def\nfont2 = Cinzel_Black.def\nstartscene = 0\n"
+    L.append(f"[SceneDef]\nspr = {out}.sff\nfont1 = Open_Sans.def\nfont2 = Cinzel_Black.def\nstartscene = 0\n"
              "key.skip = a, b, c, x, y, z, s\nstopmusic = 1\n")
     for k, s in enumerate(sc):
         L.append(f"[Scene {k}]")
@@ -176,7 +176,7 @@ def write_ending(cid, name, stage, preview_dir=None):
              f"layer1.text = Thank you for playing QuantumAI Arena\nlayer1.font = 1, 0, 0, 170, 180, 205, 255, -1\n"
              f"layer1.offset = 0, 140\nlayer1.scale = .3, .3\nlayer1.textdelay = 0\nlayer1.textwindow = 0, 0, {W}, {H}\n"
              f"layer1.starttime = 50\n")
-    open(os.path.join(outdir, "ending.def"), "w", encoding="utf-8").write("\n".join(L))
+    open(os.path.join(outdir, out + ".def"), "w", encoding="utf-8").write("\n".join(L))
     if preview_dir:
         mock(cid, name, bg, por, psc, sc, preview_dir)
 
@@ -212,4 +212,5 @@ if __name__ == "__main__":
             continue
         spec = json.load(open(os.path.join(ROOT, "specs", cid + ".json")))
         write_ending(cid, spec["name"], homes.get(cid, "vault"), prev)
+        if spec.get("edition"): write_ending(cid, spec["name"], homes.get(cid, "vault"), edition=True)
         print(cid, homes.get(cid), os.path.getsize(os.path.join(ROOT, "chars", cid, "ending.sff")))

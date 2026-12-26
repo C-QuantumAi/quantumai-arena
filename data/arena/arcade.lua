@@ -49,7 +49,7 @@ local function pkInit()
 		return ti
 	end
 	pk.title, pk.name1, pk.name2, pk.vs, pk.hint = txt(pk.big, 0), txt(pk.big, 1), txt(pk.big, -1), txt(pk.big, 0), txt(pk.small, 0)
-	pk.faces, pk.ports = {}, {}
+	pk.faces, pk.ports, pk.mine = {}, {}, {}
 	pk.stagePrev = {}
 	for _, st in ipairs(STAGES) do pk.stagePrev[st.preview] = animNew(sff, '2,' .. st.preview .. ', 0,0, -1') end
 	pk.stageRand = animNew(sff, '2,99, 0,0, -1')
@@ -125,7 +125,9 @@ local function pickOpponent(match, beaten)
 		bgDraw(bg.BGDef, 0)
 		put(pk.title, 'MATCH ' .. match .. ' / ' .. total .. '  ·  CHOOSE YOUR OPPONENT', W / 2, 20, .42)
 		-- you, on the left
-		local a = charSprite(pk.ports, p1f, 1)
+		if arenaVault then arenaVault.viewer = nil end   -- your own fighter wears what you equipped, the others the CPU's edition
+		local a = charSprite(pk.mine, p1f, 1)
+		if arenaVault then arenaVault.viewer = 'cpu' end
 		if a then anim(a, 6, 34, charScale(p1f), nil, 1) end
 		put(pk.name1, (p1.displayname or p1.name or ''):upper(), 8, y0 - 20, .5, 200, 220, 255)
 		-- the opponent under the cursor, on the right
@@ -288,6 +290,7 @@ for m = matchNo(), total do
 	local opp, stage
 	while true do
 		opp = pickOpponent(m, beaten)
+		if arenaVault then arenaVault.viewer = nil end
 		if opp == nil then
 			setMatchNo(-1)
 			return
@@ -301,7 +304,13 @@ for m = matchNo(), total do
 	beaten[opp.ref] = true
 end
 if main.storyboard.ending then
-	if not launchStoryboard(start.f_getCharData(p1ref).ending) and motif.default_ending.enabled then
+	local ending = start.f_getCharData(p1ref).ending
+	-- an edition with its own look has its own ending pictures (tools/endingforge.py)
+	if ending and arenaVault and arenaVault.lookOn and arenaVault.lookOn(start.f_getCharData(p1ref).char_ref) then
+		local e = ending:gsub('ending%.def$', 'ending-edition.def')
+		if main.f_fileExists(e) then ending = e end
+	end
+	if not launchStoryboard(ending) and motif.default_ending.enabled then
 		launchStoryboard(motif.default_ending.storyboard)
 	end
 end

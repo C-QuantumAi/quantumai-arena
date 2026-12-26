@@ -17,7 +17,7 @@ Usage:
 
 No third-party deps beyond Pillow.
 """
-import json, math, os, struct, sys, zlib, io, hashlib
+import json, math, os, re, struct, sys, zlib, io, hashlib
 from PIL import Image, ImageDraw, ImageFilter
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from hdraw import HD
@@ -701,12 +701,12 @@ def mirror_arms(p):
 # about a fifth of the size, and at game scale they look the same. The engine decodes every
 # PNG sprite to full colour when it loads (format 12), so nothing changes in the game.
 # Soft sprites (glows, auras, smoke: lots of see-through pixels) and the select-screen
-# portraits (group 9000 and up) stay full colour. SPRITE_COLORS=0 turns this off.
+# portraits (groups 9000 to 19999) stay full colour. SPRITE_COLORS=0 turns this off.
 SPRITE_COLORS = int(os.environ.get("SPRITE_COLORS", "256"))
 
 def _sprite_png(g, img):
     buf = io.BytesIO(); img.save(buf, "PNG", optimize=True); png = buf.getvalue()
-    if SPRITE_COLORS <= 0 or g >= 9000 or img.mode != "RGBA" or img.width * img.height < 64:
+    if SPRITE_COLORS <= 0 or 9000 <= g < 20000 or img.mode != "RGBA" or img.width * img.height < 64:
         return png
     import numpy as np
     a = np.asarray(img.getchannel("A"))
@@ -2655,6 +2655,8 @@ ctrl = 1
     import re as _re
     for n, off in ((1050, 4), (1250, 5), (1350, 6), (3105, 7), (3192, 1)):   # edition skins: recoloured projectiles and hit bursts
         text = _re.sub(rf"(?m)^(proj(?:hit|rem)?anim) = {n}$", lambda m: f"{m.group(1)} = {skinanim(n, off)}", text)
+    if spec.get("edition"):
+        text = re.sub(r"^anim = (3188|3189)$", lambda m: f"anim = ifelse(map(arena_skin) = [1, 2], {int(m[1]) + LOOK_CUTIN}, {m[1]})", text, flags=re.M) + edition_look(spec)
     if spec.get("wide"): text = wide_wings(text)
     open(path, "w").write(text)
 
@@ -4748,6 +4750,35 @@ def frame_motion(no, frames, i):
     q = lambda v: round(max(-1.5, min(1.5, v)) * 2) / 2          # coarse steps: fewer unique sprites
     return (q(mx), q(my))
 
+LOOK = 20000        # sprite groups of a fighter's edition look = the plain group + this
+LOOK_CUTIN = 30     # its Super and finisher cut-ins: actions 3218 and 3219
+
+def edition_look(spec):
+    """State -3 part that puts the edition look on with the QuantumAI (1) and Divine (2) Editions, and its sprite table.
+    Moves, timing and hit boxes are the plain fighter's: only the pictures change."""
+    if not spec.get("_remap"): return ""
+    rows = "".join(f"{g},{n} = {g + LOOK},{n}\n" for g, n in spec["_remap"])
+    return f"""
+[State -3, edition look]
+type = RemapSprite
+trigger1 = map(arena_skin) = [1, 2]
+trigger1 = RoundState < 2 || GameTime % 30 = 0
+preset = "edition"
+ignorehitpause = 1
+
+[State -3, plain look]
+type = RemapSprite
+trigger1 = map(arena_skin) = 0 || map(arena_skin) = 7
+trigger1 = RoundState < 2
+reset = 1
+ignorehitpause = 1
+
+; ── the sprites of the edition look ──
+[RemapPreset edition]
+{rows}9000,0 = 9010,0
+9000,1 = 9010,1
+"""
+
 def build(spec, out_root, write_png_dump=False):
     global RIG_OUT
     # very large paintings (big wings + robe) are drawn at a slightly lower resolution so
@@ -4846,12 +4877,24 @@ def build(spec, out_root, write_png_dump=False):
                 no_ = int(part.split("-")[0])
                 for i_ in range(len(table.get(no_, []))):
                     drawn.setdefault("%d-%d" % (no_, i_), pic)
+    # spec "edition": a second look (same frames, other pictures) worn with the QuantumAI and Divine Editions.
+    # Its sprites sit LOOK groups higher in the same file; RemapSprite swaps them in (see edition_look).
+    look, drawn2, remap = spec.get("edition"), {}, []
+    for no_, frs in ((look or {}).get("loops") or {}).items():
+        for i_, fr_ in enumerate(frs): drawn2[f"{no_}-{i_}"] = drawn_image(fr_)
+    for dk, dd in ((look or {}).get("drawn") or {}).items():
+        for part in dk.split(","):
+            if "-" in part: drawn2[part] = drawn_image(dd)
+            else:
+                for i_ in range(len(table.get(int(part), []))): drawn2.setdefault(f"{part}-{i_}", drawn_image(dd))
+    if look:
+        for a_ in (3188, 3189): assert a_ + LOOK_CUTIN not in table; table[a_ + LOOK_CUTIN] = [FX("cutin", -1, frame=a_ - 3188)]
     # 9000,0 portrait small; 9000,1 large portrait
     for no in sorted(table):
         for i, fr in enumerate(table[no]):
             p = fr[0]
             if len(fr) > 4:   # effect sprite
-                img, ax, ay = render_fx(fr[4], style, spec)
+                img, ax, ay = render_fx(fr[4], style, dict(spec, art=look["art"]) if look and no in (3188 + LOOK_CUTIN, 3189 + LOOK_CUTIN) else spec)
                 fkey = ("fx", fr[4]["res"], img.size, ax, ay, hashlib.sha1(img.tobytes()).hexdigest())
                 if fkey in seen:          # identical effect frame (holds, empty fade ends): reuse it
                     frame_index[(no, i)] = seen[fkey]
@@ -4875,6 +4918,10 @@ def build(spec, out_root, write_png_dump=False):
                     continue
                 seen[key] = (no, i)
                 sprites.append((no, i, img, int(round(ax[0])), int(round(ax[1]))))
+                if look:
+                    if dk in drawn2:
+                        im2, ax2, _ = drawn2[dk]; sprites.append((no + LOOK, i, im2, int(round(ax2[0])), int(round(ax2[1])))); remap.append((no, i))
+                    else: print("  edition: no picture for", dk)
             else:
                 img = render_pose(p, style)
                 sprites.append((no, i, img, char_canvas(style)[1][0], char_canvas(style)[1][1]))
@@ -4892,6 +4939,9 @@ def build(spec, out_root, write_png_dump=False):
         face = render_pose(STAND, style).crop((40 + ox, 20 + oy, 120 + ox, 100 + oy)).resize((25, 25), Image.LANCZOS)
         big = render_pose(WIN, style).crop((ox, oy - 8, 160 + ox, 152 + oy)).resize((120, 140), Image.LANCZOS) if (cw, ch) != CANVAS else render_pose(WIN, style).resize((120, 140), Image.LANCZOS)
     sprites.append((9000, 0, face, 0, 0)); sprites.append((9000, 1, big, 0, 0))
+    if look:        # 9010,0 and 9010,1: the portraits of the edition look (select screen: data/arena/vault.lua, life bar: remapped)
+        for n_, k_, wh in ((0, "face", (100, 100)), (1, "portrait", (480, 560))): sprites.append((9010, n_, Image.open(os.path.join(root, look["art"][k_])).convert("RGBA").resize(wh, Image.LANCZOS), 0, 0))
+        spec = dict(spec, _remap=remap)
     import brawlforge   # Brawl Room items held / thrown (shown at 1/3 through explod/projectile scale)
     sprites += brawlforge.item_sprites(RIG_OUT)
     write_sffv2(os.path.join(d, cid + ".sff"), sprites)

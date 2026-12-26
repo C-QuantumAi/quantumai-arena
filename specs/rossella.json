@@ -1421,5 +1421,1215 @@
         "ticks": 10
       }
     ]
+  },
+  "edition": {
+    "art": {
+      "portrait": "art/rossella/edition/portrait.png",
+      "face": "art/rossella/edition/face.png",
+      "source": "art/rossella/edition/source-front.jpg"
+    },
+    "drawn": {
+      "5-0,188-0,191-13,5005-2,5015-2": {
+        "image": "art/rossella/edition/stand1.webp",
+        "ppu": 6.12,
+        "ground": 659.5,
+        "axis_x": 222.0
+      },
+      "5-1,12-1,47-1,188-1,186-3,190-4,193-6,193-2,193-10,193-15,191-14,5200-3,5900": {
+        "image": "art/rossella/edition/stand2.webp",
+        "ppu": 5.9976,
+        "ground": 637.5,
+        "axis_x": 178.4
+      },
+      "6,10,12-0,40-0,47-0,190-1,193-14,400-0,400-2,410-0,410-2,420-2,430-0,430-2,440-0,440-2,1000-5,1200-0,1200-3,3000-7,3110-12,5120-3,5200-2": {
+        "image": "art/rossella/edition/crouch.webp",
+        "ppu": 5.9486,
+        "ground": 533.5,
+        "axis_x": 231.3
+      },
+      "40-1,187,610-0,3110-10": {
+        "image": "art/rossella/edition/jump1.webp",
+        "ppu": 5.8936,
+        "ground": 625.5,
+        "axis_x": 270.6
+      },
+      "105": {
+        "image": "art/rossella/edition/jump3.webp",
+        "ppu": 6.0098,
+        "ground": 644.5,
+        "axis_x": 177.7,
+        "tilt": 6.0
+      },
+      "120,130,131,710": {
+        "image": "art/rossella/edition/guard.webp",
+        "ppu": 5.9548,
+        "ground": 619.5,
+        "axis_x": 193.6
+      },
+      "140": {
+        "image": "art/rossella/edition/guardlow.webp",
+        "ppu": 5.8813,
+        "ground": 506.5,
+        "axis_x": 202.8
+      },
+      "150": {
+        "image": "art/rossella/edition/guard.webp",
+        "ppu": 5.9548,
+        "ground": 619.5,
+        "axis_x": 193.6,
+        "tilt": 5.0
+      },
+      "151": {
+        "image": "art/rossella/edition/guard.webp",
+        "ppu": 5.9548,
+        "ground": 619.5,
+        "axis_x": 193.6,
+        "tilt": 2.0
+      },
+      "152": {
+        "image": "art/rossella/edition/guardlow.webp",
+        "ppu": 5.8813,
+        "ground": 506.5,
+        "axis_x": 202.8,
+        "tilt": 5.0
+      },
+      "153": {
+        "image": "art/rossella/edition/guardlow.webp",
+        "ppu": 5.8813,
+        "ground": 506.5,
+        "axis_x": 202.8,
+        "tilt": 2.0
+      },
+      "154,155,1000-2,1000-3,3000-5,3110-9": {
+        "image": "art/rossella/edition/frames/rise2-hd.webp",
+        "ppu": 4.5,
+        "ground": 479.4,
+        "axis_x": 135.3
+      },
+      "170,175": {
+        "image": "art/rossella/edition/timeover.webp",
+        "ppu": 5.9303,
+        "ground": 592.5,
+        "axis_x": 172.5
+      },
+      "186-0,186-2,190-3": {
+        "image": "art/rossella/edition/enter2.webp",
+        "ppu": 5.9303,
+        "ground": 616.5,
+        "axis_x": 197.7
+      },
+      "186-1": {
+        "image": "art/rossella/edition/win1.webp",
+        "ppu": 5.8936,
+        "ground": 675.5,
+        "axis_x": 227.3
+      },
+      "190-0,5120-2,5200-1": {
+        "image": "art/rossella/edition/getup.webp",
+        "ppu": 6.1139,
+        "ground": 501.5,
+        "axis_x": 269.7
+      },
+      "190-2": {
+        "image": "art/rossella/edition/win3.webp",
+        "ppu": 5.9548,
+        "ground": 638.5,
+        "axis_x": 177.1
+      },
+      "192,600-0,600-2,610-2,630-0,630-2,640-2,1000-4,3000-6,5040-6,5040-7,5210-6,5210-7": {
+        "image": "art/rossella/edition/jump3.webp",
+        "ppu": 6.0098,
+        "ground": 644.5,
+        "axis_x": 177.7
+      },
+      "193-0,193-8,193-4": {
+        "image": "art/rossella/edition/walk1.webp",
+        "ppu": 6.0404,
+        "ground": 636.5,
+        "axis_x": 174.7
+      },
+      "193-3,193-7,193-11": {
+        "image": "art/rossella/edition/enter1.webp",
+        "ppu": 5.9609,
+        "ground": 630.5,
+        "axis_x": 181.2
+      },
+      "193-9,193-1,193-5": {
+        "image": "art/rossella/edition/walk2.webp",
+        "ppu": 6.0404,
+        "ground": 660.5,
+        "axis_x": 143.1
+      },
+      "193-12": {
+        "image": "art/rossella/edition/frames/proj1-hd.webp",
+        "ppu": 4.5,
+        "ground": 462.4,
+        "axis_x": 202.9
+      },
+      "193-13,220-3,3110-7": {
+        "image": "art/rossella/edition/hp3.webp",
+        "ppu": 5.9119,
+        "ground": 559.5,
+        "axis_x": 187.4
+      },
+      "194,1100-0,3100-2,3100-3": {
+        "image": "art/rossella/edition/frames/rush-hd.webp",
+        "ppu": 4.5,
+        "ground": 403.4,
+        "axis_x": 228.7
+      },
+      "197-0,197-1,3100-1": {
+        "image": "art/rossella/edition/dash.webp",
+        "ppu": 5.9548,
+        "ground": 596.5,
+        "axis_x": 251.0
+      },
+      "197-2,1200-1,1200-2,3110-6": {
+        "image": "art/rossella/edition/frames/slide-hd.webp",
+        "ppu": 4.5,
+        "ground": 323.4,
+        "axis_x": 255.1
+      },
+      "200-0,200-1,200-3,260-0": {
+        "image": "art/rossella/edition/lp1.webp",
+        "ppu": 6.1261,
+        "ground": 659.5,
+        "axis_x": 224.2
+      },
+      "200-2,1100-1,3000-1,3110-0": {
+        "image": "art/rossella/edition/lp2.webp",
+        "ppu": 5.9731,
+        "ground": 636.5,
+        "axis_x": 130.8
+      },
+      "210-0,210-1,210-3": {
+        "image": "art/rossella/edition/mp1.webp",
+        "ppu": 6.0098,
+        "ground": 623.5,
+        "axis_x": 223.9
+      },
+      "210-2,1100-2,3000-2,3110-1": {
+        "image": "art/rossella/edition/mp2.webp",
+        "ppu": 6.0649,
+        "ground": 608.5,
+        "axis_x": 220.0
+      },
+      "220-0,220-1": {
+        "image": "art/rossella/edition/hp1.webp",
+        "ppu": 6.0343,
+        "ground": 667.5,
+        "axis_x": 267.2
+      },
+      "220-2,3110-4": {
+        "image": "art/rossella/edition/hp2.webp",
+        "ppu": 5.9854,
+        "ground": 593.5,
+        "axis_x": 220.0
+      },
+      "230-0,230-1,230-3": {
+        "image": "art/rossella/edition/lk1.webp",
+        "ppu": 6.1139,
+        "ground": 659.5,
+        "axis_x": 228.8
+      },
+      "230-2": {
+        "image": "art/rossella/edition/lk2.webp",
+        "ppu": 5.9915,
+        "ground": 637.5,
+        "axis_x": 156.6
+      },
+      "240-0,240-1,240-3,270-0": {
+        "image": "art/rossella/edition/mk1.webp",
+        "ppu": 6.016,
+        "ground": 648.5,
+        "axis_x": 169.1
+      },
+      "240-2,3110-2": {
+        "image": "art/rossella/edition/mk2.webp",
+        "ppu": 5.9731,
+        "ground": 652.5,
+        "axis_x": 220.6
+      },
+      "250-0,250-1,270-1": {
+        "image": "art/rossella/edition/hk1.webp",
+        "ppu": 5.9609,
+        "ground": 642.5,
+        "axis_x": 249.3
+      },
+      "250-2,270-2,3000-4,3110-5": {
+        "image": "art/rossella/edition/hk2.webp",
+        "ppu": 5.9425,
+        "ground": 637.5,
+        "axis_x": 271.9
+      },
+      "250-3,260-3,270-3,3100-4,1100-4": {
+        "image": "art/rossella/edition/hk3.webp",
+        "ppu": 5.8874,
+        "ground": 595.5,
+        "axis_x": 277.1
+      },
+      "260-1": {
+        "image": "art/rossella/edition/frames/final-hd.webp",
+        "ppu": 4.5,
+        "ground": 464.4,
+        "axis_x": 183.8
+      },
+      "260-2,3000-3,3110-3,1100-3": {
+        "image": "art/rossella/edition/frames/cross-hd.webp",
+        "ppu": 4.5,
+        "ground": 440.4,
+        "axis_x": 175.7
+      },
+      "400-1": {
+        "image": "art/rossella/edition/clp.webp",
+        "ppu": 5.7834,
+        "ground": 522.5,
+        "axis_x": 264.6
+      },
+      "410-1": {
+        "image": "art/rossella/edition/clp.webp",
+        "ppu": 5.7834,
+        "ground": 522.5,
+        "axis_x": 264.6,
+        "tilt": -4.0
+      },
+      "420-0": {
+        "image": "art/rossella/edition/upper1.webp",
+        "ppu": 5.7773,
+        "ground": 513.5,
+        "axis_x": 224.7
+      },
+      "420-1,1000-1": {
+        "image": "art/rossella/edition/upper2.webp",
+        "ppu": 5.918,
+        "ground": 666.5,
+        "axis_x": 183.7
+      },
+      "430-1,440-1,450-1": {
+        "image": "art/rossella/edition/sweep2.webp",
+        "ppu": 5.8568,
+        "ground": 435.5,
+        "axis_x": 202.9
+      },
+      "450-0,450-2": {
+        "image": "art/rossella/edition/sweep1.webp",
+        "ppu": 5.7467,
+        "ground": 497.5,
+        "axis_x": 280.8
+      },
+      "600-1": {
+        "image": "art/rossella/edition/airp.webp",
+        "ppu": 5.8997,
+        "ground": 630.5,
+        "axis_x": 242.0
+      },
+      "610-1,3110-11": {
+        "image": "art/rossella/edition/airh.webp",
+        "ppu": 5.8874,
+        "ground": 625.5,
+        "axis_x": 258.8
+      },
+      "630-1,640-1": {
+        "image": "art/rossella/edition/airk.webp",
+        "ppu": 5.8813,
+        "ground": 495.5,
+        "axis_x": 201.8
+      },
+      "640-0,5040-4,5040-5,5210-4,5210-5": {
+        "image": "art/rossella/edition/jump2.webp",
+        "ppu": 6.0343,
+        "ground": 652.5,
+        "axis_x": 246.5
+      },
+      "700": {
+        "image": "art/rossella/edition/frames/proj2-hd.webp",
+        "ppu": 4.5,
+        "ground": 442.4,
+        "axis_x": 199.3
+      },
+      "800,810-0": {
+        "image": "art/rossella/edition/frames/grab-hd.webp",
+        "ppu": 4.5,
+        "ground": 441.4,
+        "axis_x": 164.7
+      },
+      "810-1,810-2": {
+        "image": "art/rossella/edition/frames/toss-hd.webp",
+        "ppu": 4.5,
+        "ground": 432.4,
+        "axis_x": 183.8
+      },
+      "1000-0,3110-8": {
+        "image": "art/rossella/edition/frames/rise1-hd.webp",
+        "ppu": 4.5,
+        "ground": 408.4,
+        "axis_x": 172.1
+      },
+      "3000-0,3100-0,191-1,191-3,191-5,191-7,191-9,191-11": {
+        "image": "art/rossella/edition/frames/power-hd.webp",
+        "ppu": 4.5,
+        "ground": 460.4,
+        "axis_x": 181.6
+      },
+      "5000-0,5002-1": {
+        "image": "art/rossella/edition/hithigh.webp",
+        "ppu": 6.273,
+        "ground": 635.5,
+        "axis_x": 211.1,
+        "tilt": 4.0
+      },
+      "5000-1,5000-2,5005-0": {
+        "image": "art/rossella/edition/hithigh.webp",
+        "ppu": 6.273,
+        "ground": 635.5,
+        "axis_x": 211.1,
+        "tilt": 2.0
+      },
+      "5001-0": {
+        "image": "art/rossella/edition/hithigh.webp",
+        "ppu": 6.273,
+        "ground": 635.5,
+        "axis_x": 211.1,
+        "tilt": 6.0
+      },
+      "5001-1": {
+        "image": "art/rossella/edition/hithigh.webp",
+        "ppu": 6.273,
+        "ground": 635.5,
+        "axis_x": 211.1,
+        "tilt": 3.0
+      },
+      "5002-0": {
+        "image": "art/rossella/edition/hithigh.webp",
+        "ppu": 6.273,
+        "ground": 635.5,
+        "axis_x": 211.1,
+        "tilt": 8.0
+      },
+      "5005-1": {
+        "image": "art/rossella/edition/hithigh.webp",
+        "ppu": 6.273,
+        "ground": 635.5,
+        "axis_x": 211.1,
+        "tilt": -3.0
+      },
+      "5010-0,5012-1": {
+        "image": "art/rossella/edition/hitlow.webp",
+        "ppu": 5.9303,
+        "ground": 584.5,
+        "axis_x": 189.0,
+        "tilt": -4.0
+      },
+      "5010-1,5010-2": {
+        "image": "art/rossella/edition/hitlow.webp",
+        "ppu": 5.9303,
+        "ground": 584.5,
+        "axis_x": 189.0,
+        "tilt": -2.0
+      },
+      "5011-0": {
+        "image": "art/rossella/edition/hitlow.webp",
+        "ppu": 5.9303,
+        "ground": 584.5,
+        "axis_x": 189.0,
+        "tilt": -6.0
+      },
+      "5011-1": {
+        "image": "art/rossella/edition/hitlow.webp",
+        "ppu": 5.9303,
+        "ground": 584.5,
+        "axis_x": 189.0,
+        "tilt": -3.0
+      },
+      "5012-0": {
+        "image": "art/rossella/edition/hitlow.webp",
+        "ppu": 5.9303,
+        "ground": 584.5,
+        "axis_x": 189.0,
+        "tilt": -8.0
+      },
+      "5015-0": {
+        "image": "art/rossella/edition/hitlow.webp",
+        "ppu": 5.9303,
+        "ground": 584.5,
+        "axis_x": 189.0,
+        "tilt": -1.0
+      },
+      "5015-1": {
+        "image": "art/rossella/edition/hitlow.webp",
+        "ppu": 5.9303,
+        "ground": 584.5,
+        "axis_x": 189.0,
+        "tilt": 2.0
+      },
+      "5020-0,5025-0": {
+        "image": "art/rossella/edition/getup.webp",
+        "ppu": 6.1139,
+        "ground": 501.5,
+        "axis_x": 269.7,
+        "tilt": 7.0
+      },
+      "5020-1,5021,5022,5025-1": {
+        "image": "art/rossella/edition/getup.webp",
+        "ppu": 6.1139,
+        "ground": 501.5,
+        "axis_x": 269.7,
+        "tilt": 3.0
+      },
+      "5030-0": {
+        "image": "art/rossella/edition/launched.webp",
+        "ppu": 6.2057,
+        "ground": 629.5,
+        "axis_x": 161.2
+      },
+      "5030-1,5040-2,5040-3,5210-2,5210-3": {
+        "image": "art/rossella/edition/launched.webp",
+        "ppu": 6.2057,
+        "ground": 629.5,
+        "axis_x": 161.2,
+        "tilt": 8.0,
+        "pivot": 62
+      },
+      "5035-0": {
+        "image": "art/rossella/edition/launched.webp",
+        "ppu": 6.2057,
+        "ground": 629.5,
+        "axis_x": 161.2,
+        "tilt": 14.0,
+        "pivot": 62
+      },
+      "5035-1,5040-0,5040-1,5210-0,5210-1": {
+        "image": "art/rossella/edition/launched.webp",
+        "ppu": 6.2057,
+        "ground": 629.5,
+        "axis_x": 161.2,
+        "tilt": 20.0,
+        "pivot": 62
+      },
+      "5035-2": {
+        "image": "art/rossella/edition/launched.webp",
+        "ppu": 6.2057,
+        "ground": 629.5,
+        "axis_x": 161.2,
+        "tilt": 26.0,
+        "pivot": 62
+      },
+      "5050-0": {
+        "image": "art/rossella/edition/launched.webp",
+        "ppu": 6.2057,
+        "ground": 629.5,
+        "axis_x": 161.2,
+        "tilt": 32.0,
+        "pivot": 62
+      },
+      "5050-1": {
+        "image": "art/rossella/edition/launched.webp",
+        "ppu": 6.2057,
+        "ground": 629.5,
+        "axis_x": 161.2,
+        "tilt": 38.0,
+        "pivot": 62
+      },
+      "5050-2": {
+        "image": "art/rossella/edition/launched.webp",
+        "ppu": 6.2057,
+        "ground": 629.5,
+        "axis_x": 161.2,
+        "tilt": 44.0,
+        "pivot": 62
+      },
+      "5050-3": {
+        "image": "art/rossella/edition/launched.webp",
+        "ppu": 6.2057,
+        "ground": 629.5,
+        "axis_x": 161.2,
+        "tilt": 40.0,
+        "pivot": 62
+      },
+      "5051-0": {
+        "image": "art/rossella/edition/launched.webp",
+        "ppu": 6.2057,
+        "ground": 629.5,
+        "axis_x": 161.2,
+        "tilt": 48.0,
+        "pivot": 62
+      },
+      "5051-1": {
+        "image": "art/rossella/edition/launched.webp",
+        "ppu": 6.2057,
+        "ground": 629.5,
+        "axis_x": 161.2,
+        "tilt": 54.0,
+        "pivot": 62
+      },
+      "5070-0": {
+        "image": "art/rossella/edition/hitlow.webp",
+        "ppu": 5.9303,
+        "ground": 584.5,
+        "axis_x": 189.0,
+        "tilt": 8.0
+      },
+      "5070-1,5080-1": {
+        "image": "art/rossella/edition/launched.webp",
+        "ppu": 6.2057,
+        "ground": 629.5,
+        "axis_x": 161.2,
+        "tilt": 30.0,
+        "pivot": 62
+      },
+      "5070-2,5080-2": {
+        "image": "art/rossella/edition/launched.webp",
+        "ppu": 6.2057,
+        "ground": 629.5,
+        "axis_x": 161.2,
+        "tilt": 50.0,
+        "pivot": 62
+      },
+      "5080-0": {
+        "image": "art/rossella/edition/launched.webp",
+        "ppu": 6.2057,
+        "ground": 629.5,
+        "axis_x": 161.2,
+        "tilt": 10.0,
+        "pivot": 62
+      },
+      "5090": {
+        "image": "art/rossella/edition/launched.webp",
+        "ppu": 6.2057,
+        "ground": 629.5,
+        "axis_x": 161.2,
+        "tilt": 24.0,
+        "pivot": 62
+      },
+      "5160": {
+        "image": "art/rossella/edition/launched.webp",
+        "ppu": 6.2057,
+        "ground": 629.5,
+        "axis_x": 161.2,
+        "tilt": 62.0,
+        "pivot": 62
+      },
+      "5100,5170": {
+        "image": "art/rossella/edition/lying.webp",
+        "ppu": 6.12,
+        "ground": 208.4,
+        "axis_x": 330.0
+      },
+      "5101-0": {
+        "image": "art/rossella/edition/lying.webp",
+        "ppu": 6.12,
+        "ground": 202.2,
+        "axis_x": 330.0
+      },
+      "5101-1,5110,5150,5120-0": {
+        "image": "art/rossella/edition/lying.webp",
+        "ppu": 6.12,
+        "ground": 190.0,
+        "axis_x": 330.0
+      },
+      "5120-1,5200-0": {
+        "image": "art/rossella/edition/defeated.webp",
+        "ppu": 6.0343,
+        "ground": 423.5,
+        "axis_x": 244.5
+      },
+      "191-0,191-2,191-4,191-6,191-8,191-10,191-12": {
+        "image": "art/rossella/edition/frames/power-hd.webp",
+        "ppu": 4.5,
+        "ground": 464.9,
+        "axis_x": 181.6
+      }
+    },
+    "loops": {
+      "0": [
+        {
+          "image": "art/rossella/edition/stand2.webp",
+          "ppu": 5.9976,
+          "ground": 637.5,
+          "axis_x": 178.4,
+          "ticks": 8
+        },
+        {
+          "image": "art/rossella/edition/frames/stand2-b1.webp",
+          "ppu": 5.9976,
+          "ground": 644.5,
+          "axis_x": 185.4,
+          "ticks": 8
+        },
+        {
+          "image": "art/rossella/edition/frames/stand2-b2.webp",
+          "ppu": 5.9976,
+          "ground": 644.5,
+          "axis_x": 185.4,
+          "ticks": 8
+        },
+        {
+          "image": "art/rossella/edition/frames/stand2-b3.webp",
+          "ppu": 5.9976,
+          "ground": 644.5,
+          "axis_x": 185.4,
+          "ticks": 10
+        },
+        {
+          "image": "art/rossella/edition/frames/stand2-b2.webp",
+          "ppu": 5.9976,
+          "ground": 644.5,
+          "axis_x": 185.4,
+          "ticks": 8
+        },
+        {
+          "image": "art/rossella/edition/frames/stand2-b1.webp",
+          "ppu": 5.9976,
+          "ground": 644.5,
+          "axis_x": 185.4,
+          "ticks": 8
+        }
+      ],
+      "11": [
+        {
+          "image": "art/rossella/edition/crouch.webp",
+          "ppu": 5.9486,
+          "ground": 533.5,
+          "axis_x": 231.3,
+          "ticks": 9
+        },
+        {
+          "image": "art/rossella/edition/frames/crouch-b1.webp",
+          "ppu": 5.9486,
+          "ground": 540.5,
+          "axis_x": 238.3,
+          "ticks": 9
+        },
+        {
+          "image": "art/rossella/edition/frames/crouch-b2.webp",
+          "ppu": 5.9486,
+          "ground": 540.5,
+          "axis_x": 238.3,
+          "ticks": 9
+        },
+        {
+          "image": "art/rossella/edition/frames/crouch-b3.webp",
+          "ppu": 5.9486,
+          "ground": 540.5,
+          "axis_x": 238.3,
+          "ticks": 11
+        },
+        {
+          "image": "art/rossella/edition/frames/crouch-b2.webp",
+          "ppu": 5.9486,
+          "ground": 540.5,
+          "axis_x": 238.3,
+          "ticks": 9
+        },
+        {
+          "image": "art/rossella/edition/frames/crouch-b1.webp",
+          "ppu": 5.9486,
+          "ground": 540.5,
+          "axis_x": 238.3,
+          "ticks": 9
+        }
+      ],
+      "20": [
+        {
+          "image": "art/rossella/edition/walk1.webp",
+          "ppu": 6.0404,
+          "ground": 636.5,
+          "axis_x": 174.7,
+          "ticks": 5
+        },
+        {
+          "image": "art/rossella/edition/walk2.webp",
+          "ppu": 6.0404,
+          "ground": 660.5,
+          "axis_x": 143.1,
+          "ticks": 5
+        },
+        {
+          "image": "art/rossella/edition/stand2.webp",
+          "ppu": 5.9976,
+          "ground": 637.5,
+          "axis_x": 178.4,
+          "ticks": 5
+        },
+        {
+          "image": "art/rossella/edition/walk4.webp",
+          "ppu": 5.9731,
+          "ground": 657.5,
+          "axis_x": 140.5,
+          "ticks": 5
+        }
+      ],
+      "21": [
+        {
+          "image": "art/rossella/edition/walk4.webp",
+          "ppu": 5.9731,
+          "ground": 657.5,
+          "axis_x": 140.5,
+          "ticks": 6
+        },
+        {
+          "image": "art/rossella/edition/stand2.webp",
+          "ppu": 5.9976,
+          "ground": 637.5,
+          "axis_x": 178.4,
+          "ticks": 6
+        },
+        {
+          "image": "art/rossella/edition/walk2.webp",
+          "ppu": 6.0404,
+          "ground": 660.5,
+          "axis_x": 143.1,
+          "ticks": 6
+        },
+        {
+          "image": "art/rossella/edition/walk3.webp",
+          "ppu": 6.0098,
+          "ground": 640.5,
+          "axis_x": 184.6,
+          "ticks": 6
+        }
+      ],
+      "41": [
+        {
+          "image": "art/rossella/edition/jump1.webp",
+          "ppu": 5.8936,
+          "ground": 625.5,
+          "axis_x": 270.6,
+          "ticks": 10
+        },
+        {
+          "image": "art/rossella/edition/jump2.webp",
+          "ppu": 6.0343,
+          "ground": 652.5,
+          "axis_x": 246.5,
+          "ticks": -1
+        }
+      ],
+      "42": [
+        {
+          "image": "art/rossella/edition/jump1.webp",
+          "ppu": 5.8936,
+          "ground": 625.5,
+          "axis_x": 270.6,
+          "ticks": 10
+        },
+        {
+          "image": "art/rossella/edition/jump2.webp",
+          "ppu": 6.0343,
+          "ground": 652.5,
+          "axis_x": 246.5,
+          "ticks": -1
+        }
+      ],
+      "43": [
+        {
+          "image": "art/rossella/edition/jump1.webp",
+          "ppu": 5.8936,
+          "ground": 625.5,
+          "axis_x": 270.6,
+          "ticks": 10
+        },
+        {
+          "image": "art/rossella/edition/jump2.webp",
+          "ppu": 6.0343,
+          "ground": 652.5,
+          "axis_x": 246.5,
+          "ticks": -1
+        }
+      ],
+      "44": [
+        {
+          "image": "art/rossella/edition/jump2.webp",
+          "ppu": 6.0343,
+          "ground": 652.5,
+          "axis_x": 246.5,
+          "ticks": 6
+        },
+        {
+          "image": "art/rossella/edition/jump3.webp",
+          "ppu": 6.0098,
+          "ground": 644.5,
+          "axis_x": 177.7,
+          "ticks": -1
+        }
+      ],
+      "45": [
+        {
+          "image": "art/rossella/edition/jump2.webp",
+          "ppu": 6.0343,
+          "ground": 652.5,
+          "axis_x": 246.5,
+          "ticks": 6
+        },
+        {
+          "image": "art/rossella/edition/jump3.webp",
+          "ppu": 6.0098,
+          "ground": 644.5,
+          "axis_x": 177.7,
+          "ticks": -1
+        }
+      ],
+      "46": [
+        {
+          "image": "art/rossella/edition/jump3.webp",
+          "ppu": 6.0098,
+          "ground": 644.5,
+          "axis_x": 177.7,
+          "ticks": -1
+        }
+      ],
+      "100": [
+        {
+          "image": "art/rossella/edition/dash.webp",
+          "ppu": 5.9548,
+          "ground": 596.5,
+          "axis_x": 251.0,
+          "ticks": 5
+        },
+        {
+          "image": "art/rossella/edition/jump1.webp",
+          "ppu": 5.8936,
+          "ground": 637.3,
+          "axis_x": 270.6,
+          "tilt": -10.0,
+          "ticks": 3
+        },
+        {
+          "image": "art/rossella/edition/frames/rush-hd.webp",
+          "ppu": 4.5,
+          "ground": 412.4,
+          "axis_x": 228.7,
+          "ticks": 5
+        },
+        {
+          "image": "art/rossella/edition/airp.webp",
+          "ppu": 5.8997,
+          "ground": 642.3,
+          "axis_x": 242.0,
+          "tilt": -12.0,
+          "ticks": 3
+        }
+      ],
+      "180": [
+        {
+          "image": "art/rossella/edition/win1.webp",
+          "ppu": 5.8936,
+          "ground": 675.5,
+          "axis_x": 227.3,
+          "ticks": 9
+        },
+        {
+          "image": "art/rossella/edition/frames/win1-b1.webp",
+          "ppu": 5.8936,
+          "ground": 682.5,
+          "axis_x": 234.3,
+          "ticks": 9
+        },
+        {
+          "image": "art/rossella/edition/frames/win1-b2.webp",
+          "ppu": 5.8936,
+          "ground": 682.5,
+          "axis_x": 234.3,
+          "ticks": 9
+        },
+        {
+          "image": "art/rossella/edition/frames/win1-b3.webp",
+          "ppu": 5.8936,
+          "ground": 682.5,
+          "axis_x": 234.3,
+          "ticks": 11
+        },
+        {
+          "image": "art/rossella/edition/frames/win1-b2.webp",
+          "ppu": 5.8936,
+          "ground": 682.5,
+          "axis_x": 234.3,
+          "ticks": 9
+        },
+        {
+          "image": "art/rossella/edition/frames/win1-b1.webp",
+          "ppu": 5.8936,
+          "ground": 682.5,
+          "axis_x": 234.3,
+          "ticks": 9
+        }
+      ],
+      "181": [
+        {
+          "image": "art/rossella/edition/win2.webp",
+          "ppu": 5.9792,
+          "ground": 638.5,
+          "axis_x": 143.6,
+          "ticks": 9
+        },
+        {
+          "image": "art/rossella/edition/frames/win2-b1.webp",
+          "ppu": 5.9792,
+          "ground": 645.5,
+          "axis_x": 150.6,
+          "ticks": 9
+        },
+        {
+          "image": "art/rossella/edition/frames/win2-b2.webp",
+          "ppu": 5.9792,
+          "ground": 645.5,
+          "axis_x": 150.6,
+          "ticks": 9
+        },
+        {
+          "image": "art/rossella/edition/frames/win2-b3.webp",
+          "ppu": 5.9792,
+          "ground": 645.5,
+          "axis_x": 150.6,
+          "ticks": 11
+        },
+        {
+          "image": "art/rossella/edition/frames/win2-b2.webp",
+          "ppu": 5.9792,
+          "ground": 645.5,
+          "axis_x": 150.6,
+          "ticks": 9
+        },
+        {
+          "image": "art/rossella/edition/frames/win2-b1.webp",
+          "ppu": 5.9792,
+          "ground": 645.5,
+          "axis_x": 150.6,
+          "ticks": 9
+        }
+      ],
+      "182": [
+        {
+          "image": "art/rossella/edition/stand2.webp",
+          "ppu": 5.9976,
+          "ground": 637.5,
+          "axis_x": 178.4,
+          "ticks": 6
+        },
+        {
+          "image": "art/rossella/edition/frames/power-hd.webp",
+          "ppu": 4.5,
+          "ground": 464.9,
+          "axis_x": 181.6,
+          "ticks": 4
+        },
+        {
+          "image": "art/rossella/edition/frames/power-hd.webp",
+          "ppu": 4.5,
+          "ground": 460.4,
+          "axis_x": 181.6,
+          "ticks": 4
+        },
+        {
+          "image": "art/rossella/edition/frames/power-hd.webp",
+          "ppu": 4.5,
+          "ground": 464.9,
+          "axis_x": 181.6,
+          "ticks": 4
+        },
+        {
+          "image": "art/rossella/edition/frames/power-hd.webp",
+          "ppu": 4.5,
+          "ground": 460.4,
+          "axis_x": 181.6,
+          "ticks": 4
+        },
+        {
+          "image": "art/rossella/edition/frames/power-hd.webp",
+          "ppu": 4.5,
+          "ground": 464.9,
+          "axis_x": 181.6,
+          "ticks": 4
+        },
+        {
+          "image": "art/rossella/edition/frames/power-hd.webp",
+          "ppu": 4.5,
+          "ground": 460.4,
+          "axis_x": 181.6,
+          "ticks": 4
+        },
+        {
+          "image": "art/rossella/edition/frames/power-hd.webp",
+          "ppu": 4.5,
+          "ground": 464.9,
+          "axis_x": 181.6,
+          "ticks": 4
+        },
+        {
+          "image": "art/rossella/edition/frames/power-hd.webp",
+          "ppu": 4.5,
+          "ground": 460.4,
+          "axis_x": 181.6,
+          "ticks": 4
+        },
+        {
+          "image": "art/rossella/edition/frames/power-hd.webp",
+          "ppu": 4.5,
+          "ground": 464.9,
+          "axis_x": 181.6,
+          "ticks": 4
+        },
+        {
+          "image": "art/rossella/edition/frames/power-hd.webp",
+          "ppu": 4.5,
+          "ground": 460.4,
+          "axis_x": 181.6,
+          "ticks": 4
+        },
+        {
+          "image": "art/rossella/edition/taunt.webp",
+          "ppu": 6.0098,
+          "ground": 659.5,
+          "axis_x": 153.2,
+          "ticks": 34
+        },
+        {
+          "image": "art/rossella/edition/win3.webp",
+          "ppu": 5.9548,
+          "ground": 638.5,
+          "axis_x": 177.1,
+          "ticks": -1
+        }
+      ],
+      "195": [
+        {
+          "image": "art/rossella/edition/guard.webp",
+          "ppu": 5.9548,
+          "ground": 619.5,
+          "axis_x": 193.6,
+          "ticks": 3
+        },
+        {
+          "image": "art/rossella/edition/frames/power-hd.webp",
+          "ppu": 4.5,
+          "ground": 460.4,
+          "axis_x": 181.6,
+          "ticks": 3
+        },
+        {
+          "image": "art/rossella/edition/frames/power-hd.webp",
+          "ppu": 4.5,
+          "ground": 464.9,
+          "axis_x": 181.6,
+          "ticks": 3
+        }
+      ],
+      "196": [
+        {
+          "image": "art/rossella/edition/frames/power-hd.webp",
+          "ppu": 4.5,
+          "ground": 464.9,
+          "axis_x": 181.6,
+          "ticks": 3
+        },
+        {
+          "image": "art/rossella/edition/frames/power-hd.webp",
+          "ppu": 4.5,
+          "ground": 460.4,
+          "axis_x": 181.6,
+          "ticks": 3
+        }
+      ],
+      "5300": [
+        {
+          "image": "art/rossella/edition/dizzy.webp",
+          "ppu": 6.1139,
+          "ground": 642.5,
+          "axis_x": 170.8,
+          "tilt": 2.0,
+          "ticks": 9
+        },
+        {
+          "image": "art/rossella/edition/dizzy.webp",
+          "ppu": 6.1139,
+          "ground": 642.5,
+          "axis_x": 170.8,
+          "ticks": 7
+        },
+        {
+          "image": "art/rossella/edition/dizzy.webp",
+          "ppu": 6.1139,
+          "ground": 642.5,
+          "axis_x": 170.8,
+          "tilt": -2.0,
+          "ticks": 9
+        },
+        {
+          "image": "art/rossella/edition/dizzy.webp",
+          "ppu": 6.1139,
+          "ground": 642.5,
+          "axis_x": 170.8,
+          "ticks": 7
+        }
+      ],
+      "1300": [
+        {
+          "image": "art/rossella/edition/enter2.webp",
+          "ppu": 5.9303,
+          "ground": 616.5,
+          "axis_x": 197.7,
+          "ticks": 4
+        },
+        {
+          "image": "art/rossella/edition/aim.webp",
+          "ppu": 5.9731,
+          "ground": 636.5,
+          "axis_x": 146.4,
+          "ticks": 3
+        },
+        {
+          "image": "art/rossella/edition/aim.webp",
+          "ppu": 5.9731,
+          "ground": 636.5,
+          "axis_x": 146.4,
+          "tilt": 2.0,
+          "ticks": 3
+        },
+        {
+          "image": "art/rossella/edition/aim.webp",
+          "ppu": 5.9731,
+          "ground": 636.5,
+          "axis_x": 146.4,
+          "ticks": 2
+        },
+        {
+          "image": "art/rossella/edition/aim.webp",
+          "ppu": 5.9731,
+          "ground": 636.5,
+          "axis_x": 146.4,
+          "tilt": 2.0,
+          "ticks": 3
+        },
+        {
+          "image": "art/rossella/edition/aim.webp",
+          "ppu": 5.9731,
+          "ground": 636.5,
+          "axis_x": 146.4,
+          "ticks": 2
+        },
+        {
+          "image": "art/rossella/edition/aim.webp",
+          "ppu": 5.9731,
+          "ground": 636.5,
+          "axis_x": 146.4,
+          "tilt": 2.0,
+          "ticks": 3
+        },
+        {
+          "image": "art/rossella/edition/aim.webp",
+          "ppu": 5.9731,
+          "ground": 636.5,
+          "axis_x": 146.4,
+          "ticks": 9
+        },
+        {
+          "image": "art/rossella/edition/enter2.webp",
+          "ppu": 5.9303,
+          "ground": 616.5,
+          "axis_x": 197.7,
+          "ticks": 10
+        }
+      ]
+    }
   }
 }

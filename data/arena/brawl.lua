@@ -370,9 +370,11 @@ function brawl.fighterSelect()
 					say(FS.title, '?', x + PW / 2, y + PH / 2 - 10, 1.4, 200, 210, 235)
 				else
 					local f = r[s.fighter]
+					if arenaVault then arenaVault.viewer = s.kind == 2 and 'cpu' or nil end
 					if not (f and f.row and SS.portrait(f.row, x + 2, y + 13, PW - 4, PH - 27, k % 2 == 0 and -1 or 1)) then
 						say(FS.c, '...', x + PW / 2, y + PH / 2, .3, 150, 170, 200)
 					end
+					if arenaVault then arenaVault.viewer = nil end
 				end
 			else
 				say(FS.c, 'NOT PLAYING', x + PW / 2, y + PH / 2, .27, 170, 178, 200)

@@ -118,10 +118,20 @@ end
 
 -- small face (9000,0), loaded the way the select screen loads it
 local faces, bigs, boosted = {}, {}, {}
+-- pictures are kept per fighter and look (editions can have their own portrait: data/arena/vault.lua)
+local function lookKey(row, ch)
+	local v = arenaVault
+	if v and v.lookOn then
+		local ok, on = pcall(v.lookOn, ch.char_ref, v.viewer)
+		if ok and on then return row .. ':edition' end
+	end
+	return row
+end
 local function faceAnim(row)
 	local ch = main.t_selChars and main.t_selChars[row]
 	if not ch or ch.char_ref == nil then return nil end
-	if faces[row] then return faces[row], ch end
+	local key = lookKey(row, ch)
+	if faces[key] then return faces[key], ch end
 	if not boosted[row] then
 		boosted[row] = true
 		if main.f_preloadBoostChar then pcall(main.f_preloadBoostChar, ch.char_ref) end
@@ -136,7 +146,7 @@ local function faceAnim(row)
 		end
 	end
 	a = a or animGetPreloadedCharData(ch.char_ref, 9000, 0)
-	if a then animSetLayerno(a, 1) faces[row] = a end
+	if a then animSetLayerno(a, 1) faces[key] = a end
 	return a, ch
 end
 
@@ -157,10 +167,11 @@ end
 function S.portrait(row, x, y, w, h, facing, anchor)
 	local ch = main.t_selChars and main.t_selChars[row]
 	if not ch or ch.char_ref == nil then return false end
-	local a = bigs[row]
+	local key = lookKey(row, ch)
+	local a = bigs[key]
 	if a == nil then
 		a = animGetPreloadedCharData(ch.char_ref, 9000, 1) or false
-		bigs[row] = a
+		bigs[key] = a
 	end
 	if not a then return S.faceFit(row, x, y, w, h) end
 	local info = animGetSpriteInfo and animGetSpriteInfo(a)

@@ -32,6 +32,9 @@ Each file has a `.sha256` next to it to check the download.
 - **Super Stuntz is fully redrawn:** 60 hand-drawn poses replace his old cut-out sprites in every move. Triple Take is now jab, cross and spinning backfist, and Power Slide goes in low under the guard.
 - **Metatron is fully redrawn:** 60 hand-drawn poses replace his old cut-out sprites in every move, with all his wings, halo and staff in them. Seal of the Scribe and Metatron's Cube now throw his own spinning cube of light instead of a plain orb, and Wheel of the Throne sweeps the staff around him in an arc of light.
 - **Rossella is fully redrawn:** 60 hand-drawn poses replace her old cut-out sprites in every move. Ruin Step is now a run into three knife strikes, Spark Slide goes in low, and Sidearm fires a real pistol with recoil.
+- **A new look for Rossella's editions:** with the QuantumAI or Divine Edition she now fights with white hair and new gear in all 60 poses, with her own portrait, banners and Arcade ending. Plain keeps the original Rossella. Same moves and same hit boxes in every look.
+- **The Vault shows the fighter:** the look under the cursor is pictured next to the list before you equip or unlock it.
+- **Editions no longer go missing:** pressing Start during the first seconds of the title demo made the next match start without any editions.
 - **Close-up hits fixed:** several punches and kicks passed through an opponent standing right in front of you (Israel's and Super Stuntz's kicks above all). Every ground attack of all 19 fighters now connects at touching distance.
 - **Wings no longer hide your opponent:** next to Metatron, the archangels or the Angel of Death, the other fighter is drawn in front of the wings.
 - **Finishers you can see:** the white flash when a finisher wins the match lasted most of a second; it is now a short blink.

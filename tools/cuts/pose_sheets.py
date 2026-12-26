@@ -3,6 +3,7 @@
 
     python3 tools/cuts/pose_sheets.py cut <id>       cut every figure out (art/<id>/v3/<pose>.webp)
     python3 tools/cuts/pose_sheets.py scale <id>     work out how big each figure is drawn, relative to the first
+    (<id>:edition = a second set of sheets in art/<id>/edition/, worn by the fighter's QuantumAI and Divine editions)
     python3 tools/cuts/pose_sheets.py spec <id>      write specs/<id>.json "drawn", "loops" and "reach"
 
 art/<id>/v3/poses.json says what is on the sheets:
@@ -179,7 +180,7 @@ def armed(d, base, cut, at, hand, k=1.0, ink=()):
     """`base` with its knife cut away (`cut`: outlines) and a pistol in the fist: the grip goes behind the fingers
     (`hand`: outlines), the slide lies on top. `at` = top rear corner of the slide."""
     sys.path.insert(0, os.path.join(ROOT, "tools")); import hdfx
-    a = np.asarray(Image.open(os.path.join(d, base + ".webp")).convert("RGBA")).astype(np.float32); a[..., :3] *= a[..., 3:] / 255; g, gx, gy = hdfx.pistol(); h, w = a.shape[:2]
+    a = np.asarray(Image.open(os.path.join(d, base + ".webp")).convert("RGBA")).astype(np.float32); a[..., :3] *= a[..., 3:] / 255; g, gx, gy = hdfx.pistol(); a = cv2.copyMakeBorder(a, 0, 0, 0, max(0, int(at[0] + (g.shape[1] - gx) * k) + 4 - a.shape[1]), cv2.BORDER_CONSTANT); h, w = a.shape[:2]
     area = lambda polys: cv2.GaussianBlur(cv2.fillPoly(np.zeros((h, w), np.uint8), [np.int32(p) for p in polys], 255, cv2.LINE_AA), (0, 0), .6).astype(np.float32)[..., None] / 255
     a *= 1 - area(cut)
     if len(ink):        # the outline the cut took away
@@ -377,7 +378,8 @@ for _i in range(13):
 
 # ── commands ─────────────────────────────────────────────────────────────────
 def load(cid):
-    d = os.path.join(ROOT, "art", cid, "v3")
+    cid, _, edition = cid.partition(":")      # "rossella:edition" = the look her QuantumAI and Divine editions wear
+    d = os.path.join(ROOT, "art", cid, "edition" if edition else "v3")
     return d, json.load(open(os.path.join(d, "poses.json")))
 
 def cmd_cut(cid):
@@ -424,6 +426,9 @@ def cmd_scale(cid):
 
 def cmd_spec(cid):
     d, cfg = load(cid)
+    cid, _, edition = cid.partition(":")
+    if edition:     # same moves, frame for frame, as the plain look: only the pictures differ
+        cfg = dict(cfg, **{k: load(cid)[1].get(k, {}) for k in ("moves", "loops")})
     unit, scale = cfg["unit"], cfg["scale"]
     global OUT; OUT = json.load(open(os.path.join(ROOT, "specs", cid + ".json"))).get("rig_out", OUT)
     split = lambda m: {k: v for keys, v in m.items() for k in keys.split(",")}
@@ -460,7 +465,7 @@ def cmd_spec(cid):
         floor = cfg.get("ground", {}).get(name)
         floor = floor * s * k if floor is not None else h - 1.5 * k
         ground = floor + py - deep * unit * s * k
-        e = dict(image=f"art/{cid}/v3/{path}", ppu=round(unit * s * k, 4), ground=round(ground + extra.get("lift", 0) * unit * s * k, 1), axis_x=round(cfg["axis"][name] * s * k + px, 1))
+        e = dict(image=os.path.relpath(os.path.join(d, path), ROOT), ppu=round(unit * s * k, 4), ground=round(ground + extra.get("lift", 0) * unit * s * k, 1), axis_x=round(cfg["axis"][name] * s * k + px, 1))
         if extra.get("tilt"): e["tilt"] = extra["tilt"]
         if extra.get("tumble"): e["tilt"] = extra["tumble"]; e["pivot"] = 62      # turn about the waist, 62 units up
         if name in cfg.get("reach", {}):
@@ -475,11 +480,12 @@ def cmd_spec(cid):
     for ref, keys in by.items():
         drawn[",".join(keys)] = drawing(ref)
     spec_path = os.path.join(ROOT, "specs", cid + ".json"); spec = json.load(open(spec_path))
-    spec["drawn"] = drawn
-    spec["loops"] = {no: [dict(drawing(ref), ticks=t) for ref, t in fr] for no, fr in loops.items()}
+    look = spec.setdefault("edition", {}) if edition else spec
+    look["drawn"] = drawn
+    look["loops"] = {no: [dict(drawing(ref), ticks=t) for ref, t in fr] for no, fr in loops.items()}
     json.dump(spec, open(spec_path, "w"), indent=2, ensure_ascii=False); open(spec_path, "a").write("\n")
     used = {r.split("~")[0].split("@")[0].split("^")[0].split("*")[0].split("%")[0] for r in list(moves.values()) + [f[0] for v in loops.values() for f in v]}
-    print(f"{cid}: {len(drawn)} drawn entries, {len(spec['loops'])} loops; poses not used:", sorted(set(cfg["axis"]) - used) or "none")
+    print(f"{cid}: {len(drawn)} drawn entries, {len(look['loops'])} loops; poses not used:", sorted(set(cfg["axis"]) - used) or "none")
 
 if __name__ == "__main__":
     {"cut": cmd_cut, "scale": cmd_scale, "spec": cmd_spec}[sys.argv[1]](sys.argv[2])
