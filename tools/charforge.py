@@ -1580,6 +1580,7 @@ ctrl = 1
         s4 = None
     if s4:
         beam = s4.get("kind") == "beam"
+        bx, by = s4.get("mouth", [26, round(H * 0.8)])     # where the beam starts: units forward and up
         o.append(f"""; ── Special 4: {s4['name']} ({'a beam from the eyes' if beam else 'a fast ki-style blast'}) ─────────────────────
 [Statedef 1300]
 type = S
@@ -1600,7 +1601,7 @@ projanim = {1350 if beam else 1250}
 projhitanim = 3192
 projremanim = 3192
 projpriority = 1
-offset = {26 if beam else 34}, -{round(H * (0.8 if beam else 0.6))}
+offset = {bx if beam else 34}, -{by if beam else round(H * 0.6)}
 velocity = {0 if beam else 5.2}, 0
 projremovetime = {16 if beam else 120}
 projhits = {3 if beam else 1}
@@ -1627,7 +1628,7 @@ type = Explod
 trigger1 = AnimElem = 3
 anim = 3192
 postype = p1
-pos = 18, -{round(H * 0.8)}
+pos = {bx - 8}, -{by}
 sprpriority = 6
 ontop = 1
 
@@ -1635,7 +1636,7 @@ ontop = 1
 type = PalFX
 trigger1 = AnimElem = 3
 time = 8
-add = 30, 30, 30
+add = {"0, 0, 0" if "mouth" in s4 else "30, 30, 30"}
 mul = 256, 256, 256
 
 """}[State 1300, end]

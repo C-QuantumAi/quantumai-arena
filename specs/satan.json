@@ -36,7 +36,7 @@
     "portrait": "art/satan/portrait.png",
     "face": "art/satan/face.png",
     "source": "art/satan/source.jpg",
-    "sprites": "in-fight sprites from the side views of the pose sheet art/satan/v2/sheet.jpg (cut-outs in art/satan/v2/); select-screen portrait unchanged"
+    "sprites": "in-fight sprites drawn frame by frame from the pose sheets in art/satan/v3/; select-screen portrait unchanged"
   },
   "rig": "art/satan/rig-v2.json",
   "stats": {
@@ -78,6 +78,10 @@
         255,
         120,
         30
+      ],
+      "mouth": [
+        32,
+        81
       ]
     }
   },
@@ -90,85 +94,1263 @@
   "finisher_desc": "unblockable grab: slams that split the ground and loose hellfire",
   "theme": "hellfire",
   "drawn": {
-    "120,130,131,154,155,150,151": {
-      "image": "art/satan/v2/side-hd.png",
-      "ppu": 5.6,
-      "ground": 760,
-      "axis_x": 480,
-      "tilt": 2
+    "5-0,188-0,191-13,5005-2,5015-2": {
+      "image": "art/satan/v3/frames/stand1-hd.webp",
+      "ppu": 4.82,
+      "ground": 661.5,
+      "axis_x": 340.0
     },
-    "41,42,43": {
-      "image": "art/satan/v2/side-hd.png",
-      "ppu": 5.6,
-      "ground": 760,
-      "axis_x": 480,
-      "tilt": -4
+    "5-1,12-1,47-1,188-1,186-3,190-4,193-15,191-14,5200-3,5900": {
+      "image": "art/satan/v3/frames/stand2-hd.webp",
+      "ppu": 4.6706,
+      "ground": 639.5,
+      "axis_x": 327.5
     },
-    "44,45,46": {
-      "image": "art/satan/v2/side-hd.png",
-      "ppu": 5.6,
-      "ground": 760,
-      "axis_x": 480,
-      "tilt": 3
+    "6,10,12-0,40-0,47-0,190-1,193-14,197-2,400-0,400-2,410-0,410-2,420-2,430-0,430-2,440-0,440-2,1000-5,3000-7,3110-12,5120-3,5200-2": {
+      "image": "art/satan/v3/frames/crouch-hd.webp",
+      "ppu": 4.8489,
+      "ground": 560.5,
+      "axis_x": 296.8
     },
-    "192": {
-      "image": "art/satan/v2/side-hd.png",
-      "ppu": 5.6,
-      "ground": 760,
-      "axis_x": 480
+    "40-1,187,610-0,3110-10": {
+      "image": "art/satan/v3/frames/jump1-hd.webp",
+      "ppu": 4.8104,
+      "ground": 641.5,
+      "axis_x": 274.4
     },
-    "5000,5001,5002": {
-      "image": "art/satan/v2/side-hd.png",
-      "ppu": 5.6,
-      "ground": 760,
-      "axis_x": 480,
-      "tilt": 8
+    "105": {
+      "image": "art/satan/v3/frames/jump3-hd.webp",
+      "ppu": 4.685,
+      "ground": 631.5,
+      "axis_x": 330.5,
+      "tilt": 6.0
     },
-    "5005": {
-      "image": "art/satan/v2/side-hd.png",
-      "ppu": 5.6,
-      "ground": 760,
-      "axis_x": 480,
-      "tilt": 3
+    "120,130,131,710": {
+      "image": "art/satan/v3/frames/guard-hd.webp",
+      "ppu": 4.6754,
+      "ground": 607.5,
+      "axis_x": 315.2
     },
-    "5010,5011,5012": {
-      "image": "art/satan/v2/side-hd.png",
-      "ppu": 5.6,
-      "ground": 760,
-      "axis_x": 480,
-      "tilt": -7
+    "140": {
+      "image": "art/satan/v3/frames/guardlow-hd.webp",
+      "ppu": 4.579,
+      "ground": 528.5,
+      "axis_x": 273.6
     },
-    "5015": {
-      "image": "art/satan/v2/side-hd.png",
-      "ppu": 5.6,
-      "ground": 760,
-      "axis_x": 480,
-      "tilt": -2
+    "150": {
+      "image": "art/satan/v3/frames/guard-hd.webp",
+      "ppu": 4.6754,
+      "ground": 607.5,
+      "axis_x": 315.2,
+      "tilt": 5.0
     },
-    "200-1,200-2,200-3,210-1,210-2,210-3,800,810-0,810-1,1100-1,1100-2,3100-2,3100-3,3110-0,3110-3,3000-1,3000-3,1200-1,1200-2,1200-3,3110-6": {
-      "image": "art/satan/v2/grapple-hd.png",
-      "ppu": 5.6,
-      "ground": 562,
-      "axis_x": 417
+    "151": {
+      "image": "art/satan/v3/frames/guard-hd.webp",
+      "ppu": 4.6754,
+      "ground": 607.5,
+      "axis_x": 315.2,
+      "tilt": 2.0
     },
-    "220-1,220-2,220-3,250-1,250-2,250-3,260-1,260-2,260-3,240-1,240-2,240-3,3000-5,3110-1,3110-4,3110-2,3110-5,3110-7": {
-      "image": "art/satan/v2/tailswing-hd.png",
-      "ppu": 5.6,
-      "ground": 557,
-      "axis_x": 428
+    "152": {
+      "image": "art/satan/v3/frames/guardlow-hd.webp",
+      "ppu": 4.579,
+      "ground": 528.5,
+      "axis_x": 273.6,
+      "tilt": 5.0
     },
-    "1000-2,1000-3": {
-      "image": "art/satan/v2/throw-hd.png",
-      "ppu": 5.6,
-      "ground": 564,
-      "axis_x": 403
+    "153": {
+      "image": "art/satan/v3/frames/guardlow-hd.webp",
+      "ppu": 4.579,
+      "ground": 528.5,
+      "axis_x": 273.6,
+      "tilt": 2.0
     },
-    "1300-2,1300-3,180,181,182,186,190-2,190-3,191,195,196": {
-      "image": "art/satan/v2/firebreath-hd.png",
-      "ppu": 5.6,
-      "ground": 564,
-      "axis_x": 425
+    "154,155,1000-2,1000-3,3000-5,3110-9": {
+      "image": "art/satan/v3/frames/rise2-hd.webp",
+      "ppu": 4.5,
+      "ground": 587.2,
+      "axis_x": 303.4,
+      "reach": [
+        9.3,
+        -130.5,
+        42.1,
+        -74.5
+      ]
+    },
+    "170,175": {
+      "image": "art/satan/v3/frames/timeover-hd.webp",
+      "ppu": 4.7091,
+      "ground": 630.5,
+      "axis_x": 312.6
+    },
+    "186-0,186-2,190-3": {
+      "image": "art/satan/v3/frames/enter2-hd.webp",
+      "ppu": 4.9839,
+      "ground": 659.5,
+      "axis_x": 332.9
+    },
+    "186-1,190-2": {
+      "image": "art/satan/v3/frames/win1-hd.webp",
+      "ppu": 4.8971,
+      "ground": 633.5,
+      "axis_x": 342.4
+    },
+    "190-0,193-13,260-2,3110-2,3110-5": {
+      "image": "art/satan/v3/frames/final-hd.webp",
+      "ppu": 4.5,
+      "ground": 452.2,
+      "axis_x": 364.1,
+      "reach": [
+        18.7,
+        -38.3,
+        57.5,
+        -0.5
+      ]
+    },
+    "192,600-0,600-2,610-2,630-0,630-2,640-2,1000-4,3000-6,5040-6,5040-7,5210-6,5210-7": {
+      "image": "art/satan/v3/frames/jump3-hd.webp",
+      "ppu": 4.685,
+      "ground": 631.5,
+      "axis_x": 330.5
+    },
+    "193-0,193-8,193-4": {
+      "image": "art/satan/v3/frames/walk1-hd.webp",
+      "ppu": 4.8634,
+      "ground": 634.5,
+      "axis_x": 343.1
+    },
+    "193-3,193-7,193-11": {
+      "image": "art/satan/v3/frames/enter1-hd.webp",
+      "ppu": 4.7911,
+      "ground": 652.5,
+      "axis_x": 342.9
+    },
+    "193-6,193-2,193-10": {
+      "image": "art/satan/v3/frames/walk3-hd.webp",
+      "ppu": 4.9694,
+      "ground": 654.5,
+      "axis_x": 335.1
+    },
+    "193-9,193-1,193-5": {
+      "image": "art/satan/v3/frames/walk2-hd.webp",
+      "ppu": 4.8007,
+      "ground": 657.5,
+      "axis_x": 338.6
+    },
+    "193-12,220-0,3110-1,3110-4": {
+      "image": "art/satan/v3/frames/hp1-hd.webp",
+      "ppu": 5.0755,
+      "ground": 666.5,
+      "axis_x": 394.9
+    },
+    "194,1200-1,1200-2,1200-3": {
+      "image": "art/satan/v3/frames/rush-hd.webp",
+      "ppu": 4.5,
+      "ground": 478.2,
+      "axis_x": 373.4,
+      "reach": [
+        27.0,
+        -83.4,
+        60.6,
+        -39.9
+      ]
+    },
+    "197-0,197-1,1200-0": {
+      "image": "art/satan/v3/frames/dash-hd.webp",
+      "ppu": 4.6947,
+      "ground": 584.5,
+      "axis_x": 321.4
+    },
+    "200-0,200-1,200-3,260-0": {
+      "image": "art/satan/v3/frames/lp1-hd.webp",
+      "ppu": 4.8827,
+      "ground": 663.5,
+      "axis_x": 349.5
+    },
+    "200-2,3000-1": {
+      "image": "art/satan/v3/frames/lp2-hd.webp",
+      "ppu": 4.8489,
+      "ground": 640.5,
+      "axis_x": 357.1,
+      "reach": [
+        30.1,
+        -95.8,
+        74.1,
+        -76.5
+      ]
+    },
+    "210-0,210-1,210-3,1100-0,3100-1": {
+      "image": "art/satan/v3/frames/mp1-hd.webp",
+      "ppu": 4.9839,
+      "ground": 619.5,
+      "axis_x": 439.4
+    },
+    "210-2,3000-2": {
+      "image": "art/satan/v3/frames/mp2-hd.webp",
+      "ppu": 5.1092,
+      "ground": 618.5,
+      "axis_x": 413.4,
+      "reach": [
+        22.8,
+        -79.6,
+        65.8,
+        -58.4
+      ]
+    },
+    "220-1,260-1": {
+      "image": "art/satan/v3/frames/hp1-hd.webp",
+      "ppu": 5.0755,
+      "ground": 666.5,
+      "axis_x": 394.9,
+      "tilt": -6.0
+    },
+    "220-2,3000-3": {
+      "image": "art/satan/v3/frames/hp2-hd.webp",
+      "ppu": 5.1092,
+      "ground": 602.5,
+      "axis_x": 418.7,
+      "reach": [
+        30.1,
+        -98.2,
+        63.7,
+        -60.9
+      ]
+    },
+    "220-3,260-3,3100-4,1100-3,1200-4": {
+      "image": "art/satan/v3/frames/hp3-hd.webp",
+      "ppu": 5.1092,
+      "ground": 584.5,
+      "axis_x": 408.1
+    },
+    "230-0,230-1,230-3": {
+      "image": "art/satan/v3/frames/lk1-hd.webp",
+      "ppu": 4.7863,
+      "ground": 659.5,
+      "axis_x": 297.9
+    },
+    "230-2": {
+      "image": "art/satan/v3/frames/lk2-hd.webp",
+      "ppu": 4.7718,
+      "ground": 660.5,
+      "axis_x": 299.0,
+      "reach": [
+        34.9,
+        -70.4,
+        64.7,
+        -45.5
+      ]
+    },
+    "240-0,240-1,240-3,270-0": {
+      "image": "art/satan/v3/frames/mk1-hd.webp",
+      "ppu": 4.8007,
+      "ground": 640.5,
+      "axis_x": 298.8
+    },
+    "240-2": {
+      "image": "art/satan/v3/frames/mk2-hd.webp",
+      "ppu": 4.8296,
+      "ground": 628.5,
+      "axis_x": 290.6,
+      "reach": [
+        31.1,
+        -71.4,
+        69.3,
+        -43.4
+      ]
+    },
+    "250-0,250-1,270-1": {
+      "image": "art/satan/v3/frames/hk1-hd.webp",
+      "ppu": 4.8248,
+      "ground": 646.5,
+      "axis_x": 365.4
+    },
+    "250-2,270-2,3000-4": {
+      "image": "art/satan/v3/frames/hk2-hd.webp",
+      "ppu": 4.7381,
+      "ground": 641.5,
+      "axis_x": 319.5,
+      "reach": [
+        25.9,
+        -110.9,
+        76.1,
+        -74.8
+      ]
+    },
+    "250-3,270-3": {
+      "image": "art/satan/v3/frames/hk3-hd.webp",
+      "ppu": 5.0273,
+      "ground": 626.5,
+      "axis_x": 380.7
+    },
+    "400-1": {
+      "image": "art/satan/v3/frames/clp-hd.webp",
+      "ppu": 4.7332,
+      "ground": 565.5,
+      "axis_x": 289.7,
+      "reach": [
+        34.2,
+        -67.6,
+        67.8,
+        -50.2
+      ]
+    },
+    "410-1,810-1,810-2": {
+      "image": "art/satan/v3/frames/toss-hd.webp",
+      "ppu": 4.5,
+      "ground": 524.2,
+      "axis_x": 368.8,
+      "reach": [
+        34.2,
+        -66.7,
+        75.3,
+        -37.7
+      ]
+    },
+    "420-0": {
+      "image": "art/satan/v3/frames/upper1-hd.webp",
+      "ppu": 4.6609,
+      "ground": 525.5,
+      "axis_x": 280.4
+    },
+    "420-1,1000-1": {
+      "image": "art/satan/v3/frames/upper2-hd.webp",
+      "ppu": 4.9598,
+      "ground": 633.5,
+      "axis_x": 313.8,
+      "reach": [
+        17.6,
+        -126.1,
+        41.9,
+        -65.5
+      ]
+    },
+    "430-1,440-1,450-1": {
+      "image": "art/satan/v3/frames/sweep2-hd.webp",
+      "ppu": 4.7911,
+      "ground": 506.5,
+      "axis_x": 288.3,
+      "reach": [
+        33.2,
+        -23.8,
+        65.1,
+        -1.6
+      ]
+    },
+    "450-0,450-2": {
+      "image": "art/satan/v3/frames/sweep1-hd.webp",
+      "ppu": 4.579,
+      "ground": 499.5,
+      "axis_x": 270.8
+    },
+    "600-1": {
+      "image": "art/satan/v3/frames/airp-hd.webp",
+      "ppu": 4.7429,
+      "ground": 623.5,
+      "axis_x": 305.0,
+      "reach": [
+        29.0,
+        -79.6,
+        60.6,
+        -43.5
+      ]
+    },
+    "610-1,3110-7,3110-11": {
+      "image": "art/satan/v3/frames/airh-hd.webp",
+      "ppu": 4.714,
+      "ground": 483.5,
+      "axis_x": 322.7,
+      "reach": [
+        20.7,
+        -46.6,
+        48.1,
+        -10.0
+      ]
+    },
+    "630-1,640-1": {
+      "image": "art/satan/v3/frames/airk-hd.webp",
+      "ppu": 4.767,
+      "ground": 603.5,
+      "axis_x": 262.1,
+      "reach": [
+        25.9,
+        -66.8,
+        67.8,
+        -43.2
+      ]
+    },
+    "640-0,5040-4,5040-5,5210-4,5210-5": {
+      "image": "art/satan/v3/frames/jump2-hd.webp",
+      "ppu": 4.6706,
+      "ground": 635.5,
+      "axis_x": 242.2
+    },
+    "700": {
+      "image": "art/satan/v3/frames/proj2-hd.webp",
+      "ppu": 4.5,
+      "ground": 544.2,
+      "axis_x": 350.1
+    },
+    "800,810-0,3100-2,3100-3,3110-0,3110-3": {
+      "image": "art/satan/v3/frames/grab-hd.webp",
+      "ppu": 4.5,
+      "ground": 521.2,
+      "axis_x": 373.4,
+      "reach": [
+        24.9,
+        -87.2,
+        72.0,
+        -61.5
+      ]
+    },
+    "1000-0,3110-8": {
+      "image": "art/satan/v3/frames/rise1-hd.webp",
+      "ppu": 4.5,
+      "ground": 487.2,
+      "axis_x": 401.5
+    },
+    "1100-1,1100-2,3110-6": {
+      "image": "art/satan/v3/frames/hook-hd.webp",
+      "ppu": 4.5,
+      "ground": 522.2,
+      "axis_x": 238.1,
+      "reach": [
+        30.1,
+        -81.8,
+        79.3,
+        -45.9
+      ]
+    },
+    "3000-0,3100-0,191-1,191-3,191-5,191-7,191-9,191-11,1300-0": {
+      "image": "art/satan/v3/frames/power-hd.webp",
+      "ppu": 4.5,
+      "ground": 539.2,
+      "axis_x": 378.1
+    },
+    "5000-0,5002-1": {
+      "image": "art/satan/v3/frames/hithigh-hd.webp",
+      "ppu": 5.0032,
+      "ground": 616.5,
+      "axis_x": 342.5,
+      "tilt": 4.0
+    },
+    "5000-1,5000-2,5005-0": {
+      "image": "art/satan/v3/frames/hithigh-hd.webp",
+      "ppu": 5.0032,
+      "ground": 616.5,
+      "axis_x": 342.5,
+      "tilt": 2.0
+    },
+    "5001-0": {
+      "image": "art/satan/v3/frames/hithigh-hd.webp",
+      "ppu": 5.0032,
+      "ground": 616.5,
+      "axis_x": 342.5,
+      "tilt": 6.0
+    },
+    "5001-1": {
+      "image": "art/satan/v3/frames/hithigh-hd.webp",
+      "ppu": 5.0032,
+      "ground": 616.5,
+      "axis_x": 342.5,
+      "tilt": 3.0
+    },
+    "5002-0": {
+      "image": "art/satan/v3/frames/hithigh-hd.webp",
+      "ppu": 5.0032,
+      "ground": 616.5,
+      "axis_x": 342.5,
+      "tilt": 8.0
+    },
+    "5005-1": {
+      "image": "art/satan/v3/frames/hithigh-hd.webp",
+      "ppu": 5.0032,
+      "ground": 616.5,
+      "axis_x": 342.5,
+      "tilt": -3.0
+    },
+    "5010-0,5012-1": {
+      "image": "art/satan/v3/frames/hitlow-hd.webp",
+      "ppu": 4.6031,
+      "ground": 563.5,
+      "axis_x": 303.7,
+      "tilt": -4.0
+    },
+    "5010-1,5010-2": {
+      "image": "art/satan/v3/frames/hitlow-hd.webp",
+      "ppu": 4.6031,
+      "ground": 563.5,
+      "axis_x": 303.7,
+      "tilt": -2.0
+    },
+    "5011-0": {
+      "image": "art/satan/v3/frames/hitlow-hd.webp",
+      "ppu": 4.6031,
+      "ground": 563.5,
+      "axis_x": 303.7,
+      "tilt": -6.0
+    },
+    "5011-1": {
+      "image": "art/satan/v3/frames/hitlow-hd.webp",
+      "ppu": 4.6031,
+      "ground": 563.5,
+      "axis_x": 303.7,
+      "tilt": -3.0
+    },
+    "5012-0": {
+      "image": "art/satan/v3/frames/hitlow-hd.webp",
+      "ppu": 4.6031,
+      "ground": 563.5,
+      "axis_x": 303.7,
+      "tilt": -8.0
+    },
+    "5015-0": {
+      "image": "art/satan/v3/frames/hitlow-hd.webp",
+      "ppu": 4.6031,
+      "ground": 563.5,
+      "axis_x": 303.7,
+      "tilt": -1.0
+    },
+    "5015-1": {
+      "image": "art/satan/v3/frames/hitlow-hd.webp",
+      "ppu": 4.6031,
+      "ground": 563.5,
+      "axis_x": 303.7,
+      "tilt": 2.0
+    },
+    "5020-0,5025-0": {
+      "image": "art/satan/v3/frames/getup-hd.webp",
+      "ppu": 4.8393,
+      "ground": 568.5,
+      "axis_x": 356.4,
+      "tilt": 7.0
+    },
+    "5020-1,5021,5022,5025-1": {
+      "image": "art/satan/v3/frames/getup-hd.webp",
+      "ppu": 4.8393,
+      "ground": 568.5,
+      "axis_x": 356.4,
+      "tilt": 3.0
+    },
+    "5030-0": {
+      "image": "art/satan/v3/frames/launched-hd.webp",
+      "ppu": 4.9357,
+      "ground": 596.5,
+      "axis_x": 322.6
+    },
+    "5030-1,5040-2,5040-3,5210-2,5210-3": {
+      "image": "art/satan/v3/frames/launched-hd.webp",
+      "ppu": 4.9357,
+      "ground": 596.5,
+      "axis_x": 322.6,
+      "tilt": 8.0,
+      "pivot": 62
+    },
+    "5035-0": {
+      "image": "art/satan/v3/frames/launched-hd.webp",
+      "ppu": 4.9357,
+      "ground": 596.5,
+      "axis_x": 322.6,
+      "tilt": 14.0,
+      "pivot": 62
+    },
+    "5035-1,5040-0,5040-1,5210-0,5210-1": {
+      "image": "art/satan/v3/frames/launched-hd.webp",
+      "ppu": 4.9357,
+      "ground": 596.5,
+      "axis_x": 322.6,
+      "tilt": 20.0,
+      "pivot": 62
+    },
+    "5035-2": {
+      "image": "art/satan/v3/frames/launched-hd.webp",
+      "ppu": 4.9357,
+      "ground": 596.5,
+      "axis_x": 322.6,
+      "tilt": 26.0,
+      "pivot": 62
+    },
+    "5050-0": {
+      "image": "art/satan/v3/frames/launched-hd.webp",
+      "ppu": 4.9357,
+      "ground": 596.5,
+      "axis_x": 322.6,
+      "tilt": 32.0,
+      "pivot": 62
+    },
+    "5050-1": {
+      "image": "art/satan/v3/frames/launched-hd.webp",
+      "ppu": 4.9357,
+      "ground": 596.5,
+      "axis_x": 322.6,
+      "tilt": 38.0,
+      "pivot": 62
+    },
+    "5050-2": {
+      "image": "art/satan/v3/frames/launched-hd.webp",
+      "ppu": 4.9357,
+      "ground": 596.5,
+      "axis_x": 322.6,
+      "tilt": 44.0,
+      "pivot": 62
+    },
+    "5050-3": {
+      "image": "art/satan/v3/frames/launched-hd.webp",
+      "ppu": 4.9357,
+      "ground": 596.5,
+      "axis_x": 322.6,
+      "tilt": 40.0,
+      "pivot": 62
+    },
+    "5051-0": {
+      "image": "art/satan/v3/frames/launched-hd.webp",
+      "ppu": 4.9357,
+      "ground": 596.5,
+      "axis_x": 322.6,
+      "tilt": 48.0,
+      "pivot": 62
+    },
+    "5051-1": {
+      "image": "art/satan/v3/frames/launched-hd.webp",
+      "ppu": 4.9357,
+      "ground": 596.5,
+      "axis_x": 322.6,
+      "tilt": 54.0,
+      "pivot": 62
+    },
+    "5070-0": {
+      "image": "art/satan/v3/frames/hitlow-hd.webp",
+      "ppu": 4.6031,
+      "ground": 563.5,
+      "axis_x": 303.7,
+      "tilt": 8.0
+    },
+    "5070-1,5080-1": {
+      "image": "art/satan/v3/frames/launched-hd.webp",
+      "ppu": 4.9357,
+      "ground": 596.5,
+      "axis_x": 322.6,
+      "tilt": 30.0,
+      "pivot": 62
+    },
+    "5070-2,5080-2": {
+      "image": "art/satan/v3/frames/launched-hd.webp",
+      "ppu": 4.9357,
+      "ground": 596.5,
+      "axis_x": 322.6,
+      "tilt": 50.0,
+      "pivot": 62
+    },
+    "5080-0": {
+      "image": "art/satan/v3/frames/launched-hd.webp",
+      "ppu": 4.9357,
+      "ground": 596.5,
+      "axis_x": 322.6,
+      "tilt": 10.0,
+      "pivot": 62
+    },
+    "5090": {
+      "image": "art/satan/v3/frames/launched-hd.webp",
+      "ppu": 4.9357,
+      "ground": 596.5,
+      "axis_x": 322.6,
+      "tilt": 24.0,
+      "pivot": 62
+    },
+    "5160": {
+      "image": "art/satan/v3/frames/launched-hd.webp",
+      "ppu": 4.9357,
+      "ground": 596.5,
+      "axis_x": 322.6,
+      "tilt": 62.0,
+      "pivot": 62
+    },
+    "5100,5170": {
+      "image": "art/satan/v3/frames/lying-hd.webp",
+      "ppu": 4.82,
+      "ground": 221.5,
+      "axis_x": 340.0
+    },
+    "5101-0": {
+      "image": "art/satan/v3/frames/lying-hd.webp",
+      "ppu": 4.82,
+      "ground": 216.6,
+      "axis_x": 340.0
+    },
+    "5101-1,5110,5150,5120-0": {
+      "image": "art/satan/v3/frames/lying-hd.webp",
+      "ppu": 4.82,
+      "ground": 207.0,
+      "axis_x": 340.0
+    },
+    "5120-1,5200-0": {
+      "image": "art/satan/v3/frames/defeated-hd.webp",
+      "ppu": 4.7573,
+      "ground": 487.5,
+      "axis_x": 394.8
+    },
+    "5120-2,5200-1": {
+      "image": "art/satan/v3/frames/getup-hd.webp",
+      "ppu": 4.8393,
+      "ground": 568.5,
+      "axis_x": 356.4
+    },
+    "191-0,191-2,191-4,191-6,191-8,191-10,191-12": {
+      "image": "art/satan/v3/frames/power-hd.webp",
+      "ppu": 4.5,
+      "ground": 543.7,
+      "axis_x": 378.1
+    },
+    "1300-1": {
+      "image": "art/satan/v3/frames/power-hd.webp",
+      "ppu": 4.5,
+      "ground": 539.2,
+      "axis_x": 378.1,
+      "tilt": 5.0
+    },
+    "1300-2,1300-3": {
+      "image": "art/satan/v3/frames/breath-hd.webp",
+      "ppu": 4.5,
+      "ground": 507.2,
+      "axis_x": 378.1
+    },
+    "1300-4": {
+      "image": "art/satan/v3/frames/proj1-hd.webp",
+      "ppu": 4.5,
+      "ground": 564.2,
+      "axis_x": 354.8
     }
   },
-  "rig_out": 3.6
+  "loops": {
+    "0": [
+      {
+        "image": "art/satan/v3/frames/stand2-hd.webp",
+        "ppu": 4.6706,
+        "ground": 639.5,
+        "axis_x": 327.5,
+        "ticks": 8
+      },
+      {
+        "image": "art/satan/v3/frames/stand2-b1.webp",
+        "ppu": 4.6706,
+        "ground": 641.5,
+        "axis_x": 329.5,
+        "ticks": 8
+      },
+      {
+        "image": "art/satan/v3/frames/stand2-b2.webp",
+        "ppu": 4.6706,
+        "ground": 643.5,
+        "axis_x": 330.5,
+        "ticks": 8
+      },
+      {
+        "image": "art/satan/v3/frames/stand2-b3.webp",
+        "ppu": 4.6706,
+        "ground": 644.5,
+        "axis_x": 331.5,
+        "ticks": 10
+      },
+      {
+        "image": "art/satan/v3/frames/stand2-b2.webp",
+        "ppu": 4.6706,
+        "ground": 643.5,
+        "axis_x": 330.5,
+        "ticks": 8
+      },
+      {
+        "image": "art/satan/v3/frames/stand2-b1.webp",
+        "ppu": 4.6706,
+        "ground": 641.5,
+        "axis_x": 329.5,
+        "ticks": 8
+      }
+    ],
+    "11": [
+      {
+        "image": "art/satan/v3/frames/crouch-hd.webp",
+        "ppu": 4.8489,
+        "ground": 560.5,
+        "axis_x": 296.8,
+        "ticks": 9
+      },
+      {
+        "image": "art/satan/v3/frames/crouch-b1.webp",
+        "ppu": 4.8489,
+        "ground": 562.5,
+        "axis_x": 297.8,
+        "ticks": 9
+      },
+      {
+        "image": "art/satan/v3/frames/crouch-b2.webp",
+        "ppu": 4.8489,
+        "ground": 564.5,
+        "axis_x": 297.8,
+        "ticks": 9
+      },
+      {
+        "image": "art/satan/v3/frames/crouch-b3.webp",
+        "ppu": 4.8489,
+        "ground": 565.5,
+        "axis_x": 297.8,
+        "ticks": 11
+      },
+      {
+        "image": "art/satan/v3/frames/crouch-b2.webp",
+        "ppu": 4.8489,
+        "ground": 564.5,
+        "axis_x": 297.8,
+        "ticks": 9
+      },
+      {
+        "image": "art/satan/v3/frames/crouch-b1.webp",
+        "ppu": 4.8489,
+        "ground": 562.5,
+        "axis_x": 297.8,
+        "ticks": 9
+      }
+    ],
+    "20": [
+      {
+        "image": "art/satan/v3/frames/walk1-hd.webp",
+        "ppu": 4.8634,
+        "ground": 634.5,
+        "axis_x": 343.1,
+        "ticks": 6
+      },
+      {
+        "image": "art/satan/v3/frames/walk2-hd.webp",
+        "ppu": 4.8007,
+        "ground": 657.5,
+        "axis_x": 338.6,
+        "ticks": 6
+      },
+      {
+        "image": "art/satan/v3/frames/walk3-hd.webp",
+        "ppu": 4.9694,
+        "ground": 654.5,
+        "axis_x": 335.1,
+        "ticks": 6
+      },
+      {
+        "image": "art/satan/v3/frames/walk4-hd.webp",
+        "ppu": 4.8007,
+        "ground": 656.5,
+        "axis_x": 343.6,
+        "ticks": 6
+      }
+    ],
+    "21": [
+      {
+        "image": "art/satan/v3/frames/walk4-hd.webp",
+        "ppu": 4.8007,
+        "ground": 656.5,
+        "axis_x": 343.6,
+        "ticks": 7
+      },
+      {
+        "image": "art/satan/v3/frames/walk3-hd.webp",
+        "ppu": 4.9694,
+        "ground": 654.5,
+        "axis_x": 335.1,
+        "ticks": 7
+      },
+      {
+        "image": "art/satan/v3/frames/walk2-hd.webp",
+        "ppu": 4.8007,
+        "ground": 657.5,
+        "axis_x": 338.6,
+        "ticks": 7
+      },
+      {
+        "image": "art/satan/v3/frames/walk1-hd.webp",
+        "ppu": 4.8634,
+        "ground": 634.5,
+        "axis_x": 343.1,
+        "ticks": 7
+      }
+    ],
+    "41": [
+      {
+        "image": "art/satan/v3/frames/jump1-hd.webp",
+        "ppu": 4.8104,
+        "ground": 641.5,
+        "axis_x": 274.4,
+        "ticks": 10
+      },
+      {
+        "image": "art/satan/v3/frames/jump2-hd.webp",
+        "ppu": 4.6706,
+        "ground": 635.5,
+        "axis_x": 242.2,
+        "ticks": -1
+      }
+    ],
+    "42": [
+      {
+        "image": "art/satan/v3/frames/jump1-hd.webp",
+        "ppu": 4.8104,
+        "ground": 641.5,
+        "axis_x": 274.4,
+        "ticks": 10
+      },
+      {
+        "image": "art/satan/v3/frames/jump2-hd.webp",
+        "ppu": 4.6706,
+        "ground": 635.5,
+        "axis_x": 242.2,
+        "ticks": -1
+      }
+    ],
+    "43": [
+      {
+        "image": "art/satan/v3/frames/jump1-hd.webp",
+        "ppu": 4.8104,
+        "ground": 641.5,
+        "axis_x": 274.4,
+        "ticks": 10
+      },
+      {
+        "image": "art/satan/v3/frames/jump2-hd.webp",
+        "ppu": 4.6706,
+        "ground": 635.5,
+        "axis_x": 242.2,
+        "ticks": -1
+      }
+    ],
+    "44": [
+      {
+        "image": "art/satan/v3/frames/jump2-hd.webp",
+        "ppu": 4.6706,
+        "ground": 635.5,
+        "axis_x": 242.2,
+        "ticks": 6
+      },
+      {
+        "image": "art/satan/v3/frames/jump3-hd.webp",
+        "ppu": 4.685,
+        "ground": 631.5,
+        "axis_x": 330.5,
+        "ticks": -1
+      }
+    ],
+    "45": [
+      {
+        "image": "art/satan/v3/frames/jump2-hd.webp",
+        "ppu": 4.6706,
+        "ground": 635.5,
+        "axis_x": 242.2,
+        "ticks": 6
+      },
+      {
+        "image": "art/satan/v3/frames/jump3-hd.webp",
+        "ppu": 4.685,
+        "ground": 631.5,
+        "axis_x": 330.5,
+        "ticks": -1
+      }
+    ],
+    "46": [
+      {
+        "image": "art/satan/v3/frames/jump3-hd.webp",
+        "ppu": 4.685,
+        "ground": 631.5,
+        "axis_x": 330.5,
+        "ticks": -1
+      }
+    ],
+    "100": [
+      {
+        "image": "art/satan/v3/frames/dash-hd.webp",
+        "ppu": 4.6947,
+        "ground": 584.5,
+        "axis_x": 321.4,
+        "ticks": 4
+      },
+      {
+        "image": "art/satan/v3/frames/rush-hd.webp",
+        "ppu": 4.5,
+        "ground": 487.2,
+        "axis_x": 373.4,
+        "reach": [
+          27.0,
+          -83.4,
+          60.6,
+          -39.9
+        ],
+        "ticks": 4
+      },
+      {
+        "image": "art/satan/v3/frames/dash-hd.webp",
+        "ppu": 4.6947,
+        "ground": 589.2,
+        "axis_x": 321.4,
+        "ticks": 4
+      },
+      {
+        "image": "art/satan/v3/frames/rush-hd.webp",
+        "ppu": 4.5,
+        "ground": 491.7,
+        "axis_x": 373.4,
+        "reach": [
+          27.0,
+          -83.4,
+          60.6,
+          -39.9
+        ],
+        "ticks": 4
+      }
+    ],
+    "180": [
+      {
+        "image": "art/satan/v3/frames/win1-hd.webp",
+        "ppu": 4.8971,
+        "ground": 633.5,
+        "axis_x": 342.4,
+        "ticks": 9
+      },
+      {
+        "image": "art/satan/v3/frames/win1-b1.webp",
+        "ppu": 4.8971,
+        "ground": 635.5,
+        "axis_x": 343.4,
+        "ticks": 9
+      },
+      {
+        "image": "art/satan/v3/frames/win1-b2.webp",
+        "ppu": 4.8971,
+        "ground": 636.5,
+        "axis_x": 344.4,
+        "ticks": 9
+      },
+      {
+        "image": "art/satan/v3/frames/win1-b3.webp",
+        "ppu": 4.8971,
+        "ground": 638.5,
+        "axis_x": 345.4,
+        "ticks": 11
+      },
+      {
+        "image": "art/satan/v3/frames/win1-b2.webp",
+        "ppu": 4.8971,
+        "ground": 636.5,
+        "axis_x": 344.4,
+        "ticks": 9
+      },
+      {
+        "image": "art/satan/v3/frames/win1-b1.webp",
+        "ppu": 4.8971,
+        "ground": 635.5,
+        "axis_x": 343.4,
+        "ticks": 9
+      }
+    ],
+    "181": [
+      {
+        "image": "art/satan/v3/frames/win2-hd.webp",
+        "ppu": 4.8296,
+        "ground": 657.5,
+        "axis_x": 337.7,
+        "ticks": 9
+      },
+      {
+        "image": "art/satan/v3/frames/win2-b1.webp",
+        "ppu": 4.8296,
+        "ground": 659.5,
+        "axis_x": 339.7,
+        "ticks": 9
+      },
+      {
+        "image": "art/satan/v3/frames/win2-b2.webp",
+        "ppu": 4.8296,
+        "ground": 660.5,
+        "axis_x": 340.7,
+        "ticks": 9
+      },
+      {
+        "image": "art/satan/v3/frames/win2-b3.webp",
+        "ppu": 4.8296,
+        "ground": 662.5,
+        "axis_x": 341.7,
+        "ticks": 11
+      },
+      {
+        "image": "art/satan/v3/frames/win2-b2.webp",
+        "ppu": 4.8296,
+        "ground": 660.5,
+        "axis_x": 340.7,
+        "ticks": 9
+      },
+      {
+        "image": "art/satan/v3/frames/win2-b1.webp",
+        "ppu": 4.8296,
+        "ground": 659.5,
+        "axis_x": 339.7,
+        "ticks": 9
+      }
+    ],
+    "182": [
+      {
+        "image": "art/satan/v3/frames/stand2-hd.webp",
+        "ppu": 4.6706,
+        "ground": 639.5,
+        "axis_x": 327.5,
+        "ticks": 6
+      },
+      {
+        "image": "art/satan/v3/frames/power-hd.webp",
+        "ppu": 4.5,
+        "ground": 543.7,
+        "axis_x": 378.1,
+        "ticks": 4
+      },
+      {
+        "image": "art/satan/v3/frames/power-hd.webp",
+        "ppu": 4.5,
+        "ground": 539.2,
+        "axis_x": 378.1,
+        "ticks": 4
+      },
+      {
+        "image": "art/satan/v3/frames/power-hd.webp",
+        "ppu": 4.5,
+        "ground": 543.7,
+        "axis_x": 378.1,
+        "ticks": 4
+      },
+      {
+        "image": "art/satan/v3/frames/power-hd.webp",
+        "ppu": 4.5,
+        "ground": 539.2,
+        "axis_x": 378.1,
+        "ticks": 4
+      },
+      {
+        "image": "art/satan/v3/frames/power-hd.webp",
+        "ppu": 4.5,
+        "ground": 543.7,
+        "axis_x": 378.1,
+        "ticks": 4
+      },
+      {
+        "image": "art/satan/v3/frames/power-hd.webp",
+        "ppu": 4.5,
+        "ground": 539.2,
+        "axis_x": 378.1,
+        "ticks": 4
+      },
+      {
+        "image": "art/satan/v3/frames/power-hd.webp",
+        "ppu": 4.5,
+        "ground": 543.7,
+        "axis_x": 378.1,
+        "ticks": 4
+      },
+      {
+        "image": "art/satan/v3/frames/power-hd.webp",
+        "ppu": 4.5,
+        "ground": 539.2,
+        "axis_x": 378.1,
+        "ticks": 4
+      },
+      {
+        "image": "art/satan/v3/frames/power-hd.webp",
+        "ppu": 4.5,
+        "ground": 543.7,
+        "axis_x": 378.1,
+        "ticks": 4
+      },
+      {
+        "image": "art/satan/v3/frames/power-hd.webp",
+        "ppu": 4.5,
+        "ground": 539.2,
+        "axis_x": 378.1,
+        "ticks": 4
+      },
+      {
+        "image": "art/satan/v3/frames/taunt-hd.webp",
+        "ppu": 4.9164,
+        "ground": 675.5,
+        "axis_x": 334.6,
+        "ticks": 34
+      },
+      {
+        "image": "art/satan/v3/frames/win3-hd.webp",
+        "ppu": 4.8827,
+        "ground": 655.5,
+        "axis_x": 334.3,
+        "ticks": -1
+      }
+    ],
+    "195": [
+      {
+        "image": "art/satan/v3/frames/guard-hd.webp",
+        "ppu": 4.6754,
+        "ground": 607.5,
+        "axis_x": 315.2,
+        "ticks": 3
+      },
+      {
+        "image": "art/satan/v3/frames/power-hd.webp",
+        "ppu": 4.5,
+        "ground": 539.2,
+        "axis_x": 378.1,
+        "ticks": 3
+      },
+      {
+        "image": "art/satan/v3/frames/power-hd.webp",
+        "ppu": 4.5,
+        "ground": 543.7,
+        "axis_x": 378.1,
+        "ticks": 3
+      }
+    ],
+    "196": [
+      {
+        "image": "art/satan/v3/frames/power-hd.webp",
+        "ppu": 4.5,
+        "ground": 543.7,
+        "axis_x": 378.1,
+        "ticks": 3
+      },
+      {
+        "image": "art/satan/v3/frames/power-hd.webp",
+        "ppu": 4.5,
+        "ground": 539.2,
+        "axis_x": 378.1,
+        "ticks": 3
+      }
+    ],
+    "5300": [
+      {
+        "image": "art/satan/v3/frames/dizzy-hd.webp",
+        "ppu": 4.7863,
+        "ground": 656.5,
+        "axis_x": 315.8,
+        "tilt": 2.0,
+        "ticks": 9
+      },
+      {
+        "image": "art/satan/v3/frames/dizzy-hd.webp",
+        "ppu": 4.7863,
+        "ground": 656.5,
+        "axis_x": 315.8,
+        "ticks": 7
+      },
+      {
+        "image": "art/satan/v3/frames/dizzy-hd.webp",
+        "ppu": 4.7863,
+        "ground": 656.5,
+        "axis_x": 315.8,
+        "tilt": -2.0,
+        "ticks": 9
+      },
+      {
+        "image": "art/satan/v3/frames/dizzy-hd.webp",
+        "ppu": 4.7863,
+        "ground": 656.5,
+        "axis_x": 315.8,
+        "ticks": 7
+      }
+    ]
+  }
 }

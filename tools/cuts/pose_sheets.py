@@ -16,6 +16,7 @@ art/<id>/v3/poses.json says what is on the sheets:
             before trimming, i.e. from the figure's box on the sheet)
     pale    {pose: [[x, y], ...]}  soft grey paper between dark shapes, thinned out instead of cut (as gaps)
     erase   {pose: [[[x, y], ...], ...]}  outlines around faded, smudged bits to drop (as gaps)
+    specks  true for a fighter with nothing white on him: clears the last pinpricks of paper
     flip    [poses]  drawn the wrong way round (mirrored after cutting)
     graft   {new pose: {"base": pose, "parts": [...]}}  a drawing made from two others (see graft)
     reach   {pose: [x0, y0, x1, y1]}  the blade / fist / boot that hits (same units as axis)
@@ -24,6 +25,7 @@ art/<id>/v3/poses.json says what is on the sheets:
     fire    {"still": file, "swing": file, "axis": [hilt, tip in the file], "swings": {pose: 1 / -1}, "size": {pose: n}}
             painted fire laid along the blade; "swing" is the fire with a trail, on the side given
     far     0-1, how much darker to make the far wing and limbs that are drawn faded towards the paper
+    unfade  0-1, how much of the white mixed into the tail and far limbs to take out again
     halo    {pose: [x, y of the crown, tilt of the head in degrees (+ = bowed)]}
     sway    {pose: [{"root": [x, y], "deg": n, "poly": [...]}]}  wings that beat with the breath
 MOVES below says which drawing plays in which animation frame; it is the same for every fighter on
@@ -56,7 +58,7 @@ def figures(a):
             rows.append([i])
     return [(i, *map(int, st[i, :4])) for r in rows for i in sorted(r, key=lambda i: st[i, 0])], lab
 
-def cut_figure(a, lab, fig, others, gaps=(), pad=6, pale=(), erase=()):
+def cut_figure(a, lab, fig, others, gaps=(), pad=6, pale=(), erase=(), specks=False):
     """One figure as RGBA: only its own pixels, paper made clear, edge pixels unmixed from white."""
     me, x, y, w, h = fig
     H, W = a.shape[:2]
@@ -107,6 +109,10 @@ def cut_figure(a, lab, fig, others, gaps=(), pad=6, pale=(), erase=()):
         al[soft] = np.clip((ds[soft] - 10) / (245 - dark.min(2)[soft]), 0, 1); rgb[soft] = dark[soft]
     for poly in erase:      # a far limb the painter left smudged: only its faded grey goes, never the dark inks around it
         m = np.zeros(d.shape, np.uint8); cv2.fillPoly(m, [np.int32(poly) + [x - x0, y - y0]], 1); q = (m > 0) & (cv2.GaussianBlur(c.min(2), (0, 0), 1) > 58); al[cv2.dilate(q.astype(np.uint8), k3) * m > 0] = 0
+    if specks:      # nothing on this fighter is white: pinpricks of paper between the inks go
+        n, l, st, _ = cv2.connectedComponentsWithStats(((rgb.min(2) > 165) & (rgb.max(2) - rgb.min(2) < 30) & (al > .3)).astype(np.uint8), connectivity=8)
+        for i in range(1, n):
+            if st[i, 4] < 14: al[(cv2.dilate((l == i).astype(np.uint8), k3) > 0) & (rgb.min(2) > 120)] = 0
     _, l, st, _ = cv2.connectedComponentsWithStats((al > .12).astype(np.uint8), connectivity=8)
     al[l != 1 + int(np.argmax(st[1:, 4]))] = 0
     out = np.dstack([rgb, al * 255]).round().astype(np.uint8)
@@ -182,6 +188,13 @@ def deepen(im, far, blade, s):
         m = np.zeros(al.shape, np.uint8); g, q = [tuple(int(v * s) for v in blade[i:i + 2]) for i in (0, 2)]; cv2.line(m, g, q, 255, int(44 * s)); t *= 1 - cv2.GaussianBlur(m, (0, 0), 4 * s) / 255.
     a[..., :3] *= 1 - (far * t)[..., None]
     return Image.fromarray(a.round().astype(np.uint8), "RGBA")
+
+def unfade(im, amount, s):
+    """Tail and far limbs drawn washed out towards the white paper get their ink back: how light the darkest line
+    nearby is tells how much white was mixed in; `amount` (0-1) of it is taken out."""
+    a = np.asarray(im).astype(np.float32); mn = a[..., :3].min(2); mn[a[..., 3] < 128] = 255; r = max(3, int(round(9 * s))); k = cv2.getStructuringElement(cv2.MORPH_ELLIPSE, (2 * r + 1, 2 * r + 1))
+    f = cv2.GaussianBlur(np.minimum(cv2.dilate(cv2.erode(mn, k), k), 150), (0, 0), 1.6 * s); f = (np.clip((f - 14) / 255, 0, .45) * amount)[..., None]
+    a[..., :3] = np.clip((a[..., :3] - 255 * f) / (1 - f), 0, 255); return Image.fromarray(a.round().astype(np.uint8), "RGBA")
 
 # ── light: burning blades and halos ───────────────────────────────────────────
 _files = {}
@@ -325,7 +338,7 @@ def cmd_cut(cid):
         if len(figs) != len(sh["poses"]):
             sys.exit(f"{sh['file']}: found {len(figs)} figures, poses.json names {len(sh['poses'])}")
         for f, name in zip(figs, sh["poses"]):
-            im = cut_figure(a, lab, f, [g[0] for g in figs if g[0] != f[0]], cfg.get("gaps", {}).get(name, ()), pale=cfg.get("pale", {}).get(name, ()), erase=cfg.get("erase", {}).get(name, ()))
+            im = cut_figure(a, lab, f, [g[0] for g in figs if g[0] != f[0]], cfg.get("gaps", {}).get(name, ()), pale=cfg.get("pale", {}).get(name, ()), erase=cfg.get("erase", {}).get(name, ()), specks=cfg.get("specks", False))
             im.save(os.path.join(d, name + ".webp"), quality=96, method=5, alpha_quality=100)
             print(name, im.size)
     for name in cfg.get("flip", ()):
@@ -360,6 +373,7 @@ def cmd_scale(cid):
 def cmd_spec(cid):
     d, cfg = load(cid)
     unit, scale = cfg["unit"], cfg["scale"]
+    global OUT; OUT = json.load(open(os.path.join(ROOT, "specs", cid + ".json"))).get("rig_out", OUT)
     split = lambda m: {k: v for keys, v in m.items() for k in keys.split(",")}
     moves = {k: v for k, v in dict(split(MOVES), **split(cfg.get("moves", {}))).items() if v}; loops = dict(LOOPS, **{k: [tuple(f) for f in v] for k, v in cfg.get("loops", {}).items()})
     made = {}; order = [p for sh in cfg["sheets"] for p in sh["poses"]] + list(cfg.get("graft", {}))
@@ -374,10 +388,11 @@ def cmd_spec(cid):
             im = Image.open(os.path.join(d, name + ".webp")).convert("RGBA"); px = py = 0; k = 1.0; h = im.height
             if unit * s < OUT:     # a figure drawn small: enlarge it cleanly instead of leaving that to the game
                 k = OUT / (unit * s); im = SC.hd_upscale(im, k); h = im.height
+            if cfg.get("unfade"): im = unfade(im, cfg["unfade"], s * k)
             if cfg.get("far"):
                 im = deepen(im, cfg["far"], cfg.get("blade", {}).get(name), s * k)
             plain = im; im, px, py = dress(im, cfg, d, name, s * k, step if "breath" in extra else order.index(name) % 4)
-            lit = im is not plain or bool(cfg.get("far"))
+            lit = im is not plain or bool(cfg.get("far") or cfg.get("unfade"))
             if step:
                 at = lambda q: (q[0] * s * k + px, q[1] * s * k + py)
                 wings = [(at(w["root"]), w["deg"], [at(q) for q in w["poly"]]) for w in cfg.get("sway", {}).get(name, ())]
