@@ -14,8 +14,8 @@ IntPersistIndex = 60
 FloatPersistIndex = 40
 
 [Size]
-xscale = 0.277778
-yscale = 0.277778
+xscale = 0.222222
+yscale = 0.222222
 ground.back = 15
 ground.front = 17
 air.back = 12
@@ -954,7 +954,7 @@ physics = N
 velset = 0,0
 
 [State 820, anim]
-type = ChangeAnim2
+type = ChangeAnim
 trigger1 = Time = 0
 value = 5000
 
@@ -965,7 +965,7 @@ physics = N
 velset = 0,0
 
 [State 821, hit]
-type = ChangeAnim2
+type = ChangeAnim
 trigger1 = Time = 0
 value = 5030
 
@@ -1212,13 +1212,38 @@ ctrl = 1
 type = S
 movetype = A
 physics = N
-anim = 810
+anim = 815
 poweradd = 80
 
 [State 1110, bind]
 type = TargetBind
-trigger1 = 1
+trigger1 = AnimElemTime(2) < 0
 pos = 22, 0
+
+[State 1110, overhead]
+type = TargetState
+trigger1 = AnimElem = 2
+value = 1122
+
+[State 1110, held]
+type = TargetBind
+trigger1 = AnimElemTime(2) >= 0 && AnimElemTime(3) < 0
+pos = 2, -66
+
+[State 1110, ground shakes]
+type = EnvShake
+trigger1 = AnimElemTime(3) = 8
+time = 16
+ampl = 6
+
+[State 1110, dust]
+type = Explod
+trigger1 = AnimElemTime(3) = 8
+anim = 3193
+postype = p1
+pos = 52, 0
+sprpriority = 4
+ownpal = 1
 
 [State 1110, toss]
 type = TargetState
@@ -1231,6 +1256,17 @@ trigger1 = AnimTime = 0
 value = 0
 ctrl = 1
 
+[Statedef 1122]
+type = A
+movetype = H
+physics = N
+velset = 0,0
+
+[State 1122, anim]
+type = ChangeAnim
+trigger1 = Time = 0
+value = 5160
+
 [Statedef 1121]
 type = A
 movetype = H
@@ -1238,7 +1274,7 @@ physics = N
 velset = 0,0
 
 [State 1121, anim]
-type = ChangeAnim2
+type = ChangeAnim
 trigger1 = Time = 0
 value = 5030
 
@@ -1252,7 +1288,7 @@ kill = 1
 type = VelSet
 trigger1 = Time = 0
 x = -4
-y = -8
+y = 7
 
 [State 1121, fall]
 type = SelfState
@@ -1359,7 +1395,7 @@ projanim = ifelse(map(arena_skin) = 2, 3306, ifelse(map(arena_skin) = 1, 3326, 1
 projhitanim = ifelse(map(arena_skin) = 2, 3301, ifelse(map(arena_skin) = 1, 3321, 3192))
 projremanim = ifelse(map(arena_skin) = 2, 3301, ifelse(map(arena_skin) = 1, 3321, 3192))
 projpriority = 1
-offset = 26, -86
+offset = 22, -103
 velocity = 0, 0
 projremovetime = 16
 projhits = 3
@@ -1386,7 +1422,7 @@ type = Explod
 trigger1 = AnimElem = 3
 anim = 3192
 postype = p1
-pos = 18, -86
+pos = 14, -103
 sprpriority = 6
 ontop = 1
 
@@ -1394,7 +1430,7 @@ ontop = 1
 type = PalFX
 trigger1 = AnimElem = 3
 time = 8
-add = 30, 30, 30
+add = 0, 0, 0
 mul = 256, 256, 256
 
 [State 1300, end]
@@ -2138,13 +2174,13 @@ velset = 0,0
 ctrl = 0
 
 [State 3150, a]
-type = ChangeAnim2
+type = ChangeAnim
 trigger1 = Time = 0
 trigger2 = Time % 10 = 0
 value = 5000
 
 [State 3150, b]
-type = ChangeAnim2
+type = ChangeAnim
 trigger1 = Time % 10 = 5
 value = 5010
 
@@ -2162,7 +2198,7 @@ velset = 0,0
 ctrl = 0
 
 [State 3160, anim]
-type = ChangeAnim2
+type = ChangeAnim
 trigger1 = Time = 0
 value = 5030
 
@@ -2411,7 +2447,7 @@ projid = 7400
 projanim = 7311
 projhitanim = 7320
 projremanim = -1
-projscale = 0.277778, 0.277778
+projscale = 0.222222, 0.222222
 projpriority = 3
 offset = 18, -62
 velocity = 4.6, -2.6
@@ -2447,7 +2483,7 @@ projid = 7400
 projanim = 7311
 projhitanim = 7320
 projremanim = -1
-projscale = 0.277778, 0.277778
+projscale = 0.222222, 0.222222
 projpriority = 3
 offset = 18, -62
 velocity = 1.2, -7.5
@@ -2483,7 +2519,7 @@ projid = 7400
 projanim = 7311
 projhitanim = 7320
 projremanim = -1
-projscale = 0.277778, 0.277778
+projscale = 0.222222, 0.222222
 projpriority = 3
 offset = 18, -62
 velocity = 1, 6
@@ -2519,7 +2555,7 @@ projid = 7400
 projanim = 7312
 projhitanim = 7320
 projremanim = 7320
-projscale = 0.277778, 0.277778
+projscale = 0.222222, 0.222222
 projpriority = 3
 offset = 18, -62
 velocity = 4.2, -4.2
@@ -2555,7 +2591,7 @@ projid = 7400
 projanim = 7312
 projhitanim = 7320
 projremanim = 7320
-projscale = 0.277778, 0.277778
+projscale = 0.222222, 0.222222
 projpriority = 3
 offset = 18, -62
 velocity = 1.2, -7.5
@@ -2591,7 +2627,7 @@ projid = 7400
 projanim = 7312
 projhitanim = 7320
 projremanim = 7320
-projscale = 0.277778, 0.277778
+projscale = 0.222222, 0.222222
 projpriority = 3
 offset = 18, -62
 velocity = 1, 6
@@ -2627,7 +2663,7 @@ projid = 7400
 projanim = 7313
 projhitanim = 7320
 projremanim = -1
-projscale = 0.277778, 0.277778
+projscale = 0.222222, 0.222222
 projpriority = 3
 offset = 18, -62
 velocity = 8, 0
@@ -2663,7 +2699,7 @@ projid = 7400
 projanim = 7313
 projhitanim = 7320
 projremanim = -1
-projscale = 0.277778, 0.277778
+projscale = 0.222222, 0.222222
 projpriority = 3
 offset = 18, -62
 velocity = 1.2, -7.5
@@ -2699,7 +2735,7 @@ projid = 7400
 projanim = 7313
 projhitanim = 7320
 projremanim = -1
-projscale = 0.277778, 0.277778
+projscale = 0.222222, 0.222222
 projpriority = 3
 offset = 18, -62
 velocity = 1, 6
@@ -2766,7 +2802,7 @@ projid = 7400
 projanim = 7311
 projhitanim = 7320
 projremanim = -1
-projscale = 0.277778, 0.277778
+projscale = 0.222222, 0.222222
 projpriority = 3
 offset = 18, -62
 velocity = 4.6, -2.6
@@ -2802,7 +2838,7 @@ projid = 7400
 projanim = 7311
 projhitanim = 7320
 projremanim = -1
-projscale = 0.277778, 0.277778
+projscale = 0.222222, 0.222222
 projpriority = 3
 offset = 18, -62
 velocity = 1.2, -7.5
@@ -2838,7 +2874,7 @@ projid = 7400
 projanim = 7311
 projhitanim = 7320
 projremanim = -1
-projscale = 0.277778, 0.277778
+projscale = 0.222222, 0.222222
 projpriority = 3
 offset = 18, -62
 velocity = 1, 6
@@ -2874,7 +2910,7 @@ projid = 7400
 projanim = 7312
 projhitanim = 7320
 projremanim = 7320
-projscale = 0.277778, 0.277778
+projscale = 0.222222, 0.222222
 projpriority = 3
 offset = 18, -62
 velocity = 4.2, -4.2
@@ -2910,7 +2946,7 @@ projid = 7400
 projanim = 7312
 projhitanim = 7320
 projremanim = 7320
-projscale = 0.277778, 0.277778
+projscale = 0.222222, 0.222222
 projpriority = 3
 offset = 18, -62
 velocity = 1.2, -7.5
@@ -2946,7 +2982,7 @@ projid = 7400
 projanim = 7312
 projhitanim = 7320
 projremanim = 7320
-projscale = 0.277778, 0.277778
+projscale = 0.222222, 0.222222
 projpriority = 3
 offset = 18, -62
 velocity = 1, 6
@@ -2982,7 +3018,7 @@ projid = 7400
 projanim = 7313
 projhitanim = 7320
 projremanim = -1
-projscale = 0.277778, 0.277778
+projscale = 0.222222, 0.222222
 projpriority = 3
 offset = 18, -62
 velocity = 8, 0
@@ -3018,7 +3054,7 @@ projid = 7400
 projanim = 7313
 projhitanim = 7320
 projremanim = -1
-projscale = 0.277778, 0.277778
+projscale = 0.222222, 0.222222
 projpriority = 3
 offset = 18, -62
 velocity = 1.2, -7.5
@@ -3054,7 +3090,7 @@ projid = 7400
 projanim = 7313
 projhitanim = 7320
 projremanim = -1
-projscale = 0.277778, 0.277778
+projscale = 0.222222, 0.222222
 projpriority = 3
 offset = 18, -62
 velocity = 1, 6
@@ -4687,7 +4723,7 @@ anim = 7300 + map(arena_hold)
 id = 7300
 postype = p1
 pos = 16, -64
-scale = 0.277778, 0.277778
+scale = 0.222222, 0.222222
 bindtime = -1
 removetime = -1
 ownpal = 1

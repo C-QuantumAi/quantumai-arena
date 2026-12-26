@@ -4,7 +4,7 @@
   "displayname": "GENERAL THEODORE",
   "author": "QuantumAI",
   "archetype": "grappler",
-  "bio": "A decorated general and the army's only successful super-soldier. Enhanced strength and speed, trained in every hand-to-hand art the service teaches: strikes from krav maga and karate, judo throws, wrestling takedowns. He tackles through anything, throws what he catches, and when the gap is too wide, his M14 closes it.",
+  "bio": "A decorated general and the army's only successful super-soldier. Enhanced strength and speed, trained in every hand-to-hand art the service teaches: strikes from krav maga and karate, judo throws, wrestling takedowns. He tackles through anything, throws what he catches, and when the gap is too wide, his M4 closes it.",
   "style": {
     "body": [
       120,
@@ -73,11 +73,19 @@
       "name": "Rules of Engagement"
     },
     "special4": {
-      "name": "M14 Burst",
+      "name": "M4 Burst",
       "kind": "rifle",
       "muzzle": [
         72,
         0.775
+      ]
+    },
+    "special5": {
+      "name": "Frag Grenade",
+      "kind": "grenade",
+      "hand": [
+        56,
+        104
       ]
     }
   },
@@ -1337,6 +1345,45 @@
         "ground": 587.5,
         "axis_x": 140.0,
         "ticks": 7
+      }
+    ],
+    "1400": [
+      {
+        "image": "art/theodore/v3/frames/proj1-hd.webp",
+        "ppu": 5.0,
+        "ground": 562.0,
+        "axis_x": 215.5,
+        "ticks": 9
+      },
+      {
+        "image": "art/theodore/v3/frames/proj1-hd.webp",
+        "ppu": 5.0,
+        "ground": 562.0,
+        "axis_x": 215.5,
+        "tilt": 4.0,
+        "ticks": 4
+      },
+      {
+        "image": "art/theodore/v3/frames/proj2-hd.webp",
+        "ppu": 5.0,
+        "ground": 543.0,
+        "axis_x": 205.9,
+        "tilt": -2.0,
+        "ticks": 5
+      },
+      {
+        "image": "art/theodore/v3/frames/proj2-hd.webp",
+        "ppu": 5.0,
+        "ground": 543.0,
+        "axis_x": 205.9,
+        "ticks": 9
+      },
+      {
+        "image": "art/theodore/v3/enter2.webp",
+        "ppu": 5.22,
+        "ground": 609.5,
+        "axis_x": 185.0,
+        "ticks": 10
       }
     ],
     "1300": [

@@ -954,7 +954,7 @@ physics = N
 velset = 0,0
 
 [State 820, anim]
-type = ChangeAnim2
+type = ChangeAnim
 trigger1 = Time = 0
 value = 5000
 
@@ -965,7 +965,7 @@ physics = N
 velset = 0,0
 
 [State 821, hit]
-type = ChangeAnim2
+type = ChangeAnim
 trigger1 = Time = 0
 value = 5030
 
@@ -1238,7 +1238,7 @@ physics = N
 velset = 0,0
 
 [State 1121, anim]
-type = ChangeAnim2
+type = ChangeAnim
 trigger1 = Time = 0
 value = 5030
 
@@ -1280,7 +1280,7 @@ value = 0
 ctrl = 1
 
 
-; ── Special 4: M14 Burst (rifle: a 3-round burst) ─────────────────────
+; ── Special 4: M4 Burst (rifle: a 3-round burst) ─────────────────────
 [Statedef 1300]
 type = S
 movetype = A
@@ -1485,6 +1485,161 @@ type = ChangeState
 trigger1 = AnimTime = 0
 value = 0
 ctrl = 1
+
+
+; ── Special 5: Frag Grenade (lobbed; bounces once, then goes off; the button picks the distance) ─────────────────────
+[Statedef 1400]
+type = S
+movetype = A
+physics = S
+juggle = 4
+velset = 0,0
+ctrl = 0
+anim = 1400
+poweradd = 45
+sprpriority = 2
+
+[State 1400, distance]
+type = VarSet
+trigger1 = Time = 0
+var(26) = ifelse(AILevel > 0, ifelse(P2BodyDist X < 95, 0, ifelse(P2BodyDist X < 160, 1, 2)), ifelse(command = "c", 2, ifelse(command = "a", 0, 1)))
+
+[State 1400, throw]
+type = Helper
+trigger1 = AnimElem = 3
+helpertype = normal
+name = "Frag Grenade"
+id = 1410
+stateno = 1410
+postype = p1
+pos = 56, -104
+ownpal = 1
+size.xscale = 1
+size.yscale = 1
+ownclsnscale = 1
+
+[State 1400, end]
+type = ChangeState
+trigger1 = AnimTime = 0
+value = 0
+ctrl = 1
+
+[Statedef 1410]
+type = A
+movetype = I
+physics = N
+velset = 0,0
+ctrl = 0
+anim = 1410
+sprpriority = 3
+
+[State 1410, toss]
+type = VelSet
+trigger1 = Time = 0
+x = ifelse(root, var(26) = 0, 1.3, ifelse(root, var(26) = 1, 2.6, 4.2))
+y = -3.4
+
+[State 1410, gravity]
+type = VelAdd
+trigger1 = 1
+y = .3
+
+[State 1410, touches the ground]
+type = VarSet
+trigger1 = var(0) = 0 && Vel Y > 0 && Pos Y >= -6
+v = 0
+value = 1
+
+[State 1410, clink]
+type = PlaySnd
+trigger1 = var(0) = 1
+value = S6, 0
+volumescale = 45
+
+[State 1410, bounce place]
+type = PosSet
+trigger1 = var(0) = 1
+y = -6
+
+[State 1410, bounce]
+type = VelSet
+trigger1 = var(0) = 1
+x = Vel X * .5
+y = -2.3
+
+[State 1410, bounced]
+type = VarSet
+trigger1 = var(0) = 1
+v = 0
+value = 2
+
+[State 1410, goes off]
+type = ChangeState
+trigger1 = var(0) = 2 && Vel Y > 0 && Pos Y >= -6
+trigger2 = Time > 3 && NumEnemy > 0 && P2StateType != L && Abs(P2Dist X) < 18 && P2Dist Y > -6 && P2Dist Y < 130
+trigger3 = Time > 120
+value = 1411
+
+[Statedef 1411]
+type = A
+movetype = A
+physics = N
+juggle = 4
+velset = 0,0
+ctrl = 0
+anim = 1411
+sprpriority = 5
+
+[State 1411, off the ground]
+type = PosSet
+trigger1 = Time = 0
+y = ifelse(Pos Y > -40, -40, Pos Y)
+
+[State 1411, blast]
+type = HitDef
+trigger1 = Time = 0
+attr = S, SP
+damage = 94, 8
+animtype = Hard
+guardflag = MA
+hitflag = MAF
+priority = 5, Hit
+pausetime = 0, 9
+sparkno = -1
+guard.sparkno = -1
+hitsound = S5, 2
+guardsound = S6, 0
+ground.type = High
+ground.slidetime = 14
+ground.hittime = 18
+ground.velocity = -4, -6.5
+air.velocity = -3.5, -6
+fall = 1
+fall.recover = 1
+
+[State 1411, bang]
+type = PlaySnd
+trigger1 = Time = 0
+value = S5, 2
+
+[State 1411, shake]
+type = EnvShake
+trigger1 = Time = 0
+time = 14
+ampl = 5
+
+[State 1411, dust]
+type = Explod
+trigger1 = Time = 0
+anim = 3193
+postype = p1
+pos = 0, 40
+sprpriority = 4
+ownpal = 1
+
+[State 1411, end]
+type = DestroySelf
+trigger1 = AnimTime = 0
 
 
 ; ── Special 3: Breach Tackle (shoulder charge, walks through projectiles) ──
@@ -2162,13 +2317,13 @@ velset = 0,0
 ctrl = 0
 
 [State 3150, a]
-type = ChangeAnim2
+type = ChangeAnim
 trigger1 = Time = 0
 trigger2 = Time % 10 = 0
 value = 5000
 
 [State 3150, b]
-type = ChangeAnim2
+type = ChangeAnim
 trigger1 = Time % 10 = 5
 value = 5010
 
@@ -2186,7 +2341,7 @@ velset = 0,0
 ctrl = 0
 
 [State 3160, anim]
-type = ChangeAnim2
+type = ChangeAnim
 trigger1 = Time = 0
 value = 5030
 

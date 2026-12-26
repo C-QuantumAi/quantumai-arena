@@ -51,7 +51,7 @@ ENDINGS = {
     "nephilim": ("The giant lowers his runed greatsword among the broken arches. No challenger is left standing.",
                  "He remembers the world before the flood. He sits down among the stones and waits, as he has always waited."),
     "theodore": ("Mission complete. General Theodore files his report: every hostile neutralised, no losses on his side.",
-                 "Then he checks the chamber of his M14 and reports for the next assignment. Retirement can wait."),
+                 "Then he checks the chamber of his M4 and reports for the next assignment. Retirement can wait."),
     "michael": ("Who is like God? No challenger could answer. Michael lowers his sword over the field.",
                 "He returns to the head of the heavenly host. The dragon was cast down once, and the gates will hold."),
     "gabriel": ("The last note of the trumpet fades across the field. Gabriel has delivered the word.",

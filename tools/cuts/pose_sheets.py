@@ -16,6 +16,7 @@ art/<id>/v3/poses.json says what is on the sheets:
             before trimming, i.e. from the figure's box on the sheet)
     pale    {pose: [[x, y], ...]}  soft grey paper between dark shapes, thinned out instead of cut (as gaps)
     erase   {pose: [[[x, y], ...], ...]}  outlines around faded, smudged bits to drop (as gaps)
+    trail   {pose: [[[x, y], ...], ...]}  outlines around a painted motion trail: kept, but see-through (as gaps)
     specks  true for a fighter with nothing white on him: clears the last pinpricks of paper
     flip    [poses]  drawn the wrong way round (mirrored after cutting)
     graft   {new pose: {"base": pose, "parts": [...]}}  a drawing made from two others (see graft)
@@ -27,6 +28,7 @@ art/<id>/v3/poses.json says what is on the sheets:
     far     0-1, how much darker to make the far wing and limbs that are drawn faded towards the paper
     unfade  0-1, how much of the white mixed into the tail and far limbs to take out again
     halo    {pose: [x, y of the crown, tilt of the head in degrees (+ = bowed)]}
+    blue_suit  true for a fighter in blue: the automatic swing of blue cloth would move his legs, so only `sway` moves
     sway    {pose: [{"root": [x, y], "deg": n, "poly": [...]}]}  wings that beat with the breath
 MOVES below says which drawing plays in which animation frame; it is the same for every fighter on
 the checklist. "moves" in poses.json replaces single frames (null = the fighter has no such frame) and
@@ -58,9 +60,10 @@ def figures(a):
             rows.append([i])
     return [(i, *map(int, st[i, :4])) for r in rows for i in sorted(r, key=lambda i: st[i, 0])], lab
 
-def cut_figure(a, lab, fig, others, gaps=(), pad=6, pale=(), erase=(), specks=False):
+def cut_figure(a, lab, fig, others, gaps=(), pad=6, pale=(), erase=(), specks=False, trail=()):
     """One figure as RGBA: only its own pixels, paper made clear, edge pixels unmixed from white."""
     me, x, y, w, h = fig
+    if len(trail): pad = 44
     H, W = a.shape[:2]
     x0, y0, x1, y1 = max(0, x - pad), max(0, y - pad), min(W, x + w + pad), min(H, y + h + pad)
     c = a[y0:y1, x0:x1].astype(np.float32); L = lab[y0:y1, x0:x1]
@@ -113,8 +116,14 @@ def cut_figure(a, lab, fig, others, gaps=(), pad=6, pale=(), erase=(), specks=Fa
         n, l, st, _ = cv2.connectedComponentsWithStats(((rgb.min(2) > 165) & (rgb.max(2) - rgb.min(2) < 30) & (al > .3)).astype(np.uint8), connectivity=8)
         for i in range(1, n):
             if st[i, 4] < 14: al[(cv2.dilate((l == i).astype(np.uint8), k3) > 0) & (rgb.min(2) > 120)] = 0
+    streak = np.zeros(d.shape, np.float32)
+    for poly in trail:      # a motion trail painted on the paper: light, and as clear as the paper shows through it
+        m = np.zeros(d.shape, np.uint8); cv2.fillPoly(m, [np.int32(poly) + [x - x0, y - y0]], 1)
+        n, l, st, _ = cv2.connectedComponentsWithStats((d > 150).astype(np.uint8), connectivity=8); ink_ = np.isin(l, [i for i in range(1, n) if st[i, 4] > 400]).astype(np.uint8)
+        q = (m > 0) & (cv2.dilate(ink_, k3) == 0); streak[q] = np.clip((d[q] - 5) / 85, 0, 1) * .85; al[q] = 0; rgb[q] = (222, 234, 250)
+        q = (m > 0) & (ink_ == 0) & (cv2.dilate(ink_, k3) > 0); t = np.clip(d[q] / np.maximum(ink[q], 1), .02, 1); al[q] = np.where(t > .3, t, 0); rgb[q] = np.clip((c[q] - (1 - t[:, None]) * 255) / t[:, None], 0, 255)
     _, l, st, _ = cv2.connectedComponentsWithStats((al > .12).astype(np.uint8), connectivity=8)
-    al[l != 1 + int(np.argmax(st[1:, 4]))] = 0
+    al[l != 1 + int(np.argmax(st[1:, 4]))] = 0; al = np.maximum(al, streak)
     out = np.dstack([rgb, al * 255]).round().astype(np.uint8)
     ys, xs = np.nonzero(out[..., 3] > 8)
     return Image.fromarray(out[ys.min():ys.max() + 1, xs.min():xs.max() + 1], "RGBA")
@@ -148,7 +157,7 @@ def sunk(im, floor, ax, deep, u):
     al = a[..., 3:]; a[..., :3] = np.where(al > 1, np.clip(a[..., :3] * 255 / np.maximum(al, 1), 0, 255), 0)
     return Image.fromarray(a.round().astype(np.uint8), "RGBA"), L, T
 
-def breathe(im, waist, k, depth, sway, wings=()):
+def breathe(im, waist, k, depth, sway, wings=(), cape=True):
     """The same drawing at another point of the breath: everything above the waist rises by up to
     `depth` px, the hem of the cape (blue cloth) swings by up to `sway` px and `wings` turn a little
     about their root."""
@@ -160,7 +169,7 @@ def breathe(im, waist, k, depth, sway, wings=()):
     blue = cv2.morphologyEx(blue, cv2.MORPH_OPEN, np.ones((5, 5), np.uint8))
     cloth = cv2.GaussianBlur(cv2.dilate(blue, np.ones((25, 25), np.uint8)).astype(np.float32), (0, 0), 10)
     low = np.clip((yy - waist * .55) / max(h - waist * .55, 1), 0, 1)
-    swing = cloth * low * sway * k
+    swing = cloth * low * sway * k * bool(cape)
     pm = a.astype(np.float32); pm[..., :3] *= pm[..., 3:] / 255
     beat = max([np.sin(np.radians(abs(g) * k)) * max(np.hypot(x - r[0], y - r[1]) for x, y in q) for r, g, q in wings] or [0])
     pad = int(depth + 3 + beat); pm = cv2.copyMakeBorder(pm, pad, 0, pad, pad, cv2.BORDER_CONSTANT)
@@ -338,7 +347,7 @@ def cmd_cut(cid):
         if len(figs) != len(sh["poses"]):
             sys.exit(f"{sh['file']}: found {len(figs)} figures, poses.json names {len(sh['poses'])}")
         for f, name in zip(figs, sh["poses"]):
-            im = cut_figure(a, lab, f, [g[0] for g in figs if g[0] != f[0]], cfg.get("gaps", {}).get(name, ()), pale=cfg.get("pale", {}).get(name, ()), erase=cfg.get("erase", {}).get(name, ()), specks=cfg.get("specks", False))
+            im = cut_figure(a, lab, f, [g[0] for g in figs if g[0] != f[0]], cfg.get("gaps", {}).get(name, ()), pale=cfg.get("pale", {}).get(name, ()), erase=cfg.get("erase", {}).get(name, ()), specks=cfg.get("specks", False), trail=cfg.get("trail", {}).get(name, ()))
             im.save(os.path.join(d, name + ".webp"), quality=96, method=5, alpha_quality=100)
             print(name, im.size)
     for name in cfg.get("flip", ()):
@@ -396,7 +405,7 @@ def cmd_spec(cid):
             if step:
                 at = lambda q: (q[0] * s * k + px, q[1] * s * k + py)
                 wings = [(at(w["root"]), w["deg"], [at(q) for q in w["poly"]]) for w in cfg.get("sway", {}).get(name, ())]
-                im, bx, by = breathe(im, cfg["waist"][name] * s * k + py, step / 3, 5.0 * s * k, 5.0 * s * k, wings); px += bx; py += by
+                im, bx, by = breathe(im, cfg["waist"][name] * s * k + py, step / 3, 5.0 * s * k, 5.0 * s * k, wings, not cfg.get("blue_suit")); px += bx; py += by
             if deep:
                 fl = cfg.get("ground", {}).get(name); fl = fl * s * k if fl is not None else h - 1.5 * k; im, bx, by = sunk(im, fl + py, cfg["axis"][name] * s * k + px, deep * unit * s * k, unit * s * k); px += bx; py += by
             if k != 1.0 or step or lit or deep:

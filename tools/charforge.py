@@ -428,7 +428,7 @@ def skinanim(base, off):
     """CNS expression: the edition-coloured version of an effect anim, else the normal one."""
     return f"ifelse(map(arena_skin) = 2, {3300 + off}, ifelse(map(arena_skin) = 1, {3320 + off}, {base}))"
 
-def anims(arch, fstyle=None, multi2=False, s4=None):
+def anims(arch, fstyle=None, multi2=False, s4=None, s5=None, lift=False):
     """Return list of (action_no, frames) where frames = [(pose, ticks, clsn1 joints|None, flags)]"""
     A = {}
     A[0] = [(breathe(i * math.pi / 3), 6, None, "") for i in range(6)]
@@ -571,6 +571,14 @@ def anims(arch, fstyle=None, multi2=False, s4=None):
                        (BEAM_POSE, 16, None, ""), (lerp_pose(BEAM_POSE, STAND, 0.5), 10, None, "")]
             A[1360] = [FX("tracer", 2, clsn1=(-14, -3, 14, 3), clsn2=(-14, -3, 14, 3))]
             A[1361] = [FX("muzzle", 2), FX("muzzle2", 2), FX("muzzle", 2)]
+    if s5:   # Special 5: a hand grenade, lobbed (the grenade and its blast are helpers at scale 1: boxes in units)
+        import hdfx
+        A[1400] = [(lerp_pose(STAND, OVERHEAD_UP, 0.5), 9, None, ""), (OVERHEAD_UP, 4, None, ""), (PUNCH_HARD, 5, None, ""), (PUNCH_HARD, 9, None, ""), (lerp_pose(PUNCH_HARD, STAND, 0.5), 10, None, "")]
+        A[1410] = [FX("grenade", 2, frame=i) for i in range(hdfx.GRENADE_FRAMES)]
+        A[1411] = [FX("blast", 3, frame=i, clsn1=(-54, -56, 54, 44) if i in (1, 2, 3, 4) else None) for i in range(hdfx.BLAST_FRAMES)]
+        for fr_ in A[1411]: fr_[4]["raw"] = True
+    if lift:   # command throw: grabbed, held overhead, slammed down
+        A[815] = [(THROW_GRAB, 6, None, ""), (OVERHEAD_UP, 14, None, ""), (OVERHEAD_DOWN, 18, None, "")]
     # projectile sprites (orb hits with a real Clsn1; 1250 = special 3 shot)
     A[1050] = [FX("orb", 4, clsn1=(-16, -16, 16, 16), clsn2=(-16, -16, 16, 16))]
     A[1250] = [FX("orb2", 4, clsn1=(-14, -14, 14, 14), clsn2=(-14, -14, 14, 14))]
@@ -753,7 +761,7 @@ def write_air(path, table, frame_index, name, style=None, boxes=None, fxscale=1.
                 for kind, box in (("Clsn1", fx["clsn1"]), ("Clsn2", fx["clsn2"])):
                     if box:
                         # projectile boxes are scaled by the character's [Size] scale, sprites are not
-                        b = [round(v * fxscale) for v in box]
+                        b = [round(v * (1 if fx.get("raw") else fxscale)) for v in box]
                         lines.append(f"{kind}: 1"); lines.append(f" {kind}[0] = {b[0]},{b[1]},{b[2]},{b[3]}")
                 # effect sprites are drawn at fx["res"] px per unit; the frame scales them back
                 sc = round(1 / fx.get("res", FX_SCALE), 6)
@@ -798,6 +806,9 @@ def write_cmd(path, spec):
     if m.get("special4"):
         for k in "abc": cmd(m["special4"]["name"], f"~D, DF, F, {k}")
         cmd("m_s4", "~D, DF, w", 15)
+    if m.get("special5"):
+        for k in "abc": cmd(m["special5"]["name"], f"~D, DB, B, {k}")
+        cmd("m_s5", "~D, DB, w", 15)
     # EX specials: the same motion with two buttons (costs half a bar); modern controls: Special + Light Kick
     cmd("ex1", "~D, DF, F, x+y", 18); cmd("ex1", "~D, DF, F, y+z", 18)
     cmd("ex2", "~D, DB, B, a+b", 18) if arch != "grappler" else cmd("ex2", "~F, DF, D, DB, B, a+b", 24)
@@ -843,6 +854,9 @@ def write_cmd(path, spec):
     change(3000, "m_sup", ["triggerall = power >= 1000", "trigger1 = statetype != A && ctrl"] + cancel_into_super)
     if m.get("special4"):
         change(1300, "m_s4", ["trigger1 = statetype != A && ctrl", f"trigger2 = {GROUND_NORMALS} && movecontact"])
+    one_grenade = "triggerall = NumHelper(1410) = 0 && NumHelper(1411) = 0"
+    if m.get("special5"):
+        change(1400, "m_s5", [one_grenade, "trigger1 = statetype != A && ctrl", f"trigger2 = {GROUND_NORMALS} && movecontact"])
     for st, name in ((1100, "m_s2"), (1200, "m_s3"), (1000, "m_s1")):
         change(st, name, ["trigger1 = statetype != A && ctrl", f"trigger2 = {GROUND_NORMALS} && movecontact"])
     # Parry: on the ground, from neutral (throws beat it)
@@ -870,6 +884,9 @@ def write_cmd(path, spec):
             change(1300, m["special4"]["name"], ["trigger1 = statetype != A && ctrl", f"trigger2 = {GROUND_NORMALS} && movecontact"])
     for st, name in ((1200, s3["name"]), (1100, s2["name"]), (1000, s1["name"])):
         change(st, name, ["trigger1 = statetype != A && ctrl", f"trigger2 = {GROUND_NORMALS} && movecontact"])
+    if m.get("special5"):      # after the half-circle throw, whose motion ends the same way
+        change(1400, m["special5"]["name"], [one_grenade, "trigger1 = statetype != A && ctrl", f"trigger2 = {GROUND_NORMALS} && movecontact"])
+        ai(1400, 2, [one_grenade, "trigger1 = statetype != A && ctrl && p2bodydist x > 60 && p2bodydist x < 230"])
     change(800, "throw", ["triggerall = statetype = S && ctrl", "triggerall = map(arena_hold) = 0 && map(arena_near) = 0",
                           "trigger1 = p2bodydist x < 12 && p2statetype != A && p2movetype != H"])
     # Signature combo: standing MP that connects, then HK
@@ -1155,7 +1172,7 @@ physics = N
 velset = 0,0
 
 [State 820, anim]
-type = ChangeAnim2
+type = ChangeAnim
 trigger1 = Time = 0
 value = 5000
 
@@ -1166,7 +1183,7 @@ physics = N
 velset = 0,0
 
 [State 821, hit]
-type = ChangeAnim2
+type = ChangeAnim
 trigger1 = Time = 0
 value = 5030
 
@@ -1334,14 +1351,43 @@ ctrl = 1
 type = S
 movetype = A
 physics = N
-anim = 810
+anim = {815 if s2.get("lift") else 810}
 poweradd = 80
 
-[State 1110, bind]
+{"""[State 1110, bind]
+type = TargetBind
+trigger1 = AnimElemTime(2) < 0
+pos = 22, 0
+
+[State 1110, overhead]
+type = TargetState
+trigger1 = AnimElem = 2
+value = 1122
+
+[State 1110, held]
+type = TargetBind
+trigger1 = AnimElemTime(2) >= 0 && AnimElemTime(3) < 0
+pos = 2, -66
+
+[State 1110, ground shakes]
+type = EnvShake
+trigger1 = AnimElemTime(3) = 8
+time = 16
+ampl = 6
+
+[State 1110, dust]
+type = Explod
+trigger1 = AnimElemTime(3) = 8
+anim = 3193
+postype = p1
+pos = 52, 0
+sprpriority = 4
+ownpal = 1
+""" if s2.get("lift") else """[State 1110, bind]
 type = TargetBind
 trigger1 = 1
 pos = 22, 0
-
+"""}
 [State 1110, toss]
 type = TargetState
 trigger1 = AnimElem = 3
@@ -1353,14 +1399,25 @@ trigger1 = AnimTime = 0
 value = 0
 ctrl = 1
 
-[Statedef 1121]
+{"""[Statedef 1122]
+type = A
+movetype = H
+physics = N
+velset = 0,0
+
+[State 1122, anim]
+type = ChangeAnim
+trigger1 = Time = 0
+value = 5160
+
+""" if s2.get("lift") else ""}[Statedef 1121]
 type = A
 movetype = H
 physics = N
 velset = 0,0
 
 [State 1121, anim]
-type = ChangeAnim2
+type = ChangeAnim
 trigger1 = Time = 0
 value = 5030
 
@@ -1374,7 +1431,7 @@ kill = 1
 type = VelSet
 trigger1 = Time = 0
 x = -4
-y = -8
+y = {7 if s2.get("lift") else -8}
 
 [State 1121, fall]
 type = SelfState
@@ -1509,6 +1566,164 @@ ctrl = 1
 
 """)
         s4 = None
+    s5 = m.get("special5")
+    if s5:
+        hx, hy = s5.get("hand", [50, round(H * 0.8)])      # where the grenade leaves the hand: units forward and up
+        o.append(f"""; ── Special 5: {s5['name']} (lobbed; bounces once, then goes off; the button picks the distance) ─────────────────────
+[Statedef 1400]
+type = S
+movetype = A
+physics = S
+juggle = 4
+velset = 0,0
+ctrl = 0
+anim = 1400
+poweradd = 45
+sprpriority = 2
+
+[State 1400, distance]
+type = VarSet
+trigger1 = Time = 0
+var(26) = ifelse(AILevel > 0, ifelse(P2BodyDist X < 95, 0, ifelse(P2BodyDist X < 160, 1, 2)), ifelse(command = "c", 2, ifelse(command = "a", 0, 1)))
+
+[State 1400, throw]
+type = Helper
+trigger1 = AnimElem = 3
+helpertype = normal
+name = "{s5['name']}"
+id = 1410
+stateno = 1410
+postype = p1
+pos = {hx}, -{hy}
+ownpal = 1
+size.xscale = 1
+size.yscale = 1
+ownclsnscale = 1
+
+[State 1400, end]
+type = ChangeState
+trigger1 = AnimTime = 0
+value = 0
+ctrl = 1
+
+[Statedef 1410]
+type = A
+movetype = I
+physics = N
+velset = 0,0
+ctrl = 0
+anim = 1410
+sprpriority = 3
+
+[State 1410, toss]
+type = VelSet
+trigger1 = Time = 0
+x = ifelse(root, var(26) = 0, 1.3, ifelse(root, var(26) = 1, 2.6, 4.2))
+y = -3.4
+
+[State 1410, gravity]
+type = VelAdd
+trigger1 = 1
+y = .3
+
+[State 1410, touches the ground]
+type = VarSet
+trigger1 = var(0) = 0 && Vel Y > 0 && Pos Y >= -6
+v = 0
+value = 1
+
+[State 1410, clink]
+type = PlaySnd
+trigger1 = var(0) = 1
+value = S6, 0
+volumescale = 45
+
+[State 1410, bounce place]
+type = PosSet
+trigger1 = var(0) = 1
+y = -6
+
+[State 1410, bounce]
+type = VelSet
+trigger1 = var(0) = 1
+x = Vel X * .5
+y = -2.3
+
+[State 1410, bounced]
+type = VarSet
+trigger1 = var(0) = 1
+v = 0
+value = 2
+
+[State 1410, goes off]
+type = ChangeState
+trigger1 = var(0) = 2 && Vel Y > 0 && Pos Y >= -6
+trigger2 = Time > 3 && NumEnemy > 0 && P2StateType != L && Abs(P2Dist X) < 18 && P2Dist Y > -6 && P2Dist Y < 130
+trigger3 = Time > 120
+value = 1411
+
+[Statedef 1411]
+type = A
+movetype = A
+physics = N
+juggle = 4
+velset = 0,0
+ctrl = 0
+anim = 1411
+sprpriority = 5
+
+[State 1411, off the ground]
+type = PosSet
+trigger1 = Time = 0
+y = ifelse(Pos Y > -40, -40, Pos Y)
+
+[State 1411, blast]
+type = HitDef
+trigger1 = Time = 0
+attr = S, SP
+damage = {round(76 * a)}, 8
+animtype = Hard
+guardflag = MA
+hitflag = MAF
+priority = 5, Hit
+pausetime = 0, 9
+sparkno = -1
+guard.sparkno = -1
+hitsound = S5, 2
+guardsound = S6, 0
+ground.type = High
+ground.slidetime = 14
+ground.hittime = 18
+ground.velocity = -4, -6.5
+air.velocity = -3.5, -6
+fall = 1
+fall.recover = 1
+
+[State 1411, bang]
+type = PlaySnd
+trigger1 = Time = 0
+value = S5, 2
+
+[State 1411, shake]
+type = EnvShake
+trigger1 = Time = 0
+time = 14
+ampl = 5
+
+[State 1411, dust]
+type = Explod
+trigger1 = Time = 0
+anim = 3193
+postype = p1
+pos = 0, 40
+sprpriority = 4
+ownpal = 1
+
+[State 1411, end]
+type = DestroySelf
+trigger1 = AnimTime = 0
+
+""")
     if s4 and s4.get("kind") == "heal":
         heal = int(s4.get("amount", 130))
         o.append(f"""; ── Special 4: {s4['name']} (healing light: +{heal} life, costs half a bar) ─────────────────────
@@ -2297,13 +2512,13 @@ velset = 0,0
 ctrl = 0
 
 [State 3150, a]
-type = ChangeAnim2
+type = ChangeAnim
 trigger1 = Time = 0
 trigger2 = Time % 10 = 0
 value = 5000
 
 [State 3150, b]
-type = ChangeAnim2
+type = ChangeAnim
 trigger1 = Time % 10 = 5
 value = 5010
 
@@ -2321,7 +2536,7 @@ velset = 0,0
 ctrl = 0
 
 [State 3160, anim]
-type = ChangeAnim2
+type = ChangeAnim
 trigger1 = Time = 0
 value = 5030
 
@@ -3796,6 +4011,7 @@ def write_movelist(path, spec):
         f"{m['special2']['name']}{T}{s2cmd}",
         f"{m['special3']['name']} {G('(' + SPECIAL3_DESC[arch] + ')')}{T}_QDB^P",
         *([f"{m['special4']['name']} {G('(' + ('beam' if m['special4'].get('kind') == 'beam' else 'rifle burst' if m['special4'].get('kind') == 'rifle' else 'heals, costs half a bar' if m['special4'].get('kind') == 'heal' else 'fast blast') + ')')}{T}_QDF^K"] if m.get("special4") else []),
+        *([f"{m['special5']['name']} {G('(' + 'LK near, MK mid, HK far' + ')')}{T}_QDB^K"] if m.get("special5") else []),
         "",
         H("Super Move"),
         f"{m['super']['name']} {G('(1 bar)')}{T}_QDF_QDF^P",
@@ -4468,6 +4684,9 @@ def render_fx(fx, style, spec):
     """Effect sprites at fx["res"] px per unit (FX_SCALE for sharp ones, FX_LOW for soft ones).
     Returns (image, axis_x, axis_y) in pixels; write_air shows the frame at 1/fx["res"]."""
     global FX_SCALE
+    if fx["kind"] in ("grenade", "blast"):
+        import hdfx
+        img, ax, ay, fx["res"] = hdfx.render(fx["kind"], fx["frame"]); return img, ax, ay
     import hdraw as _hdm
     res = 4.5 if fx["kind"] in FX_SHARP else FX_LOW
     fx["res"] = res
@@ -4514,7 +4733,8 @@ def build(spec, out_root, write_png_dump=False):
     RIG_OUT = spec.get("rig_out", 4.5)
     cid = spec["id"]; arch = spec["archetype"]; style = spec["style"]
     d = os.path.join(out_root, cid); os.makedirs(d, exist_ok=True)
-    table = anims(arch, spec.get("finisher_style"), bool(spec["moves"]["special2"].get("multi")), spec["moves"].get("special4"))
+    table = anims(arch, spec.get("finisher_style"), bool(spec["moves"]["special2"].get("multi")), spec["moves"].get("special4"),
+                  spec["moves"].get("special5"), bool(spec["moves"]["special2"].get("lift")))
     sprites, frame_index = [], {}
     rig, boxes, seen = None, None, {}
     if spec.get("rig"):

@@ -954,7 +954,7 @@ physics = N
 velset = 0,0
 
 [State 820, anim]
-type = ChangeAnim2
+type = ChangeAnim
 trigger1 = Time = 0
 value = 5000
 
@@ -965,7 +965,7 @@ physics = N
 velset = 0,0
 
 [State 821, hit]
-type = ChangeAnim2
+type = ChangeAnim
 trigger1 = Time = 0
 value = 5030
 
@@ -1238,7 +1238,7 @@ physics = N
 velset = 0,0
 
 [State 1121, anim]
-type = ChangeAnim2
+type = ChangeAnim
 trigger1 = Time = 0
 value = 5030
 
@@ -1955,13 +1955,13 @@ velset = 0,0
 ctrl = 0
 
 [State 3150, a]
-type = ChangeAnim2
+type = ChangeAnim
 trigger1 = Time = 0
 trigger2 = Time % 10 = 0
 value = 5000
 
 [State 3150, b]
-type = ChangeAnim2
+type = ChangeAnim
 trigger1 = Time % 10 = 5
 value = 5010
 
@@ -1979,7 +1979,7 @@ velset = 0,0
 ctrl = 0
 
 [State 3160, anim]
-type = ChangeAnim2
+type = ChangeAnim
 trigger1 = Time = 0
 value = 5030
 
