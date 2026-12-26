@@ -250,5 +250,6 @@
     "hero",
     "holy",
     "aura"
-  ]
+  ],
+  "wide": true
 }

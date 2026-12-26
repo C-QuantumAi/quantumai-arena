@@ -17,9 +17,13 @@ art/<id>/v3/poses.json says what is on the sheets:
     pale    {pose: [[x, y], ...]}  soft grey paper between dark shapes, thinned out instead of cut (as gaps)
     erase   {pose: [[[x, y], ...], ...]}  outlines around faded, smudged bits to drop (as gaps)
     trail   {pose: [[[x, y], ...], ...]}  outlines around a painted motion trail: kept, but see-through (as gaps)
+    keep    {pose: [[x, y], ...]}  points on parts drawn apart from the body, such as a dropped knife (as gaps)
+    light   {pose: [[x, y, r], ...]}  glowing cubes / orbs, for a fighter with painted light around him: with it
+            present, warm light painted on the paper becomes see-through light (as gaps)
     specks  true for a fighter with nothing white on him: clears the last pinpricks of paper
     flip    [poses]  drawn the wrong way round (mirrored after cutting)
     graft   {new pose: {"base": pose, "parts": [...]}}  a drawing made from two others (see graft)
+    armed   {new pose: {"base": pose, "cut": [...], "at": [x, y], "hand": [...]}}  a knife hand given a pistol (see armed)
     reach   {pose: [x0, y0, x1, y1]}  the blade / fist / boot that hits (same units as axis)
   and, for fighters who carry light with them (all optional, same units as axis):
     blade   {pose: [hilt x, hilt y, tip x, tip y]}
@@ -43,6 +47,7 @@ sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import sheet_cells as SC
 
 OUT = 4.5    # px per game unit in the sprite file (charforge RIG_OUT)
+NEAR = 16    # an attack hits from here on, not only at its far end: the arm or leg behind it counts at touching distance
 
 # ── cutting ──────────────────────────────────────────────────────────────────
 def figures(a):
@@ -60,10 +65,12 @@ def figures(a):
             rows.append([i])
     return [(i, *map(int, st[i, :4])) for r in rows for i in sorted(r, key=lambda i: st[i, 0])], lab
 
-def cut_figure(a, lab, fig, others, gaps=(), pad=6, pale=(), erase=(), specks=False, trail=()):
+def cut_figure(a, lab, fig, others, gaps=(), pad=6, pale=(), erase=(), specks=False, trail=(), keep=(), light=None):
     """One figure as RGBA: only its own pixels, paper made clear, edge pixels unmixed from white."""
     me, x, y, w, h = fig
     if len(trail): pad = 44
+    if len(keep): pad = 70
+    if light is not None: pad = 14
     H, W = a.shape[:2]
     x0, y0, x1, y1 = max(0, x - pad), max(0, y - pad), min(W, x + w + pad), min(H, y + h + pad)
     c = a[y0:y1, x0:x1].astype(np.float32); L = lab[y0:y1, x0:x1]
@@ -75,6 +82,12 @@ def cut_figure(a, lab, fig, others, gaps=(), pad=6, pale=(), erase=(), specks=Fa
     _, l = cv2.connectedComponents(near.astype(np.uint8), connectivity=4)
     border = set(np.unique(np.concatenate([l[0], l[-1], l[:, 0], l[:, -1]]))) - {0}
     bg = np.isin(l, list(border)) & near
+    if light is not None:       # painted light (halo, flames, glowing cubes): warm, bright and open to the paper
+        q = cv2.GaussianBlur(c, (0, 0), .8); dq = 255 - q.min(2); warm = (q[..., 0] - q[..., 2] > 5) & (q.max(2) > 228) & (q[..., 0] >= q[..., 1] - 3) & (q[..., 1] >= q[..., 2] - 3) & (dq < 125) & (dq >= 7) & ~(near_other & ~mine)
+        _, l = cv2.connectedComponents((near | warm).astype(np.uint8), connectivity=4); lit = np.isin(l, list(set(np.unique(np.concatenate([l[0], l[-1], l[:, 0], l[:, -1]]))) - {0})) & warm
+        seed = cv2.morphologyEx(lit.astype(np.uint8), cv2.MORPH_OPEN, cv2.getStructuringElement(cv2.MORPH_ELLIPSE, (7, 7))); lit &= cv2.dilate(seed, cv2.getStructuringElement(cv2.MORPH_ELLIPSE, (57, 57))) > 0
+        lit &= cv2.dilate(cv2.morphologyEx(lit.astype(np.uint8), cv2.MORPH_OPEN, np.ones((3, 3), np.uint8)), np.ones((3, 3), np.uint8)) > 0        # not the bright rims of feathers next to it
+        _, l = cv2.connectedComponents((near | lit).astype(np.uint8), connectivity=4); bg = np.isin(l, list(set(np.unique(np.concatenate([l[0], l[-1], l[:, 0], l[:, -1]]))) - {0})) & near
     n, l, st, _ = cv2.connectedComponentsWithStats(((d < 14) & (sat < 10) & ~bg).astype(np.uint8), connectivity=8)
     left = [tuple(g) for g in gaps]
     for i in range(1, n):
@@ -90,6 +103,10 @@ def cut_figure(a, lab, fig, others, gaps=(), pad=6, pale=(), erase=(), specks=Fa
             bg |= q == int(np.bincount(w).argmax()); left.remove(g)
     if left:
         print("   gap not found:", left)
+    if light is not None:       # paper between the golden prongs that hold a cube
+        n, l, st, cen = cv2.connectedComponentsWithStats(((d < 14) & (sat < 12) & ~bg).astype(np.uint8), connectivity=8); gold = cv2.GaussianBlur(c[..., 0] - c[..., 2], (0, 0), 4)
+        for i in range(1, n):
+            if 5 <= st[i, 4] < 260 and any(.85 * r < np.hypot(cen[i][0] - (u + x - x0), cen[i][1] - (v + y - y0)) < 1.75 * r for u, v, r in light) and gold[l == i].mean() > 26: bg |= (cv2.dilate((l == i).astype(np.uint8), np.ones((3, 3), np.uint8)) > 0) & (d < 40)
     k3 = np.ones((3, 3), np.uint8)
     al = np.ones_like(d); al[bg] = 0
     ink = cv2.dilate(d, np.ones((5, 5), np.uint8))      # the outline's colour nearby: what a solid edge pixel looks like
@@ -112,6 +129,16 @@ def cut_figure(a, lab, fig, others, gaps=(), pad=6, pale=(), erase=(), specks=Fa
         al[soft] = np.clip((ds[soft] - 10) / (245 - dark.min(2)[soft]), 0, 1); rgb[soft] = dark[soft]
     for poly in erase:      # a far limb the painter left smudged: only its faded grey goes, never the dark inks around it
         m = np.zeros(d.shape, np.uint8); cv2.fillPoly(m, [np.int32(poly) + [x - x0, y - y0]], 1); q = (m > 0) & (cv2.GaussianBlur(c.min(2), (0, 0), 1) > 58); al[cv2.dilate(q.astype(np.uint8), k3) * m > 0] = 0
+    if light is not None:       # how far it is from white says how strong it shines; the paper mixed into it comes out again
+        yy, xx = np.mgrid[0:d.shape[0], 0:d.shape[1]].astype(np.float32); core = np.zeros_like(d); wide = np.zeros(d.shape, bool)
+        for cx, cy, r in light: q = np.hypot(xx - (cx + x - x0), yy - (cy + y - y0)); core = np.maximum(core, np.clip((r * .90 - q) / (r * .14), 0, 1)); wide |= q < r * 1.45
+        dense = cv2.morphologyEx(cv2.GaussianBlur(d, (0, 0), 1.2), cv2.MORPH_CLOSE, cv2.getStructuringElement(cv2.MORPH_ELLIPSE, (11, 11))); core *= np.clip((dense - 24) / 26, 0, 1)      # its own outline, not a disc around it
+        pale_ = (c.min(2) > 150) & (c.max(2) > 226) & (c[..., 0] >= c[..., 2] - 4); lit |= wide & pale_ & (cv2.dilate((lit | bg).astype(np.uint8), np.ones((9, 9), np.uint8)) > 0) & ~bg; lit |= (core > .3) & pale_
+        n, l, st, _ = cv2.connectedComponentsWithStats(lit.astype(np.uint8), connectivity=8); lit &= ~np.isin(l, [i for i in range(1, n) if st[i, 4] < 90])
+        soft = cv2.GaussianBlur(d, (0, 0), 1.6) * .6 + cv2.GaussianBlur(d, (0, 0), .7) * .4; t = np.clip((soft - 8) / 46, 0, 1); t = t ** 1.25; un = np.clip((c - (1 - t[..., None]) * 255) / np.maximum(t[..., None], .08), 0, 255); un[..., 2] = np.minimum(un[..., 2], 40 + .72 * c[..., 2])
+        b = c[..., 2]; fine = np.clip(.42 + (b - cv2.GaussianBlur(b, (0, 0), 6)) / 52, 0, 1); fine = np.maximum(fine, np.clip((c.min(2) - 226) / 20, 0, 1))[..., None]      # the drawing inside a cube: bright lines over amber
+        cube = np.float32([247, 184, 82]) * (1 - fine) + np.float32([255, 250, 212]) * fine; k_ = core[..., None]; glow = cube * k_ + un * (1 - k_)
+        al = np.where(lit, np.maximum(t, core * (.80 + .20 * fine[..., 0])), al); rgb = np.where(lit[..., None], glow, rgb); al = np.where((cv2.dilate(lit.astype(np.uint8), k3) > 0) & ~lit & ~bg, np.maximum(al, .9), al)
     if specks:      # nothing on this fighter is white: pinpricks of paper between the inks go
         n, l, st, _ = cv2.connectedComponentsWithStats(((rgb.min(2) > 165) & (rgb.max(2) - rgb.min(2) < 30) & (al > .3)).astype(np.uint8), connectivity=8)
         for i in range(1, n):
@@ -123,9 +150,10 @@ def cut_figure(a, lab, fig, others, gaps=(), pad=6, pale=(), erase=(), specks=Fa
         q = (m > 0) & (cv2.dilate(ink_, k3) == 0); streak[q] = np.clip((d[q] - 5) / 85, 0, 1) * .85; al[q] = 0; rgb[q] = (222, 234, 250)
         q = (m > 0) & (ink_ == 0) & (cv2.dilate(ink_, k3) > 0); t = np.clip(d[q] / np.maximum(ink[q], 1), .02, 1); al[q] = np.where(t > .3, t, 0); rgb[q] = np.clip((c[q] - (1 - t[:, None]) * 255) / t[:, None], 0, 255)
     _, l, st, _ = cv2.connectedComponentsWithStats((al > .12).astype(np.uint8), connectivity=8)
-    al[l != 1 + int(np.argmax(st[1:, 4]))] = 0; al = np.maximum(al, streak)
+    own = {1 + int(np.argmax(st[1:, 4]))} | {int(l[int(v + y - y0), int(u + x - x0)]) for u, v in keep}      # a dropped weapon lies apart from the body
+    al[~np.isin(l, list(own - {0})) & (True if light is None else ~lit)] = 0; al = np.maximum(al, streak)
     out = np.dstack([rgb, al * 255]).round().astype(np.uint8)
-    ys, xs = np.nonzero(out[..., 3] > 8)
+    ys, xs = np.nonzero(out[..., 3] > 8); cut_figure.at = (int(x0 + xs.min() - x), int(y0 + ys.min() - y))      # where the trimmed picture sits in the figure's box
     return Image.fromarray(out[ys.min():ys.max() + 1, xs.min():xs.max() + 1], "RGBA")
 
 def graft(d, base, parts):
@@ -146,6 +174,19 @@ def graft(d, base, parts):
         if not front: out = over(out, body)
     al = out[..., 3:]; out[..., :3] = np.where(al > 1, np.clip(out[..., :3] * 255 / np.maximum(al, 1), 0, 255), 0); ys, xs = np.nonzero(al[..., 0] > 6); x0, y0 = int(xs.min()), int(ys.min())
     return Image.fromarray(out[y0:ys.max() + 1, x0:xs.max() + 1].round().astype(np.uint8), "RGBA"), -x0, T - y0
+
+def armed(d, base, cut, at, hand, k=1.0, ink=()):
+    """`base` with its knife cut away (`cut`: outlines) and a pistol in the fist: the grip goes behind the fingers
+    (`hand`: outlines), the slide lies on top. `at` = top rear corner of the slide."""
+    sys.path.insert(0, os.path.join(ROOT, "tools")); import hdfx
+    a = np.asarray(Image.open(os.path.join(d, base + ".webp")).convert("RGBA")).astype(np.float32); a[..., :3] *= a[..., 3:] / 255; g, gx, gy = hdfx.pistol(); h, w = a.shape[:2]
+    area = lambda polys: cv2.GaussianBlur(cv2.fillPoly(np.zeros((h, w), np.uint8), [np.int32(p) for p in polys], 255, cv2.LINE_AA), (0, 0), .6).astype(np.float32)[..., None] / 255
+    a *= 1 - area(cut)
+    if len(ink):        # the outline the cut took away
+        m = cv2.GaussianBlur(cv2.polylines(np.zeros((h, w), np.uint8), [np.int32(ink)], False, 255, 3, cv2.LINE_AA), (0, 0), .5).astype(np.float32)[..., None] / 255; a = np.dstack([np.full((h, w, 3), 14, np.float32) * m, 255 * m]) + a * (1 - m)
+    over = lambda x, y: y + x * (1 - y[..., 3:] / 255); gun = cv2.warpAffine(g, np.float32([[k, 0, at[0] - gx * k], [0, k, at[1] - gy * k]]), (w, h), flags=cv2.INTER_AREA if k < 1 else cv2.INTER_CUBIC)
+    o = np.clip(over(over(a, np.clip(gun, 0, 255)), a * area(hand)), 0, 255); al = o[..., 3:]; o[..., :3] = np.where(al > 1, np.clip(o[..., :3] * 255 / np.maximum(al, 1), 0, 255), 0); ys, xs = np.nonzero(al[..., 0] > 6)
+    return Image.fromarray(o[ys.min():ys.max() + 1, xs.min():xs.max() + 1].round().astype(np.uint8), "RGBA")
 
 def sunk(im, floor, ax, deep, u):
     """The figure `deep` px into the floor: what is below it is gone, and a pool of shadow lies where it stands. `u` = px per unit."""
@@ -347,11 +388,13 @@ def cmd_cut(cid):
         if len(figs) != len(sh["poses"]):
             sys.exit(f"{sh['file']}: found {len(figs)} figures, poses.json names {len(sh['poses'])}")
         for f, name in zip(figs, sh["poses"]):
-            im = cut_figure(a, lab, f, [g[0] for g in figs if g[0] != f[0]], cfg.get("gaps", {}).get(name, ()), pale=cfg.get("pale", {}).get(name, ()), erase=cfg.get("erase", {}).get(name, ()), specks=cfg.get("specks", False), trail=cfg.get("trail", {}).get(name, ()))
+            im = cut_figure(a, lab, f, [g[0] for g in figs if g[0] != f[0]], cfg.get("gaps", {}).get(name, ()), pale=cfg.get("pale", {}).get(name, ()), erase=cfg.get("erase", {}).get(name, ()), specks=cfg.get("specks", False), trail=cfg.get("trail", {}).get(name, ()), keep=cfg.get("keep", {}).get(name, ()), light=cfg["light"].get(name, ()) if "light" in cfg else None)
             im.save(os.path.join(d, name + ".webp"), quality=96, method=5, alpha_quality=100)
             print(name, im.size)
     for name in cfg.get("flip", ()):
         f = os.path.join(d, name + ".webp"); Image.open(f).transpose(Image.FLIP_LEFT_RIGHT).save(f, quality=96, method=5, alpha_quality=100)
+    for name, g in cfg.get("armed", {}).items():
+        armed(d, **g).save(os.path.join(d, name + ".webp"), quality=96, method=5, alpha_quality=100)
     for name, g in cfg.get("graft", {}).items():
         im, dx, dy = graft(d, g["base"], g["parts"]); im.save(os.path.join(d, name + ".webp"), quality=96, method=5, alpha_quality=100); print(name, im.size, "offset", dx, dy)
 
@@ -385,7 +428,7 @@ def cmd_spec(cid):
     global OUT; OUT = json.load(open(os.path.join(ROOT, "specs", cid + ".json"))).get("rig_out", OUT)
     split = lambda m: {k: v for keys, v in m.items() for k in keys.split(",")}
     moves = {k: v for k, v in dict(split(MOVES), **split(cfg.get("moves", {}))).items() if v}; loops = dict(LOOPS, **{k: [tuple(f) for f in v] for k, v in cfg.get("loops", {}).items()})
-    made = {}; order = [p for sh in cfg["sheets"] for p in sh["poses"]] + list(cfg.get("graft", {}))
+    made = {}; order = [p for sh in cfg["sheets"] for p in sh["poses"]] + list(cfg.get("graft", {})) + list(cfg.get("armed", {}))
     def drawing(ref):
         """'pose', 'pose~tilt', 'pose@tumble', 'pose^lift', 'pose*breath' -> charforge drawn entry"""
         name, extra = ref, {}
@@ -422,7 +465,7 @@ def cmd_spec(cid):
         if extra.get("tumble"): e["tilt"] = extra["tumble"]; e["pivot"] = 62      # turn about the waist, 62 units up
         if name in cfg.get("reach", {}):
             x0, y0, x1, y1 = cfg["reach"][name]; g = floor / (s * k); ax = cfg["axis"][name]
-            e["reach"] = [round((x0 - ax) / unit, 1), round((y0 - g) / unit, 1), round((x1 - ax) / unit, 1), round((y1 - g) / unit, 1)]
+            e["reach"] = [min(NEAR, round((x0 - ax) / unit, 1)), round((y0 - g) / unit, 1), round((x1 - ax) / unit, 1), round((y1 - g) / unit, 1)]
         return e
     os.makedirs(os.path.join(d, "frames"), exist_ok=True)
     for f in os.listdir(os.path.join(d, "frames")): os.remove(os.path.join(d, "frames", f))

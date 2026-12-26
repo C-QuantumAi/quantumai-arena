@@ -252,5 +252,6 @@
     "glyph",
     "aura"
   ],
-  "rig_out": 4.3
+  "rig_out": 4.3,
+  "wide": true
 }

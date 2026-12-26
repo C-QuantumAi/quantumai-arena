@@ -256,5 +256,6 @@
     "lightning",
     "aura"
   ],
-  "rig_out": 4.2
+  "rig_out": 4.2,
+  "wide": true
 }

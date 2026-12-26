@@ -1045,7 +1045,7 @@ trigger1 = Time = 0 && var(24) = 1
 anim = 3198
 postype = p1
 pos = 0, 0
-sprpriority = -2
+sprpriority = -3
 ownpal = 1
 scale = 1.3, 1
 
@@ -1149,7 +1149,7 @@ trigger1 = Time = 0 && var(24) = 1
 anim = 3198
 postype = p1
 pos = 0, 0
-sprpriority = -2
+sprpriority = -3
 ownpal = 1
 scale = 1.3, 1
 
@@ -1290,7 +1290,7 @@ trigger1 = Time = 0 && var(24) = 1
 anim = 3198
 postype = p1
 pos = 0, 0
-sprpriority = -2
+sprpriority = -3
 ownpal = 1
 scale = 1.3, 1
 
@@ -1471,8 +1471,8 @@ ownpal = 1
 [State 3100, finish flash]
 type = AllPalFX
 trigger1 = var(10) = 0 && AnimElemTime(3) > 0 && EnemyNear, Life <= 0
-time = 12
-add = 255, 255, 255
+time = 3
+add = 150, 150, 150
 mul = 256, 256, 256
 
 [State 3100, finish shake]
@@ -2490,7 +2490,7 @@ trigger1 = Time = 0
 anim = 3183
 postype = p1
 pos = 0, 0
-sprpriority = -1
+sprpriority = -2
 ownpal = 1
 
 removetime = 64
@@ -2631,7 +2631,7 @@ trigger1 = Time = 6 || Time = 30 || Time = 54
 anim = 3230
 postype = p1
 pos = 0, 0
-sprpriority = -1
+sprpriority = -2
 ownpal = 1
 removetime = -2
 scale = 1.2, 1
@@ -2641,7 +2641,7 @@ trigger1 = Time = 10
 anim = 3196
 postype = p1
 pos = 0, 0
-sprpriority = -1
+sprpriority = -2
 ownpal = 1
 
 trans = add
@@ -2666,7 +2666,7 @@ trigger1 = Time = 10 || Time = 34 || Time = 58
 anim = 3198
 postype = p1
 pos = 0, 0
-sprpriority = -1
+sprpriority = -2
 ownpal = 1
 removetime = -2
 trans = add
@@ -2729,7 +2729,7 @@ trigger1 = Time = 62
 anim = 3198
 postype = p1
 pos = 0, 0
-sprpriority = -1
+sprpriority = -2
 ownpal = 1
 removetime = -2
 trans = add
@@ -2786,7 +2786,7 @@ trigger1 = Time = 6 || Time = 30 || Time = 54
 anim = 3230
 postype = p1
 pos = 0, 0
-sprpriority = -1
+sprpriority = -2
 ownpal = 1
 removetime = -2
 scale = 1.2, 1
@@ -2796,7 +2796,7 @@ trigger1 = Time = 10 || Time = 34 || Time = 58
 anim = 3302
 postype = p1
 pos = 0, 0
-sprpriority = -1
+sprpriority = -2
 ownpal = 1
 removetime = -2
 trans = add
@@ -2852,7 +2852,7 @@ trigger1 = Time = 62
 anim = 3302
 postype = p1
 pos = 0, 0
-sprpriority = -1
+sprpriority = -2
 ownpal = 1
 removetime = -2
 trans = add
@@ -2909,7 +2909,7 @@ trigger1 = Time = 6 || Time = 30 || Time = 54
 anim = 3230
 postype = p1
 pos = 0, 0
-sprpriority = -1
+sprpriority = -2
 ownpal = 1
 removetime = -2
 scale = 1.2, 1
@@ -2919,7 +2919,7 @@ trigger1 = Time = 10 || Time = 34 || Time = 58
 anim = 3322
 postype = p1
 pos = 0, 0
-sprpriority = -1
+sprpriority = -2
 ownpal = 1
 removetime = -2
 trans = add
@@ -2975,7 +2975,7 @@ trigger1 = Time = 62
 anim = 3322
 postype = p1
 pos = 0, 0
-sprpriority = -1
+sprpriority = -2
 ownpal = 1
 removetime = -2
 trans = add
@@ -3093,7 +3093,7 @@ trigger1 = Anim = 182 && Time = 6
 anim = 3196
 postype = p1
 pos = 0, 0
-sprpriority = -1
+sprpriority = -2
 ownpal = 1
 
 trans = add
@@ -3120,7 +3120,7 @@ trigger1 = Anim = 182 && Time % 30 = 6
 anim = 3198
 postype = p1
 pos = 0, 0
-sprpriority = -1
+sprpriority = -2
 ownpal = 1
 removetime = -2
 trans = add
@@ -3164,7 +3164,7 @@ trigger1 = map(arena_skin) = 2 && (Time = 10 || Time = 40)
 anim = 3302
 postype = p1
 pos = 0, 0
-sprpriority = -1
+sprpriority = -2
 ownpal = 1
 removetime = -2
 trans = add
@@ -3174,7 +3174,7 @@ trigger1 = map(arena_skin) = 2 && Time = 14
 anim = QF310
 postype = p1
 pos = 0, 0
-sprpriority = -1
+sprpriority = -2
 ownpal = 1
 
 bindtime = -1
@@ -3212,7 +3212,7 @@ trigger1 = map(arena_skin) = 1 && (Time = 10 || Time = 40)
 anim = 3322
 postype = p1
 pos = 0, 0
-sprpriority = -1
+sprpriority = -2
 ownpal = 1
 removetime = -2
 trans = add
@@ -3222,7 +3222,7 @@ trigger1 = map(arena_skin) = 1 && Time = 14
 anim = QF300
 postype = p1
 pos = 0, 0
-sprpriority = -1
+sprpriority = -2
 ownpal = 1
 
 bindtime = -1
@@ -3257,7 +3257,7 @@ postype = p1
 pos = 0, 0
 bindtime = -1
 removetime = -1
-sprpriority = -1
+sprpriority = -2
 ownpal = 1
 trans = add
 
@@ -3281,7 +3281,7 @@ trigger1 = Time % 24 = 0
 anim = 3198
 postype = p1
 pos = 0, 0
-sprpriority = -1
+sprpriority = -2
 ownpal = 1
 removetime = -2
 trans = add
@@ -3680,6 +3680,12 @@ value = 1000
 ; ── Effects (charforge): dust on dash, backdash, landing and knockdown ──
 [Statedef -3]
 
+[State -3, opponent in front of the wings]
+type = SprPriority
+triggerall = stateno < 180 && movetype != A
+trigger1 = 1
+value = -1
+
 [State -3, charge aura off]
 type = RemoveExplod
 trigger1 = stateno != 195 && NumExplod(1950)
@@ -3697,7 +3703,7 @@ trigger2 = stateno = 105 && time = 1
 anim = 3193
 pos = -6, 0
 postype = p1
-sprpriority = -1
+sprpriority = -2
 ownpal = 1
 removetime = -2
 
@@ -3708,7 +3714,7 @@ trigger2 = stateno = 1005 && time = 1
 anim = 3193
 pos = 0, 0
 postype = p1
-sprpriority = -1
+sprpriority = -2
 ownpal = 1
 removetime = -2
 
@@ -3719,7 +3725,7 @@ anim = 3193
 pos = 0, 0
 postype = p1
 scale = 1.6, 1.3
-sprpriority = -1
+sprpriority = -2
 ownpal = 1
 removetime = -2
 
@@ -3810,7 +3816,7 @@ trigger1 = var(20) = 1 && RoundState = 2 && GameTime % 18 = 0
 anim = 3292
 postype = p1
 pos = 0, -57
-sprpriority = -1
+sprpriority = -2
 ownpal = 1
 removetime = -2
 
@@ -3877,7 +3883,7 @@ postype = p1
 pos = 0, 0
 bindtime = 1
 removetime = -2
-sprpriority = -2
+sprpriority = -3
 ownpal = 1
 trans = add
 ignorehitpause = 1
@@ -3895,7 +3901,7 @@ pos = 0, 0
 bindtime = -1
 removetime = -1
 removeongethit = 0
-sprpriority = -1
+sprpriority = -2
 ownpal = 1
 scale = 1.12, 1.12
 ignorehitpause = 1
@@ -3918,7 +3924,7 @@ postype = p1
 pos = 0, -17
 bindtime = 1
 removetime = -2
-sprpriority = -1
+sprpriority = -2
 ownpal = 1
 trans = add
 ignorehitpause = 1

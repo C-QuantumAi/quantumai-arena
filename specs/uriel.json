@@ -263,5 +263,6 @@
     "hero",
     "holy"
   ],
-  "rig_out": 4.1
+  "rig_out": 4.1,
+  "wide": true
 }

@@ -1813,8 +1813,8 @@ ownpal = 1
 [State 3110, finish flash]
 type = AllPalFX
 trigger1 = var(10) = 0 && AnimElemTime(12) > 2 && EnemyNear, Life <= 0
-time = 12
-add = 255, 255, 255
+time = 3
+add = 150, 150, 150
 mul = 256, 256, 256
 
 [State 3110, finish shake]
@@ -1960,8 +1960,8 @@ ownpal = 1
 [State 3120, finish flash]
 type = AllPalFX
 trigger1 = var(10) = 0 && 1 && EnemyNear, Life <= 0
-time = 12
-add = 255, 255, 255
+time = 3
+add = 150, 150, 150
 mul = 256, 256, 256
 
 [State 3120, finish shake]

@@ -974,6 +974,20 @@ air.hittime = {ahit}
 def hitdef(st, elem, attr, dmg, atype="Light", gflag="MA", hflag="MAF", prio=3, ps=8, spark=0, sparky=-50, hs=0, gtype="High", slide=5, hittime=10, gvel="-4", avel="-1.5,-3", ahit=15, extra="", gdmg=0):
     return HITDEF.format(st=st, elem=elem, attr=attr, dmg=dmg, gdmg=gdmg, atype=atype, gflag=gflag, hflag=hflag, prio=prio, ps=ps, spark=spark, sparky=sparky, hs=hs, gtype=gtype, slide=slide, hittime=hittime, gvel=gvel, avel=avel, ahit=ahit, extra=extra)
 
+def wide_wings(text):
+    """Spread wings or a big cloak would hide an opponent standing close: unless he is attacking, such a fighter is
+    drawn behind the other one, and his own auras one layer further back again."""
+    import re
+    text = re.sub(r"(?im)^(sprpriority = )-(\d+)$", lambda m: f"{m[1]}-{int(m[2]) + 1}", text)
+    return text.replace("[Statedef -3]\n", """[Statedef -3]
+
+[State -3, opponent in front of the wings]
+type = SprPriority
+triggerall = stateno < 180 && movetype != A
+trigger1 = 1
+value = -1
+""", 1)
+
 def write_cns(path, spec):
     S = spec; st = spec["stats"]; arch = spec["archetype"]; m = spec["moves"]
     multi2 = arch == "rushdown" or bool(m["special2"].get("multi"))   # 3-hit flurry version of Special 2
@@ -1227,7 +1241,7 @@ projanim = 1050
 projhitanim = 1050
 projremanim = 1050
 projpriority = 2
-offset = 30, -{st['height'] // 2}
+offset = {s1.get('hand', [30, 0])[0]}, -{s1['hand'][1] if 'hand' in s1 else st['height'] // 2}
 velocity = {s1.get('speed', 5)}, 0
 projremovetime = 90
 attr = S, SP
@@ -1795,6 +1809,7 @@ ctrl = 1
         s4 = None
     if s4:
         beam = s4.get("kind") == "beam"
+        ox, oy = s4.get("hand", [34, round(H * 0.6)])     # where the blast leaves the hands
         bx, by = s4.get("mouth", [26, round(H * 0.8)])     # where the beam starts: units forward and up
         o.append(f"""; ── Special 4: {s4['name']} ({'a beam from the eyes' if beam else 'a fast ki-style blast'}) ─────────────────────
 [Statedef 1300]
@@ -1816,7 +1831,7 @@ projanim = {1350 if beam else 1250}
 projhitanim = 3192
 projremanim = 3192
 projpriority = 1
-offset = {bx if beam else 34}, -{by if beam else round(H * 0.6)}
+offset = {bx if beam else ox}, -{by if beam else oy}
 velocity = {0 if beam else 5.2}, 0
 projremovetime = {16 if beam else 120}
 projhits = {3 if beam else 1}
@@ -2124,8 +2139,8 @@ ownpal = 1
 [State {{st}}, finish flash]
 type = AllPalFX
 trigger1 = var(10) = 0 && {{trig}} && EnemyNear, Life <= 0
-time = 12
-add = 255, 255, 255
+time = 3
+add = 150, 150, 150
 mul = 256, 256, 256
 
 [State {{st}}, finish shake]
@@ -2248,8 +2263,8 @@ projshadow = 0
 [State 3100, heaven flash]
 type = AllPalFX
 trigger1 = AnimElem = 3
-time = 10
-add = 200, 180, 120
+time = 5
+add = 120, 108, 72
 
 [State 3100, rumble]
 type = EnvShake
@@ -2640,6 +2655,7 @@ ctrl = 1
     import re as _re
     for n, off in ((1050, 4), (1250, 5), (1350, 6), (3105, 7), (3192, 1)):   # edition skins: recoloured projectiles and hit bursts
         text = _re.sub(rf"(?m)^(proj(?:hit|rem)?anim) = {n}$", lambda m: f"{m.group(1)} = {skinanim(n, off)}", text)
+    if spec.get("wide"): text = wide_wings(text)
     open(path, "w").write(text)
 
 # ── Effects layer: dust, accent sparks, afterimages, camera zoom ─────────
@@ -2984,7 +3000,7 @@ ownpal = 1
             ex(f"cut {i}", f"AnimElem = {i}", 3194, f"{(i % 2) * 20 - 10}, -{H // 2 + (i % 4) * 8}", extra="scale = 1.3, .5")
         ex("cross", "AnimElem = 12", 3200, f"0, -{H // 2}", extra="scale = 3.4, 3.4")
         ex("cross spark", "AnimElem = 12", 3194, f"0, -{H // 2}", extra="scale = 2.4, 2.4")
-        raw("[State 3110, last light]\ntype = AllPalFX\ntrigger1 = AnimElem = 12\ntime = 10\nadd = 220, 240, 255")
+        raw("[State 3110, last light]\ntype = AllPalFX\ntrigger1 = AnimElem = 12\ntime = 5\nadd = 130, 142, 150")
     elif style == "quake":          # Bulwark — Total Lockout: every hammer slam quakes the ground
         for i in (3, 6, 8):
             ex(f"quake {i}", f"AnimElem = {i}", 3230, "40, 0", postype="p1")
@@ -4687,6 +4703,12 @@ def render_fx(fx, style, spec):
     if fx["kind"] in ("grenade", "blast"):
         import hdfx
         img, ax, ay, fx["res"] = hdfx.render(fx["kind"], fx["frame"]); return img, ax, ay
+    if fx["kind"] in ("orb", "orb2") and spec.get("orb"):
+        o = spec["orb"]; fx["res"] = 4.5; im = Image.open(os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", o["image"])).convert("RGBA"); n = round(o["units"][fx["kind"] == "orb2"] * 4.5)
+        im = im.resize((n, n), Image.LANCZOS).rotate(-o["turn"] / 8 * fx["frame"], resample=Image.BICUBIC)
+        if fx.get("tint") and fx["tint"][2] > fx["tint"][0]:      # the blue edition's own light
+            r_, g_, b_, a_ = im.split(); im = Image.merge("RGBA", (b_, g_, r_, a_))
+        return im, n // 2, n // 2
     import hdraw as _hdm
     res = 4.5 if fx["kind"] in FX_SHARP else FX_LOW
     fx["res"] = res
@@ -4735,6 +4757,10 @@ def build(spec, out_root, write_png_dump=False):
     d = os.path.join(out_root, cid); os.makedirs(d, exist_ok=True)
     table = anims(arch, spec.get("finisher_style"), bool(spec["moves"]["special2"].get("multi")), spec["moves"].get("special4"),
                   spec["moves"].get("special5"), bool(spec["moves"]["special2"].get("lift")))
+    if spec.get("orb"):     # his own drawn projectile instead of the plain orb, turning ("turn" = degrees after which it looks the same)
+        for no in (1050, 1250, 3304, 3305, 3324, 3325):
+            if no in table:
+                f0 = table[no][0][4]; table[no] = [FX(f0["kind"], 3, clsn1=f0["clsn1"], clsn2=f0["clsn2"], frame=i, tint=f0["tint"]) for i in range(8)]
     sprites, frame_index = [], {}
     rig, boxes, seen = None, None, {}
     if spec.get("rig"):

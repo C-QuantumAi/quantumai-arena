@@ -1452,8 +1452,8 @@ projshadow = 0
 [State 3100, heaven flash]
 type = AllPalFX
 trigger1 = AnimElem = 3
-time = 10
-add = 200, 180, 120
+time = 5
+add = 120, 108, 72
 
 [State 3100, rumble]
 type = EnvShake
@@ -1477,8 +1477,8 @@ ownpal = 1
 [State 3100, finish flash]
 type = AllPalFX
 trigger1 = var(10) = 0 && AnimElemTime(3) > 0 && EnemyNear, Life <= 0
-time = 12
-add = 255, 255, 255
+time = 3
+add = 150, 150, 150
 mul = 256, 256, 256
 
 [State 3100, finish shake]
