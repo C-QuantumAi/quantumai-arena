@@ -534,6 +534,19 @@ def spec_lilith(img, a):
                ("embers", particles(W, H, 110, (255, 130, 50), 132, 1.0, 2.6), (0.08, -0.5), 0.85, 230)],
     )
 
+def spec_cain(img, a):
+    H, W = a.shape[:2]
+    fires = mask_fire(a, 0.55) * (region((H, W), (0.155, 0.63, 0.21, 0.70)) + region((H, W), (0.82, 0.63, 0.87, 0.70)) + region((H, W), (0.408, 0.395, 0.437, 0.455)) + region((H, W), (0.70, 0.39, 0.73, 0.445)))
+    sun = mask_bright(a, 0.80) * region((H, W), (0.60, 0.05, 0.84, 0.30))
+    return dict(
+        title="The Land of Cain", gy=1240, floor=None, refl=0,
+        pulses=[("fires", overlay(img, fires, blur=0), 15, 0, 110),
+                ("sun", overlay(img, sun, blur=26, gain=1.0), 190, 0, 60)],
+        flashes=[],
+        drift=[("dust", smoke(W, H, 151, col=(150, 126, 92), amax=45), (0.35, 0), 0.75, 255),
+               ("chaff", particles(W, H, 80, (226, 200, 130), 152, 1.0, 2.2), (0.4, 0.12), 0.85, 210)],
+    )
+
 def spec_coliseum(img, a):
     H, W = a.shape[:2]
     fires = mask_fire(a, 0.55) * region((H, W), (0.25, 0.55, 0.8, 0.72))
@@ -566,6 +579,7 @@ STAGES = [
     ("redsea", "redsea.jpg", "redsea.def", spec_redsea, "The Red Sea splits in two, walls of water on either side, as Israel crosses on dry ground."),
     ("ayinsoph", "ayinsoph.jpg", "ayinsoph.def", spec_ayinsoph, "Ayin Soph, the Infinite: a platform before the endless light, the cube of creation turning in the stars."),
     ("lilith", "lilith.jpg", "lilith.def", spec_lilith, "Lilith's throne room under the earth: lava falls, chains, and a ring of burning runes to fight in."),
+    ("cain", "cain.jpg", "cain.def", spec_cain, "The fields where Cain worked the ground: two altars still smoking, the sheep without a shepherd, and a storm coming in."),
 ]
 
 HEAD = """; {title} — QuantumAI Arena stage (tools/hdstageforge.py from art/stages-hd/{src})

@@ -3018,6 +3018,8 @@ ctrl = 1
     for n, off in ((1050, 4), (1250, 5), (1350, 6), (3105, 7), (3192, 1)):   # edition skins: recoloured projectiles and hit bursts
         text = _re.sub(rf"(?m)^(proj(?:hit|rem)?anim) = {n}$", lambda m: f"{m.group(1)} = {skinanim(n, off)}", text)
     if spec.get("magic") == "hex": text = magic_effects(text, spec)
+    if "mark" in spec.get("paint", {}):     # the mark of Cain flares over the opponent on the last blow of the Super
+        text = _insert_after_header(text, 3000, f"[State 3000, the mark]\ntype = Explod\ntrigger1 = AnimElem = 6\nanim = 3440\npostype = p2\npos = 0, -{round(spec['stats']['height'] * .72)}\nsprpriority = 5\nownpal = 1\nscale = 1.15, 1.15\nremovetime = -2\n")
     if spec.get("edition"):
         text = re.sub(r"^anim = (3188|3189)$", lambda m: f"anim = ifelse(map(arena_skin) = [1, 2], {int(m[1]) + LOOK_CUTIN}, {m[1]})", text, flags=re.M) + edition_look(spec)
     if spec.get("wide"): text = wide_wings(text)
@@ -3411,7 +3413,7 @@ ownpal = 1
             raw(f"[State 3110, slam shake {i}]\ntype = EnvShake\ntrigger1 = AnimElem = {i}\ntime = 12\nampl = 5")
         for k, x in enumerate((-60, 0, 60)):
             ex(f"falling wall {k}", "AnimElem = 12", 3193, f"{x}, 0", postype="p2", extra="scale = 3, 3")
-        ex("great quake", "AnimElem = 12", 3230, "30, 0", postype="p1", extra="scale = 2.4, 1.8")
+        ex("great quake", "AnimElem = 12", 3230, "30, 0 - Pos Y", postype="p1", extra="scale = 2.4, 1.8")
         raw("[State 3110, wall flash]\ntype = AllPalFX\ntrigger1 = AnimElem = 12\ntime = 10\nadd = 120, 160, 255")
         raw("[State 3110, wall shake]\ntype = EnvShake\ntrigger1 = AnimElem = 12\ntime = 40\nampl = 10")
     elif style == "hellfire":       # Satan — Abyssal Descent: slams split the ground and hellfire erupts
@@ -3447,11 +3449,20 @@ ownpal = 1
         raw("[State 3110, harvest]\ntype = LifeAdd\ntrigger1 = AnimElem = 12 && NumTarget > 0\nvalue = 60\nkill = 0\nabsolute = 1")
         raw("[State 3110, dark flash]\ntype = AllPalFX\ntrigger1 = AnimElem = 12\ntime = 6\nadd = 46, 0, 10\nmul = 230, 180, 200")
         raw("[State 3110, harvest shake]\ntype = EnvShake\ntrigger1 = AnimElem = 12\ntime = 30\nampl = 8")
+    elif style == "mark":           # Cain — Sevenfold: seven cuts, and after each the mark burns brighter; then it is branded into the ground
+        for i in range(1, 8): ex(f"cut {i}", f"AnimElem = {i}", 3200, f"0, -{H // 2 + (i % 3) * 9}", extra=f"facing = {1 if i % 2 else -1}\nscale = {.9 + i * .08:.2f}, {.9 + i * .08:.2f}")
+        for i in (2, 5): ex(f"mark {i}", f"AnimElem = {i}", 3440, f"0, -{round(H * .95)}", extra=f"scale = {.42 + i * .05:.2f}, {.42 + i * .05:.2f}")
+        for i in (3, 7): raw(f"[State 3110, cut shake {i}]\ntype = EnvShake\ntrigger1 = AnimElem = {i}\ntime = 10\nampl = 4")
+        ex("the mark", "AnimElem = 9", 3440, f"0, -{round(H * .7)}", extra="scale = 1.5, 1.5")
+        ex("the brand", "AnimElem = 12", 3440, "0, -4 - ifelse(NumTarget > 0, (Target, Pos Y), 0)", extra="scale = 2.1, .62"); ex("the ground opens", "AnimElem = 12", 3230, "30, 0 - Pos Y", postype="p1", extra="scale = 2.4, 1.7")
+        for k, x in enumerate((-34, 0, 34)): ex(f"embers {k}", "AnimElem = 12", 3292, f"{x}, -14", extra="scale = 1.7, 1.7")
+        raw("[State 3110, red flash]\ntype = AllPalFX\ntrigger1 = AnimElem = 12\ntime = 9\nadd = 90, 6, 0\nmul = 256, 200, 190")
+        raw("[State 3110, ground shake]\ntype = EnvShake\ntrigger1 = AnimElem = 12\ntime = 34\nampl = 9")
     elif style == "quake":          # Bulwark — Total Lockout: every hammer slam quakes the ground
         for i in (3, 6, 8):
             ex(f"quake {i}", f"AnimElem = {i}", 3230, "40, 0", postype="p1")
             raw(f"[State 3110, slam shake {i}]\ntype = EnvShake\ntrigger1 = AnimElem = {i}\ntime = 12\nampl = 6")
-        ex("great quake", "AnimElem = 12", 3230, "30, 0", postype="p1", extra="scale = 2.2, 1.6")
+        ex("great quake", "AnimElem = 12", 3230, "30, 0 - Pos Y", postype="p1", extra="scale = 2.2, 1.6")
         raw("[State 3110, quake shake]\ntype = EnvShake\ntrigger1 = AnimElem = 12\ntime = 30\nampl = 9")
     return "".join(out)
 
@@ -3632,7 +3643,7 @@ ALT_THEMES = {   # fighter id: three entrances (the first is the signature one);
     "yosef": ["lion", "blades", "vault"],
     "michael": ["hero", "holy", "aura"], "gabriel": ["holy", "lightning", "aura"], "raphael": ["holy", "glyph", "aura"],
     "uriel": ["aura", "hero", "holy"], "metatron": ["glyph", "holy", "digital"],
-    "lilith": ["witch", "shadow", "hellfire"],
+    "lilith": ["witch", "shadow", "hellfire"], "cain": ["shadow", "hero", "aura"],
 }
 
 RIVALS = {   # fighter id -> in-game names of the fighters it has a rival intro against
@@ -3646,6 +3657,8 @@ RIVALS = {   # fighter id -> in-game names of the fighters it has a rival intro 
 }
 RIVALS["lilith"] = ["Archangel Raphael"]
 RIVALS["raphael"] += ["Lilith"]
+RIVALS["cain"] = ["Yosef ben Ephraim"]
+RIVALS["yosef"] += ["Cain"]
 RIVALS["satan"] += ["Archangel Michael", "Metatron"]
 RIVALS["nephilim"] += ["Archangel Gabriel"]
 RIVALS["angel"] += ["Archangel Raphael"]
@@ -4444,7 +4457,7 @@ FINISHER_STYLE_DESC = {"phase": "rush: a storm of X-cuts, then root access", "pl
                        "arrow_rain": "a rain of electric arrows on the opponent", "light_pillar": "a pillar of light called down on the opponent",
                        "walls": "unblockable grab: slams that shake the walls, then the walls come down",
                        "hellfire": "unblockable grab: slams that split the ground and loose hellfire",
-                       "soul": "rush: eight gashes, then shadow talons; every hit steals life", "stunt": "rush: pyrotechnics on every hit, then the big explosion", "blades": "rush: charged knife cuts, then a final cross"}
+                       "soul": "rush: eight gashes, then shadow talons; every hit steals life", "stunt": "rush: pyrotechnics on every hit, then the big explosion", "blades": "rush: charged knife cuts, then a final cross", "mark": "rush: seven cuts, a launch, then the mark is branded into the ground"}
 FINISHER_DESC = {"balanced": "rush, 10-hit cinematic", "grappler": "unblockable grab, 10-hit cinematic",
                  "zoner": "10-hit full-screen beam", "rushdown": "rush, 10-hit cinematic"}
 
@@ -4482,7 +4495,7 @@ def write_movelist(path, spec):
         f"{m['special1']['name']}{' ' + G('(fireball)') if m['special1'].get('kind') == 'projectile' else ''}{T}_QDF^P",
         f"{m['special2']['name']}{' ' + G('(' + m['special2']['desc'] + ')') if m['special2'].get('desc') else ''}{T}{s2cmd}",
         f"{m['special3']['name']} {G('(' + (m['special3'].get('desc') or SPECIAL3_DESC[arch]) + ')')}{T}_QDB^P",
-        *([f"{m['special4']['name']} {G('(' + ('beam' if m['special4'].get('kind') == 'beam' else 'rifle burst' if m['special4'].get('kind') == 'rifle' else 'heals, costs half a bar' if m['special4'].get('kind') == 'heal' else 'erupts under the opponent' if m['special4'].get('kind') == 'hex' else 'fast blast') + ')')}{T}_QDF^K"] if m.get("special4") else []),
+        *([f"{m['special4']['name']} {G('(' + (m['special4']['desc'] if m['special4'].get('desc') else 'beam' if m['special4'].get('kind') == 'beam' else 'rifle burst' if m['special4'].get('kind') == 'rifle' else 'heals, costs half a bar' if m['special4'].get('kind') == 'heal' else 'erupts under the opponent' if m['special4'].get('kind') == 'hex' else 'fast blast') + ')')}{T}_QDF^K"] if m.get("special4") else []),
         *([f"{m['special5']['name']} {G('(' + 'LK near, MK mid, HK far' + ')')}{T}_QDB^K"] if m.get("special5") else []),
         "",
         H("Super Move"),
@@ -5261,6 +5274,7 @@ def build(spec, out_root, write_png_dump=False):
                 f0 = table[no][0][4]; table[no] = [FX(f0["kind"], 3, clsn1=f0["clsn1"], clsn2=f0["clsn2"], frame=i, tint=f0["tint"]) for i in range(8)]
     if spec.get("paint"):       # his own magic from holyfx.py in place of the plain orb and beam
         import holyfx
+        if "mark" in spec["paint"]: table[3440] = [FX("mark", holyfx.TICKS["mark"], frame=i) for i in range(holyfx.FRAMES["mark"])]
         for no, fr in table.items():
             f0 = fr[0][4] if len(fr[0]) > 4 and isinstance(fr[0][4], dict) else {}; kind = f0.get("kind", "")
             if kind in ("orb", "orb2") and "orb" in spec["paint"]: table[no] = [FX(kind, 3, clsn1=f0["clsn1"], clsn2=f0["clsn2"], frame=i, tint=f0["tint"]) for i in range(holyfx.N)]

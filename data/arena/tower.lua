@@ -1,6 +1,6 @@
 -- QuantumAI Arena — Story Tower ("The Tower").
 -- Run by the engine's story-mode flow (data/select.def [StoryMode] → path).
--- Fifteen chapters; each one hands you a fighter, like a story-mode
+-- Sixteen chapters; each one hands you a fighter, like a story-mode
 -- climb. Lose and you can continue; press Esc on a chapter card to leave.
 -- First-time chapter clears and conquering the Tower award QAI Credits
 -- (data/arena/vault.lua).
@@ -180,7 +180,20 @@ local CHAPTERS = {
 		you = 'You play Archangel Raphael',
 	},
 	{
-		title = 'CHAPTER 15 · THE VAULT', p1 = 'yosef', p2 = 'axis', stage = 'stages/vault.def', final = true,
+		title = 'CHAPTER 15 · THE LAND OF CAIN', p1 = 'yosef', p2 = 'cain', stage = 'stages/cain.def',
+		story = {
+			'The last field before the Vault belongs to no one.',
+			'Two altars smoke in it, and only one of them was',
+			'ever answered. The signal has told Cain that Yosef',
+			'is a brother too.',
+			'',
+			'Whoever strikes him down is paid back sevenfold.',
+			'So Yosef ben Ephraim must pass him, not judge him.',
+		},
+		you = 'You play Yosef ben Ephraim',
+	},
+	{
+		title = 'CHAPTER 16 · THE VAULT', p1 = 'yosef', p2 = 'axis', stage = 'stages/vault.def', final = true,
 		story = {
 			'The source lies in the Vault, where the quantum keys',
 			'of the whole network are kept.',
@@ -195,7 +208,7 @@ local CHAPTERS = {
 
 local function run()
 	if panel('THE TOWER', {
-		'Fifteen chapters. One corrupted signal.',
+		'Sixteen chapters. One corrupted signal.',
 		'',
 		'Each chapter puts you in a fighter\'s place.',
 		'Lose and you can continue. Clearing a chapter for the',

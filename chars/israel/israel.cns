@@ -2123,7 +2123,7 @@ type = Explod
 trigger1 = AnimElem = 12
 anim = 3230
 postype = p1
-pos = 30, 0
+pos = 30, 0 - Pos Y
 sprpriority = 6
 ownpal = 1
 scale = 2.4, 1.8

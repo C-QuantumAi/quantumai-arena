@@ -1,9 +1,9 @@
 """Light and fire painted per pixel for the archangels: the herald's call and the trumpet blast (Gabriel), the breath of
-life (Raphael), the fireball and the jet of fire (Uriel).
+life (Raphael), the fireball and the jet of fire (Uriel); and the stone and the burning mark of Cain.
 render(kind, frame, tint) -> (RGBA image, axis x, axis y, pixels per game unit). frame >= 100: the wide one of a finisher.
 A fighter uses them through "paint" in his spec: {"orb": "fireball", "beam": "firebeam"}."""
 import numpy as np
-from hexfx import _ramp, _tinted, _noise, _grid, _over, _done
+from hexfx import _ramp, _tinted, _noise, _grid, _over, _done, _poly
 N = 8
 FIRE = np.float32([[36, 4, 0], [150, 26, 2], [232, 76, 8], [255, 142, 28], [255, 204, 84], [255, 240, 176], [255, 255, 246]])
 GOLD = np.float32([[60, 30, 0], [150, 84, 12], [226, 150, 40], [255, 198, 84], [255, 228, 148], [255, 246, 212], [255, 255, 250]])
@@ -63,6 +63,35 @@ def lifelight(f, tint=None):
         t = q / 5 + k * 2 * np.pi / 5; cx, cy = 19 * np.cos(t), 17 * np.sin(t); d = t + np.pi / 2 + .35; u, v = (x - cx) * np.cos(d) + (y - cy) * np.sin(d), -(x - cx) * np.sin(d) + (y - cy) * np.cos(d); w = 2.9 * np.clip(1 - (u / 6.4) ** 2, 0, 1) ** .8
         m = np.clip((w - np.abs(v)) * 1.6 + .25, 0, 1) * (np.abs(u) < 6.4); _over(out, r[0], np.clip((w + .8 - np.abs(v)) * 1.6, 0, 1) * (np.abs(u) < 6.9) * (w > 0)); _over(out, np.where((v > 0)[..., None], r[2], r[3]), m); _over(out, r[5], np.exp(-(v / .45) ** 2) * m * .8)
     return _done(out, x0, y0, res)
+
+DUST = np.float32([[30, 20, 12], [74, 52, 34], [122, 92, 62], [166, 134, 96], [206, 178, 138], [232, 212, 180], [250, 240, 222]])
+BLOOD = np.float32([[24, 0, 0], [96, 4, 4], [176, 14, 10], [236, 40, 22], [255, 112, 64], [255, 196, 150], [255, 246, 236]])
+FRAMES = dict(mark=16)      # effects that play once instead of looping
+TICKS = dict(mark=3)
+
+def stone(f, tint=None):
+    """A stone from the field (Cain), tumbling, with dust torn off behind it. In an edition the dust glows."""
+    res = 3.6; x0, x1, y0, y1 = -46, 24, -22, 22; x, y, H, W = _grid(x0, x1, y0, y1, res); r = _r(DUST, tint); out = np.zeros((H, W, 4), np.float32); edge = np.clip(np.minimum(np.minimum(x - x0, x1 - x), np.minimum(y - y0, y1 - y)) / 6, 0, 1)
+    roll = lambda a, s: np.roll(a, -int(round(W * f * s / N)), 1); big = roll(_noise(H, W, 15 * res, 31, .7), 1); t = np.clip((4 - x) / 48, 0, 1); d = np.abs(y + big * 4 * t) / (11 * (1 - t) ** .5 + 1.5); puff = np.clip((1.1 - d) / .7 + .34 * big, 0, 1) * (1 - t) ** 1.1 * np.clip((5 - x) / 8, 0, 1)
+    _over(out, _ramp(np.clip(.52 + .16 * big, 0, 1), r), puff * (.8 if tint else .62) * edge); a = f / N * 2 * np.pi; u, v = x * np.cos(a) + y * np.sin(a), -x * np.sin(a) + y * np.cos(a)
+    rad, th = np.hypot(u, v), np.arctan2(v, u)      # its own shape turns with it, the light stays where it is
+    R = 11.2 + 1.1 * np.cos(2 * th + .5) + .8 * np.cos(3 * th + 2) + .55 * np.cos(5 * th + 1) + .3 * np.cos(9 * th); body = np.clip((R - rad) * res * .8, 0, 1); ink = np.clip((R + 1 - rad) * res * .8, 0, 1)
+    bump = sum(q * np.sin(u * fx + v * fy + ph) for fx, fy, ph, q in ((.55, .3, 0, .9), (-.35, .62, 2, .9), (1.1, -.7, 1, .5), (.8, 1.4, 4, .4), (2.3, .9, 3, .2), (-1.7, 2.4, 5, .2))); z = np.sqrt(np.clip(R ** 2 - rad ** 2, .5, None)) + np.floor(bump * 1.6) / 1.6 * 1.5
+    gy, gx = np.gradient(z, 1 / res); nz = 1 / np.sqrt(gx ** 2 + gy ** 2 + 1); g = np.clip((.52 * gx + .72 * gy + .62) * nz * .95 + .20, 0, 1)[..., None]; _over(out, (20, 14, 10), ink * edge)
+    _over(out, np.float32([44, 36, 31]) * (1 - g) + np.float32([214, 196, 168]) * g, body); return _done(out, x0, y0, res)
+
+def _mark(x, y, w):
+    """How close a point is to the lines of Cain's mark, as it is cut into his forehead: a ring with a bar in it and seven hooked rays."""
+    rad, a = np.hypot(x, y), np.arctan2(y, x); line = np.exp(-(((rad - 13) / w) ** 2)); line = np.maximum(line, np.exp(-(((x - 1.5 * np.sin(y * .22)) / w) ** 2)) * (np.abs(y) < 9))
+    for k in range(7):
+        t = k * 2 * np.pi / 7 - np.pi / 2; u, v = x * np.cos(t) + y * np.sin(t), -x * np.sin(t) + y * np.cos(t); s = np.clip((u - 13) / 17, 0, 1); line = np.maximum(line, np.exp(-(((v - 5.5 * s ** 2) / (w * (1.35 - s))) ** 2)) * np.clip((u - 12) / 2, 0, 1) * np.clip((31 - u) / 2, 0, 1))
+    return line
+
+def mark(f, tint=None):
+    """The mark of Cain burning in the air: it is cut line by line, glares, and dies out."""
+    res = 3.4; R = 46; x, y, H, W = _grid(-R, R, -R, R, res); r = _r(BLOOD, tint); out = np.zeros((H, W, 4), np.float32); cut = np.clip((f + 1) / 5, 0, 1); fade = 1 if f < 10 else 1 - (f - 9) / 7; k = 1 + .05 * np.sin(f * 1.4) + (.22 * (1 - cut)); x, y = x / k, y / k
+    sweep = ((np.arctan2(y, x) + np.pi / 2) % (2 * np.pi)) / (2 * np.pi); on = np.clip((cut * 1.12 - sweep) / .06, 0, 1); n = _noise(H, W, 7 * res, 41); line = _mark(x + n * .35, y + np.roll(n, 40, 1) * .35, 1.55) * on; glow = _mark(x, y, 5.5) * on; edge = np.clip((R - np.maximum(np.abs(x), np.abs(y)) * k) / 8, 0, 1)
+    _over(out, r[1], np.exp(-(np.hypot(x, y) / 25) ** 2) * .5 * cut * fade * edge); _over(out, r[2], glow * .62 * fade * edge); _over(out, r[3], np.clip(line * 1.7, 0, 1) * fade * edge); _over(out, _ramp(np.clip(.52 + .48 * line, 0, 1), r), line ** 2 * fade * (1 if 3 <= f < 11 else .8) * edge); return _done(out, -R, -R, res)
 
 def render(kind, frame, tint=None):
     if frame >= 100: return hornblast(frame - 100, tint, True) if kind == "hornblast" else globals()[kind](frame - 100, tint)

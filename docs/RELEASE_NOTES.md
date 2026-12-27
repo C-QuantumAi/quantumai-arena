@@ -10,18 +10,20 @@ A free 2D fighting game built on Ikemen GO. This is a **beta**: expect bugs, and
 Each file has a `.sha256` next to it to check the download.
 
 **What's in it**
-- 20 fighters with entrances, rival intros, EX moves and finishers (new: Archangel Michael, Archangel Gabriel, Archangel Raphael, Archangel Uriel, Metatron and Lilith)
+- 21 fighters with entrances, rival intros, EX moves and finishers (new: Archangel Michael, Archangel Gabriel, Archangel Raphael, Archangel Uriel, Metatron, Lilith and Cain)
 - Physics-driven hit reactions: fighters recoil, get launched, bounce off the floor and get back up with momentum; capes, wings and robes trail behind their moves
-- 18 HD painted stages (new: Lilith's Lair, Splitting The Red Sea, Sodom & Gomorrah, The Walls of Jericho, Ayin Soph), and the Brawl Room (up to 4 players) with 11 stages
+- 19 HD painted stages (new: The Land of Cain, Lilith's Lair, Splitting The Red Sea, Sodom & Gomorrah, The Walls of Jericho, Ayin Soph), and the Brawl Room (up to 4 players) with 11 stages
 - Music on every menu and every stage (tracks by Tanner Helland, CC BY 4.0)
-- Arcade, Versus, Online, Training, Survival, Time Attack, the Story Tower (15 chapters) and Boss Rush
+- Arcade, Versus, Online, Training, Survival, Time Attack, the Story Tower (16 chapters) and Boss Rush
 - Controller support (PlayStation, Xbox, Switch pads); Cross / A confirms, Circle / B goes back
 - Import your own MUGEN / Ikemen fighters and stages (400+ supported on the select screen)
 
 **New in this build**
+- **New fighter, Cain:** 60 hand-drawn poses with his jawbone blade. Voice of the Blood cuts upwards, Jawbone Fury strikes three times, East of Eden is a flying lunge that goes through projectiles, and Stone of the Field throws a rock. The mark on his forehead flares over the opponent in his Super, and his finisher, Sevenfold, brands it into the ground.
+- **New stage, The Land of Cain:** two smoking altars, sheep, a storm and light breaking through the clouds. It is also the new chapter 15 of the Story Tower, where Yosef faces him.
 - **New fighter, Lilith:** 58 hand-drawn poses, claws, fangs and dark magic. Witchfire throws a black fireball, Night Claws tears three times, Hex Circle burns open under the opponent's feet and shadow talons burst out of it, and Blood Kiss is a close grab that bites and gives her the life it takes. Her Super and finisher steal life too, and wings of shadow open behind her.
 - **New stage, Lilith's Lair:** her throne room under the earth, with lava falls, fires, burning runes in the floor and embers in the air. It is also the new chapter 14 of the Story Tower, where Archangel Raphael faces her.
-- **Living stages:** all 18 arcade stages and all 11 Brawl Room stages now move. Seas, waterfalls and lava flow, storms and smoke drift, fires burn, light beams break through the clouds, mist rolls by, and embers, rain, sand, petals or stars fill the air. Heavy hits throw up dust, or water at the Red Sea, with a flash of light. On a slower PC, turn it off in Options → Video Settings → Stage Effects; the game also turns it off by itself if your PC cannot keep up.
+- **Living stages:** all 19 arcade stages and all 11 Brawl Room stages now move. Seas, waterfalls and lava flow, storms and smoke drift, fires burn, light beams break through the clouds, mist rolls by, and embers, rain, sand, petals or stars fill the air. Heavy hits throw up dust, or water at the Red Sea, with a flash of light. On a slower PC, turn it off in Options → Video Settings → Stage Effects; the game also turns it off by itself if your PC cannot keep up.
 - **Power-ups without the paint:** the QuantumAI and Divine Editions no longer tint the fighter blue or gold. The fighters keep their own colours, and a new, bigger flame aura burns behind them the whole match, blue or gold.
 - **Yosef ben Ephraim is fully redrawn:** 58 hand-drawn poses replace his old cut-out sprites in every move: stance, walk, dash, jumps, each punch and kick, throw, specials, finisher, hits, knockdown, entrances and three victory poses. His hits now land where the blade, fist or boot is drawn, so his sword and kicks reach further than before.
 - **Lior ben Iftah is fully redrawn:** 61 hand-drawn poses replace his old cut-out sprites in every move, with his flaming sword and halo in all of them. He now comes down from the sky wrapped in his wings, glides instead of running, vanishes behind his wings for Wings of Passage, and points at the loser after a power-up win. His hits land where the blade, fist or boot is drawn.
@@ -34,6 +36,9 @@ Each file has a `.sha256` next to it to check the download.
 - **Super Stuntz is fully redrawn:** 60 hand-drawn poses replace his old cut-out sprites in every move. Triple Take is now jab, cross and spinning backfist, and Power Slide goes in low under the guard.
 - **Metatron is fully redrawn:** 60 hand-drawn poses replace his old cut-out sprites in every move, with all his wings, halo and staff in them. Seal of the Scribe and Metatron's Cube now throw his own spinning cube of light instead of a plain orb, and Wheel of the Throne sweeps the staff around him in an arc of light.
 - **Archangel Michael is fully redrawn:** 60 hand-drawn poses replace his old cut-out sprites in every move, with his wings, crown and sword in all of them. He comes down on his knee and rises with his sword held high, Light of the Host throws a ball of golden light, and Charge of the Host is now a flying lunge behind the blade that goes through projectiles.
+- **Archangel Gabriel is fully redrawn:** 61 hand-drawn poses with sword and trumpet in every move. Herald's Call and Trumpet Blast now send out golden rings of sound, and Swift Flight is a real flight.
+- **Archangel Raphael is fully redrawn:** 59 hand-drawn poses with his flowering staff. He kneels to heal, and Breath of Life throws a ball of green light with leaves turning round it.
+- **Archangel Uriel is fully redrawn:** 61 hand-drawn poses with his burning sword. Flame of the East throws a real fireball from his open hand, and Flame of Heaven is a jet of fire from the sword.
 - **Rossella is fully redrawn:** 60 hand-drawn poses replace her old cut-out sprites in every move. Ruin Step is now a run into three knife strikes, Spark Slide goes in low, and Sidearm fires a real pistol with recoil.
 - **A new look for Rossella's editions:** with the QuantumAI or Divine Edition she now fights with white hair and new gear in all 60 poses, with her own portrait, banners and Arcade ending. Plain keeps the original Rossella. Same moves and same hit boxes in every look.
 - **The Vault shows the fighter:** the look under the cursor is pictured next to the list before you equip or unlock it.
@@ -43,13 +48,15 @@ Each file has a `.sha256` next to it to check the download.
 - **Finishers you can see:** the white flash when a finisher wins the match lasted most of a second; it is now a short blink.
 - **Throws hold their ground:** a fighter holding an opponent slid backwards through the whole throw, the bigger ones by a third of the screen. They now stay where they are.
 - **Rising attacks land on the ground:** after a rising attack every fighter sank a little below the floor and stayed there until the next jump. All 20 now land where they should.
+- **Shots and uppercuts hit up close:** projectiles, beams and Gabriel's finisher started behind an opponent standing right in front of you, and some uppercuts only hit the air above his head. They all connect now.
+- **Cleaner hits:** projectiles and beams use the game's own HD spark instead of a big pixelated star, so you can see the effect. Ground cracks in finishers stay on the ground.
 - **The Vault goes both ways:** pressing Left on the fighter's name also went to the next fighter; it now goes to the previous one.
 - **Throws fixed for everyone:** a fighter being thrown, or caught in a finisher, briefly turned into the thrower's own picture. They now keep their own.
 - **Cleaner edges:** Yosef's sword no longer has a thin see-through line along its edge.
 - **QuantumAI Edition and Divine Edition:** every fighter fights powered up the whole match, with a blue (QuantumAI) or gold (Divine) aura burning around them, a burst and shock ring when it lights, and rising sparks. QuantumAI Edition is free for everyone; Divine Edition costs 500 QAI Credits per fighter, or is free for every fighter with a linked $QAI holder wallet. The Plain look is still there, and so are your own NFTs as skins (The Vault → Wallet & NFTs): they power up in the NFT's own colours, and importing is free during the beta. The old colour skins were retired and their credits refunded.
 - **Online play:** Online → Host a Match / Join a Match, with rollback netcode: Online Versus, Online Arcade (Co-op) and Online Survival (Co-op). See `ONLINE.md` in the download.
 - **Boss Rush:** the five archangels against the powers of darkness, five bouts with no continues. The first clear unlocks the Divine Edition for all five archangels.
-- **Arcade endings** for all 20 fighters.
+- **Arcade endings** for all 21 fighters.
 - **Announcer:** "Choose your character", "Prepare yourself" and the mode names (Kenney, CC0).
 - **Training:** F10 shows hitboxes, and five combo trials to clear.
 - **Smaller download:** fighter sprites are stored with 256-colour palettes, which cuts the fighters from about 800 MB to about 350 MB with no visible change.

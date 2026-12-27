@@ -64,6 +64,8 @@ ENDINGS = {
                  "Metatron returns the cube to its place beside the Throne. Nothing in the Arena was ever outside his book."),
     "lilith": ("One by one the circles on the floor go dark. Lilith draws in the last breath of the fight and smiles.",
                "She was here before the first wall was built. She folds her wings of shadow, takes her throne, and waits for someone else to knock."),
+    "cain": ("The blade goes back into his belt. The ground drinks what fell on it, and gives him nothing for it, as always.",
+             "Cain walks on, east of Eden. No one will lift a hand against him, and no one will ask him to stay."),
 }
 
 def home_stages():
