@@ -1337,6 +1337,11 @@ type = PosSet
 trigger1 = Time = 0
 y = 0
 
+[State 1005, stop the fall]
+type = VelSet
+trigger1 = Time = 0
+y = 0
+
 [State 1005, end]
 type = ChangeState
 trigger1 = AnimTime = 0

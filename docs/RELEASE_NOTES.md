@@ -33,6 +33,7 @@ Each file has a `.sha256` next to it to check the download.
 - **Israel is fully redrawn:** 60 hand-drawn poses replace his old cut-out sprites in every move. Jericho Slam now lifts the opponent overhead and slams them down, Lion's Charge is a real shoulder charge, and his cape sways while he stands.
 - **Super Stuntz is fully redrawn:** 60 hand-drawn poses replace his old cut-out sprites in every move. Triple Take is now jab, cross and spinning backfist, and Power Slide goes in low under the guard.
 - **Metatron is fully redrawn:** 60 hand-drawn poses replace his old cut-out sprites in every move, with all his wings, halo and staff in them. Seal of the Scribe and Metatron's Cube now throw his own spinning cube of light instead of a plain orb, and Wheel of the Throne sweeps the staff around him in an arc of light.
+- **Archangel Michael is fully redrawn:** 60 hand-drawn poses replace his old cut-out sprites in every move, with his wings, crown and sword in all of them. He comes down on his knee and rises with his sword held high, Light of the Host throws a ball of golden light, and Charge of the Host is now a flying lunge behind the blade that goes through projectiles.
 - **Rossella is fully redrawn:** 60 hand-drawn poses replace her old cut-out sprites in every move. Ruin Step is now a run into three knife strikes, Spark Slide goes in low, and Sidearm fires a real pistol with recoil.
 - **A new look for Rossella's editions:** with the QuantumAI or Divine Edition she now fights with white hair and new gear in all 60 poses, with her own portrait, banners and Arcade ending. Plain keeps the original Rossella. Same moves and same hit boxes in every look.
 - **The Vault shows the fighter:** the look under the cursor is pictured next to the list before you equip or unlock it.
@@ -41,6 +42,7 @@ Each file has a `.sha256` next to it to check the download.
 - **Wings no longer hide your opponent:** next to Metatron, the archangels or the Angel of Death, the other fighter is drawn in front of the wings.
 - **Finishers you can see:** the white flash when a finisher wins the match lasted most of a second; it is now a short blink.
 - **Throws hold their ground:** a fighter holding an opponent slid backwards through the whole throw, the bigger ones by a third of the screen. They now stay where they are.
+- **Rising attacks land on the ground:** after a rising attack every fighter sank a little below the floor and stayed there until the next jump. All 20 now land where they should.
 - **The Vault goes both ways:** pressing Left on the fighter's name also went to the next fighter; it now goes to the previous one.
 - **Throws fixed for everyone:** a fighter being thrown, or caught in a finisher, briefly turned into the thrower's own picture. They now keep their own.
 - **Cleaner edges:** Yosef's sword no longer has a thin see-through line along its edge.

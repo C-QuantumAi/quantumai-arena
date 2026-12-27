@@ -428,7 +428,7 @@ def skinanim(base, off):
     """CNS expression: the edition-coloured version of an effect anim, else the normal one."""
     return f"ifelse(map(arena_skin) = 2, {3300 + off}, ifelse(map(arena_skin) = 1, {3320 + off}, {base}))"
 
-def anims(arch, fstyle=None, multi2=False, s4=None, s5=None, lift=False, shot=False, bite=False, hex_=False):
+def anims(arch, fstyle=None, multi2=False, s4=None, s5=None, lift=False, shot=False, bite=False, hex_=False, lunge=False):
     """Return list of (action_no, frames) where frames = [(pose, ticks, clsn1 joints|None, flags)]"""
     A = {}
     A[0] = [(breathe(i * math.pi / 3), 6, None, "") for i in range(6)]
@@ -559,6 +559,8 @@ def anims(arch, fstyle=None, multi2=False, s4=None, s5=None, lift=False, shot=Fa
         A[1200] = [(GUARD, 3, None, ""), (lerp_pose(GUARD, CROUCH, 0.5), 3, None, ""), (CROUCH, 14, None, ""), (lerp_pose(CROUCH, STAND, 0.5), 4, None, ""), (STAND, 8, None, "")]
     else:                     # rushdown: low slide
         A[1200] = [(lerp_pose(STAND, SLIDE, 0.4), 4, None, ""), (SLIDE, 14, ("kneer", "footr"), ""), (lerp_pose(SLIDE, CROUCH, 0.5), 10, None, ""), (CROUCH, 6, None, "")]
+    if lunge:                 # flying lunge, weapon first
+        A[1200] = [(lerp_pose(STAND, CHARGE, 0.5), 4, None, ""), (CHARGE, 14, ("shr", "elbr", "handr"), ""), (lerp_pose(CHARGE, STAND, 0.4), 10, None, ""), (lerp_pose(CHARGE, STAND, 0.7), 6, None, "")]
     if bite:                  # seize, sink the fangs in, drink, throw away
         A[1200] = [(lerp_pose(STAND, THROW_GRAB, 0.5), 5, None, ""), (THROW_GRAB, 5, ("elbr", "handr", "handl"), ""), (THROW_GRAB, 7, None, ""), (lerp_pose(THROW_GRAB, STAND, 0.5), 13, None, "")]
         A[1210] = [(THROW_GRAB, 6, None, ""), (STEP, 5, None, ""), (STEP, 40, None, ""), (THROW_GRAB, 6, None, ""), (PUNCH, 14, None, "")]
@@ -1519,6 +1521,11 @@ type = PosSet
 trigger1 = Time = 0
 y = 0
 
+[State 1005, stop the fall]
+type = VelSet
+trigger1 = Time = 0
+y = 0
+
 [State 1005, end]
 type = ChangeState
 trigger1 = AnimTime = 0
@@ -2321,6 +2328,48 @@ y = -5.5
 type = SelfState
 trigger1 = Time = 1
 value = 5050
+
+""")
+    elif s3.get("kind") == "lunge":
+        o.append(f"""; ── Special 3: {s3['name']} (flying lunge, goes through projectiles) ─────────
+[Statedef 1200]
+type = S
+movetype = A
+physics = N
+juggle = 3
+velset = 0,0
+ctrl = 0
+anim = 1200
+poweradd = 40
+sprpriority = 2
+
+[State 1200, under]
+type = NotHitBy
+trigger1 = AnimElemTime(3) < 0
+value = , AP
+time = 1
+
+[State 1200, go]
+type = VelSet
+trigger1 = AnimElem = 2
+x = 6.5
+
+[State 1200, slow]
+type = VelMul
+trigger1 = AnimElemTime(2) > 0
+x = .92
+
+[State 1200, stop]
+type = VelSet
+trigger1 = AnimElem = 3
+x = 0
+
+{hitdef(1200, 2, "S, SA", round(58 * a), "Medium", "MA", "MAF", 5, 9, 1, -st['height'] * 6 // 10, 1, "High", 10, 16, "-2,-3", "-2,-4", 20, "fall = 1\nfall.recover = 0")}
+[State 1200, end]
+type = ChangeState
+trigger1 = AnimTime = 0
+value = 0
+ctrl = 1
 
 """)
     else:
@@ -5190,7 +5239,7 @@ def build(spec, out_root, write_png_dump=False):
     d = os.path.join(out_root, cid); os.makedirs(d, exist_ok=True)
     table = anims(arch, spec.get("finisher_style"), bool(spec["moves"]["special2"].get("multi")), spec["moves"].get("special4"),
                   spec["moves"].get("special5"), bool(spec["moves"]["special2"].get("lift")), spec["moves"]["special1"].get("kind") == "projectile",
-                  spec["moves"]["special3"].get("kind") == "bite", spec.get("magic") == "hex")
+                  spec["moves"]["special3"].get("kind") == "bite", spec.get("magic") == "hex", spec["moves"]["special3"].get("kind") == "lunge")
     if spec.get("magic") == "hex":
         import hexfx
         for no, k_ in HEXFX.items(): table[no] = [FX(k_, hexfx.TIMES[k_], frame=i) for i in range(hexfx.FRAMES[k_])]
