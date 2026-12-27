@@ -4,6 +4,10 @@ A free-to-play fighting game for the QuantumAI ($QAI) community.
 **Inspired by Ikemen GO - QuantumAI Arena.** Windows and macOS downloads; plays
 offline; online rooms arrive in Phase 2.
 
+**Mature content, recommended for ages 17 and up:** violence, blood, demonic and occult
+themes, suggestive themes. This is our own notice. The game has not been rated by the ESRB
+or any other ratings board.
+
 **Phase 1 (this repo):** engine fork + Arena screenpack + six original
 fighters with painted HD art + three stages + CI builds. See
 [docs/PHASE1.md](docs/PHASE1.md) for what is done and what is placeholder.

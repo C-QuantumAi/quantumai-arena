@@ -22,7 +22,7 @@ Deliberately **not** used: Elecbyte's Kung Fu Man characters, Elecbyte stages an
 
 **Controller mappings:** [SDL_GameControllerDB](https://github.com/mdqinc/SDL_GameControllerDB), zlib licence (`external/gamecontrollerdb.txt`, `external/gamecontrollerdb.LICENSE.txt`).
 
-**Fonts:** Open Sans — Steve Matteson; Cinzel — Natanael Gama (static Bold/Black instances made from the variable font in [google/fonts](https://github.com/google/fonts/tree/main/ofl/cinzel)). Both SIL Open Font License 1.1 (`font/Open_Sans/LICENSE.txt`, `font/Cinzel/LICENSE.txt`).
+**Fonts:** Open Sans — Steve Matteson; Cinzel — Natanael Gama (static Bold/Black instances made from the variable font in [google/fonts](https://github.com/google/fonts/tree/main/ofl/cinzel), with overlapping strokes merged by `tools/fontfix.py`). Both SIL Open Font License 1.1 (`font/Open_Sans/LICENSE.txt`, `font/Cinzel/LICENSE.txt`).
 
 **Key art and icon** (`branding/`): QuantumAI Arena key art supplied by the QuantumAI project.
 

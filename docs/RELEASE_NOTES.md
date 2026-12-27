@@ -2,6 +2,8 @@
 
 A free 2D fighting game built on Ikemen GO. This is a **beta**: expect bugs, and please report them.
 
+**Mature content, recommended for ages 17 and up:** violence, blood, demonic and occult themes, suggestive themes. This is our own notice; the game has not been rated by the ESRB or any other ratings board.
+
 **Download**
 - **Windows:** `QuantumAI-Arena-Setup.exe` (64-bit installer). A portable `QuantumAI-Arena-Windows.zip` (runs without installing) may be added to a release separately. Windows may warn that the app is unrecognised because it is not code-signed yet: choose *More info → Run anyway*.
 - **macOS:** `QuantumAI-Arena-macOS.dmg`. It is not notarised yet: right-click the app and choose *Open* the first time.
@@ -19,6 +21,8 @@ Each file has a `.sha256` next to it to check the download.
 - Import your own MUGEN / Ikemen fighters and stages (400+ supported on the select screen)
 
 **New in this build**
+- **Mature content notice:** the game now shows a 17+ notice after the logo, and on the title screen.
+- **Cleaner lettering:** the big headings in the menus had small holes and spikes in letters like M, A and N. The font is repaired.
 - **New fighter, Cain:** 60 hand-drawn poses with his jawbone blade. Voice of the Blood cuts upwards, Jawbone Fury strikes three times, East of Eden is a flying lunge that goes through projectiles, and Stone of the Field throws a rock. The mark on his forehead flares over the opponent in his Super, and his finisher, Sevenfold, brands it into the ground.
 - **New stage, The Land of Cain:** two smoking altars, sheep, a storm and light breaking through the clouds. It is also the new chapter 15 of the Story Tower, where Yosef faces him.
 - **New fighter, Lilith:** 58 hand-drawn poses, claws, fangs and dark magic. Witchfire throws a black fireball, Night Claws tears three times, Hex Circle burns open under the opponent's feet and shadow talons burst out of it, and Blood Kiss is a close grab that bites and gives her the life it takes. Her Super and finisher steal life too, and wings of shadow open behind her.

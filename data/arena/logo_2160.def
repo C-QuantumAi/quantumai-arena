@@ -1,5 +1,6 @@
 ; QuantumAI Arena — startup logo (storyboard). Built by tools/logoforge.py from art/logo/qai-logo.jpg.
-; Any key skips it. Referenced by system.def: [Files] logo.storyboard.
+; Any key skips to the next scene. Referenced by system.def: [Files] logo.storyboard.
+; Scene 1 is the publisher's own mature-content notice; it is not an ESRB rating and uses none of the ESRB's marks.
 
 [Info]
 name = QuantumAI logo
@@ -8,6 +9,14 @@ localcoord = 427, 240
 [SceneDef]
 spr = logo_2160.sff
 startscene = 0
+font0 = Cinzel_Black.def
+font0.height = 56
+font1 = Cinzel_Black.def
+font1.height = 20
+font2 = Open_Sans_Bold.def
+font2.height = 11
+font3 = Open_Sans.def
+font3.height = 9
 key.skip = a, b, c, x, y, z, s, m
 stopmusic = 0
 
@@ -23,3 +32,33 @@ layer0.spr = 0, 0
 layer0.offset = 0, 0
 layer0.scale = 0.11111, 0.11111
 layer0.starttime = 0
+
+; Mature-content notice
+[Scene 1]
+fadein.time = 20
+fadein.col = 0, 0, 0
+end.time = 250
+fadeout.time = 24
+fadeout.col = 0, 0, 0
+clearcolor = 0, 0, 0
+layerall.pos = 213, 0
+layer0.text = 17+
+layer0.font = 0, 0, 0, 255, 198, 84, 255
+layer0.offset = 0, 100
+layer0.textdelay = 0
+layer0.starttime = 0
+layer1.text = MATURE CONTENT
+layer1.font = 1, 0, 0, 255, 255, 255, 255
+layer1.offset = 0, 130
+layer1.textdelay = 0
+layer1.starttime = 0
+layer2.text = Recommended for ages 17 and up
+layer2.font = 2, 0, 0, 255, 214, 130, 255
+layer2.offset = 0, 150
+layer2.textdelay = 0
+layer2.starttime = 0
+layer3.text = Violence  ·  Blood  ·  Demonic and occult themes  ·  Suggestive themes
+layer3.font = 3, 0, 0, 190, 204, 224, 255
+layer3.offset = 0, 168
+layer3.textdelay = 0
+layer3.starttime = 0
