@@ -1,8 +1,8 @@
-; Lilith's Layer — QuantumAI Arena stage (tools/hdstageforge.py from art/stages-hd/lilith.jpg)
+; Lilith's Lair — QuantumAI Arena stage (tools/hdstageforge.py from art/stages-hd/lilith.jpg)
 ; The painting is shown at its own resolution; everything that moves is drawn from it.
 [Info]
-name = "Lilith's Layer"
-displayname = "Lilith's Layer"
+name = "Lilith's Lair"
+displayname = "Lilith's Lair"
 versiondate = 12,26,2026
 mugenversion = 1.1
 author = "QuantumAI"

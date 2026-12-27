@@ -102,7 +102,7 @@ Pick your fighter on the select screen, then **choose every opponent yourself**:
 
 ## Story Tower and the Vault
 
-**Story Tower** (title menu) is a fifteen-chapter story: a forked signal turns the fighters against each other, and each chapter puts you in a fighter's place (AXIS → Volt → Cipher → Bulwark → Yosef → Lior → Nephilim → General Theodore → Israel → Archangel Gabriel at Sodom & Gomorrah → Archangel Michael at the Walls of Jericho → Archangel Uriel at the Red Sea → Metatron in Ayin Soph → Archangel Raphael in Lilith's Layer → Yosef), ending in the Vault. Lose and you can continue. The script is `data/arena/tower.lua`, declared in `data/select.def [StoryMode]`.
+**Story Tower** (title menu) is a fifteen-chapter story: a forked signal turns the fighters against each other, and each chapter puts you in a fighter's place (AXIS → Volt → Cipher → Bulwark → Yosef → Lior → Nephilim → General Theodore → Israel → Archangel Gabriel at Sodom & Gomorrah → Archangel Michael at the Walls of Jericho → Archangel Uriel at the Red Sea → Metatron in Ayin Soph → Archangel Raphael in Lilith's Lair → Yosef), ending in the Vault. Lose and you can continue. The script is `data/arena/tower.lua`, declared in `data/select.def [StoryMode]`.
 
 **Boss Rush** (inside Story Tower) sends the five archangels against the powers of darkness, one bout after another with no continues: Gabriel vs the Nephilim on Mount Sinai, Raphael vs the Angel of Death in Eden, Uriel vs the Sitra Achra at Sodom & Gomorrah, Metatron vs The Satan in Ayin Soph, and Michael vs The Satan at Heaven's Gates. The CPU gets stronger each bout. The first clear pays 400 QAI Credits and unlocks the Divine Edition for all five archangels; the Vault keeps your best time. Script: `data/arena/bossrush.lua`.
 

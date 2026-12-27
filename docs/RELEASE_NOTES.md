@@ -12,7 +12,7 @@ Each file has a `.sha256` next to it to check the download.
 **What's in it**
 - 20 fighters with entrances, rival intros, EX moves and finishers (new: Archangel Michael, Archangel Gabriel, Archangel Raphael, Archangel Uriel, Metatron and Lilith)
 - Physics-driven hit reactions: fighters recoil, get launched, bounce off the floor and get back up with momentum; capes, wings and robes trail behind their moves
-- 18 HD painted stages (new: Lilith's Layer, Splitting The Red Sea, Sodom & Gomorrah, The Walls of Jericho, Ayin Soph), and the Brawl Room (up to 4 players) with 11 stages
+- 18 HD painted stages (new: Lilith's Lair, Splitting The Red Sea, Sodom & Gomorrah, The Walls of Jericho, Ayin Soph), and the Brawl Room (up to 4 players) with 11 stages
 - Music on every menu and every stage (tracks by Tanner Helland, CC BY 4.0)
 - Arcade, Versus, Online, Training, Survival, Time Attack, the Story Tower (15 chapters) and Boss Rush
 - Controller support (PlayStation, Xbox, Switch pads); Cross / A confirms, Circle / B goes back
@@ -20,7 +20,7 @@ Each file has a `.sha256` next to it to check the download.
 
 **New in this build**
 - **New fighter, Lilith:** 58 hand-drawn poses, claws, fangs and dark magic. Witchfire throws a black fireball, Night Claws tears three times, Hex Circle burns open under the opponent's feet and shadow talons burst out of it, and Blood Kiss is a close grab that bites and gives her the life it takes. Her Super and finisher steal life too, and wings of shadow open behind her.
-- **New stage, Lilith's Layer:** her throne room under the earth, with lava falls, fires, burning runes in the floor and embers in the air. It is also the new chapter 14 of the Story Tower, where Archangel Raphael faces her.
+- **New stage, Lilith's Lair:** her throne room under the earth, with lava falls, fires, burning runes in the floor and embers in the air. It is also the new chapter 14 of the Story Tower, where Archangel Raphael faces her.
 - **Living stages:** all 18 arcade stages and all 11 Brawl Room stages now move. Seas, waterfalls and lava flow, storms and smoke drift, fires burn, light beams break through the clouds, mist rolls by, and embers, rain, sand, petals or stars fill the air. Heavy hits throw up dust, or water at the Red Sea, with a flash of light. On a slower PC, turn it off in Options → Video Settings → Stage Effects; the game also turns it off by itself if your PC cannot keep up.
 - **Power-ups without the paint:** the QuantumAI and Divine Editions no longer tint the fighter blue or gold. The fighters keep their own colours, and a new, bigger flame aura burns behind them the whole match, blue or gold.
 - **Yosef ben Ephraim is fully redrawn:** 58 hand-drawn poses replace his old cut-out sprites in every move: stance, walk, dash, jumps, each punch and kick, throw, specials, finisher, hits, knockdown, entrances and three victory poses. His hits now land where the blade, fist or boot is drawn, so his sword and kicks reach further than before.

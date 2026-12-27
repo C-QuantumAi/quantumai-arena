@@ -167,7 +167,7 @@ local CHAPTERS = {
 		you = 'You play Metatron',
 	},
 	{
-		title = 'CHAPTER 14 · LILITH\'S LAYER', p1 = 'raphael', p2 = 'lilith', stage = 'stages/lilith.def',
+		title = 'CHAPTER 14 · LILITH\'S LAIR', p1 = 'raphael', p2 = 'lilith', stage = 'stages/lilith.def',
 		story = {
 			'One road into the Vault runs under the earth, through',
 			'a hall of chains and burning letters. Lilith keeps it.',

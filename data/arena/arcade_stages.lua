@@ -17,5 +17,5 @@ return {
 	{ id = "jericho", name = "The Walls of Jericho", def = "stages/jericho.def", preview = 14, blurb = "The walls of Jericho come down at the trumpet's blast, the Ark carried before them." },
 	{ id = "redsea", name = "Splitting The Red Sea", def = "stages/redsea.def", preview = 15, blurb = "The Red Sea splits in two, walls of water on either side, as Israel crosses on dry ground." },
 	{ id = "ayinsoph", name = "Ayin Soph", def = "stages/ayinsoph.def", preview = 16, blurb = "Ayin Soph, the Infinite: a platform before the endless light, the cube of creation turning in the stars." },
-	{ id = "lilith", name = "Lilith's Layer", def = "stages/lilith.def", preview = 17, blurb = "Lilith's throne room under the earth: lava falls, chains, and a ring of burning runes to fight in." },
+	{ id = "lilith", name = "Lilith's Lair", def = "stages/lilith.def", preview = 17, blurb = "Lilith's throne room under the earth: lava falls, chains, and a ring of burning runes to fight in." },
 }

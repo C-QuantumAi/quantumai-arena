@@ -27,7 +27,7 @@ STAGES = [
     ("jericho", "The Walls of Jericho", "stages/jericho.def", "The walls of Jericho come down at the trumpet's blast, the Ark carried before them."),
     ("redsea", "Splitting The Red Sea", "stages/redsea.def", "The Red Sea splits in two, walls of water on either side, as Israel crosses on dry ground."),
     ("ayinsoph", "Ayin Soph", "stages/ayinsoph.def", "Ayin Soph, the Infinite: a platform before the endless light, the cube of creation turning in the stars."),
-    ("lilith", "Lilith's Layer", "stages/lilith.def", "Lilith's throne room under the earth: lava falls, chains, and a ring of burning runes to fight in."),
+    ("lilith", "Lilith's Lair", "stages/lilith.def", "Lilith's throne room under the earth: lava falls, chains, and a ring of burning runes to fight in."),
 ]
 import os, sys
 from PIL import Image, ImageDraw, ImageFilter, ImageFont

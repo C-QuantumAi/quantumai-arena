@@ -525,7 +525,7 @@ def spec_lilith(img, a):
     fires = mask_fire(a, 0.6) * (region((H, W), (0.04, 0.80, 0.13, 0.96)) + region((H, W), (0.87, 0.80, 0.96, 0.96)) + region((H, W), (0.13, 0.49, 0.18, 0.76)) + region((H, W), (0.82, 0.49, 0.87, 0.76)) + region((H, W), (0.39, 0.68, 0.43, 0.76)) + region((H, W), (0.575, 0.68, 0.61, 0.76)))
     runes = mask_fire(a, 0.5) * region((H, W), (0.12, 0.755, 0.88, 0.93))
     return dict(
-        title="Lilith's Layer", gy=1250, floor=None, refl=0,
+        title="Lilith's Lair", gy=1250, floor=None, refl=0,
         pulses=[("lava", overlay(img, lava, blur=10, gain=1.3), 60, 20, 150),
                 ("fires", overlay(img, fires, blur=0), 15, 0, 110),
                 ("runes", overlay(img, runes, blur=8, gain=1.5), 130, 0, 190)],
