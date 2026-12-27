@@ -1374,7 +1374,7 @@ projanim = 1360
 projhitanim = ifelse(map(arena_skin) = 2, 3301, ifelse(map(arena_skin) = 1, 3321, 3192))
 projremanim = ifelse(map(arena_skin) = 2, 3301, ifelse(map(arena_skin) = 1, 3321, 3192))
 projpriority = 1
-offset = 72, -105
+offset = ifelse(NumEnemy > 0 && P2Dist X > 0 && P2Dist X < 72, P2Dist X, 72), -105
 velocity = 16, 0
 projremovetime = 60
 attr = S, SP
@@ -1384,6 +1384,7 @@ guardflag = MA
 hitflag = MAF
 priority = 4, Hit
 pausetime = 0, 5
+sparkno = S3194
 sparkxy = 0, 0
 hitsound = S5, 1
 guardsound = S6, 0
@@ -1417,7 +1418,7 @@ projanim = 1360
 projhitanim = ifelse(map(arena_skin) = 2, 3301, ifelse(map(arena_skin) = 1, 3321, 3192))
 projremanim = ifelse(map(arena_skin) = 2, 3301, ifelse(map(arena_skin) = 1, 3321, 3192))
 projpriority = 1
-offset = 72, -105
+offset = ifelse(NumEnemy > 0 && P2Dist X > 0 && P2Dist X < 72, P2Dist X, 72), -105
 velocity = 16, 0
 projremovetime = 60
 attr = S, SP
@@ -1427,6 +1428,7 @@ guardflag = MA
 hitflag = MAF
 priority = 4, Hit
 pausetime = 0, 5
+sparkno = S3194
 sparkxy = 0, 0
 hitsound = S5, 1
 guardsound = S6, 0
@@ -1460,7 +1462,7 @@ projanim = 1360
 projhitanim = ifelse(map(arena_skin) = 2, 3301, ifelse(map(arena_skin) = 1, 3321, 3192))
 projremanim = ifelse(map(arena_skin) = 2, 3301, ifelse(map(arena_skin) = 1, 3321, 3192))
 projpriority = 1
-offset = 72, -105
+offset = ifelse(NumEnemy > 0 && P2Dist X > 0 && P2Dist X < 72, P2Dist X, 72), -105
 velocity = 16, 0
 projremovetime = 60
 attr = S, SP
@@ -1470,6 +1472,7 @@ guardflag = MA
 hitflag = MAF
 priority = 4, Hit
 pausetime = 0, 5
+sparkno = S3194
 sparkxy = 0, 0
 hitsound = S5, 1
 guardsound = S6, 0

@@ -413,6 +413,10 @@ def limb_box(p, joints, pad=8, style=None):
 
 def breathe(t): return pose(head=(0, 112 + 2 * math.sin(t)), neck=(0, 98 + 1.5 * math.sin(t)), shl=(-8, 94 + math.sin(t)), shr=(8, 94 + math.sin(t)))
 
+def shot_x(x):
+    """Where a shot starts, x units in front: at the hand or muzzle, or at the opponent if he stands closer than that."""
+    return x if x <= 36 else f"ifelse(NumEnemy > 0 && P2Dist X > 0 && P2Dist X < {x}, P2Dist X, {x})"
+
 def FX(kind, ticks, clsn1=None, clsn2=None, frame=0, tint=None):
     """A non-skeleton sprite frame (projectile, beam, banner…): (None, ticks, None, "", fxinfo). tint = (r, g, b) recolours it."""
     return (None, ticks, None, "", dict(kind=kind, clsn1=clsn1, clsn2=clsn2, frame=frame, tint=tint))
@@ -1259,7 +1263,7 @@ projanim = 1050
 projhitanim = 1050
 projremanim = 1050
 projpriority = 2
-offset = {s1.get('hand', [30, 0])[0]}, -{s1['hand'][1] if 'hand' in s1 else st['height'] // 2}
+offset = {shot_x(s1.get('hand', [30, 0])[0])}, -{s1['hand'][1] if 'hand' in s1 else st['height'] // 2}
 velocity = {s1.get('speed', 5)}, 0
 projremovetime = 90
 attr = S, SP
@@ -1269,6 +1273,7 @@ guardflag = MA
 hitflag = MAF
 priority = 4, Hit
 pausetime = 0, 10
+sparkno = S3194
 sparkxy = 0, 0
 hitsound = S5, 1
 guardsound = S6, 0
@@ -1547,7 +1552,7 @@ projanim = 1360
 projhitanim = 3192
 projremanim = 3192
 projpriority = 1
-offset = {mx}, -{round(H * my)}
+offset = {shot_x(mx)}, -{round(H * my)}
 velocity = 16, 0
 projremovetime = 60
 attr = S, SP
@@ -1557,6 +1562,7 @@ guardflag = MA
 hitflag = MAF
 priority = 4, Hit
 pausetime = 0, 5
+sparkno = S3194
 sparkxy = 0, 0
 hitsound = S5, 1
 guardsound = S6, 0
@@ -1937,7 +1943,7 @@ ctrl = 1
         beam = s4.get("kind") == "beam"
         ox, oy = s4.get("hand", [34, round(H * 0.6)])     # where the blast leaves the hands
         bx, by = s4.get("mouth", [26, round(H * 0.8)])     # where the beam starts: units forward and up
-        o.append(f"""; ── Special 4: {s4['name']} ({'a beam from the eyes' if beam else 'a fast ki-style blast'}) ─────────────────────
+        o.append(f"""; ── Special 4: {s4['name']} ({'a beam from ' + s4.get('from', 'the eyes') if beam else 'a fast ki-style blast'}) ─────────────────────
 [Statedef 1300]
 type = S
 movetype = A
@@ -1957,7 +1963,7 @@ projanim = {1350 if beam else 1250}
 projhitanim = 3192
 projremanim = 3192
 projpriority = 1
-offset = {bx if beam else ox}, -{by if beam else oy}
+offset = {bx if beam else shot_x(ox)}, -{by if beam else oy}
 velocity = {0 if beam else 5.2}, 0
 projremovetime = {16 if beam else 120}
 projhits = {3 if beam else 1}
@@ -1969,6 +1975,7 @@ guardflag = MA
 hitflag = MAF
 priority = 4, Hit
 pausetime = 0, {6 if beam else 12}
+sparkno = S3194
 sparkxy = 0, 0
 hitsound = S5, 1
 guardsound = S6, 0
@@ -2023,7 +2030,7 @@ projanim = 1250
 projhitanim = 3192
 projremanim = 3192
 projpriority = 1
-offset = 34, -{round(H * 0.6)}
+offset = {shot_x(s3.get('hand', [34, 0])[0])}, -{s3['hand'][1] if 'hand' in s3 else round(H * 0.6)}
 velocity = 3.4, 0
 projremovetime = 140
 attr = S, SP
@@ -2033,6 +2040,7 @@ guardflag = MA
 hitflag = MAF
 priority = 4, Hit
 pausetime = 0, 12
+sparkno = S3194
 sparkxy = 0, 0
 hitsound = S5, 1
 guardsound = S6, 0
@@ -2528,7 +2536,7 @@ guardflag = MA
 hitflag = MAF
 priority = 7, Hit
 pausetime = 0, 3
-sparkno = 2
+sparkno = S3194
 sparkxy = 0, 0
 hitsound = S5, 1
 guardsound = S6, 0
@@ -2558,7 +2566,7 @@ guardflag = MA
 hitflag = MAF
 priority = 7, Hit
 pausetime = 0, 10
-sparkno = 2
+sparkno = S3194
 hitsound = S5, 2
 guardsound = S6, 0
 ground.type = High
@@ -2602,7 +2610,7 @@ guardflag = MA
 hitflag = MAF
 priority = 7, Hit
 pausetime = 0, 4
-sparkno = 2
+sparkno = S3194
 sparkxy = 0, -60
 hitsound = S5, 2
 guardsound = S6, 0
@@ -2645,7 +2653,7 @@ projpriority = 9
 projhits = 10
 projmisstime = 4
 projremovetime = 58
-offset = 50, -{round(H * 0.6)}
+offset = {fin.get('mouth', [50, 0])[0]}, -{fin['mouth'][1] if 'mouth' in fin else round(H * 0.6)}
 velocity = 0, 0
 attr = S, HP
 damage = {round(34 * a)}, 6
@@ -2654,7 +2662,7 @@ guardflag = MA
 hitflag = MAF
 priority = 7, Hit
 pausetime = 0, 4
-sparkno = 2
+sparkno = S3194
 sparkxy = 20, 0
 hitsound = S5, 2
 guardsound = S6, 0
@@ -5156,6 +5164,10 @@ def render_fx(fx, style, spec):
         if fx["kind"] in ("orb", "orb2"):
             img, ax, ay, fx["res"] = hexfx.render("witchfire", fx["frame"], fx.get("tint"), 1.0 if fx["kind"] == "orb" else .8); return img, ax, ay
         if fx["kind"] in hexfx.FRAMES: img, ax, ay, fx["res"] = hexfx.render(fx["kind"], fx["frame"]); return img, ax, ay
+    painted = spec.get("paint", {}).get({"orb2": "orb"}.get(fx["kind"], fx["kind"]))
+    if painted:
+        import holyfx
+        img, ax, ay, fx["res"] = holyfx.render(painted, fx["frame"], fx.get("tint")); return img, ax, ay
     if fx["kind"] in ("orb", "orb2") and spec.get("orb"):
         o = spec["orb"]; fx["res"] = 4.5; im = Image.open(os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", o["image"])).convert("RGBA"); n = round(o["units"][fx["kind"] == "orb2"] * 4.5)
         im = im.resize((n, n), Image.LANCZOS).rotate(-o["turn"] / 8 * fx["frame"], resample=Image.BICUBIC)
@@ -5247,6 +5259,15 @@ def build(spec, out_root, write_png_dump=False):
         for no in (1050, 1250, 3304, 3305, 3324, 3325):
             if no in table:
                 f0 = table[no][0][4]; table[no] = [FX(f0["kind"], 3, clsn1=f0["clsn1"], clsn2=f0["clsn2"], frame=i, tint=f0["tint"]) for i in range(8)]
+    if spec.get("paint"):       # his own magic from holyfx.py in place of the plain orb and beam
+        import holyfx
+        for no, fr in table.items():
+            f0 = fr[0][4] if len(fr[0]) > 4 and isinstance(fr[0][4], dict) else {}; kind = f0.get("kind", "")
+            if kind in ("orb", "orb2") and "orb" in spec["paint"]: table[no] = [FX(kind, 3, clsn1=f0["clsn1"], clsn2=f0["clsn2"], frame=i, tint=f0["tint"]) for i in range(holyfx.N)]
+            if kind == "beam" and "beam" in spec["paint"]:
+                wide = no in (3105, 3307, 3327); box = (holyfx.BIG if wide else holyfx.BOX).get(spec["paint"]["beam"], f0["clsn1"]); mx = (spec["moves"]["finisher"] if wide else spec["moves"].get("special4", {})).get("mouth", [20, 0])[0]
+                box = (min(box[0], 10 - mx), *box[1:])      # it leaves the trumpet or the blade, but someone standing right in front of him is hit too
+                table[no] = [FX(kind, 2, clsn1=box, clsn2=box, frame=i + 100 * wide, tint=f0["tint"]) for i in range(holyfx.N)]
     sprites, frame_index = [], {}
     rig, boxes, seen = None, None, {}
     if spec.get("rig"):

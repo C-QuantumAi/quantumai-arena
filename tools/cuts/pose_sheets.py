@@ -21,6 +21,9 @@ art/<id>/v3/poses.json says what is on the sheets:
     keep    {pose: [[x, y], ...]}  points on parts drawn apart from the body, such as a dropped knife (as gaps)
     light   {pose: [[x, y, r], ...]}  glowing cubes / orbs, for a fighter with painted light around him: with it
             present, warm light painted on the paper becomes see-through light (as gaps)
+    flames  true for a fighter with painted fire ("green": wisps of green light): what has no ink line fades out instead of ending in paper
+    corners true to clear the last slivers of paper in tight corners between feathers, hair and cape
+    solid   {pose: [[[x, y], ...], ...]}  outlines of white cloth or pale steel that must not be taken for paper (as gaps)
     soft    true for rendered sheets without ink lines: edges and hair are un-mixed from the paper (see cut_soft)
     hold    {pose: [[[x, y], ...], ...]}  outlines of parts that stay solid in a soft cut, such as the shine on a head of hair (as gaps)
     claws   {pose: [[x, y, degrees], ...]}  fingertips that grow a glowing claw (pixels of the cut-out)
@@ -51,6 +54,7 @@ sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import sheet_cells as SC
 
 OUT = 4.5    # px per game unit in the sprite file (charforge RIG_OUT)
+LOW = 58     # uppercuts and rising attacks also catch the chest of someone standing in front, not only the air above him
 NEAR = 16    # an attack hits from here on, not only at its far end: the arm or leg behind it counts at touching distance
 
 # ── cutting ──────────────────────────────────────────────────────────────────
@@ -69,12 +73,12 @@ def figures(a):
             rows.append([i])
     return [(i, *map(int, st[i, :4])) for r in rows for i in sorted(r, key=lambda i: st[i, 0])], lab
 
-def cut_figure(a, lab, fig, others, gaps=(), pad=6, pale=(), erase=(), specks=False, trail=(), keep=(), light=None):
+def cut_figure(a, lab, fig, others, gaps=(), pad=6, pale=(), erase=(), specks=False, trail=(), keep=(), light=None, flames=False, corners=False, solid=()):
     """One figure as RGBA: only its own pixels, paper made clear, edge pixels unmixed from white."""
     me, x, y, w, h = fig
     if len(trail): pad = 44
     if len(keep): pad = 70
-    if light is not None: pad = 14
+    if light is not None or flames: pad = 14
     H, W = a.shape[:2]
     x0, y0, x1, y1 = max(0, x - pad), max(0, y - pad), min(W, x + w + pad), min(H, y + h + pad)
     c = a[y0:y1, x0:x1].astype(np.float32); L = lab[y0:y1, x0:x1]
@@ -112,6 +116,25 @@ def cut_figure(a, lab, fig, others, gaps=(), pad=6, pale=(), erase=(), specks=Fa
         for i in range(1, n):
             if 5 <= st[i, 4] < 260 and any(.85 * r < np.hypot(cen[i][0] - (u + x - x0), cen[i][1] - (v + y - y0)) < 1.75 * r for u, v, r in light) and gold[l == i].mean() > 26: bg |= (cv2.dilate((l == i).astype(np.uint8), np.ones((3, 3), np.uint8)) > 0) & (d < 40)
     k3 = np.ones((3, 3), np.uint8)
+    if flames:      # painted fire has no ink line: from the paper inwards it only gets stronger, up to its hottest line
+        ds = cv2.GaussianBlur(d, (0, 0), .7); qs = cv2.GaussianBlur(c, (0, 0), .7)
+        fire = (qs[..., 0] > 200) & (qs[..., 0] >= qs[..., 1] - 2) & (qs[..., 1] >= qs[..., 2] - 2) & (qs[..., 0] - qs[..., 2] > 4) & ~(near_other & ~mine)
+        hot = fire & (d > 70) & (qs[..., 0] > 240) & (qs[..., 0] - qs[..., 2] > 70); size, reach_, dark = 280, 61, 200
+        if flames == "green":       # wisps of green light round a staff
+            top = qs[..., 1]; fire = (top > 176) & (top >= qs[..., 0] - 5) & (top - qs[..., 2] > 3) & (top - qs[..., 0] < 90) & ~(near_other & ~mine); hot = fire & (top > 188) & (top - np.minimum(qs[..., 2], qs[..., 0]) > 34); size, reach_, dark = 24, 35, 168
+        _, l, st, _ = cv2.connectedComponentsWithStats(hot.astype(np.uint8), connectivity=8)
+        hot = np.isin(l, [i for i in range(1, len(st)) if st[i, 4] > size]); zone = cv2.dilate(hot.astype(np.uint8), cv2.getStructuringElement(cv2.MORPH_ELLIPSE, (reach_, reach_))) > 0; fire &= zone
+        inked = cv2.dilate((qs.max(2) < dark).astype(np.uint8), np.ones((5, 5), np.uint8)) > 0
+        n, l, st, _ = cv2.connectedComponentsWithStats(((d < 21) & (sat < 20) & ~bg & zone).astype(np.uint8), connectivity=8)       # paper closed in by flames
+        for i in range(1, n):
+            if st[i, 4] >= 3 and inked[l == i].mean() < (1.1 if flames == "green" else .4): bg |= l == i
+        cream = (ds < 48) & (qs.max(2) - qs.min(2) < 25)      # glow on the paper; a pale blade is yellower
+        front = bg.copy(); lvl = np.where(front, ds, 999).astype(np.float32); fringe = np.zeros(d.shape, bool)
+        for _ in range(22):
+            low = cv2.erode(np.where(front, lvl, 999).astype(np.float32), k3); now = ~front & fire & ~inked & (low < 900) & ((ds >= low - .6) | cream) & (ds < 175)
+            if not now.any(): break
+            front |= now; fringe |= now; lvl[now] = np.where(cream[now], ds[now], np.maximum(ds[now], low[now]))
+        peak = cv2.dilate(np.where(fire, ds, 0).astype(np.float32), cv2.getStructuringElement(cv2.MORPH_ELLIPSE, (17, 17))); peak = np.maximum(cv2.GaussianBlur(peak, (0, 0), 3), 60)
     al = np.ones_like(d); al[bg] = 0
     ink = cv2.dilate(d, np.ones((5, 5), np.uint8))      # the outline's colour nearby: what a solid edge pixel looks like
     ring = bg.astype(np.uint8); outer = np.zeros_like(d)
@@ -122,6 +145,8 @@ def cut_figure(a, lab, fig, others, gaps=(), pad=6, pale=(), erase=(), specks=Fa
     if len(pale):
         al = np.maximum(al, cv2.morphologyEx(al.astype(np.float32), cv2.MORPH_CLOSE, k3) * ~bg)     # pinholes in bright steel
     rgb = np.clip(np.where(al[..., None] > .03, (c - (1 - al[..., None]) * 255) / np.maximum(al[..., None], .03), 0), 0, 255)
+    if flames:
+        t = np.clip((ds - 7) / (np.minimum(peak, 185) * .86 - 7), 0, 1)[..., None]; un = np.clip((c - (1 - t) * 255) / np.maximum(t, .06), 0, 255); al = np.where(fringe, t[..., 0], al); rgb = np.where(fringe[..., None], un, rgb)
     if len(pale):       # paper under a soft shadow, or a feather fading out: the dark colour next to it, thinned by how pale it is
         _, l = cv2.connectedComponents(((d < 100) & (sat < 34)).astype(np.uint8), connectivity=8)
         ids, disc = set(), np.zeros(d.shape, np.uint8)
@@ -147,6 +172,15 @@ def cut_figure(a, lab, fig, others, gaps=(), pad=6, pale=(), erase=(), specks=Fa
         n, l, st, _ = cv2.connectedComponentsWithStats(((rgb.min(2) > 165) & (rgb.max(2) - rgb.min(2) < 30) & (al > .3)).astype(np.uint8), connectivity=8)
         for i in range(1, n):
             if st[i, 4] < 14: al[(cv2.dilate((l == i).astype(np.uint8), k3) > 0) & (rgb.min(2) > 120)] = 0
+    if corners:     # the last paper in tight corners between feathers, hair and cape: small, pale, open to the outside and set in dark inks
+        n, l, st, _ = cv2.connectedComponentsWithStats(((d < 62) & (sat < 27) & (al > .3)).astype(np.uint8), connectivity=8); by = cv2.dilate((al <= .3).astype(np.uint8), k3) > 0
+        for i in range(1, n):
+            if st[i, 4] > 130: continue
+            u, v, q, t = st[i, :4]; win = (slice(max(0, v - 4), v + t + 4), slice(max(0, u - 4), u + q + 4)); m = l[win] == i; g = (cv2.dilate(m.astype(np.uint8), np.ones((5, 5), np.uint8)) > 0) & ~m & (al[win] > .3)
+            if (by[win] & m).sum() < 2 or not g.any() or np.median(d[win][g]) < 96 or np.percentile(d[win][g], 25) < 72: continue
+            a_ = np.clip((d[win] - 9) / (np.median(d[win][g]) * .95), 0, 1); al[win] = np.where(m, np.minimum(al[win], a_), al[win]); rgb[win] = np.where(m[..., None], c[win][g].mean(0), rgb[win])
+    for poly in solid:      # white cloth or a pale blade taken for paper
+        m = cv2.fillPoly(np.zeros(d.shape, np.uint8), [np.int32(poly) + [x - x0, y - y0]], 1) > 0; al[m] = 1; rgb[m] = c[m]
     streak = np.zeros(d.shape, np.float32)
     for poly in trail:      # a motion trail painted on the paper: light, and as clear as the paper shows through it
         m = np.zeros(d.shape, np.uint8); cv2.fillPoly(m, [np.int32(poly) + [x - x0, y - y0]], 1)
@@ -155,6 +189,11 @@ def cut_figure(a, lab, fig, others, gaps=(), pad=6, pale=(), erase=(), specks=Fa
         q = (m > 0) & (ink_ == 0) & (cv2.dilate(ink_, k3) > 0); t = np.clip(d[q] / np.maximum(ink[q], 1), .02, 1); al[q] = np.where(t > .3, t, 0); rgb[q] = np.clip((c[q] - (1 - t[:, None]) * 255) / t[:, None], 0, 255)
     _, l, st, _ = cv2.connectedComponentsWithStats((al > .12).astype(np.uint8), connectivity=8)
     own = {1 + int(np.argmax(st[1:, 4]))} | {int(l[int(v + y - y0), int(u + x - x0)]) for u, v in keep}      # a dropped weapon lies apart from the body
+    if flames is True:      # sparks: the bigger ones stay, as specks of fire
+        for i in range(1, len(st)):
+            m = l == i
+            if i not in own and 14 <= st[i, 4] < 400 and (fire | (d < 60))[m].mean() > .8 and (zone & m).any():
+                own.add(i); al[m] = np.clip((ds[m] - 8) / max(ds[m].max() * .8, 24), 0, 1); rgb[m] = (255, 176, 84)
     al[~np.isin(l, list(own - {0})) & (True if light is None else ~lit)] = 0; al = np.maximum(al, streak)
     out = np.dstack([rgb, al * 255]).round().astype(np.uint8)
     ys, xs = np.nonzero(out[..., 3] > 8); cut_figure.at = (int(x0 + xs.min() - x), int(y0 + ys.min() - y))      # where the trimmed picture sits in the figure's box
@@ -465,7 +504,7 @@ def cmd_cut(cid):
         if len(figs) != len(sh["poses"]):
             sys.exit(f"{sh['file']}: found {len(figs)} figures, poses.json names {len(sh['poses'])}")
         for f, name in zip(figs, sh["poses"]):
-            im = cut_soft(a, lab, f, [g[0] for g in figs if g[0] != f[0]], cfg.get("gaps", {}).get(name, ()), cfg["scale"].get(name, 1), cfg.get("hold", {}).get(name, ())) if cfg.get("soft") else cut_figure(a, lab, f, [g[0] for g in figs if g[0] != f[0]], cfg.get("gaps", {}).get(name, ()), pale=cfg.get("pale", {}).get(name, ()), erase=cfg.get("erase", {}).get(name, ()), specks=cfg.get("specks", False), trail=cfg.get("trail", {}).get(name, ()), keep=cfg.get("keep", {}).get(name, ()), light=cfg["light"].get(name, ()) if "light" in cfg else None)
+            im = cut_soft(a, lab, f, [g[0] for g in figs if g[0] != f[0]], cfg.get("gaps", {}).get(name, ()), cfg["scale"].get(name, 1), cfg.get("hold", {}).get(name, ())) if cfg.get("soft") else cut_figure(a, lab, f, [g[0] for g in figs if g[0] != f[0]], cfg.get("gaps", {}).get(name, ()), pale=cfg.get("pale", {}).get(name, ()), erase=cfg.get("erase", {}).get(name, ()), specks=cfg.get("specks", False), trail=cfg.get("trail", {}).get(name, ()), keep=cfg.get("keep", {}).get(name, ()), light=cfg["light"].get(name, ()) if "light" in cfg else None, flames=cfg.get("flames", False), corners=cfg.get("corners", False), solid=cfg.get("solid", {}).get(name, ()))
             if name in cfg.get("claws", {}): im = claws(im, cfg["claws"][name], cfg["scale"].get(name, 1))
             im.save(os.path.join(d, name + ".webp"), quality=96, method=5, alpha_quality=100)
             print(name, im.size)
@@ -547,6 +586,7 @@ def cmd_spec(cid):
         if name in cfg.get("reach", {}):
             x0, y0, x1, y1 = cfg["reach"][name]; g = floor / (s * k); ax = cfg["axis"][name]
             e["reach"] = [min(NEAR, round((x0 - ax) / unit, 1)), round((y0 - g) / unit, 1), round((x1 - ax) / unit, 1), round((y1 - g) / unit, 1)]
+            if name in ("rise2", "upper2"): e["reach"][3] = max(e["reach"][3], -LOW)
         return e
     os.makedirs(os.path.join(d, "frames"), exist_ok=True)
     for f in os.listdir(os.path.join(d, "frames")): os.remove(os.path.join(d, "frames", f))

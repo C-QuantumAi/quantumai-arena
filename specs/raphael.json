@@ -124,7 +124,7 @@
     "portrait": "art/raphael/portrait.png",
     "face": "art/raphael/face.png",
     "source": "art/raphael/source-front.jpg",
-    "note": "select-screen portrait and icon from the front view (v1/front.webp); in-fight sprites from the side view and action poses cut from the turnaround sheet (v1/turnaround.webp) via rig-side.json"
+    "note": "select-screen portrait and icon from the front view (v1/front.webp); in-fight sprites drawn frame by frame from the pose sheets in art/raphael/v3/"
   },
   "rig": "art/raphael/rig-side.json",
   "stats": {
@@ -151,7 +151,11 @@
       "name": "Road to Ecbatana"
     },
     "special3": {
-      "name": "Breath of Life"
+      "name": "Breath of Life",
+      "hand": [
+        68,
+        84
+      ]
     },
     "combo": {
       "name": "Medicine of God"
@@ -171,78 +175,716 @@
   ],
   "theme": "holy",
   "drawn": {
-    "120,130,131,150,151,154,155": {
-      "image": "art/raphael/cutout-side.png",
-      "ppu": 8.0,
-      "ground": 1385,
-      "axis_x": 560,
-      "tilt": 2
+    "5-0,188-0,191-13,5005-2,5015-2": {
+      "image": "art/raphael/v3/stand1.webp",
+      "ppu": 3.988,
+      "ground": 634.5,
+      "axis_x": 284.6
+    },
+    "5-1,12-1,47-1,188-1,186-3,190-4,193-15,191-14,5200-3,5900": {
+      "image": "art/raphael/v3/stand2.webp",
+      "ppu": 3.9959,
+      "ground": 637.5,
+      "axis_x": 291.2
+    },
+    "6,10,12-0,40-0,47-0,190-1,193-14,197-2,400-0,400-2,410-0,410-2,420-2,430-0,430-2,440-0,440-2,450-0,450-2,1000-5,3000-7,3110-12,5120-3,5200-2,1300-3": {
+      "image": "art/raphael/v3/crouch.webp",
+      "ppu": 4.0278,
+      "ground": 502.5,
+      "axis_x": 301.6
+    },
+    "40-1,154,155,610-0,3110-10": {
+      "image": "art/raphael/v3/jump1.webp",
+      "ppu": 3.98,
+      "ground": 638.5,
+      "axis_x": 313.0
+    },
+    "105": {
+      "image": "art/raphael/v3/frames/jump3-hd.webp",
+      "ppu": 3.95,
+      "ground": 648.5,
+      "axis_x": 291.8,
+      "tilt": 6.0
+    },
+    "120,130,131,710": {
+      "image": "art/raphael/v3/guard.webp",
+      "ppu": 3.984,
+      "ground": 548.5,
+      "axis_x": 275.3
+    },
+    "140,1300-0": {
+      "image": "art/raphael/v3/frames/guardlow-hd.webp",
+      "ppu": 3.95,
+      "ground": 435.5,
+      "axis_x": 273.9
+    },
+    "150": {
+      "image": "art/raphael/v3/guard.webp",
+      "ppu": 3.984,
+      "ground": 548.5,
+      "axis_x": 275.3,
+      "tilt": 5.0
+    },
+    "151": {
+      "image": "art/raphael/v3/guard.webp",
+      "ppu": 3.984,
+      "ground": 548.5,
+      "axis_x": 275.3,
+      "tilt": 2.0
+    },
+    "152": {
+      "image": "art/raphael/v3/frames/guardlow-hd.webp",
+      "ppu": 3.95,
+      "ground": 435.5,
+      "axis_x": 273.9,
+      "tilt": 5.0
+    },
+    "153": {
+      "image": "art/raphael/v3/frames/guardlow-hd.webp",
+      "ppu": 3.95,
+      "ground": 435.5,
+      "axis_x": 273.9,
+      "tilt": 2.0
+    },
+    "170,175": {
+      "image": "art/raphael/v3/timeover.webp",
+      "ppu": 3.9521,
+      "ground": 576.5,
+      "axis_x": 260.2
+    },
+    "187,640-0,5040-4,5040-5,5210-4,5210-5": {
+      "image": "art/raphael/v3/frames/jump2-hd.webp",
+      "ppu": 3.95,
+      "ground": 615.5,
+      "axis_x": 308.7
+    },
+    "186-0,186-2,190-3,700": {
+      "image": "art/raphael/v3/enter2.webp",
+      "ppu": 3.9919,
+      "ground": 642.5,
+      "axis_x": 294.9
+    },
+    "186-1": {
+      "image": "art/raphael/v3/win1.webp",
+      "ppu": 3.9641,
+      "ground": 637.5,
+      "axis_x": 293.8
+    },
+    "190-0,5120-2,5200-1": {
+      "image": "art/raphael/v3/getup.webp",
+      "ppu": 4.2188,
+      "ground": 563.5,
+      "axis_x": 319.1
+    },
+    "190-2,1300-1,1300-2": {
+      "image": "art/raphael/v3/frames/heal-hd.webp",
+      "ppu": 3.95,
+      "ground": 542.0,
+      "axis_x": 283.8
     },
     "192": {
-      "image": "art/raphael/cutout-side.png",
-      "ppu": 8.0,
-      "ground": 1385,
-      "axis_x": 560
+      "image": "art/raphael/v3/frames/enter1-hd.webp",
+      "ppu": 3.95,
+      "ground": 652.5,
+      "axis_x": 292.8
     },
-    "41,42,43": {
-      "image": "art/raphael/cutout-side.png",
-      "ppu": 8.0,
-      "ground": 1385,
-      "axis_x": 560,
-      "tilt": -4
+    "193-0,193-8,193-4": {
+      "image": "art/raphael/v3/walk1.webp",
+      "ppu": 3.984,
+      "ground": 547.5,
+      "axis_x": 289.3
     },
-    "44,45,46": {
-      "image": "art/raphael/cutout-side.png",
-      "ppu": 8.0,
-      "ground": 1385,
-      "axis_x": 560,
-      "tilt": 3
+    "193-3,193-9,193-1,193-7,193-5,193-11": {
+      "image": "art/raphael/v3/walk4.webp",
+      "ppu": 4.0198,
+      "ground": 572.5,
+      "axis_x": 283.8
     },
-    "5000,5001,5002": {
-      "image": "art/raphael/cutout-side.png",
-      "ppu": 8.0,
-      "ground": 1385,
-      "axis_x": 560,
-      "tilt": 8
+    "193-6,193-2,193-10": {
+      "image": "art/raphael/v3/walk3.webp",
+      "ppu": 3.9999,
+      "ground": 556.5,
+      "axis_x": 290.4
     },
-    "5005": {
-      "image": "art/raphael/cutout-side.png",
-      "ppu": 8.0,
-      "ground": 1385,
-      "axis_x": 560,
-      "tilt": 3
+    "193-12,220-0,220-1,260-1": {
+      "image": "art/raphael/v3/frames/hp1-hd.webp",
+      "ppu": 3.95,
+      "ground": 660.5,
+      "axis_x": 269.0
     },
-    "5010,5011,5012": {
-      "image": "art/raphael/cutout-side.png",
-      "ppu": 8.0,
-      "ground": 1385,
-      "axis_x": 560,
-      "tilt": -7
+    "193-13,220-3,260-3,3110-4": {
+      "image": "art/raphael/v3/hp3.webp",
+      "ppu": 4.0437,
+      "ground": 656.5,
+      "axis_x": 329.2,
+      "reach": [
+        16,
+        -64.4,
+        94.0,
+        -30.2
+      ]
     },
-    "5015": {
-      "image": "art/raphael/cutout-side.png",
-      "ppu": 8.0,
-      "ground": 1385,
-      "axis_x": 560,
-      "tilt": -2
+    "194,3100-2,3100-3": {
+      "image": "art/raphael/v3/frames/rush-hd.webp",
+      "ppu": 3.95,
+      "ground": 476.0,
+      "axis_x": 368.2,
+      "reach": [
+        16,
+        -77.5,
+        83.4,
+        -58.7
+      ]
     },
-    "200-1,200-2,200-3,210-1,210-2,210-3,220-1,220-2,220-3,600-1,610-1,260-1,260-2,260-3,800,810-0,810-1,3000-1,3000-2,3000-3,3000-5": {
-      "image": "art/raphael/swing-side.png",
-      "ppu": 8.0,
-      "ground": 1173,
-      "axis_x": 603
+    "197-0,197-1,3100-1": {
+      "image": "art/raphael/v3/dash.webp",
+      "ppu": 3.984,
+      "ground": 619.5,
+      "axis_x": 310.3
     },
-    "180,181,182,186,190-2,190-3,191,195,196": {
-      "image": "art/raphael/swing-side.png",
-      "ppu": 8.0,
-      "ground": 1173,
-      "axis_x": 603
+    "200-0,200-1,200-3": {
+      "image": "art/raphael/v3/lp1.webp",
+      "ppu": 4.0198,
+      "ground": 651.5,
+      "axis_x": 272.7
     },
-    "1000-1,1000-2,1000-3,1200-1,1200-2,1300-1,1300-2,3100-2,3100-3,3110-0,3110-1,3110-3,3110-4,3110-6,3110-7,3110-9": {
-      "image": "art/raphael/swing-side.png",
-      "ppu": 8.0,
-      "ground": 1173,
-      "axis_x": 603
+    "200-2,3000-1,3110-0": {
+      "image": "art/raphael/v3/lp2.webp",
+      "ppu": 4.0278,
+      "ground": 637.5,
+      "axis_x": 304.6,
+      "reach": [
+        16,
+        -109.0,
+        89.7,
+        -86.4
+      ]
+    },
+    "210-0,210-1,210-3,260-0": {
+      "image": "art/raphael/v3/mp1.webp",
+      "ppu": 4.0158,
+      "ground": 650.5,
+      "axis_x": 277.5
+    },
+    "210-2,3110-1": {
+      "image": "art/raphael/v3/mp2.webp",
+      "ppu": 4.0437,
+      "ground": 633.5,
+      "axis_x": 308.9,
+      "reach": [
+        16,
+        -114.7,
+        77.6,
+        -88.1
+      ]
+    },
+    "220-2,3000-2,3110-7": {
+      "image": "art/raphael/v3/hp2.webp",
+      "ppu": 4.0516,
+      "ground": 643.5,
+      "axis_x": 300.3,
+      "reach": [
+        16,
+        -57.8,
+        92.0,
+        -18.4
+      ]
+    },
+    "230-0,230-1,230-3": {
+      "image": "art/raphael/v3/frames/lk1-hd.webp",
+      "ppu": 3.95,
+      "ground": 658.5,
+      "axis_x": 245.1
+    },
+    "230-2": {
+      "image": "art/raphael/v3/frames/lk2-hd.webp",
+      "ppu": 3.95,
+      "ground": 657.5,
+      "axis_x": 248.1,
+      "reach": [
+        16,
+        -38.6,
+        61.8,
+        -18.2
+      ]
+    },
+    "240-0,240-1,240-3,270-0": {
+      "image": "art/raphael/v3/frames/mk1-hd.webp",
+      "ppu": 3.95,
+      "ground": 657.5,
+      "axis_x": 263.0
+    },
+    "240-2,3000-4,3110-2": {
+      "image": "art/raphael/v3/frames/mk2-hd.webp",
+      "ppu": 3.95,
+      "ground": 650.5,
+      "axis_x": 267.0,
+      "reach": [
+        16,
+        -88.8,
+        72.1,
+        -68.7
+      ]
+    },
+    "250-0,250-1,270-1,1100-0": {
+      "image": "art/raphael/v3/frames/hk1-hd.webp",
+      "ppu": 3.95,
+      "ground": 651.5,
+      "axis_x": 281.9
+    },
+    "250-2,270-2,1100-1,3110-5": {
+      "image": "art/raphael/v3/frames/hk2-hd.webp",
+      "ppu": 3.95,
+      "ground": 658.5,
+      "axis_x": 324.5,
+      "reach": [
+        16,
+        -131.3,
+        73.4,
+        -100.6
+      ]
+    },
+    "250-3,270-3,1100-2,3100-4": {
+      "image": "art/raphael/v3/frames/hk3-hd.webp",
+      "ppu": 3.95,
+      "ground": 643.5,
+      "axis_x": 278.9
+    },
+    "260-2,3000-3,3110-3": {
+      "image": "art/raphael/v3/frames/final-hd.webp",
+      "ppu": 3.95,
+      "ground": 542.0,
+      "axis_x": 317.6,
+      "reach": [
+        16,
+        -92.0,
+        92.7,
+        -50.5
+      ]
+    },
+    "400-1,3110-6": {
+      "image": "art/raphael/v3/frames/clp-hd.webp",
+      "ppu": 3.95,
+      "ground": 468.4,
+      "axis_x": 281.9,
+      "reach": [
+        16,
+        -83.7,
+        78.6,
+        -59.8
+      ]
+    },
+    "410-1": {
+      "image": "art/raphael/v3/frames/sweep1-hd.webp",
+      "ppu": 3.95,
+      "ground": 417.4,
+      "axis_x": 308.7,
+      "reach": [
+        16,
+        -33.8,
+        62.8,
+        -12.5
+      ]
+    },
+    "420-0": {
+      "image": "art/raphael/v3/frames/upper1-hd.webp",
+      "ppu": 3.95,
+      "ground": 423.4,
+      "axis_x": 282.9
+    },
+    "420-1,1000-2,1000-3,3000-5,3110-9": {
+      "image": "art/raphael/v3/frames/upper2-hd.webp",
+      "ppu": 3.95,
+      "ground": 691.4,
+      "axis_x": 252.1,
+      "reach": [
+        10.3,
+        -175.0,
+        39.9,
+        -58
+      ]
+    },
+    "430-1,440-1,450-1": {
+      "image": "art/raphael/v3/frames/sweep2-hd.webp",
+      "ppu": 3.95,
+      "ground": 410.4,
+      "axis_x": 288.8,
+      "reach": [
+        16,
+        -20.7,
+        69.6,
+        0.9
+      ]
+    },
+    "600-0,600-2,610-2,630-0,630-2,640-2,1000-4,3000-6,5040-6,5040-7,5210-6,5210-7": {
+      "image": "art/raphael/v3/frames/jump3-hd.webp",
+      "ppu": 3.95,
+      "ground": 648.5,
+      "axis_x": 291.8
+    },
+    "600-1": {
+      "image": "art/raphael/v3/frames/airp-hd.webp",
+      "ppu": 3.95,
+      "ground": 645.4,
+      "axis_x": 307.7,
+      "reach": [
+        16,
+        -133.3,
+        77.9,
+        -101.8
+      ]
+    },
+    "610-1,3110-11": {
+      "image": "art/raphael/v3/frames/airh-hd.webp",
+      "ppu": 3.95,
+      "ground": 651.4,
+      "axis_x": 357.3,
+      "reach": [
+        15.1,
+        -46.8,
+        57.5,
+        -9.4
+      ]
+    },
+    "630-1,640-1": {
+      "image": "art/raphael/v3/frames/airk-hd.webp",
+      "ppu": 3.95,
+      "ground": 601.4,
+      "axis_x": 285.8,
+      "reach": [
+        16,
+        -51.0,
+        73.9,
+        -29.9
+      ]
+    },
+    "800,810-0,1200-3": {
+      "image": "art/raphael/v3/frames/grab-hd.webp",
+      "ppu": 3.95,
+      "ground": 584.0,
+      "axis_x": 314.6,
+      "reach": [
+        16,
+        -99.9,
+        78.6,
+        -79.5
+      ]
+    },
+    "810-1,810-2": {
+      "image": "art/raphael/v3/frames/toss-hd.webp",
+      "ppu": 3.95,
+      "ground": 589.0,
+      "axis_x": 319.6,
+      "reach": [
+        16,
+        -75.8,
+        61.8,
+        -50.6
+      ]
+    },
+    "1000-0,3110-8": {
+      "image": "art/raphael/v3/frames/rise1-hd.webp",
+      "ppu": 3.95,
+      "ground": 397.0,
+      "axis_x": 311.6
+    },
+    "1000-1": {
+      "image": "art/raphael/v3/frames/rise2-hd.webp",
+      "ppu": 3.95,
+      "ground": 640.0,
+      "axis_x": 326.5,
+      "reach": [
+        11.1,
+        -162.0,
+        45.7,
+        -58
+      ]
+    },
+    "1200-0,1200-1": {
+      "image": "art/raphael/v3/frames/proj1-hd.webp",
+      "ppu": 3.95,
+      "ground": 586.0,
+      "axis_x": 310.6
+    },
+    "1200-2": {
+      "image": "art/raphael/v3/frames/proj2-hd.webp",
+      "ppu": 3.95,
+      "ground": 575.0,
+      "axis_x": 322.6
+    },
+    "3000-0,3100-0,191-1,191-3,191-5,191-7,191-9,191-11": {
+      "image": "art/raphael/v3/frames/power-hd.webp",
+      "ppu": 3.95,
+      "ground": 589.0,
+      "axis_x": 339.4
+    },
+    "5000-0,5002-1": {
+      "image": "art/raphael/v3/hithigh.webp",
+      "ppu": 4.1233,
+      "ground": 552.5,
+      "axis_x": 314.9,
+      "tilt": 4.0
+    },
+    "5000-1,5000-2,5005-0": {
+      "image": "art/raphael/v3/hithigh.webp",
+      "ppu": 4.1233,
+      "ground": 552.5,
+      "axis_x": 314.9,
+      "tilt": 2.0
+    },
+    "5001-0": {
+      "image": "art/raphael/v3/hithigh.webp",
+      "ppu": 4.1233,
+      "ground": 552.5,
+      "axis_x": 314.9,
+      "tilt": 6.0
+    },
+    "5001-1": {
+      "image": "art/raphael/v3/hithigh.webp",
+      "ppu": 4.1233,
+      "ground": 552.5,
+      "axis_x": 314.9,
+      "tilt": 3.0
+    },
+    "5002-0": {
+      "image": "art/raphael/v3/hithigh.webp",
+      "ppu": 4.1233,
+      "ground": 552.5,
+      "axis_x": 314.9,
+      "tilt": 8.0
+    },
+    "5005-1": {
+      "image": "art/raphael/v3/hithigh.webp",
+      "ppu": 4.1233,
+      "ground": 552.5,
+      "axis_x": 314.9,
+      "tilt": -3.0
+    },
+    "5010-0,5012-1": {
+      "image": "art/raphael/v3/hitlow.webp",
+      "ppu": 4.0994,
+      "ground": 525.5,
+      "axis_x": 268.8,
+      "tilt": -4.0
+    },
+    "5010-1,5010-2": {
+      "image": "art/raphael/v3/hitlow.webp",
+      "ppu": 4.0994,
+      "ground": 525.5,
+      "axis_x": 268.8,
+      "tilt": -2.0
+    },
+    "5011-0": {
+      "image": "art/raphael/v3/hitlow.webp",
+      "ppu": 4.0994,
+      "ground": 525.5,
+      "axis_x": 268.8,
+      "tilt": -6.0
+    },
+    "5011-1": {
+      "image": "art/raphael/v3/hitlow.webp",
+      "ppu": 4.0994,
+      "ground": 525.5,
+      "axis_x": 268.8,
+      "tilt": -3.0
+    },
+    "5012-0": {
+      "image": "art/raphael/v3/hitlow.webp",
+      "ppu": 4.0994,
+      "ground": 525.5,
+      "axis_x": 268.8,
+      "tilt": -8.0
+    },
+    "5015-0": {
+      "image": "art/raphael/v3/hitlow.webp",
+      "ppu": 4.0994,
+      "ground": 525.5,
+      "axis_x": 268.8,
+      "tilt": -1.0
+    },
+    "5015-1": {
+      "image": "art/raphael/v3/hitlow.webp",
+      "ppu": 4.0994,
+      "ground": 525.5,
+      "axis_x": 268.8,
+      "tilt": 2.0
+    },
+    "5020-0,5025-0": {
+      "image": "art/raphael/v3/getup.webp",
+      "ppu": 4.2188,
+      "ground": 563.5,
+      "axis_x": 319.1,
+      "tilt": 7.0
+    },
+    "5020-1,5021,5022,5025-1": {
+      "image": "art/raphael/v3/getup.webp",
+      "ppu": 4.2188,
+      "ground": 563.5,
+      "axis_x": 319.1,
+      "tilt": 3.0
+    },
+    "5030-0": {
+      "image": "art/raphael/v3/launched.webp",
+      "ppu": 3.976,
+      "ground": 470.5,
+      "axis_x": 319.7
+    },
+    "5030-1,5040-2,5040-3,5210-2,5210-3": {
+      "image": "art/raphael/v3/launched.webp",
+      "ppu": 3.976,
+      "ground": 470.5,
+      "axis_x": 319.7,
+      "tilt": 8.0,
+      "pivot": 62
+    },
+    "5035-0": {
+      "image": "art/raphael/v3/launched.webp",
+      "ppu": 3.976,
+      "ground": 470.5,
+      "axis_x": 319.7,
+      "tilt": 14.0,
+      "pivot": 62
+    },
+    "5035-1,5040-0,5040-1,5210-0,5210-1": {
+      "image": "art/raphael/v3/launched.webp",
+      "ppu": 3.976,
+      "ground": 470.5,
+      "axis_x": 319.7,
+      "tilt": 20.0,
+      "pivot": 62
+    },
+    "5035-2": {
+      "image": "art/raphael/v3/launched.webp",
+      "ppu": 3.976,
+      "ground": 470.5,
+      "axis_x": 319.7,
+      "tilt": 26.0,
+      "pivot": 62
+    },
+    "5050-0": {
+      "image": "art/raphael/v3/launched.webp",
+      "ppu": 3.976,
+      "ground": 470.5,
+      "axis_x": 319.7,
+      "tilt": 32.0,
+      "pivot": 62
+    },
+    "5050-1": {
+      "image": "art/raphael/v3/launched.webp",
+      "ppu": 3.976,
+      "ground": 470.5,
+      "axis_x": 319.7,
+      "tilt": 38.0,
+      "pivot": 62
+    },
+    "5050-2": {
+      "image": "art/raphael/v3/launched.webp",
+      "ppu": 3.976,
+      "ground": 470.5,
+      "axis_x": 319.7,
+      "tilt": 44.0,
+      "pivot": 62
+    },
+    "5050-3": {
+      "image": "art/raphael/v3/launched.webp",
+      "ppu": 3.976,
+      "ground": 470.5,
+      "axis_x": 319.7,
+      "tilt": 40.0,
+      "pivot": 62
+    },
+    "5051-0": {
+      "image": "art/raphael/v3/launched.webp",
+      "ppu": 3.976,
+      "ground": 470.5,
+      "axis_x": 319.7,
+      "tilt": 48.0,
+      "pivot": 62
+    },
+    "5051-1": {
+      "image": "art/raphael/v3/launched.webp",
+      "ppu": 3.976,
+      "ground": 470.5,
+      "axis_x": 319.7,
+      "tilt": 54.0,
+      "pivot": 62
+    },
+    "5070-0": {
+      "image": "art/raphael/v3/hitlow.webp",
+      "ppu": 4.0994,
+      "ground": 525.5,
+      "axis_x": 268.8,
+      "tilt": 8.0
+    },
+    "5070-1,5080-1": {
+      "image": "art/raphael/v3/launched.webp",
+      "ppu": 3.976,
+      "ground": 470.5,
+      "axis_x": 319.7,
+      "tilt": 30.0,
+      "pivot": 62
+    },
+    "5070-2,5080-2": {
+      "image": "art/raphael/v3/launched.webp",
+      "ppu": 3.976,
+      "ground": 470.5,
+      "axis_x": 319.7,
+      "tilt": 50.0,
+      "pivot": 62
+    },
+    "5080-0": {
+      "image": "art/raphael/v3/launched.webp",
+      "ppu": 3.976,
+      "ground": 470.5,
+      "axis_x": 319.7,
+      "tilt": 10.0,
+      "pivot": 62
+    },
+    "5090": {
+      "image": "art/raphael/v3/launched.webp",
+      "ppu": 3.976,
+      "ground": 470.5,
+      "axis_x": 319.7,
+      "tilt": 24.0,
+      "pivot": 62
+    },
+    "5160": {
+      "image": "art/raphael/v3/launched.webp",
+      "ppu": 3.976,
+      "ground": 470.5,
+      "axis_x": 319.7,
+      "tilt": 62.0,
+      "pivot": 62
+    },
+    "5100,5170": {
+      "image": "art/raphael/v3/lying.webp",
+      "ppu": 3.98,
+      "ground": 216.9,
+      "axis_x": 287.0
+    },
+    "5101-0": {
+      "image": "art/raphael/v3/lying.webp",
+      "ppu": 3.98,
+      "ground": 213.0,
+      "axis_x": 287.0
+    },
+    "5101-1,5110,5150,5120-0": {
+      "image": "art/raphael/v3/lying.webp",
+      "ppu": 3.98,
+      "ground": 205.0,
+      "axis_x": 287.0
+    },
+    "5120-1,5200-0": {
+      "image": "art/raphael/v3/defeated.webp",
+      "ppu": 4.1472,
+      "ground": 438.5,
+      "axis_x": 298.0
+    },
+    "191-0,191-2,191-4,191-6,191-8,191-10,191-12": {
+      "image": "art/raphael/v3/frames/power-hd.webp",
+      "ppu": 3.95,
+      "ground": 593.0,
+      "axis_x": 339.4
     }
   },
   "finisher_style": "lightning",
@@ -252,6 +894,545 @@
     "glyph",
     "aura"
   ],
-  "rig_out": 4.3,
-  "wide": true
+  "rig_out": 3.95,
+  "wide": true,
+  "rig_boxes": true,
+  "paint": {
+    "orb": "lifelight"
+  },
+  "loops": {
+    "0": [
+      {
+        "image": "art/raphael/v3/stand2.webp",
+        "ppu": 3.9959,
+        "ground": 637.5,
+        "axis_x": 291.2,
+        "ticks": 8
+      },
+      {
+        "image": "art/raphael/v3/frames/stand2-b1.webp",
+        "ppu": 3.9959,
+        "ground": 640.5,
+        "axis_x": 292.2,
+        "ticks": 8
+      },
+      {
+        "image": "art/raphael/v3/frames/stand2-b2.webp",
+        "ppu": 3.9959,
+        "ground": 643.5,
+        "axis_x": 293.2,
+        "ticks": 8
+      },
+      {
+        "image": "art/raphael/v3/frames/stand2-b3.webp",
+        "ppu": 3.9959,
+        "ground": 646.5,
+        "axis_x": 295.2,
+        "ticks": 10
+      },
+      {
+        "image": "art/raphael/v3/frames/stand2-b2.webp",
+        "ppu": 3.9959,
+        "ground": 643.5,
+        "axis_x": 293.2,
+        "ticks": 8
+      },
+      {
+        "image": "art/raphael/v3/frames/stand2-b1.webp",
+        "ppu": 3.9959,
+        "ground": 640.5,
+        "axis_x": 292.2,
+        "ticks": 8
+      }
+    ],
+    "11": [
+      {
+        "image": "art/raphael/v3/crouch.webp",
+        "ppu": 4.0278,
+        "ground": 502.5,
+        "axis_x": 301.6,
+        "ticks": 9
+      },
+      {
+        "image": "art/raphael/v3/frames/crouch-b1.webp",
+        "ppu": 4.0278,
+        "ground": 504.5,
+        "axis_x": 302.6,
+        "ticks": 9
+      },
+      {
+        "image": "art/raphael/v3/frames/crouch-b2.webp",
+        "ppu": 4.0278,
+        "ground": 506.5,
+        "axis_x": 303.6,
+        "ticks": 9
+      },
+      {
+        "image": "art/raphael/v3/frames/crouch-b3.webp",
+        "ppu": 4.0278,
+        "ground": 508.5,
+        "axis_x": 303.6,
+        "ticks": 11
+      },
+      {
+        "image": "art/raphael/v3/frames/crouch-b2.webp",
+        "ppu": 4.0278,
+        "ground": 506.5,
+        "axis_x": 303.6,
+        "ticks": 9
+      },
+      {
+        "image": "art/raphael/v3/frames/crouch-b1.webp",
+        "ppu": 4.0278,
+        "ground": 504.5,
+        "axis_x": 302.6,
+        "ticks": 9
+      }
+    ],
+    "20": [
+      {
+        "image": "art/raphael/v3/walk1.webp",
+        "ppu": 3.984,
+        "ground": 547.5,
+        "axis_x": 289.3,
+        "ticks": 6
+      },
+      {
+        "image": "art/raphael/v3/walk4.webp",
+        "ppu": 4.0198,
+        "ground": 572.5,
+        "axis_x": 283.8,
+        "ticks": 6
+      },
+      {
+        "image": "art/raphael/v3/walk3.webp",
+        "ppu": 3.9999,
+        "ground": 556.5,
+        "axis_x": 290.4,
+        "ticks": 6
+      },
+      {
+        "image": "art/raphael/v3/walk4.webp",
+        "ppu": 4.0198,
+        "ground": 572.5,
+        "axis_x": 283.8,
+        "ticks": 6
+      }
+    ],
+    "21": [
+      {
+        "image": "art/raphael/v3/walk4.webp",
+        "ppu": 4.0198,
+        "ground": 572.5,
+        "axis_x": 283.8,
+        "ticks": 7
+      },
+      {
+        "image": "art/raphael/v3/walk3.webp",
+        "ppu": 3.9999,
+        "ground": 556.5,
+        "axis_x": 290.4,
+        "ticks": 7
+      },
+      {
+        "image": "art/raphael/v3/walk4.webp",
+        "ppu": 4.0198,
+        "ground": 572.5,
+        "axis_x": 283.8,
+        "ticks": 7
+      },
+      {
+        "image": "art/raphael/v3/walk1.webp",
+        "ppu": 3.984,
+        "ground": 547.5,
+        "axis_x": 289.3,
+        "ticks": 7
+      }
+    ],
+    "41": [
+      {
+        "image": "art/raphael/v3/jump1.webp",
+        "ppu": 3.98,
+        "ground": 638.5,
+        "axis_x": 313.0,
+        "ticks": 10
+      },
+      {
+        "image": "art/raphael/v3/frames/jump2-hd.webp",
+        "ppu": 3.95,
+        "ground": 615.5,
+        "axis_x": 308.7,
+        "ticks": -1
+      }
+    ],
+    "42": [
+      {
+        "image": "art/raphael/v3/jump1.webp",
+        "ppu": 3.98,
+        "ground": 638.5,
+        "axis_x": 313.0,
+        "ticks": 10
+      },
+      {
+        "image": "art/raphael/v3/frames/jump2-hd.webp",
+        "ppu": 3.95,
+        "ground": 615.5,
+        "axis_x": 308.7,
+        "ticks": -1
+      }
+    ],
+    "43": [
+      {
+        "image": "art/raphael/v3/jump1.webp",
+        "ppu": 3.98,
+        "ground": 638.5,
+        "axis_x": 313.0,
+        "ticks": 10
+      },
+      {
+        "image": "art/raphael/v3/frames/jump2-hd.webp",
+        "ppu": 3.95,
+        "ground": 615.5,
+        "axis_x": 308.7,
+        "ticks": -1
+      }
+    ],
+    "44": [
+      {
+        "image": "art/raphael/v3/frames/jump2-hd.webp",
+        "ppu": 3.95,
+        "ground": 615.5,
+        "axis_x": 308.7,
+        "ticks": 6
+      },
+      {
+        "image": "art/raphael/v3/frames/jump3-hd.webp",
+        "ppu": 3.95,
+        "ground": 648.5,
+        "axis_x": 291.8,
+        "ticks": -1
+      }
+    ],
+    "45": [
+      {
+        "image": "art/raphael/v3/frames/jump2-hd.webp",
+        "ppu": 3.95,
+        "ground": 615.5,
+        "axis_x": 308.7,
+        "ticks": 6
+      },
+      {
+        "image": "art/raphael/v3/frames/jump3-hd.webp",
+        "ppu": 3.95,
+        "ground": 648.5,
+        "axis_x": 291.8,
+        "ticks": -1
+      }
+    ],
+    "46": [
+      {
+        "image": "art/raphael/v3/frames/jump3-hd.webp",
+        "ppu": 3.95,
+        "ground": 648.5,
+        "axis_x": 291.8,
+        "ticks": -1
+      }
+    ],
+    "100": [
+      {
+        "image": "art/raphael/v3/dash.webp",
+        "ppu": 3.984,
+        "ground": 619.5,
+        "axis_x": 310.3,
+        "ticks": 3
+      },
+      {
+        "image": "art/raphael/v3/frames/dash-b1.webp",
+        "ppu": 3.984,
+        "ground": 625.5,
+        "axis_x": 312.3,
+        "ticks": 3
+      },
+      {
+        "image": "art/raphael/v3/frames/dash-b2.webp",
+        "ppu": 3.984,
+        "ground": 631.5,
+        "axis_x": 314.3,
+        "ticks": 3
+      },
+      {
+        "image": "art/raphael/v3/frames/dash-b3.webp",
+        "ppu": 3.984,
+        "ground": 632.5,
+        "axis_x": 315.3,
+        "ticks": 4
+      },
+      {
+        "image": "art/raphael/v3/frames/dash-b2.webp",
+        "ppu": 3.984,
+        "ground": 627.5,
+        "axis_x": 314.3,
+        "ticks": 3
+      },
+      {
+        "image": "art/raphael/v3/frames/dash-b1.webp",
+        "ppu": 3.984,
+        "ground": 621.5,
+        "axis_x": 312.3,
+        "ticks": 3
+      }
+    ],
+    "180": [
+      {
+        "image": "art/raphael/v3/win1.webp",
+        "ppu": 3.9641,
+        "ground": 637.5,
+        "axis_x": 293.8,
+        "ticks": 9
+      },
+      {
+        "image": "art/raphael/v3/frames/win1-b1.webp",
+        "ppu": 3.9641,
+        "ground": 640.5,
+        "axis_x": 292.8,
+        "ticks": 9
+      },
+      {
+        "image": "art/raphael/v3/frames/win1-b2.webp",
+        "ppu": 3.9641,
+        "ground": 643.5,
+        "axis_x": 290.8,
+        "ticks": 9
+      },
+      {
+        "image": "art/raphael/v3/frames/win1-b3.webp",
+        "ppu": 3.9641,
+        "ground": 646.5,
+        "axis_x": 288.8,
+        "ticks": 11
+      },
+      {
+        "image": "art/raphael/v3/frames/win1-b2.webp",
+        "ppu": 3.9641,
+        "ground": 643.5,
+        "axis_x": 290.8,
+        "ticks": 9
+      },
+      {
+        "image": "art/raphael/v3/frames/win1-b1.webp",
+        "ppu": 3.9641,
+        "ground": 640.5,
+        "axis_x": 292.8,
+        "ticks": 9
+      }
+    ],
+    "181": [
+      {
+        "image": "art/raphael/v3/win2.webp",
+        "ppu": 3.9601,
+        "ground": 647.5,
+        "axis_x": 296.5,
+        "ticks": 9
+      },
+      {
+        "image": "art/raphael/v3/frames/win2-b1.webp",
+        "ppu": 3.9601,
+        "ground": 649.5,
+        "axis_x": 295.5,
+        "ticks": 9
+      },
+      {
+        "image": "art/raphael/v3/frames/win2-b2.webp",
+        "ppu": 3.9601,
+        "ground": 650.5,
+        "axis_x": 294.5,
+        "ticks": 9
+      },
+      {
+        "image": "art/raphael/v3/frames/win2-b3.webp",
+        "ppu": 3.9601,
+        "ground": 652.5,
+        "axis_x": 293.5,
+        "ticks": 11
+      },
+      {
+        "image": "art/raphael/v3/frames/win2-b2.webp",
+        "ppu": 3.9601,
+        "ground": 650.5,
+        "axis_x": 294.5,
+        "ticks": 9
+      },
+      {
+        "image": "art/raphael/v3/frames/win2-b1.webp",
+        "ppu": 3.9601,
+        "ground": 649.5,
+        "axis_x": 295.5,
+        "ticks": 9
+      }
+    ],
+    "182": [
+      {
+        "image": "art/raphael/v3/stand2.webp",
+        "ppu": 3.9959,
+        "ground": 637.5,
+        "axis_x": 291.2,
+        "ticks": 6
+      },
+      {
+        "image": "art/raphael/v3/frames/power-hd.webp",
+        "ppu": 3.95,
+        "ground": 593.0,
+        "axis_x": 339.4,
+        "ticks": 4
+      },
+      {
+        "image": "art/raphael/v3/frames/power-hd.webp",
+        "ppu": 3.95,
+        "ground": 589.0,
+        "axis_x": 339.4,
+        "ticks": 4
+      },
+      {
+        "image": "art/raphael/v3/frames/power-hd.webp",
+        "ppu": 3.95,
+        "ground": 593.0,
+        "axis_x": 339.4,
+        "ticks": 4
+      },
+      {
+        "image": "art/raphael/v3/frames/power-hd.webp",
+        "ppu": 3.95,
+        "ground": 589.0,
+        "axis_x": 339.4,
+        "ticks": 4
+      },
+      {
+        "image": "art/raphael/v3/frames/power-hd.webp",
+        "ppu": 3.95,
+        "ground": 593.0,
+        "axis_x": 339.4,
+        "ticks": 4
+      },
+      {
+        "image": "art/raphael/v3/frames/power-hd.webp",
+        "ppu": 3.95,
+        "ground": 589.0,
+        "axis_x": 339.4,
+        "ticks": 4
+      },
+      {
+        "image": "art/raphael/v3/frames/power-hd.webp",
+        "ppu": 3.95,
+        "ground": 593.0,
+        "axis_x": 339.4,
+        "ticks": 4
+      },
+      {
+        "image": "art/raphael/v3/frames/power-hd.webp",
+        "ppu": 3.95,
+        "ground": 589.0,
+        "axis_x": 339.4,
+        "ticks": 4
+      },
+      {
+        "image": "art/raphael/v3/frames/power-hd.webp",
+        "ppu": 3.95,
+        "ground": 593.0,
+        "axis_x": 339.4,
+        "ticks": 4
+      },
+      {
+        "image": "art/raphael/v3/frames/power-hd.webp",
+        "ppu": 3.95,
+        "ground": 589.0,
+        "axis_x": 339.4,
+        "ticks": 4
+      },
+      {
+        "image": "art/raphael/v3/taunt.webp",
+        "ppu": 3.98,
+        "ground": 651.5,
+        "axis_x": 297.0,
+        "ticks": 34
+      },
+      {
+        "image": "art/raphael/v3/frames/win3-hd.webp",
+        "ppu": 3.95,
+        "ground": 541.5,
+        "axis_x": 221.3,
+        "ticks": -1
+      }
+    ],
+    "195": [
+      {
+        "image": "art/raphael/v3/guard.webp",
+        "ppu": 3.984,
+        "ground": 548.5,
+        "axis_x": 275.3,
+        "ticks": 3
+      },
+      {
+        "image": "art/raphael/v3/frames/power-hd.webp",
+        "ppu": 3.95,
+        "ground": 589.0,
+        "axis_x": 339.4,
+        "ticks": 3
+      },
+      {
+        "image": "art/raphael/v3/frames/power-hd.webp",
+        "ppu": 3.95,
+        "ground": 593.0,
+        "axis_x": 339.4,
+        "ticks": 3
+      }
+    ],
+    "196": [
+      {
+        "image": "art/raphael/v3/frames/power-hd.webp",
+        "ppu": 3.95,
+        "ground": 593.0,
+        "axis_x": 339.4,
+        "ticks": 3
+      },
+      {
+        "image": "art/raphael/v3/frames/power-hd.webp",
+        "ppu": 3.95,
+        "ground": 589.0,
+        "axis_x": 339.4,
+        "ticks": 3
+      }
+    ],
+    "5300": [
+      {
+        "image": "art/raphael/v3/dizzy.webp",
+        "ppu": 4.0835,
+        "ground": 583.5,
+        "axis_x": 265.7,
+        "tilt": 2.0,
+        "ticks": 9
+      },
+      {
+        "image": "art/raphael/v3/dizzy.webp",
+        "ppu": 4.0835,
+        "ground": 583.5,
+        "axis_x": 265.7,
+        "ticks": 7
+      },
+      {
+        "image": "art/raphael/v3/dizzy.webp",
+        "ppu": 4.0835,
+        "ground": 583.5,
+        "axis_x": 265.7,
+        "tilt": -2.0,
+        "ticks": 9
+      },
+      {
+        "image": "art/raphael/v3/dizzy.webp",
+        "ppu": 4.0835,
+        "ground": 583.5,
+        "axis_x": 265.7,
+        "ticks": 7
+      }
+    ]
+  }
 }

@@ -1095,7 +1095,7 @@ projanim = ifelse(map(arena_skin) = 2, 3304, ifelse(map(arena_skin) = 1, 3324, 1
 projhitanim = ifelse(map(arena_skin) = 2, 3304, ifelse(map(arena_skin) = 1, 3324, 1050))
 projremanim = ifelse(map(arena_skin) = 2, 3304, ifelse(map(arena_skin) = 1, 3324, 1050))
 projpriority = 2
-offset = 42, -82
+offset = ifelse(NumEnemy > 0 && P2Dist X > 0 && P2Dist X < 42, P2Dist X, 42), -82
 velocity = 4.6, 0
 projremovetime = 90
 attr = S, SP
@@ -1105,6 +1105,7 @@ guardflag = MA
 hitflag = MAF
 priority = 4, Hit
 pausetime = 0, 10
+sparkno = S3194
 sparkxy = 0, 0
 hitsound = S5, 1
 guardsound = S6, 0

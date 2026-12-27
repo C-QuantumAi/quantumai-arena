@@ -124,7 +124,7 @@
     "portrait": "art/uriel/portrait.png",
     "face": "art/uriel/face.png",
     "source": "art/uriel/source-front.jpg",
-    "note": "select-screen portrait and icon from the front view (v1/front.webp); in-fight sprites from the side view and action poses cut from the turnaround sheet (v1/turnaround.webp) via rig-side.json"
+    "note": "select-screen portrait and icon from the front view (v1/front.webp); in-fight sprites drawn frame by frame from the pose sheets in art/uriel/v3/"
   },
   "rig": "art/uriel/rig-side.json",
   "stats": {
@@ -151,7 +151,11 @@
       "name": "Fire of God"
     },
     "special3": {
-      "name": "Flame of the East"
+      "name": "Flame of the East",
+      "hand": [
+        46,
+        90
+      ]
     },
     "combo": {
       "name": "Light of the Watchers"
@@ -166,7 +170,12 @@
         255,
         130,
         40
-      ]
+      ],
+      "mouth": [
+        81,
+        78
+      ],
+      "from": "his sword"
     }
   },
   "quotes": [
@@ -176,84 +185,734 @@
   ],
   "theme": "aura",
   "drawn": {
-    "120,130,131,150,151,154,155": {
-      "image": "art/uriel/cutout-side.png",
-      "ppu": 5.057,
-      "ground": 958,
-      "axis_x": 455,
-      "tilt": 2
+    "5-0,188-0,191-13,5005-2,5015-2": {
+      "image": "art/uriel/v3/stand1.webp",
+      "ppu": 4.0,
+      "ground": 669.5,
+      "axis_x": 295.0
     },
-    "192": {
-      "image": "art/uriel/cutout-side.png",
-      "ppu": 5.057,
-      "ground": 958,
-      "axis_x": 455
+    "5-1,12-1,47-1,188-1,186-3,190-4,193-15,191-14,5200-3,5900": {
+      "image": "art/uriel/v3/stand2.webp",
+      "ppu": 4.024,
+      "ground": 661.5,
+      "axis_x": 299.8
     },
-    "41,42,43": {
-      "image": "art/uriel/cutout-side.png",
-      "ppu": 5.057,
-      "ground": 958,
-      "axis_x": 455,
-      "tilt": -4
+    "6,10,12-0,40-0,47-0,190-1,193-14,197-2,400-0,400-2,410-0,410-2,420-2,430-0,430-2,440-0,440-2,450-0,450-2,1000-5,3000-7,3110-12,5120-3,5200-2": {
+      "image": "art/uriel/v3/crouch.webp",
+      "ppu": 4.044,
+      "ground": 492.5,
+      "axis_x": 291.2
     },
-    "44,45,46": {
-      "image": "art/uriel/cutout-side.png",
-      "ppu": 5.057,
-      "ground": 958,
-      "axis_x": 455,
-      "tilt": 3
+    "40-1,154,155,610-0,3110-10": {
+      "image": "art/uriel/v3/jump1.webp",
+      "ppu": 4.016,
+      "ground": 637.5,
+      "axis_x": 327.3
     },
-    "5000,5001,5002": {
-      "image": "art/uriel/cutout-side.png",
-      "ppu": 5.057,
-      "ground": 958,
-      "axis_x": 455,
-      "tilt": 8
+    "105": {
+      "image": "art/uriel/v3/frames/jump3-hd.webp",
+      "ppu": 3.95,
+      "ground": 645.5,
+      "axis_x": 313.0,
+      "tilt": 6.0
     },
-    "5005": {
-      "image": "art/uriel/cutout-side.png",
-      "ppu": 5.057,
-      "ground": 958,
-      "axis_x": 455,
-      "tilt": 3
+    "120,130,131,710": {
+      "image": "art/uriel/v3/guard.webp",
+      "ppu": 3.992,
+      "ground": 612.5,
+      "axis_x": 304.4
     },
-    "5010,5011,5012": {
-      "image": "art/uriel/cutout-side.png",
-      "ppu": 5.057,
-      "ground": 958,
-      "axis_x": 455,
-      "tilt": -7
+    "140": {
+      "image": "art/uriel/v3/frames/guardlow-hd.webp",
+      "ppu": 3.95,
+      "ground": 510.5,
+      "axis_x": 293.3
     },
-    "5015": {
-      "image": "art/uriel/cutout-side.png",
-      "ppu": 5.057,
-      "ground": 958,
-      "axis_x": 455,
-      "tilt": -2
+    "150": {
+      "image": "art/uriel/v3/guard.webp",
+      "ppu": 3.992,
+      "ground": 612.5,
+      "axis_x": 304.4,
+      "tilt": 5.0
     },
-    "200-1,200-2,200-3,210-1,210-2,210-3,220-1,220-2,220-3,600-1,610-1,260-1,260-2,260-3,800,810-0,810-1,3000-1,3000-2,3000-3,3000-5": {
-      "image": "art/uriel/swing-side.png",
-      "ppu": 5.057,
-      "ground": 705,
-      "axis_x": 494
+    "151": {
+      "image": "art/uriel/v3/guard.webp",
+      "ppu": 3.992,
+      "ground": 612.5,
+      "axis_x": 304.4,
+      "tilt": 2.0
     },
-    "180,181,182,186,190-2,190-3,191,195,196": {
-      "image": "art/uriel/throw-side.png",
-      "ppu": 5.057,
-      "ground": 727,
-      "axis_x": 495
+    "152": {
+      "image": "art/uriel/v3/frames/guardlow-hd.webp",
+      "ppu": 3.95,
+      "ground": 510.5,
+      "axis_x": 293.3,
+      "tilt": 5.0
     },
-    "1000-1,1000-2,1000-3,3100-2,3100-3,3110-0,3110-1,3110-3,3110-4,3110-6,3110-7,3110-9": {
-      "image": "art/uriel/swing-side.png",
-      "ppu": 5.057,
-      "ground": 705,
-      "axis_x": 494
+    "153": {
+      "image": "art/uriel/v3/frames/guardlow-hd.webp",
+      "ppu": 3.95,
+      "ground": 510.5,
+      "axis_x": 293.3,
+      "tilt": 2.0
     },
-    "1200-1,1200-2,1300-2,1300-3": {
-      "image": "art/uriel/throw-side.png",
-      "ppu": 5.057,
-      "ground": 727,
-      "axis_x": 495
+    "170,175": {
+      "image": "art/uriel/v3/timeover.webp",
+      "ppu": 3.984,
+      "ground": 568.5,
+      "axis_x": 247.0
+    },
+    "187,192": {
+      "image": "art/uriel/v3/frames/hover-hd.webp",
+      "ppu": 3.95,
+      "ground": 621.8,
+      "axis_x": 335.8
+    },
+    "186-0,186-2,190-3,700": {
+      "image": "art/uriel/v3/enter2.webp",
+      "ppu": 4.044,
+      "ground": 651.5,
+      "axis_x": 324.5
+    },
+    "186-1": {
+      "image": "art/uriel/v3/win1.webp",
+      "ppu": 3.96,
+      "ground": 662.5,
+      "axis_x": 297.0
+    },
+    "190-0,5120-2,5200-1": {
+      "image": "art/uriel/v3/getup.webp",
+      "ppu": 4.2,
+      "ground": 481.5,
+      "axis_x": 325.5
+    },
+    "190-2": {
+      "image": "art/uriel/v3/frames/vow-hd.webp",
+      "ppu": 3.95,
+      "ground": 658.7,
+      "axis_x": 279.5
+    },
+    "193-0,193-8,193-4": {
+      "image": "art/uriel/v3/walk1.webp",
+      "ppu": 4.044,
+      "ground": 660.5,
+      "axis_x": 300.3
+    },
+    "193-3,193-7,193-11": {
+      "image": "art/uriel/v3/walk4.webp",
+      "ppu": 4.048,
+      "ground": 656.5,
+      "axis_x": 290.4
+    },
+    "193-6,193-2,193-10": {
+      "image": "art/uriel/v3/walk3.webp",
+      "ppu": 4.036,
+      "ground": 652.5,
+      "axis_x": 301.7
+    },
+    "193-9,193-1,193-5": {
+      "image": "art/uriel/v3/walk2.webp",
+      "ppu": 4.052,
+      "ground": 668.5,
+      "axis_x": 293.8
+    },
+    "193-12,220-0,220-1,260-1": {
+      "image": "art/uriel/v3/hp1.webp",
+      "ppu": 3.996,
+      "ground": 671.5,
+      "axis_x": 262.7
+    },
+    "193-13,220-3,260-3,1300-4": {
+      "image": "art/uriel/v3/hp3.webp",
+      "ppu": 4.108,
+      "ground": 655.5,
+      "axis_x": 354.3,
+      "reach": [
+        16,
+        -61.6,
+        94.2,
+        -38.1
+      ]
+    },
+    "194,3100-2,3100-3,1300-2,1300-3": {
+      "image": "art/uriel/v3/frames/rush-hd.webp",
+      "ppu": 3.95,
+      "ground": 570.8,
+      "axis_x": 386.1,
+      "reach": [
+        16,
+        -87.5,
+        77.2,
+        -69.7
+      ]
+    },
+    "197-0,197-1,3100-1,1300-1": {
+      "image": "art/uriel/v3/dash.webp",
+      "ppu": 4.04,
+      "ground": 633.5,
+      "axis_x": 328.2
+    },
+    "200-0,200-1,200-3": {
+      "image": "art/uriel/v3/frames/lp1-hd.webp",
+      "ppu": 3.95,
+      "ground": 645.5,
+      "axis_x": 257.7
+    },
+    "200-2,3110-0": {
+      "image": "art/uriel/v3/lp2.webp",
+      "ppu": 4.0,
+      "ground": 622.5,
+      "axis_x": 303.0,
+      "reach": [
+        16,
+        -103.4,
+        89.8,
+        -78.6
+      ]
+    },
+    "210-0,210-1,210-3,260-0": {
+      "image": "art/uriel/v3/frames/mp1-hd.webp",
+      "ppu": 3.95,
+      "ground": 633.5,
+      "axis_x": 263.7
+    },
+    "210-2,3110-1": {
+      "image": "art/uriel/v3/mp2.webp",
+      "ppu": 4.056,
+      "ground": 645.5,
+      "axis_x": 326.5,
+      "reach": [
+        16,
+        -104.4,
+        85.2,
+        -76.1
+      ]
+    },
+    "220-2,3000-2,3110-7": {
+      "image": "art/uriel/v3/hp2.webp",
+      "ppu": 4.092,
+      "ground": 655.5,
+      "axis_x": 349.9,
+      "reach": [
+        16,
+        -59.2,
+        97.2,
+        -22.7
+      ]
+    },
+    "230-0,230-1,230-3": {
+      "image": "art/uriel/v3/lk1.webp",
+      "ppu": 3.96,
+      "ground": 655.5,
+      "axis_x": 287.1
+    },
+    "230-2": {
+      "image": "art/uriel/v3/frames/lk2-hd.webp",
+      "ppu": 3.95,
+      "ground": 654.5,
+      "axis_x": 284.4,
+      "reach": [
+        16,
+        -48.9,
+        72.0,
+        -29.9
+      ]
+    },
+    "240-0,240-1,240-3,270-0": {
+      "image": "art/uriel/v3/mk1.webp",
+      "ppu": 3.96,
+      "ground": 655.5,
+      "axis_x": 295.0
+    },
+    "240-2,3000-4,3110-2": {
+      "image": "art/uriel/v3/mk2.webp",
+      "ppu": 3.96,
+      "ground": 652.5,
+      "axis_x": 305.9,
+      "reach": [
+        16,
+        -99.0,
+        84.2,
+        -78.3
+      ]
+    },
+    "250-0,250-1,270-1,1100-0": {
+      "image": "art/uriel/v3/hk1.webp",
+      "ppu": 4.0,
+      "ground": 655.5,
+      "axis_x": 335.0
+    },
+    "250-2,270-2,1100-1,3110-5": {
+      "image": "art/uriel/v3/frames/hk2-hd.webp",
+      "ppu": 3.95,
+      "ground": 693.5,
+      "axis_x": 390.1,
+      "reach": [
+        16,
+        -130.6,
+        84.0,
+        -102.6
+      ]
+    },
+    "250-3,270-3,1100-2,3100-4": {
+      "image": "art/uriel/v3/hk3.webp",
+      "ppu": 3.992,
+      "ground": 657.5,
+      "axis_x": 314.4
+    },
+    "260-2,3000-3,3110-3": {
+      "image": "art/uriel/v3/frames/final-hd.webp",
+      "ppu": 3.95,
+      "ground": 634.8,
+      "axis_x": 349.6,
+      "reach": [
+        16,
+        -55.0,
+        88.5,
+        -22.0
+      ]
+    },
+    "400-1,3110-6": {
+      "image": "art/uriel/v3/frames/clp-hd.webp",
+      "ppu": 3.95,
+      "ground": 619.4,
+      "axis_x": 298.2,
+      "reach": [
+        16,
+        -93.8,
+        78.2,
+        -66.1
+      ]
+    },
+    "410-1": {
+      "image": "art/uriel/v3/frames/sweep1-hd.webp",
+      "ppu": 3.95,
+      "ground": 597.4,
+      "axis_x": 309.1,
+      "reach": [
+        16,
+        -52.0,
+        73.0,
+        -29.7
+      ]
+    },
+    "420-0": {
+      "image": "art/uriel/v3/frames/upper1-hd.webp",
+      "ppu": 3.95,
+      "ground": 615.4,
+      "axis_x": 305.1
+    },
+    "420-1,1000-2,1000-3,3000-5,3110-9": {
+      "image": "art/uriel/v3/frames/upper2-hd.webp",
+      "ppu": 3.95,
+      "ground": 683.4,
+      "axis_x": 310.1,
+      "reach": [
+        8.8,
+        -173.0,
+        35.0,
+        -58
+      ]
+    },
+    "430-1,440-1,450-1": {
+      "image": "art/uriel/v3/frames/sweep2-hd.webp",
+      "ppu": 3.95,
+      "ground": 533.4,
+      "axis_x": 307.1,
+      "reach": [
+        16,
+        -21.0,
+        70.8,
+        -1.5
+      ]
+    },
+    "600-0,600-2,610-2,630-0,630-2,640-2,1000-4,3000-6,5040-6,5040-7,5210-6,5210-7": {
+      "image": "art/uriel/v3/frames/jump3-hd.webp",
+      "ppu": 3.95,
+      "ground": 645.5,
+      "axis_x": 313.0
+    },
+    "600-1": {
+      "image": "art/uriel/v3/frames/airp-hd.webp",
+      "ppu": 3.95,
+      "ground": 622.5,
+      "axis_x": 313.0,
+      "reach": [
+        16,
+        -121.1,
+        76.8,
+        -82.1
+      ]
+    },
+    "610-1,3110-11": {
+      "image": "art/uriel/v3/frames/airh-hd.webp",
+      "ppu": 3.95,
+      "ground": 611.4,
+      "axis_x": 338.7,
+      "reach": [
+        15.2,
+        -46.3,
+        56.8,
+        -2.0
+      ]
+    },
+    "630-1,640-1": {
+      "image": "art/uriel/v3/frames/airk-hd.webp",
+      "ppu": 3.95,
+      "ground": 598.4,
+      "axis_x": 296.3,
+      "reach": [
+        16,
+        -45.0,
+        67.8,
+        -28.0
+      ]
+    },
+    "640-0,5040-4,5040-5,5210-4,5210-5": {
+      "image": "art/uriel/v3/frames/jump2-hd.webp",
+      "ppu": 3.95,
+      "ground": 633.5,
+      "axis_x": 319.0
+    },
+    "800,810-0,1200-3": {
+      "image": "art/uriel/v3/frames/grab-hd.webp",
+      "ppu": 3.95,
+      "ground": 610.8,
+      "axis_x": 325.9,
+      "reach": [
+        16,
+        -104.4,
+        62.8,
+        -82.4
+      ]
+    },
+    "810-1,810-2": {
+      "image": "art/uriel/v3/frames/tossed-hd.webp",
+      "ppu": 3.95,
+      "ground": 601.7,
+      "axis_x": 323.9,
+      "reach": [
+        16,
+        -76.6,
+        49.2,
+        -56.6
+      ]
+    },
+    "1000-0,3110-8": {
+      "image": "art/uriel/v3/frames/rise1-hd.webp",
+      "ppu": 3.95,
+      "ground": 427.8,
+      "axis_x": 310.1
+    },
+    "1000-1": {
+      "image": "art/uriel/v3/frames/rise2-hd.webp",
+      "ppu": 3.95,
+      "ground": 648.8,
+      "axis_x": 349.6,
+      "reach": [
+        -3.8,
+        -164.2,
+        27.0,
+        -58
+      ]
+    },
+    "1200-0,1200-1": {
+      "image": "art/uriel/v3/frames/proj1-hd.webp",
+      "ppu": 3.95,
+      "ground": 647.8,
+      "axis_x": 334.8
+    },
+    "1200-2": {
+      "image": "art/uriel/v3/frames/proj2-hd.webp",
+      "ppu": 3.95,
+      "ground": 601.8,
+      "axis_x": 327.9
+    },
+    "3000-0,3100-0,191-1,191-3,191-5,191-7,191-9,191-11": {
+      "image": "art/uriel/v3/frames/power-hd.webp",
+      "ppu": 3.95,
+      "ground": 618.8,
+      "axis_x": 327.9
+    },
+    "3000-1,3110-4,1300-0": {
+      "image": "art/uriel/v3/frames/strike-hd.webp",
+      "ppu": 3.95,
+      "ground": 612.8,
+      "axis_x": 316.0,
+      "reach": [
+        16,
+        -117.6,
+        61.2,
+        -64.9
+      ]
+    },
+    "5000-0,5002-1": {
+      "image": "art/uriel/v3/hithigh.webp",
+      "ppu": 4.06,
+      "ground": 651.5,
+      "axis_x": 359.3,
+      "tilt": 4.0
+    },
+    "5000-1,5000-2,5005-0": {
+      "image": "art/uriel/v3/hithigh.webp",
+      "ppu": 4.06,
+      "ground": 651.5,
+      "axis_x": 359.3,
+      "tilt": 2.0
+    },
+    "5001-0": {
+      "image": "art/uriel/v3/hithigh.webp",
+      "ppu": 4.06,
+      "ground": 651.5,
+      "axis_x": 359.3,
+      "tilt": 6.0
+    },
+    "5001-1": {
+      "image": "art/uriel/v3/hithigh.webp",
+      "ppu": 4.06,
+      "ground": 651.5,
+      "axis_x": 359.3,
+      "tilt": 3.0
+    },
+    "5002-0": {
+      "image": "art/uriel/v3/hithigh.webp",
+      "ppu": 4.06,
+      "ground": 651.5,
+      "axis_x": 359.3,
+      "tilt": 8.0
+    },
+    "5005-1": {
+      "image": "art/uriel/v3/hithigh.webp",
+      "ppu": 4.06,
+      "ground": 651.5,
+      "axis_x": 359.3,
+      "tilt": -3.0
+    },
+    "5010-0,5012-1": {
+      "image": "art/uriel/v3/hitlow.webp",
+      "ppu": 4.096,
+      "ground": 526.5,
+      "axis_x": 272.4,
+      "tilt": -4.0
+    },
+    "5010-1,5010-2": {
+      "image": "art/uriel/v3/hitlow.webp",
+      "ppu": 4.096,
+      "ground": 526.5,
+      "axis_x": 272.4,
+      "tilt": -2.0
+    },
+    "5011-0": {
+      "image": "art/uriel/v3/hitlow.webp",
+      "ppu": 4.096,
+      "ground": 526.5,
+      "axis_x": 272.4,
+      "tilt": -6.0
+    },
+    "5011-1": {
+      "image": "art/uriel/v3/hitlow.webp",
+      "ppu": 4.096,
+      "ground": 526.5,
+      "axis_x": 272.4,
+      "tilt": -3.0
+    },
+    "5012-0": {
+      "image": "art/uriel/v3/hitlow.webp",
+      "ppu": 4.096,
+      "ground": 526.5,
+      "axis_x": 272.4,
+      "tilt": -8.0
+    },
+    "5015-0": {
+      "image": "art/uriel/v3/hitlow.webp",
+      "ppu": 4.096,
+      "ground": 526.5,
+      "axis_x": 272.4,
+      "tilt": -1.0
+    },
+    "5015-1": {
+      "image": "art/uriel/v3/hitlow.webp",
+      "ppu": 4.096,
+      "ground": 526.5,
+      "axis_x": 272.4,
+      "tilt": 2.0
+    },
+    "5020-0,5025-0": {
+      "image": "art/uriel/v3/getup.webp",
+      "ppu": 4.2,
+      "ground": 481.5,
+      "axis_x": 325.5,
+      "tilt": 7.0
+    },
+    "5020-1,5021,5022,5025-1": {
+      "image": "art/uriel/v3/getup.webp",
+      "ppu": 4.2,
+      "ground": 481.5,
+      "axis_x": 325.5,
+      "tilt": 3.0
+    },
+    "5030-0": {
+      "image": "art/uriel/v3/launched.webp",
+      "ppu": 4.152,
+      "ground": 464.5,
+      "axis_x": 441.2
+    },
+    "5030-1,5040-2,5040-3,5210-2,5210-3": {
+      "image": "art/uriel/v3/launched.webp",
+      "ppu": 4.152,
+      "ground": 464.5,
+      "axis_x": 441.2,
+      "tilt": 8.0,
+      "pivot": 62
+    },
+    "5035-0": {
+      "image": "art/uriel/v3/launched.webp",
+      "ppu": 4.152,
+      "ground": 464.5,
+      "axis_x": 441.2,
+      "tilt": 14.0,
+      "pivot": 62
+    },
+    "5035-1,5040-0,5040-1,5210-0,5210-1": {
+      "image": "art/uriel/v3/launched.webp",
+      "ppu": 4.152,
+      "ground": 464.5,
+      "axis_x": 441.2,
+      "tilt": 20.0,
+      "pivot": 62
+    },
+    "5035-2": {
+      "image": "art/uriel/v3/launched.webp",
+      "ppu": 4.152,
+      "ground": 464.5,
+      "axis_x": 441.2,
+      "tilt": 26.0,
+      "pivot": 62
+    },
+    "5050-0": {
+      "image": "art/uriel/v3/launched.webp",
+      "ppu": 4.152,
+      "ground": 464.5,
+      "axis_x": 441.2,
+      "tilt": 32.0,
+      "pivot": 62
+    },
+    "5050-1": {
+      "image": "art/uriel/v3/launched.webp",
+      "ppu": 4.152,
+      "ground": 464.5,
+      "axis_x": 441.2,
+      "tilt": 38.0,
+      "pivot": 62
+    },
+    "5050-2": {
+      "image": "art/uriel/v3/launched.webp",
+      "ppu": 4.152,
+      "ground": 464.5,
+      "axis_x": 441.2,
+      "tilt": 44.0,
+      "pivot": 62
+    },
+    "5050-3": {
+      "image": "art/uriel/v3/launched.webp",
+      "ppu": 4.152,
+      "ground": 464.5,
+      "axis_x": 441.2,
+      "tilt": 40.0,
+      "pivot": 62
+    },
+    "5051-0": {
+      "image": "art/uriel/v3/launched.webp",
+      "ppu": 4.152,
+      "ground": 464.5,
+      "axis_x": 441.2,
+      "tilt": 48.0,
+      "pivot": 62
+    },
+    "5051-1": {
+      "image": "art/uriel/v3/launched.webp",
+      "ppu": 4.152,
+      "ground": 464.5,
+      "axis_x": 441.2,
+      "tilt": 54.0,
+      "pivot": 62
+    },
+    "5070-0": {
+      "image": "art/uriel/v3/hitlow.webp",
+      "ppu": 4.096,
+      "ground": 526.5,
+      "axis_x": 272.4,
+      "tilt": 8.0
+    },
+    "5070-1,5080-1": {
+      "image": "art/uriel/v3/launched.webp",
+      "ppu": 4.152,
+      "ground": 464.5,
+      "axis_x": 441.2,
+      "tilt": 30.0,
+      "pivot": 62
+    },
+    "5070-2,5080-2": {
+      "image": "art/uriel/v3/launched.webp",
+      "ppu": 4.152,
+      "ground": 464.5,
+      "axis_x": 441.2,
+      "tilt": 50.0,
+      "pivot": 62
+    },
+    "5080-0": {
+      "image": "art/uriel/v3/launched.webp",
+      "ppu": 4.152,
+      "ground": 464.5,
+      "axis_x": 441.2,
+      "tilt": 10.0,
+      "pivot": 62
+    },
+    "5090": {
+      "image": "art/uriel/v3/launched.webp",
+      "ppu": 4.152,
+      "ground": 464.5,
+      "axis_x": 441.2,
+      "tilt": 24.0,
+      "pivot": 62
+    },
+    "5160": {
+      "image": "art/uriel/v3/launched.webp",
+      "ppu": 4.152,
+      "ground": 464.5,
+      "axis_x": 441.2,
+      "tilt": 62.0,
+      "pivot": 62
+    },
+    "5100,5170": {
+      "image": "art/uriel/v3/lying.webp",
+      "ppu": 4.272,
+      "ground": 210.4,
+      "axis_x": 319.3
+    },
+    "5101-0": {
+      "image": "art/uriel/v3/lying.webp",
+      "ppu": 4.272,
+      "ground": 206.1,
+      "axis_x": 319.3
+    },
+    "5101-1,5110,5150,5120-0": {
+      "image": "art/uriel/v3/lying.webp",
+      "ppu": 4.272,
+      "ground": 197.6,
+      "axis_x": 319.3
+    },
+    "5120-1,5200-0": {
+      "image": "art/uriel/v3/defeated.webp",
+      "ppu": 4.192,
+      "ground": 452.5,
+      "axis_x": 313.4
+    },
+    "191-0,191-2,191-4,191-6,191-8,191-10,191-12": {
+      "image": "art/uriel/v3/frames/power-hd.webp",
+      "ppu": 3.95,
+      "ground": 622.8,
+      "axis_x": 327.9
     }
   },
   "finisher_style": "plunge",
@@ -263,6 +922,546 @@
     "hero",
     "holy"
   ],
-  "rig_out": 4.1,
-  "wide": true
+  "rig_out": 3.95,
+  "wide": true,
+  "rig_boxes": true,
+  "paint": {
+    "orb": "fireball",
+    "beam": "firebeam"
+  },
+  "loops": {
+    "0": [
+      {
+        "image": "art/uriel/v3/stand2.webp",
+        "ppu": 4.024,
+        "ground": 661.5,
+        "axis_x": 299.8,
+        "ticks": 8
+      },
+      {
+        "image": "art/uriel/v3/frames/stand2-b1.webp",
+        "ppu": 4.024,
+        "ground": 664.5,
+        "axis_x": 300.8,
+        "ticks": 8
+      },
+      {
+        "image": "art/uriel/v3/frames/stand2-b2.webp",
+        "ppu": 4.024,
+        "ground": 667.5,
+        "axis_x": 301.8,
+        "ticks": 8
+      },
+      {
+        "image": "art/uriel/v3/frames/stand2-b3.webp",
+        "ppu": 4.024,
+        "ground": 670.5,
+        "axis_x": 303.8,
+        "ticks": 10
+      },
+      {
+        "image": "art/uriel/v3/frames/stand2-b2.webp",
+        "ppu": 4.024,
+        "ground": 667.5,
+        "axis_x": 301.8,
+        "ticks": 8
+      },
+      {
+        "image": "art/uriel/v3/frames/stand2-b1.webp",
+        "ppu": 4.024,
+        "ground": 664.5,
+        "axis_x": 300.8,
+        "ticks": 8
+      }
+    ],
+    "11": [
+      {
+        "image": "art/uriel/v3/crouch.webp",
+        "ppu": 4.044,
+        "ground": 492.5,
+        "axis_x": 291.2,
+        "ticks": 9
+      },
+      {
+        "image": "art/uriel/v3/frames/crouch-b1.webp",
+        "ppu": 4.044,
+        "ground": 494.5,
+        "axis_x": 292.2,
+        "ticks": 9
+      },
+      {
+        "image": "art/uriel/v3/frames/crouch-b2.webp",
+        "ppu": 4.044,
+        "ground": 496.5,
+        "axis_x": 292.2,
+        "ticks": 9
+      },
+      {
+        "image": "art/uriel/v3/frames/crouch-b3.webp",
+        "ppu": 4.044,
+        "ground": 497.5,
+        "axis_x": 293.2,
+        "ticks": 11
+      },
+      {
+        "image": "art/uriel/v3/frames/crouch-b2.webp",
+        "ppu": 4.044,
+        "ground": 496.5,
+        "axis_x": 292.2,
+        "ticks": 9
+      },
+      {
+        "image": "art/uriel/v3/frames/crouch-b1.webp",
+        "ppu": 4.044,
+        "ground": 494.5,
+        "axis_x": 292.2,
+        "ticks": 9
+      }
+    ],
+    "20": [
+      {
+        "image": "art/uriel/v3/walk1.webp",
+        "ppu": 4.044,
+        "ground": 660.5,
+        "axis_x": 300.3,
+        "ticks": 5
+      },
+      {
+        "image": "art/uriel/v3/walk2.webp",
+        "ppu": 4.052,
+        "ground": 668.5,
+        "axis_x": 293.8,
+        "ticks": 5
+      },
+      {
+        "image": "art/uriel/v3/walk3.webp",
+        "ppu": 4.036,
+        "ground": 652.5,
+        "axis_x": 301.7,
+        "ticks": 5
+      },
+      {
+        "image": "art/uriel/v3/walk4.webp",
+        "ppu": 4.048,
+        "ground": 656.5,
+        "axis_x": 290.4,
+        "ticks": 5
+      }
+    ],
+    "21": [
+      {
+        "image": "art/uriel/v3/walk4.webp",
+        "ppu": 4.048,
+        "ground": 656.5,
+        "axis_x": 290.4,
+        "ticks": 6
+      },
+      {
+        "image": "art/uriel/v3/walk3.webp",
+        "ppu": 4.036,
+        "ground": 652.5,
+        "axis_x": 301.7,
+        "ticks": 6
+      },
+      {
+        "image": "art/uriel/v3/walk2.webp",
+        "ppu": 4.052,
+        "ground": 668.5,
+        "axis_x": 293.8,
+        "ticks": 6
+      },
+      {
+        "image": "art/uriel/v3/walk1.webp",
+        "ppu": 4.044,
+        "ground": 660.5,
+        "axis_x": 300.3,
+        "ticks": 6
+      }
+    ],
+    "41": [
+      {
+        "image": "art/uriel/v3/jump1.webp",
+        "ppu": 4.016,
+        "ground": 637.5,
+        "axis_x": 327.3,
+        "ticks": 10
+      },
+      {
+        "image": "art/uriel/v3/frames/jump2-hd.webp",
+        "ppu": 3.95,
+        "ground": 633.5,
+        "axis_x": 319.0,
+        "ticks": -1
+      }
+    ],
+    "42": [
+      {
+        "image": "art/uriel/v3/jump1.webp",
+        "ppu": 4.016,
+        "ground": 637.5,
+        "axis_x": 327.3,
+        "ticks": 10
+      },
+      {
+        "image": "art/uriel/v3/frames/jump2-hd.webp",
+        "ppu": 3.95,
+        "ground": 633.5,
+        "axis_x": 319.0,
+        "ticks": -1
+      }
+    ],
+    "43": [
+      {
+        "image": "art/uriel/v3/jump1.webp",
+        "ppu": 4.016,
+        "ground": 637.5,
+        "axis_x": 327.3,
+        "ticks": 10
+      },
+      {
+        "image": "art/uriel/v3/frames/jump2-hd.webp",
+        "ppu": 3.95,
+        "ground": 633.5,
+        "axis_x": 319.0,
+        "ticks": -1
+      }
+    ],
+    "44": [
+      {
+        "image": "art/uriel/v3/frames/jump2-hd.webp",
+        "ppu": 3.95,
+        "ground": 633.5,
+        "axis_x": 319.0,
+        "ticks": 6
+      },
+      {
+        "image": "art/uriel/v3/frames/jump3-hd.webp",
+        "ppu": 3.95,
+        "ground": 645.5,
+        "axis_x": 313.0,
+        "ticks": -1
+      }
+    ],
+    "45": [
+      {
+        "image": "art/uriel/v3/frames/jump2-hd.webp",
+        "ppu": 3.95,
+        "ground": 633.5,
+        "axis_x": 319.0,
+        "ticks": 6
+      },
+      {
+        "image": "art/uriel/v3/frames/jump3-hd.webp",
+        "ppu": 3.95,
+        "ground": 645.5,
+        "axis_x": 313.0,
+        "ticks": -1
+      }
+    ],
+    "46": [
+      {
+        "image": "art/uriel/v3/frames/jump3-hd.webp",
+        "ppu": 3.95,
+        "ground": 645.5,
+        "axis_x": 313.0,
+        "ticks": -1
+      }
+    ],
+    "100": [
+      {
+        "image": "art/uriel/v3/dash.webp",
+        "ppu": 4.04,
+        "ground": 633.5,
+        "axis_x": 328.2,
+        "ticks": 3
+      },
+      {
+        "image": "art/uriel/v3/frames/dash-b1.webp",
+        "ppu": 4.04,
+        "ground": 642.5,
+        "axis_x": 329.2,
+        "ticks": 3
+      },
+      {
+        "image": "art/uriel/v3/frames/dash-b2.webp",
+        "ppu": 4.04,
+        "ground": 651.6,
+        "axis_x": 330.2,
+        "ticks": 3
+      },
+      {
+        "image": "art/uriel/v3/frames/dash-b3.webp",
+        "ppu": 4.04,
+        "ground": 657.6,
+        "axis_x": 331.2,
+        "ticks": 4
+      },
+      {
+        "image": "art/uriel/v3/frames/dash-b2.webp",
+        "ppu": 4.04,
+        "ground": 647.5,
+        "axis_x": 330.2,
+        "ticks": 3
+      },
+      {
+        "image": "art/uriel/v3/frames/dash-b1.webp",
+        "ppu": 4.04,
+        "ground": 638.5,
+        "axis_x": 329.2,
+        "ticks": 3
+      }
+    ],
+    "180": [
+      {
+        "image": "art/uriel/v3/win1.webp",
+        "ppu": 3.96,
+        "ground": 662.5,
+        "axis_x": 297.0,
+        "ticks": 9
+      },
+      {
+        "image": "art/uriel/v3/frames/win1-b1.webp",
+        "ppu": 3.96,
+        "ground": 665.5,
+        "axis_x": 298.0,
+        "ticks": 9
+      },
+      {
+        "image": "art/uriel/v3/frames/win1-b2.webp",
+        "ppu": 3.96,
+        "ground": 668.5,
+        "axis_x": 299.0,
+        "ticks": 9
+      },
+      {
+        "image": "art/uriel/v3/frames/win1-b3.webp",
+        "ppu": 3.96,
+        "ground": 671.5,
+        "axis_x": 300.0,
+        "ticks": 11
+      },
+      {
+        "image": "art/uriel/v3/frames/win1-b2.webp",
+        "ppu": 3.96,
+        "ground": 668.5,
+        "axis_x": 299.0,
+        "ticks": 9
+      },
+      {
+        "image": "art/uriel/v3/frames/win1-b1.webp",
+        "ppu": 3.96,
+        "ground": 665.5,
+        "axis_x": 298.0,
+        "ticks": 9
+      }
+    ],
+    "181": [
+      {
+        "image": "art/uriel/v3/frames/win2-hd.webp",
+        "ppu": 3.95,
+        "ground": 652.5,
+        "axis_x": 301.2,
+        "ticks": 9
+      },
+      {
+        "image": "art/uriel/v3/frames/win2-b1.webp",
+        "ppu": 3.95,
+        "ground": 654.5,
+        "axis_x": 299.2,
+        "ticks": 9
+      },
+      {
+        "image": "art/uriel/v3/frames/win2-b2.webp",
+        "ppu": 3.95,
+        "ground": 656.5,
+        "axis_x": 298.2,
+        "ticks": 9
+      },
+      {
+        "image": "art/uriel/v3/frames/win2-b3.webp",
+        "ppu": 3.95,
+        "ground": 658.5,
+        "axis_x": 297.2,
+        "ticks": 11
+      },
+      {
+        "image": "art/uriel/v3/frames/win2-b2.webp",
+        "ppu": 3.95,
+        "ground": 656.5,
+        "axis_x": 298.2,
+        "ticks": 9
+      },
+      {
+        "image": "art/uriel/v3/frames/win2-b1.webp",
+        "ppu": 3.95,
+        "ground": 654.5,
+        "axis_x": 299.2,
+        "ticks": 9
+      }
+    ],
+    "182": [
+      {
+        "image": "art/uriel/v3/stand2.webp",
+        "ppu": 4.024,
+        "ground": 661.5,
+        "axis_x": 299.8,
+        "ticks": 6
+      },
+      {
+        "image": "art/uriel/v3/frames/power-hd.webp",
+        "ppu": 3.95,
+        "ground": 622.8,
+        "axis_x": 327.9,
+        "ticks": 4
+      },
+      {
+        "image": "art/uriel/v3/frames/power-hd.webp",
+        "ppu": 3.95,
+        "ground": 618.8,
+        "axis_x": 327.9,
+        "ticks": 4
+      },
+      {
+        "image": "art/uriel/v3/frames/power-hd.webp",
+        "ppu": 3.95,
+        "ground": 622.8,
+        "axis_x": 327.9,
+        "ticks": 4
+      },
+      {
+        "image": "art/uriel/v3/frames/power-hd.webp",
+        "ppu": 3.95,
+        "ground": 618.8,
+        "axis_x": 327.9,
+        "ticks": 4
+      },
+      {
+        "image": "art/uriel/v3/frames/power-hd.webp",
+        "ppu": 3.95,
+        "ground": 622.8,
+        "axis_x": 327.9,
+        "ticks": 4
+      },
+      {
+        "image": "art/uriel/v3/frames/power-hd.webp",
+        "ppu": 3.95,
+        "ground": 618.8,
+        "axis_x": 327.9,
+        "ticks": 4
+      },
+      {
+        "image": "art/uriel/v3/frames/power-hd.webp",
+        "ppu": 3.95,
+        "ground": 622.8,
+        "axis_x": 327.9,
+        "ticks": 4
+      },
+      {
+        "image": "art/uriel/v3/frames/power-hd.webp",
+        "ppu": 3.95,
+        "ground": 618.8,
+        "axis_x": 327.9,
+        "ticks": 4
+      },
+      {
+        "image": "art/uriel/v3/frames/power-hd.webp",
+        "ppu": 3.95,
+        "ground": 622.8,
+        "axis_x": 327.9,
+        "ticks": 4
+      },
+      {
+        "image": "art/uriel/v3/frames/power-hd.webp",
+        "ppu": 3.95,
+        "ground": 618.8,
+        "axis_x": 327.9,
+        "ticks": 4
+      },
+      {
+        "image": "art/uriel/v3/taunt.webp",
+        "ppu": 4.072,
+        "ground": 579.5,
+        "axis_x": 268.8,
+        "ticks": 34
+      },
+      {
+        "image": "art/uriel/v3/win3.webp",
+        "ppu": 3.956,
+        "ground": 540.5,
+        "axis_x": 200.8,
+        "ticks": -1
+      }
+    ],
+    "195": [
+      {
+        "image": "art/uriel/v3/guard.webp",
+        "ppu": 3.992,
+        "ground": 612.5,
+        "axis_x": 304.4,
+        "ticks": 3
+      },
+      {
+        "image": "art/uriel/v3/frames/power-hd.webp",
+        "ppu": 3.95,
+        "ground": 618.8,
+        "axis_x": 327.9,
+        "ticks": 3
+      },
+      {
+        "image": "art/uriel/v3/frames/power-hd.webp",
+        "ppu": 3.95,
+        "ground": 622.8,
+        "axis_x": 327.9,
+        "ticks": 3
+      }
+    ],
+    "196": [
+      {
+        "image": "art/uriel/v3/frames/power-hd.webp",
+        "ppu": 3.95,
+        "ground": 622.8,
+        "axis_x": 327.9,
+        "ticks": 3
+      },
+      {
+        "image": "art/uriel/v3/frames/power-hd.webp",
+        "ppu": 3.95,
+        "ground": 618.8,
+        "axis_x": 327.9,
+        "ticks": 3
+      }
+    ],
+    "5300": [
+      {
+        "image": "art/uriel/v3/dizzy.webp",
+        "ppu": 4.18,
+        "ground": 574.5,
+        "axis_x": 280.1,
+        "tilt": 2.0,
+        "ticks": 9
+      },
+      {
+        "image": "art/uriel/v3/dizzy.webp",
+        "ppu": 4.18,
+        "ground": 574.5,
+        "axis_x": 280.1,
+        "ticks": 7
+      },
+      {
+        "image": "art/uriel/v3/dizzy.webp",
+        "ppu": 4.18,
+        "ground": 574.5,
+        "axis_x": 280.1,
+        "tilt": -2.0,
+        "ticks": 9
+      },
+      {
+        "image": "art/uriel/v3/dizzy.webp",
+        "ppu": 4.18,
+        "ground": 574.5,
+        "axis_x": 280.1,
+        "ticks": 7
+      }
+    ]
+  }
 }
