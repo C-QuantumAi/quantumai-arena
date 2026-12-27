@@ -62,6 +62,8 @@ ENDINGS = {
               "He returns to his watch over the seasons and the stars. Darkness will come again, and he will answer it."),
     "metatron": ("The scribe closes the record: every bout, every blow, every name, written in lines of light.",
                  "Metatron returns the cube to its place beside the Throne. Nothing in the Arena was ever outside his book."),
+    "lilith": ("One by one the circles on the floor go dark. Lilith draws in the last breath of the fight and smiles.",
+               "She was here before the first wall was built. She folds her wings of shadow, takes her throne, and waits for someone else to knock."),
 }
 
 def home_stages():

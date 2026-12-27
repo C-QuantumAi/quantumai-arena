@@ -428,7 +428,7 @@ def skinanim(base, off):
     """CNS expression: the edition-coloured version of an effect anim, else the normal one."""
     return f"ifelse(map(arena_skin) = 2, {3300 + off}, ifelse(map(arena_skin) = 1, {3320 + off}, {base}))"
 
-def anims(arch, fstyle=None, multi2=False, s4=None, s5=None, lift=False):
+def anims(arch, fstyle=None, multi2=False, s4=None, s5=None, lift=False, shot=False, bite=False, hex_=False):
     """Return list of (action_no, frames) where frames = [(pose, ticks, clsn1 joints|None, flags)]"""
     A = {}
     A[0] = [(breathe(i * math.pi / 3), 6, None, "") for i in range(6)]
@@ -520,7 +520,7 @@ def anims(arch, fstyle=None, multi2=False, s4=None, s5=None, lift=False):
     A[800] = [(THROW_GRAB, 3, ("elbr", "handr"), ""), (THROW_GRAB, 3, None, "")]
     A[810] = [(THROW_GRAB, 6, None, ""), (lerp_pose(THROW_GRAB, UPPER, 0.6), 6, None, ""), (lerp_pose(UPPER, STAND, 0.3), 12, None, "")]
     # ── specials (by archetype) ──
-    if arch == "zoner":
+    if arch == "zoner" or shot:
         A[1000] = [(lerp_pose(STAND, PUNCH_HARD, 0.4), 6, None, ""), (PUNCH_HARD, 4, None, ""), (PUNCH_HARD, 10, None, ""), (lerp_pose(PUNCH_HARD, STAND, 0.5), 12, None, "")]
     else:
         # rising palm: the first active frame reaches forward at head height (hits standing), then the uppercut
@@ -559,6 +559,13 @@ def anims(arch, fstyle=None, multi2=False, s4=None, s5=None, lift=False):
         A[1200] = [(GUARD, 3, None, ""), (lerp_pose(GUARD, CROUCH, 0.5), 3, None, ""), (CROUCH, 14, None, ""), (lerp_pose(CROUCH, STAND, 0.5), 4, None, ""), (STAND, 8, None, "")]
     else:                     # rushdown: low slide
         A[1200] = [(lerp_pose(STAND, SLIDE, 0.4), 4, None, ""), (SLIDE, 14, ("kneer", "footr"), ""), (lerp_pose(SLIDE, CROUCH, 0.5), 10, None, ""), (CROUCH, 6, None, "")]
+    if bite:                  # seize, sink the fangs in, drink, throw away
+        A[1200] = [(lerp_pose(STAND, THROW_GRAB, 0.5), 5, None, ""), (THROW_GRAB, 5, ("elbr", "handr", "handl"), ""), (THROW_GRAB, 7, None, ""), (lerp_pose(THROW_GRAB, STAND, 0.5), 13, None, "")]
+        A[1210] = [(THROW_GRAB, 6, None, ""), (STEP, 5, None, ""), (STEP, 40, None, ""), (THROW_GRAB, 6, None, ""), (PUNCH, 14, None, "")]
+    if hex_:                  # magic from hexfx.py: a circle on the floor (its boxes hit while the talons are out), the talons
+        A[3410] = [FX("hexcircle", 3, frame=i, clsn1=(-32, -88, 32, 0) if 7 <= i <= 10 else None) for i in range(16)]
+        for fr_ in A[3410]: fr_[4]["raw"] = True
+        A[3411] = [FX("talons", 3, frame=i) for i in range(13)]
     if s4:   # Special 4: a ranged blast (ki-wave orb or a beam of heat), fired with both hands / the eyes
         A[1300] = [(lerp_pose(STAND, CROUCH, 0.4), 4, None, ""), (lerp_pose(CROUCH, BEAM_POSE, 0.7), 5, None, ""), (BEAM_POSE, 6, None, ""),
                    (BEAM_POSE, 14, None, ""), (lerp_pose(BEAM_POSE, STAND, 0.5), 12, None, "")]
@@ -571,6 +578,8 @@ def anims(arch, fstyle=None, multi2=False, s4=None, s5=None, lift=False):
                        (BEAM_POSE, 16, None, ""), (lerp_pose(BEAM_POSE, STAND, 0.5), 10, None, "")]
             A[1360] = [FX("tracer", 2, clsn1=(-14, -3, 14, 3), clsn2=(-14, -3, 14, 3))]
             A[1361] = [FX("muzzle", 2), FX("muzzle2", 2), FX("muzzle", 2)]
+        if hex_:                        # hex: gathers the magic, then casts with both hands
+            A[1300] = [(lerp_pose(STAND, CROUCH, 0.4), 5, None, ""), (lerp_pose(CROUCH, BEAM_POSE, 0.7), 6, None, ""), (BEAM_POSE, 6, None, ""), (BEAM_POSE, 16, None, ""), (lerp_pose(BEAM_POSE, STAND, 0.5), 9, None, "")]
     if s5:   # Special 5: a hand grenade, lobbed (the grenade and its blast are helpers at scale 1: boxes in units)
         import hdfx
         A[1400] = [(lerp_pose(STAND, OVERHEAD_UP, 0.5), 9, None, ""), (OVERHEAD_UP, 4, None, ""), (PUNCH_HARD, 5, None, ""), (PUNCH_HARD, 9, None, ""), (lerp_pose(PUNCH_HARD, STAND, 0.5), 10, None, "")]
@@ -688,6 +697,8 @@ def anims(arch, fstyle=None, multi2=False, s4=None, s5=None, lift=False):
     A[5300] = F(*[(lerp_pose(STAND, HL, 0.3 + 0.2 * (i % 2)), 8) for i in range(6)])   # dizzy (loops)
     A[5900] = [(STAND, 2, None, "")]
     return A
+
+HEXFX = {3400: "claw", 3420: "fangs", 3421: "lifestream", 3430: "wings", 3431: "wingbeat"}     # effect animations of a fighter with "magic": "hex" (tools/hexfx.py)
 
 def mirror_arms(p):
     q = dict(p)
@@ -855,8 +866,9 @@ def write_cmd(path, spec):
         change(1400, "m_s5", [one_grenade, "trigger1 = statetype != A && ctrl", f"trigger2 = {GROUND_NORMALS} && movecontact"])
     change(3100, "m_fin", ["triggerall = power >= 3000", "trigger1 = statetype != A && ctrl"] + cancel_into_super)
     change(3000, "m_sup", ["triggerall = power >= 1000", "trigger1 = statetype != A && ctrl"] + cancel_into_super)
+    hexed = ["triggerall = NumHelper(1310) = 0"] if (m.get("special4") or {}).get("kind") == "hex" else []      # one circle at a time
     if m.get("special4"):
-        change(1300, "m_s4", ["trigger1 = statetype != A && ctrl", f"trigger2 = {GROUND_NORMALS} && movecontact"])
+        change(1300, "m_s4", hexed + ["trigger1 = statetype != A && ctrl", f"trigger2 = {GROUND_NORMALS} && movecontact"])
     for st, name in ((1100, "m_s2"), (1200, "m_s3"), (1000, "m_s1")):
         change(st, name, ["trigger1 = statetype != A && ctrl", f"trigger2 = {GROUND_NORMALS} && movecontact"])
     # Parry: on the ground, from neutral (throws beat it)
@@ -881,7 +893,7 @@ def write_cmd(path, spec):
         if m["special4"].get("kind") == "heal":   # healing costs half a power bar and can't be cancelled into
             change(1300, m["special4"]["name"], ["triggerall = power >= 500", "trigger1 = statetype != A && ctrl"])
         else:
-            change(1300, m["special4"]["name"], ["trigger1 = statetype != A && ctrl", f"trigger2 = {GROUND_NORMALS} && movecontact"])
+            change(1300, m["special4"]["name"], hexed + ["trigger1 = statetype != A && ctrl", f"trigger2 = {GROUND_NORMALS} && movecontact"])
     for st, name in ((1200, s3["name"]), (1100, s2["name"]), (1000, s1["name"])):
         change(st, name, ["trigger1 = statetype != A && ctrl", f"trigger2 = {GROUND_NORMALS} && movecontact"])
     if m.get("special5"):      # after the half-circle throw, whose motion ends the same way
@@ -919,18 +931,22 @@ def write_cmd(path, spec):
     ai(3000, 2, ["triggerall = power >= 1000", "trigger1 = statetype != A && ctrl && p2bodydist x < 60"])
     ai(3050, 6, ["triggerall = var(20) = 1 && var(21) = 0", "trigger1 = statetype != A && ctrl && p2bodydist x < 60"])
     ai(700, 3, ["trigger1 = statetype != A && ctrl && p2movetype = A && p2bodydist x < 50"])
-    ai(1000, 3, ["trigger1 = statetype != A && ctrl && p2bodydist x < " + ("200" if arch == "zoner" else "40")])
+    shot = arch == "zoner" or s1.get("kind") == "projectile"
+    ai(1000, 3, ["trigger1 = statetype != A && ctrl && p2bodydist x < " + ("200" if arch == "zoner" else "230 && p2bodydist x > 55" if shot else "40")])
     ai(1100, 3, ["trigger1 = statetype != A && ctrl && p2bodydist x < 90"])
     if m.get("special4"):
         if m["special4"].get("kind") == "heal":
             ai(1300, 3, ["triggerall = power >= 500 && life < lifemax * 6 / 10", "trigger1 = statetype != A && ctrl && p2bodydist x > 110"])
         else:
-            ai(1300, 2, ["trigger1 = statetype != A && ctrl && p2bodydist x > 90 && NumProjID(1300) = 0"])
-    ai(1200, 1, ["trigger1 = statetype != A && ctrl && p2bodydist x " + ("> 100 && NumProjID(1200) = 0" if arch == "balanced" else ("> 140" if arch == "zoner" else "< 110"))])
+            ai(1300, 2, hexed + ["trigger1 = statetype != A && ctrl && p2bodydist x > 90 && NumProjID(1300) = 0"])
+    if s3.get("kind") == "bite":
+        ai(1200, 5, ["trigger1 = statetype != A && ctrl && p2bodydist x < 14 && p2statetype != A && p2statetype != L && p2movetype != H"])
+        ai(1200, 4, ["trigger1 = statetype != A && ctrl && life < lifemax / 2 && p2bodydist x < 14 && p2statetype != A && p2statetype != L && p2movetype != H"])
+    else: ai(1200, 1, ["trigger1 = statetype != A && ctrl && p2bodydist x " + ("> 100 && NumProjID(1200) = 0" if arch == "balanced" else ("> 140" if arch == "zoner" else "< 110"))])
     ai(800, 4, ["trigger1 = statetype = S && ctrl && p2bodydist x < 12 && p2statetype != A"])
     # AI combos: keep going while the hits land
     ai(3000, 40, ["triggerall = power >= 1000", f"trigger1 = {SPECIALS} && movehit"])
-    ai(1000 if arch != "zoner" else 1100, 70, [f"trigger1 = {_in(HEAVIES)} && movehit"])
+    ai(1000 if not shot else 1100, 70, [f"trigger1 = {_in(HEAVIES)} && movehit"])
     ai(270, 70, ["trigger1 = stateno = 210 && movehit"])
     ai(220, 70, [f"trigger1 = {_in(MEDIUMS[:2])} && movehit"])
     ai(210, 70, [f"trigger1 = {_in(LIGHTS[:2])} && movehit"])
@@ -1221,7 +1237,7 @@ value = 5050
 """)
     # specials
     s1 = m["special1"]; s2 = m["special2"]; sup = m["super"]
-    if arch == "zoner":
+    if arch == "zoner" or s1.get("kind") == "projectile":
         o.append(f"""; ── Special 1: {s1['name']} (projectile) ───────────────────────────────
 [Statedef 1000]
 type = S
@@ -1738,6 +1754,109 @@ type = DestroySelf
 trigger1 = AnimTime = 0
 
 """)
+    if s4 and s4.get("kind") == "hex":
+        o.append(f"""; ── Special 4: {s4['name']} (a circle burns open where the opponent stands; talons of shadow burst out of it) ─────────────────────
+[Statedef 1300]
+type = S
+movetype = A
+physics = S
+juggle = 3
+velset = 0,0
+ctrl = 0
+anim = 1300
+poweradd = 45
+sprpriority = 2
+
+[State 1300, circle]
+type = Helper
+trigger1 = AnimElem = 2
+helpertype = normal
+name = "{s4['name']}"
+id = 1310
+stateno = 1310
+postype = p1
+pos = ifelse(NumEnemy > 0 && Abs(P2Dist X) < 230, P2Dist X, 90), 0
+ownpal = 1
+size.xscale = 1
+size.yscale = 1
+ownclsnscale = 1
+
+[State 1300, end]
+type = ChangeState
+trigger1 = AnimTime = 0
+value = 0
+ctrl = 1
+
+[Statedef 1310]
+type = S
+movetype = A
+physics = N
+juggle = 3
+velset = 0,0
+ctrl = 0
+anim = 3410
+sprpriority = -2
+
+[State 1310, on the floor]
+type = PosSet
+trigger1 = Time = 0
+y = 0
+
+[State 1310, hum]
+type = PlaySnd
+trigger1 = Time = 0
+value = S20, 0
+volumescale = 40
+
+[State 1310, talons]
+type = Explod
+trigger1 = Time = 19
+anim = 3411
+postype = p1
+pos = 0, 2
+sprpriority = 5
+ownpal = 1
+removetime = -2
+
+[State 1310, burst]
+type = PlaySnd
+trigger1 = Time = 20
+value = S5, 2
+
+[State 1310, tremor]
+type = EnvShake
+trigger1 = Time = 20
+time = 12
+ampl = 4
+
+[State 1310, hit]
+type = HitDef
+trigger1 = Time = 20
+attr = S, SP
+damage = {round(72 * a)}, 7
+animtype = Hard
+guardflag = MA
+hitflag = MAF
+priority = 4, Hit
+pausetime = 0, 10
+sparkno = S3194
+sparkxy = 0, -{round(H * .55)}
+hitsound = S5, 2
+guardsound = S6, 0
+ground.type = High
+ground.slidetime = 12
+ground.hittime = 20
+ground.velocity = -1.2, -7.5
+air.velocity = -1, -7
+fall = 1
+fall.recover = 0
+
+[State 1310, gone]
+type = DestroySelf
+trigger1 = AnimTime = 0
+
+""")
+        s4 = None
     if s4 and s4.get("kind") == "heal":
         heal = int(s4.get("amount", 130))
         o.append(f"""; ── Special 4: {s4['name']} (healing light: +{heal} life, costs half a bar) ─────────────────────
@@ -2017,6 +2136,191 @@ type = ChangeState
 trigger1 = AnimTime = 0
 value = 0
 ctrl = 1
+
+""")
+    elif s3.get("kind") == "bite":
+        drink = "".join(f"""[State 1210, drains {k + 1}]
+type = TargetLifeAdd
+trigger1 = AnimElemTime(3) = {4 + k * 9}
+value = -ifelse(var(24) = 1, {round(26 * a)}, {round(19 * a)})
+kill = 0
+absolute = 1
+
+[State 1210, drinks {k + 1}]
+type = LifeAdd
+trigger1 = AnimElemTime(3) = {7 + k * 9}
+value = ifelse(var(24) = 1, {round(24 * a)}, {round(14 * a)})
+kill = 0
+absolute = 1
+
+""" for k in range(4))
+        o.append(f"""; ── Special 3: {s3['name']} (seizes the opponent, bites, and drinks their life) ─────────
+[Statedef 1200]
+type = S
+movetype = A
+physics = S
+juggle = 0
+velset = 0,0
+ctrl = 0
+anim = 1200
+poweradd = 40
+sprpriority = 2
+
+[State 1200, lunge]
+type = VelSet
+trigger1 = AnimElem = 1
+x = 4.5
+
+[State 1200, grab]
+type = HitDef
+trigger1 = AnimElem = 2
+attr = S, ST
+hitflag = M
+priority = 5, Miss
+sparkno = -1
+p1stateno = 1210
+p2stateno = 1220
+guard.dist = 0
+fall = 1
+
+[State 1200, end]
+type = ChangeState
+trigger1 = AnimTime = 0
+value = 0
+ctrl = 1
+
+[Statedef 1210]
+type = S
+movetype = A
+physics = N
+velset = 0,0
+anim = 1210
+poweradd = 40
+sprpriority = 1
+
+[State 1210, holds]
+type = TargetBind
+trigger1 = AnimElemTime(4) < 0
+pos = 35, 0
+
+[State 1210, bodies may overlap]
+type = PlayerPush
+trigger1 = 1
+value = 0
+
+[State 1210, fangs]
+type = Explod
+trigger1 = AnimElemTime(2) = 2
+anim = 3420
+postype = p1
+pos = 38, -{round(H * .855)}
+sprpriority = 7
+ontop = 1
+ownpal = 1
+scale = .62, .62
+removetime = -2
+
+[State 1210, snap]
+type = PlaySnd
+trigger1 = AnimElem = 3
+value = S5, 2
+
+[State 1210, jolt]
+type = EnvShake
+trigger1 = AnimElem = 3
+time = 8
+ampl = 3
+
+[State 1210, life streams to her]
+type = Explod
+trigger1 = AnimElemTime(3) = 3 || AnimElemTime(3) = 21
+anim = 3421
+postype = p1
+pos = 5, -{round(H * .74)}
+sprpriority = 6
+ownpal = 1
+scale = .66, .66
+removetime = -2
+
+{drink}[State 1210, she glows]
+type = PalFX
+trigger1 = AnimElem = 3
+time = 40
+add = 30, 0, 8
+sinadd = 26, 0, 8, 10
+
+[State 1210, throws them off]
+type = TargetState
+trigger1 = AnimElem = 5
+value = 1221
+
+[State 1210, throw sound]
+type = PlaySnd
+trigger1 = AnimElem = 5
+value = S5, 1
+
+[State 1210, end]
+type = ChangeState
+trigger1 = AnimTime = 0
+value = 0
+ctrl = 1
+
+[Statedef 1220]
+type = A
+movetype = H
+physics = N
+velset = 0,0
+
+[State 1220, goes limp]
+type = ChangeAnim
+trigger1 = Time = 0
+value = ifelse(SelfAnimExist(5300), 5300, 5000)
+
+[State 1220, bodies may overlap]
+type = PlayerPush
+trigger1 = 1
+value = 0
+
+[State 1220, drained]
+type = PalFX
+trigger1 = Time = 8
+time = 44
+add = 40, 0, 0
+mul = 190, 150, 170
+sinadd = 40, 0, 0, 9
+
+[State 1220, let go]
+type = SelfState
+trigger1 = Time > 90
+value = 5050
+
+[Statedef 1221]
+type = A
+movetype = H
+physics = N
+velset = 0,0
+
+[State 1221, hit]
+type = ChangeAnim
+trigger1 = Time = 0
+value = 5030
+
+[State 1221, dmg]
+type = LifeAdd
+trigger1 = Time = 0
+value = -{round(38 * a)}
+kill = 1
+
+[State 1221, fly]
+type = VelSet
+trigger1 = Time = 0
+x = -3.6
+y = -5.5
+
+[State 1221, fall]
+type = SelfState
+trigger1 = Time = 1
+value = 5050
 
 """)
     else:
@@ -2652,9 +2956,11 @@ ctrl = 1
     text = "\n".join(o)
     text = add_effects(text, spec)
     text = add_systems(text, spec)
+    text = no_push(text)
     import re as _re
     for n, off in ((1050, 4), (1250, 5), (1350, 6), (3105, 7), (3192, 1)):   # edition skins: recoloured projectiles and hit bursts
         text = _re.sub(rf"(?m)^(proj(?:hit|rem)?anim) = {n}$", lambda m: f"{m.group(1)} = {skinanim(n, off)}", text)
+    if spec.get("magic") == "hex": text = magic_effects(text, spec)
     if spec.get("edition"):
         text = re.sub(r"^anim = (3188|3189)$", lambda m: f"anim = ifelse(map(arena_skin) = [1, 2], {int(m[1]) + LOOK_CUTIN}, {m[1]})", text, flags=re.M) + edition_look(spec)
     if spec.get("wide"): text = wide_wings(text)
@@ -2935,6 +3241,76 @@ ignorehitpause = 1
 
 """
 
+def no_push(text):
+    """While a fighter holds an opponent their bodies may overlap. Without this the engine pushes the two apart every
+    frame and puts the held one back, so the thrower slides backwards through the whole throw."""
+    for st in (810, 1110, 3110):
+        text = _insert_after_header(text, st, f"[State {st}, bodies may overlap]\ntype = PlayerPush\ntrigger1 = 1\nvalue = 0\n")
+    return text
+
+def magic_effects(text, spec):
+    """Claw slashes on the moves in spec "slashes" [[state, element, x, y, scale, turned over], ...], wings of shadow, and the life the Super steals."""
+    by = {}
+    for st, el, x, y, sc, over in spec.get("slashes", ()):
+        by.setdefault(st, []).append(f"""[State {st}, claws {el}]
+type = Explod
+trigger1 = AnimElem = {el}
+anim = 3400
+postype = p1
+pos = {x}, {-y}
+sprpriority = 5
+ownpal = 1
+scale = {sc}, {sc}
+vfacing = {-1 if over else 1}
+removetime = -2
+""")
+    H = spec["stats"]["height"]
+    by.setdefault(3000, []).append(f"""[State 3000, wings]
+type = Explod
+trigger1 = Time = 0
+anim = 3430
+postype = p1
+pos = -4, -{round(H * .74)}
+bindtime = -1
+removetime = -2
+supermovetime = 60
+pausemovetime = 60
+sprpriority = 1
+ownpal = 1
+
+[State 3000, steals life]
+type = LifeAdd
+trigger1 = AnimElemTime(6) = 2 && NumTarget > 0
+value = {round(spec["moves"]["super"].get("steal", 45))}
+kill = 0
+absolute = 1
+
+[State 3000, stolen life]
+type = Explod
+trigger1 = AnimElemTime(6) = 1 && NumTarget > 0
+anim = 3421
+postype = p1
+pos = 4, -{round(H * .68)}
+bindtime = -1
+sprpriority = 6
+ownpal = 1
+removetime = -2
+""")
+    for st, blocks in by.items(): text = _insert_after_header(text, st, "\n".join(blocks))
+    return text + f"""
+[State -3, wingbeat on the second jump]
+type = Explod
+trigger1 = stateno = 45 && Time = 1
+anim = 3431
+postype = p1
+pos = -4, -{round(H * .74)}
+bindtime = -1
+removetime = -2
+sprpriority = 1
+ownpal = 1
+scale = .8, .8
+"""
+
 def finisher_extras(spec, H):
     """Per-fighter finisher choreography added to the shared rush cinematic (state 3110)."""
     style = spec.get("finisher_style")
@@ -3003,6 +3379,17 @@ ownpal = 1
         ex("cross", "AnimElem = 12", 3200, f"0, -{H // 2}", extra="scale = 3.4, 3.4")
         ex("cross spark", "AnimElem = 12", 3194, f"0, -{H // 2}", extra="scale = 2.4, 2.4")
         raw("[State 3110, last light]\ntype = AllPalFX\ntrigger1 = AnimElem = 12\ntime = 5\nadd = 130, 142, 150")
+    elif style == "soul":           # Lilith — Soul Harvest: her wings open, eight gashes, then the talons rise and she drinks
+        out.append(f"[State 3110, wings]\ntype = Explod\ntrigger1 = Time = 0\nanim = 3430\npostype = p1\npos = -4, -{round(H * .74)}\nbindtime = -1\nremovetime = -2\nsprpriority = 2\nownpal = 1\n\n")
+        for i in range(1, 9): ex(f"claws {i}", f"AnimElem = {i}", 3400, f"0, -{H // 2 + (i % 3) * 9}", extra=f"facing = {1 if i % 2 else -1}\nvfacing = {1 if i % 3 else -1}\nscale = {.85 + (i % 3) * .15:.2f}, {.85 + (i % 3) * .15:.2f}")
+        for i in (3, 6): ex(f"stream {i}", f"AnimElem = {i}", 3421, f"2, -{round(H * .66)}", postype="p1")
+        for i in range(1, 9): raw(f"[State 3110, drinks {i}]\ntype = LifeAdd\ntrigger1 = AnimElem = {i} && NumTarget > 0\nvalue = 9\nkill = 0\nabsolute = 1\n")
+        out.append(f"[State 3110, circle]\ntype = Explod\ntrigger1 = AnimElem = 9\nanim = 3410\npostype = p2\npos = 0, 0\nsprpriority = -2\nownpal = 1\nscale = 1.5, 1.4\nremovetime = -2\n\n")
+        ex("talons", "AnimElem = 12", 3411, "0, 2 - ifelse(NumTarget > 0, (Target, Pos Y), 0)", extra="scale = 1.45, 1.35"); ex("great claws", "AnimElem = 12", 3400, f"0, -{H // 2}", extra="scale = 2.1, 2.1")
+        ex("the harvest", "AnimElemTime(12) = 4", 3421, f"0, -{H // 2}", postype="p1", extra="scale = 1.5, 1.5")
+        raw("[State 3110, harvest]\ntype = LifeAdd\ntrigger1 = AnimElem = 12 && NumTarget > 0\nvalue = 60\nkill = 0\nabsolute = 1")
+        raw("[State 3110, dark flash]\ntype = AllPalFX\ntrigger1 = AnimElem = 12\ntime = 6\nadd = 46, 0, 10\nmul = 230, 180, 200")
+        raw("[State 3110, harvest shake]\ntype = EnvShake\ntrigger1 = AnimElem = 12\ntime = 30\nampl = 8")
     elif style == "quake":          # Bulwark — Total Lockout: every hammer slam quakes the ground
         for i in (3, 6, 8):
             ex(f"quake {i}", f"AnimElem = {i}", 3230, "40, 0", postype="p1")
@@ -3176,6 +3563,7 @@ ENTRANCES = {   # theme: (description, animation)
     "lightning": "a lightning bolt strikes and he crackles to life",
     "lion": "raises his sword to a golden lion's roar",
     "aura": "powers up in a rising aura with shaking ground and flying rubble",
+    "witch": "rises out of a burning circle and spreads wings of shadow",
 }
 
 ALT_THEMES = {   # fighter id: three entrances (the first is the signature one); one is picked at random each round
@@ -3187,6 +3575,7 @@ ALT_THEMES = {   # fighter id: three entrances (the first is the signature one);
     "yosef": ["lion", "blades", "vault"],
     "michael": ["hero", "holy", "aura"], "gabriel": ["holy", "lightning", "aura"], "raphael": ["holy", "glyph", "aura"],
     "uriel": ["aura", "hero", "holy"], "metatron": ["glyph", "holy", "digital"],
+    "lilith": ["witch", "shadow", "hellfire"],
 }
 
 RIVALS = {   # fighter id -> in-game names of the fighters it has a rival intro against
@@ -3198,6 +3587,8 @@ RIVALS = {   # fighter id -> in-game names of the fighters it has a rival intro 
     "rossella": ["The Satan"], "nephilim": ["Bulwark", "General Theodore"], "angel": ["Lior ben Iftah"], "theodore": ["Nephilim"],
     "michael": ["The Satan"], "gabriel": ["Nephilim"], "raphael": ["Angel of Death"], "uriel": ["The Sitra Achra"], "metatron": ["The Satan"],
 }
+RIVALS["lilith"] = ["Archangel Raphael"]
+RIVALS["raphael"] += ["Lilith"]
 RIVALS["satan"] += ["Archangel Michael", "Metatron"]
 RIVALS["nephilim"] += ["Archangel Gabriel"]
 RIVALS["angel"] += ["Archangel Raphael"]
@@ -3377,6 +3768,12 @@ flag = Intro
                 + _sc("dark", "PalFX", "Time = 0", time=54, mul="70, 50, 70", add="0, 0, 0")
                 + ex(st, "black fire", "Time = 24 || Time = 44", 3292, pos=f"0, -{H // 2}", prio=4, extra="scale = 1.5, 1.5")
                 + snd(0, "S20, 0") + done)
+    if th == "witch":
+        return (head(190) + hide(16) + fadein(16, 44) + ex(st, "circle", "Time = 0", 3410, pos="0, 0", prio=-2, extra="scale = 1.35, 1.25")
+                + ex(st, "smoke", "Time = 6", 3183, prio=-1, extra="removetime = 60\nscale = .9, .7")
+                + ex(st, "wings", "Time = 26", 3430, pos=f"-4, -{round(H * 0.74)}", prio=-1, extra="removetime = -2")
+                + ex(st, "embers", "Time = 20 || Time = 34 || Time = 48", 3292, pos=f"0, -{H // 3}", prio=4, extra="scale = 1.5, 1.5")
+                + _sc("dark", "PalFX", "Time = 16", time=30, mul="90, 40, 60", add="50, 0, 10") + shake(0, 30, 2, 80) + shake(26, 10, 4) + snd(0, "S20, 0") + snd(26, "S5, 0") + done)
     if th == "stunt":
         return (head(187, "N") + _sc("back", "PosAdd", "Time = 0", x=-100) + ex(st, "blast", "Time = 0", 3184, pos="0, 0", prio=-1)
                 + _sc("leap", "VelSet", "Time = 0", x=4.2, y=-7) + _sc("gravity", "VelAdd", "Time > 0 && Anim = 187", y=0.55)
@@ -3990,7 +4387,7 @@ FINISHER_STYLE_DESC = {"phase": "rush: a storm of X-cuts, then root access", "pl
                        "arrow_rain": "a rain of electric arrows on the opponent", "light_pillar": "a pillar of light called down on the opponent",
                        "walls": "unblockable grab: slams that shake the walls, then the walls come down",
                        "hellfire": "unblockable grab: slams that split the ground and loose hellfire",
-                       "stunt": "rush: pyrotechnics on every hit, then the big explosion", "blades": "rush: charged knife cuts, then a final cross"}
+                       "soul": "rush: eight gashes, then shadow talons; every hit steals life", "stunt": "rush: pyrotechnics on every hit, then the big explosion", "blades": "rush: charged knife cuts, then a final cross"}
 FINISHER_DESC = {"balanced": "rush, 10-hit cinematic", "grappler": "unblockable grab, 10-hit cinematic",
                  "zoner": "10-hit full-screen beam", "rushdown": "rush, 10-hit cinematic"}
 
@@ -4025,10 +4422,10 @@ def write_movelist(path, spec):
         f"Example{T}^LP ^MP ^HP _QDF^P",
         "",
         H("Special Moves"),
-        f"{m['special1']['name']}{T}_QDF^P",
-        f"{m['special2']['name']}{T}{s2cmd}",
-        f"{m['special3']['name']} {G('(' + SPECIAL3_DESC[arch] + ')')}{T}_QDB^P",
-        *([f"{m['special4']['name']} {G('(' + ('beam' if m['special4'].get('kind') == 'beam' else 'rifle burst' if m['special4'].get('kind') == 'rifle' else 'heals, costs half a bar' if m['special4'].get('kind') == 'heal' else 'fast blast') + ')')}{T}_QDF^K"] if m.get("special4") else []),
+        f"{m['special1']['name']}{' ' + G('(fireball)') if m['special1'].get('kind') == 'projectile' else ''}{T}_QDF^P",
+        f"{m['special2']['name']}{' ' + G('(' + m['special2']['desc'] + ')') if m['special2'].get('desc') else ''}{T}{s2cmd}",
+        f"{m['special3']['name']} {G('(' + (m['special3'].get('desc') or SPECIAL3_DESC[arch]) + ')')}{T}_QDB^P",
+        *([f"{m['special4']['name']} {G('(' + ('beam' if m['special4'].get('kind') == 'beam' else 'rifle burst' if m['special4'].get('kind') == 'rifle' else 'heals, costs half a bar' if m['special4'].get('kind') == 'heal' else 'erupts under the opponent' if m['special4'].get('kind') == 'hex' else 'fast blast') + ')')}{T}_QDF^K"] if m.get("special4") else []),
         *([f"{m['special5']['name']} {G('(' + 'LK near, MK mid, HK far' + ')')}{T}_QDB^K"] if m.get("special5") else []),
         "",
         H("Super Move"),
@@ -4705,6 +5102,11 @@ def render_fx(fx, style, spec):
     if fx["kind"] in ("grenade", "blast"):
         import hdfx
         img, ax, ay, fx["res"] = hdfx.render(fx["kind"], fx["frame"]); return img, ax, ay
+    if spec.get("magic") == "hex":
+        import hexfx
+        if fx["kind"] in ("orb", "orb2"):
+            img, ax, ay, fx["res"] = hexfx.render("witchfire", fx["frame"], fx.get("tint"), 1.0 if fx["kind"] == "orb" else .8); return img, ax, ay
+        if fx["kind"] in hexfx.FRAMES: img, ax, ay, fx["res"] = hexfx.render(fx["kind"], fx["frame"]); return img, ax, ay
     if fx["kind"] in ("orb", "orb2") and spec.get("orb"):
         o = spec["orb"]; fx["res"] = 4.5; im = Image.open(os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", o["image"])).convert("RGBA"); n = round(o["units"][fx["kind"] == "orb2"] * 4.5)
         im = im.resize((n, n), Image.LANCZOS).rotate(-o["turn"] / 8 * fx["frame"], resample=Image.BICUBIC)
@@ -4787,8 +5189,12 @@ def build(spec, out_root, write_png_dump=False):
     cid = spec["id"]; arch = spec["archetype"]; style = spec["style"]
     d = os.path.join(out_root, cid); os.makedirs(d, exist_ok=True)
     table = anims(arch, spec.get("finisher_style"), bool(spec["moves"]["special2"].get("multi")), spec["moves"].get("special4"),
-                  spec["moves"].get("special5"), bool(spec["moves"]["special2"].get("lift")))
-    if spec.get("orb"):     # his own drawn projectile instead of the plain orb, turning ("turn" = degrees after which it looks the same)
+                  spec["moves"].get("special5"), bool(spec["moves"]["special2"].get("lift")), spec["moves"]["special1"].get("kind") == "projectile",
+                  spec["moves"]["special3"].get("kind") == "bite", spec.get("magic") == "hex")
+    if spec.get("magic") == "hex":
+        import hexfx
+        for no, k_ in HEXFX.items(): table[no] = [FX(k_, hexfx.TIMES[k_], frame=i) for i in range(hexfx.FRAMES[k_])]
+    if spec.get("orb") or spec.get("magic") == "hex":     # his own drawn projectile instead of the plain orb, turning ("turn" = degrees after which it looks the same)
         for no in (1050, 1250, 3304, 3305, 3324, 3325):
             if no in table:
                 f0 = table[no][0][4]; table[no] = [FX(f0["kind"], 3, clsn1=f0["clsn1"], clsn2=f0["clsn2"], frame=i, tint=f0["tint"]) for i in range(8)]
@@ -4913,6 +5319,7 @@ def build(spec, out_root, write_png_dump=False):
                     img, ax, key = drawn[dk]
                     if atk and dk in reach:
                         boxes[(no, i)] = (hurt, tuple(v * RIG_OUT for v in reach[dk]))
+                elif spec.get("rig_boxes"): raise SystemExit(f"{cid}: no picture for {dk}")      # the rig is another fighter's, borrowed for its hit boxes only
                 if key in seen:           # identical pose: reuse the sprite
                     frame_index[(no, i)] = seen[key]
                     continue

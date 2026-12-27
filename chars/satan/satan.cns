@@ -931,6 +931,11 @@ physics = N
 anim = 810
 poweradd = 60
 
+[State 810, bodies may overlap]
+type = PlayerPush
+trigger1 = 1
+value = 0
+
 [State 810, bind]
 type = TargetBind
 trigger1 = 1
@@ -1214,6 +1219,11 @@ movetype = A
 physics = N
 anim = 810
 poweradd = 80
+
+[State 1110, bodies may overlap]
+type = PlayerPush
+trigger1 = 1
+value = 0
 
 [State 1110, bind]
 type = TargetBind
@@ -1639,6 +1649,11 @@ velset = 0,0
 ctrl = 0
 anim = 3110
 sprpriority = 3
+
+[State 3110, bodies may overlap]
+type = PlayerPush
+trigger1 = 1
+value = 0
 
 [State 3110, afterimage]
 type = AfterImage

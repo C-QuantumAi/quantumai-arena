@@ -931,6 +931,11 @@ physics = N
 anim = 810
 poweradd = 60
 
+[State 810, bodies may overlap]
+type = PlayerPush
+trigger1 = 1
+value = 0
+
 [State 810, bind]
 type = TargetBind
 trigger1 = 1
@@ -1592,6 +1597,11 @@ velset = 0,0
 ctrl = 0
 anim = 3110
 sprpriority = 3
+
+[State 3110, bodies may overlap]
+type = PlayerPush
+trigger1 = 1
+value = 0
 
 [State 3110, afterimage]
 type = AfterImage
@@ -3100,6 +3110,11 @@ value = 1906
 [State 190, rival Angel of Death]
 type = ChangeState
 trigger1 = P2Name = "Angel of Death" && Random % 2 = 0
+value = 1904
+
+[State 190, rival Lilith]
+type = ChangeState
+trigger1 = P2Name = "Lilith" && Random % 2 = 0
 value = 1904
 
 [State 190, pick 0]

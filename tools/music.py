@@ -72,6 +72,7 @@ STAGES = {
     "jericho": "tiberian-national-anthem",  # The Walls of Jericho
     "redsea": "wild-waters",           # Splitting The Red Sea
     "ayinsoph": "faith",               # Ayin Soph
+    "lilith": "reign-of-anarchy",      # Lilith's Layer
     # brawl
     "skyledger": "cyarons-gate",
     "bastion": "assault-on-mist-castle",

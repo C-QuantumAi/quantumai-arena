@@ -1,6 +1,6 @@
 -- QuantumAI Arena — Story Tower ("The Tower").
 -- Run by the engine's story-mode flow (data/select.def [StoryMode] → path).
--- Fourteen chapters; each one hands you a fighter, like a story-mode
+-- Fifteen chapters; each one hands you a fighter, like a story-mode
 -- climb. Lose and you can continue; press Esc on a chapter card to leave.
 -- First-time chapter clears and conquering the Tower award QAI Credits
 -- (data/arena/vault.lua).
@@ -167,7 +167,20 @@ local CHAPTERS = {
 		you = 'You play Metatron',
 	},
 	{
-		title = 'CHAPTER 14 · THE VAULT', p1 = 'yosef', p2 = 'axis', stage = 'stages/vault.def', final = true,
+		title = 'CHAPTER 14 · LILITH\'S LAYER', p1 = 'raphael', p2 = 'lilith', stage = 'stages/lilith.def',
+		story = {
+			'One road into the Vault runs under the earth, through',
+			'a hall of chains and burning letters. Lilith keeps it.',
+			'She was old when the first wall was built, and the',
+			'signal has offered her everyone who passes.',
+			'',
+			'Archangel Raphael heals. Lilith drinks what he mends.',
+			'He once bound a demon in Egypt. Bind this one.',
+		},
+		you = 'You play Archangel Raphael',
+	},
+	{
+		title = 'CHAPTER 15 · THE VAULT', p1 = 'yosef', p2 = 'axis', stage = 'stages/vault.def', final = true,
 		story = {
 			'The source lies in the Vault, where the quantum keys',
 			'of the whole network are kept.',
@@ -182,7 +195,7 @@ local CHAPTERS = {
 
 local function run()
 	if panel('THE TOWER', {
-		'Fourteen chapters. One corrupted signal.',
+		'Fifteen chapters. One corrupted signal.',
 		'',
 		'Each chapter puts you in a fighter\'s place.',
 		'Lose and you can continue. Clearing a chapter for the',

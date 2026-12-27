@@ -21,6 +21,9 @@ art/<id>/v3/poses.json says what is on the sheets:
     keep    {pose: [[x, y], ...]}  points on parts drawn apart from the body, such as a dropped knife (as gaps)
     light   {pose: [[x, y, r], ...]}  glowing cubes / orbs, for a fighter with painted light around him: with it
             present, warm light painted on the paper becomes see-through light (as gaps)
+    soft    true for rendered sheets without ink lines: edges and hair are un-mixed from the paper (see cut_soft)
+    hold    {pose: [[[x, y], ...], ...]}  outlines of parts that stay solid in a soft cut, such as the shine on a head of hair (as gaps)
+    claws   {pose: [[x, y, degrees], ...]}  fingertips that grow a glowing claw (pixels of the cut-out)
     specks  true for a fighter with nothing white on him: clears the last pinpricks of paper
     flip    [poses]  drawn the wrong way round (mirrored after cutting)
     graft   {new pose: {"base": pose, "parts": [...]}}  a drawing made from two others (see graft)
@@ -156,6 +159,78 @@ def cut_figure(a, lab, fig, others, gaps=(), pad=6, pale=(), erase=(), specks=Fa
     out = np.dstack([rgb, al * 255]).round().astype(np.uint8)
     ys, xs = np.nonzero(out[..., 3] > 8); cut_figure.at = (int(x0 + xs.min() - x), int(y0 + ys.min() - y))      # where the trimmed picture sits in the figure's box
     return Image.fromarray(out[ys.min():ys.max() + 1, xs.min():xs.max() + 1], "RGBA")
+
+def cut_soft(a, lab, fig, others, gaps=(), u=1.0, hold=()):
+    """One figure as RGBA from a rendered (not inked) sheet: its edges, rim light and hair fade softly into the paper.
+    How much paper is mixed into a pixel is worked out from the solid colour just inside it (for hair: the hair's own
+    grey), so strands come out see-through instead of white. u = how big the figure is drawn; hold: areas left solid."""
+    me, x, y, w, h = fig; pad = 14; H, W = a.shape[:2]
+    x0, y0, x1, y1 = max(0, x - pad), max(0, y - pad), min(W, x + w + pad), min(H, y + h + pad)
+    c = a[y0:y1, x0:x1].astype(np.float32); L = lab[y0:y1, x0:x1]
+    mine = cv2.dilate((L == me).astype(np.uint8), np.ones((9, 9), np.uint8)) > 0
+    c[(cv2.dilate(np.isin(L, others).astype(np.uint8), np.ones((7, 7), np.uint8)) > 0) & ~mine] = 255; c[~mine] = 255
+    d = 255 - c.min(2); sat = c.max(2) - c.min(2); near = (d < 13) & (sat < 11)
+    n, l, st, _ = cv2.connectedComponentsWithStats(near.astype(np.uint8), connectivity=8)
+    edge = set(np.unique(np.concatenate([l[0], l[-1], l[:, 0], l[:, -1]]))) - {0}
+    paper = np.isin(l, list(edge)) & near; ring = np.zeros(d.shape, bool)
+    # hair: a big neutral grey area (the white of the dress is bluer, skin and lining are coloured)
+    q = cv2.GaussianBlur(c, (0, 0), 1.2); grey = (np.abs(q[..., 0] - q[..., 2]) < 13) & (np.abs(q[..., 0] - q[..., 1]) < 9) & (q.min(2) > 96) & ~paper
+    core = cv2.morphologyEx((grey & (q.max(2) < 212)).astype(np.uint8), cv2.MORPH_OPEN, cv2.getStructuringElement(cv2.MORPH_ELLIPSE, (9, 9)))
+    k, l2, s2, _ = cv2.connectedComponentsWithStats(core, connectivity=8); core = np.isin(l2, [i for i in range(1, k) if s2[i, 4] > 900 * u * u])
+    r = int(round(15 * u)); hair = grey & (cv2.dilate(core.astype(np.uint8), cv2.getStructuringElement(cv2.MORPH_ELLIPSE, (2 * r + 1, 2 * r + 1))) > 0)
+    for i in range(1, n):       # paper closed in: gaps marked by hand, and slits between strands of hair
+        if i in edge or st[i, 4] < 2: continue
+        m = l == i; gx, gy = x0 + st[i, 0] + st[i, 2] // 2 - x, y0 + st[i, 1] + st[i, 3] // 2 - y
+        if any(abs(gx - g[0]) <= 7 and abs(gy - g[1]) <= 7 for g in gaps):
+            if st[i, 4] < 1400 * u * u:      # a small opening: the paper blurs into its edge, so take the pale ring with it
+                for _ in range(int(round(5 * u))): m = m | ((cv2.dilate(m.astype(np.uint8), np.ones((3, 3), np.uint8)) > 0) & (d < 54) & (sat < 19))
+                ring |= m
+            paper |= m
+    dist = cv2.distanceTransform((~paper).astype(np.uint8), cv2.DIST_L2, 5)
+    def spread(ok, sig):       # the colour of the solid places, carried outwards
+        o = np.zeros_like(c); got = np.zeros(d.shape, bool)
+        for s in sig:
+            g = cv2.GaussianBlur(ok.astype(np.float32), (0, 0), s); v = cv2.GaussianBlur(c * ok[..., None], (0, 0), s) / np.maximum(g, 1e-5)[..., None]; m = (g > .012) & ~got; o[m] = v[m]; got |= m
+        return o
+    R = 8.5 * u; big = cv2.dilate(dist, cv2.getStructuringElement(cv2.MORPH_ELLIPSE, (2 * int(R) + 1,) * 2))
+    q = c.min(2); hair |= (cv2.dilate(((q > 120) & (sat < 26) & (big < 4.6 * u) & (dist > .5)).astype(np.uint8), np.ones((3, 3), np.uint8)) > 0) & (sat < 34) & (big < 4.6 * u)      # single strands and lace ends
+    solid = ~hair & (dist >= .78 * np.minimum(R, big)) & (dist > 1.4)
+    F = spread(solid, [s * u for s in (1.6, 3, 6, 12, 30)])
+    hs = core & (dist > 7 * u) & (d > 62); Fh = spread(hs if hs.sum() > 200 else core, [s * u for s in (5, 10, 20, 45)])
+    Fh[Fh.max(2) < 1] = np.median(c[hs if hs.sum() > 200 else core], 0) if core.any() else 170
+    hw = cv2.GaussianBlur(hair.astype(np.float32), (0, 0), 1.2 * u)[..., None]; F = F * (1 - hw) + Fh * hw
+    def mix(F):
+        v = 255 - F; return np.clip(((255 - c) * v).sum(2) / np.maximum((v * v).sum(2), 1), 0, 1)
+    pale = (F.min(2) > 95).astype(np.float32); wide = 2.6 * u + (R - 2.6 * u) * cv2.GaussianBlur(pale, (0, 0), 1.5)      # skin and white cloth glow at the edge; gloves, boots and red cloth end sharply, and keep their shine
+    al = mix(F); zone = np.clip((wide + 1.5 - dist) / 1.5, 0, 1); al = 1 - (1 - al) * zone * ~hair
+    lift = np.clip((dist - 3 * u) / (20 * u), 0, 1); Fl = Fh + (248 - Fh) * (lift * .9)[..., None]       # deep inside the hair a light strand is a shine, not paper
+    al = np.where(hair, mix(Fl), al); al = np.clip((al - .05) / .87, 0, 1); al[paper] = 0
+    if ring.any(): g = cv2.GaussianBlur((~ring).astype(np.float32), (0, 0), .8); al = np.where(cv2.dilate(ring.astype(np.uint8), np.ones((5, 5), np.uint8)) > 0, np.minimum(al, np.clip(g * 1.5 - .45, 0, 1)), al)
+    for poly in hold:
+        m = np.zeros(d.shape, np.uint8); cv2.fillPoly(m, [np.int32(np.float32(poly) + [x - x0, y - y0])], 1); al = np.maximum(al, np.clip((dist - 1.2) / 1.6, 0, 1) * cv2.GaussianBlur(m.astype(np.float32), (0, 0), 2))
+    A = al[..., None]; rgb = np.clip((c - (1 - A) * 255) / np.maximum(A, .2), 0, 255); t = np.clip((A - .25) / .45, 0, 1); rgb = F * (1 - t) + rgb * t
+    k, l, st, _ = cv2.connectedComponentsWithStats((al > .12).astype(np.uint8), connectivity=8)
+    if k > 2: al[~np.isin(l, [i for i in range(1, k) if st[i, 4] > 160 * u * u])] = 0
+    out = np.dstack([rgb, al * 255]).round().clip(0, 255).astype(np.uint8); out[al <= .01] = 0
+    ys, xs = np.nonzero(out[..., 3] > 8); cut_figure.at = (int(x0 + xs.min() - x), int(y0 + ys.min() - y))
+    return Image.fromarray(out[ys.min():ys.max() + 1, xs.min():xs.max() + 1], "RGBA")
+
+def claws(im, tips, u, tone=(226, 26, 58)):
+    """Long glowing claws on the fingertips. tips: [x, y, degrees (0 = right, 90 = down)] in the pixels of the picture."""
+    q, L, w = 6, 19 * u, 3.1 * u; a = np.asarray(im).astype(np.float32); pad = int(L + 12 * u); a = cv2.copyMakeBorder(a, 0, 0, 0, pad, cv2.BORDER_CONSTANT); H, W = a.shape[:2]
+    a[..., :3] *= a[..., 3:] / 255; glow = np.zeros((H, W), np.float32)
+    for x, y, deg in tips:
+        t = np.radians(deg); D = np.float32([np.cos(t), np.sin(t)]); N = np.float32([-D[1], D[0]]); bend = 1 if D[0] >= 0 else -1      # curving down, like a cat's
+        bx, by = int(max(0, x - L * 1.5)), int(max(0, y - L * 1.5)); n = int(3 * L); m = np.zeros((n * q, n * q, 2), np.float32)
+        s = np.linspace(-.28, 1, 24)[:, None]; mid = np.float32([x - bx, y - by]) + D * L * s + N * bend * L * .20 * np.clip(s, 0, 1) ** 2; half = w * np.clip(1 - np.clip(s, 0, 1) ** 1.5, .04, 1) * np.clip(1 + s * 2.2, .5, 1)
+        out = [np.int32(np.concatenate([mid + N * half, (mid - N * half)[::-1]]) * q)]; core = [np.int32(np.concatenate([mid - N * bend * half * .1, (mid - N * bend * half * .75)[::-1]]) * q)]
+        c0, c1 = np.zeros((n * q, n * q), np.uint8), np.zeros((n * q, n * q), np.uint8); cv2.fillPoly(c0, out, 255, cv2.LINE_AA); cv2.fillPoly(c1, core, 255, cv2.LINE_AA)
+        c0, c1 = (cv2.resize(v, (n, n), interpolation=cv2.INTER_AREA).astype(np.float32) / 255 for v in (c0, c1)); yy, xx = np.mgrid[0:n, 0:n]; k = np.clip(((xx + bx - x) * D[0] + (yy + by - y) * D[1]) / L, 0, 1)[..., None]
+        rgb = np.float32([44, 6, 14]) * (1 - k) ** 2 + np.float32(tone) * (1 - (1 - k) ** 2); rgb = rgb + (np.float32([255, 214, 206]) - rgb) * (c1[..., None] * (.35 + .55 * k))
+        x1, y1 = min(W, bx + n), min(H, by + n); h_, w_ = y1 - by, x1 - bx; c0 = c0[:h_, :w_, None]; v = a[by:y1, bx:x1]; v[:] = np.dstack([rgb[:h_, :w_], np.full((h_, w_), 255, np.float32)]) * c0 + v * (1 - c0); glow[by:y1, bx:x1] = np.maximum(glow[by:y1, bx:x1], c0[..., 0])
+    g = (cv2.GaussianBlur(glow, (0, 0), 4.5 * u) * .85)[..., None]; a = a + np.dstack([np.broadcast_to(np.float32(tone), (H, W, 3)), np.full((H, W), 255, np.float32)]) * g * (1 - a[..., 3:] / 255)
+    al = a[..., 3:]; a[..., :3] = np.where(al > 1, a[..., :3] * 255 / np.maximum(al, 1), 0); xs = np.nonzero(al[..., 0].max(0) > 6)[0]
+    return Image.fromarray(a[:, :xs.max() + 1].round().clip(0, 255).astype(np.uint8), "RGBA")
 
 def graft(d, base, parts):
     """A drawing the sheets do not have, made from two that they do: painted pieces (`poly` cut from `pose`) laid
@@ -390,7 +465,8 @@ def cmd_cut(cid):
         if len(figs) != len(sh["poses"]):
             sys.exit(f"{sh['file']}: found {len(figs)} figures, poses.json names {len(sh['poses'])}")
         for f, name in zip(figs, sh["poses"]):
-            im = cut_figure(a, lab, f, [g[0] for g in figs if g[0] != f[0]], cfg.get("gaps", {}).get(name, ()), pale=cfg.get("pale", {}).get(name, ()), erase=cfg.get("erase", {}).get(name, ()), specks=cfg.get("specks", False), trail=cfg.get("trail", {}).get(name, ()), keep=cfg.get("keep", {}).get(name, ()), light=cfg["light"].get(name, ()) if "light" in cfg else None)
+            im = cut_soft(a, lab, f, [g[0] for g in figs if g[0] != f[0]], cfg.get("gaps", {}).get(name, ()), cfg["scale"].get(name, 1), cfg.get("hold", {}).get(name, ())) if cfg.get("soft") else cut_figure(a, lab, f, [g[0] for g in figs if g[0] != f[0]], cfg.get("gaps", {}).get(name, ()), pale=cfg.get("pale", {}).get(name, ()), erase=cfg.get("erase", {}).get(name, ()), specks=cfg.get("specks", False), trail=cfg.get("trail", {}).get(name, ()), keep=cfg.get("keep", {}).get(name, ()), light=cfg["light"].get(name, ()) if "light" in cfg else None)
+            if name in cfg.get("claws", {}): im = claws(im, cfg["claws"][name], cfg["scale"].get(name, 1))
             im.save(os.path.join(d, name + ".webp"), quality=96, method=5, alpha_quality=100)
             print(name, im.size)
     for name in cfg.get("flip", ()):

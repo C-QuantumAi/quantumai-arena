@@ -10,16 +10,18 @@ A free 2D fighting game built on Ikemen GO. This is a **beta**: expect bugs, and
 Each file has a `.sha256` next to it to check the download.
 
 **What's in it**
-- 19 fighters with entrances, rival intros, EX moves and finishers (new: Archangel Michael, Archangel Gabriel, Archangel Raphael, Archangel Uriel and Metatron)
+- 20 fighters with entrances, rival intros, EX moves and finishers (new: Archangel Michael, Archangel Gabriel, Archangel Raphael, Archangel Uriel, Metatron and Lilith)
 - Physics-driven hit reactions: fighters recoil, get launched, bounce off the floor and get back up with momentum; capes, wings and robes trail behind their moves
-- 17 HD painted stages (new: Splitting The Red Sea, Sodom & Gomorrah, The Walls of Jericho, Ayin Soph), and the Brawl Room (up to 4 players) with 11 stages
+- 18 HD painted stages (new: Lilith's Layer, Splitting The Red Sea, Sodom & Gomorrah, The Walls of Jericho, Ayin Soph), and the Brawl Room (up to 4 players) with 11 stages
 - Music on every menu and every stage (tracks by Tanner Helland, CC BY 4.0)
-- Arcade, Versus, Online, Training, Survival, Time Attack, the Story Tower (14 chapters) and Boss Rush
+- Arcade, Versus, Online, Training, Survival, Time Attack, the Story Tower (15 chapters) and Boss Rush
 - Controller support (PlayStation, Xbox, Switch pads); Cross / A confirms, Circle / B goes back
 - Import your own MUGEN / Ikemen fighters and stages (400+ supported on the select screen)
 
 **New in this build**
-- **Living stages:** all 17 arcade stages and all 11 Brawl Room stages now move. Seas, waterfalls and lava flow, storms and smoke drift, fires burn, light beams break through the clouds, mist rolls by, and embers, rain, sand, petals or stars fill the air. Heavy hits throw up dust, or water at the Red Sea, with a flash of light. On a slower PC, turn it off in Options → Video Settings → Stage Effects; the game also turns it off by itself if your PC cannot keep up.
+- **New fighter, Lilith:** 58 hand-drawn poses, claws, fangs and dark magic. Witchfire throws a black fireball, Night Claws tears three times, Hex Circle burns open under the opponent's feet and shadow talons burst out of it, and Blood Kiss is a close grab that bites and gives her the life it takes. Her Super and finisher steal life too, and wings of shadow open behind her.
+- **New stage, Lilith's Layer:** her throne room under the earth, with lava falls, fires, burning runes in the floor and embers in the air. It is also the new chapter 14 of the Story Tower, where Archangel Raphael faces her.
+- **Living stages:** all 18 arcade stages and all 11 Brawl Room stages now move. Seas, waterfalls and lava flow, storms and smoke drift, fires burn, light beams break through the clouds, mist rolls by, and embers, rain, sand, petals or stars fill the air. Heavy hits throw up dust, or water at the Red Sea, with a flash of light. On a slower PC, turn it off in Options → Video Settings → Stage Effects; the game also turns it off by itself if your PC cannot keep up.
 - **Power-ups without the paint:** the QuantumAI and Divine Editions no longer tint the fighter blue or gold. The fighters keep their own colours, and a new, bigger flame aura burns behind them the whole match, blue or gold.
 - **Yosef ben Ephraim is fully redrawn:** 58 hand-drawn poses replace his old cut-out sprites in every move: stance, walk, dash, jumps, each punch and kick, throw, specials, finisher, hits, knockdown, entrances and three victory poses. His hits now land where the blade, fist or boot is drawn, so his sword and kicks reach further than before.
 - **Lior ben Iftah is fully redrawn:** 61 hand-drawn poses replace his old cut-out sprites in every move, with his flaming sword and halo in all of them. He now comes down from the sky wrapped in his wings, glides instead of running, vanishes behind his wings for Wings of Passage, and points at the loser after a power-up win. His hits land where the blade, fist or boot is drawn.
@@ -35,15 +37,17 @@ Each file has a `.sha256` next to it to check the download.
 - **A new look for Rossella's editions:** with the QuantumAI or Divine Edition she now fights with white hair and new gear in all 60 poses, with her own portrait, banners and Arcade ending. Plain keeps the original Rossella. Same moves and same hit boxes in every look.
 - **The Vault shows the fighter:** the look under the cursor is pictured next to the list before you equip or unlock it.
 - **Editions no longer go missing:** pressing Start during the first seconds of the title demo made the next match start without any editions.
-- **Close-up hits fixed:** several punches and kicks passed through an opponent standing right in front of you (Israel's and Super Stuntz's kicks above all). Every ground attack of all 19 fighters now connects at touching distance.
+- **Close-up hits fixed:** several punches and kicks passed through an opponent standing right in front of you (Israel's and Super Stuntz's kicks above all). Every ground attack of all 20 fighters now connects at touching distance.
 - **Wings no longer hide your opponent:** next to Metatron, the archangels or the Angel of Death, the other fighter is drawn in front of the wings.
 - **Finishers you can see:** the white flash when a finisher wins the match lasted most of a second; it is now a short blink.
+- **Throws hold their ground:** a fighter holding an opponent slid backwards through the whole throw, the bigger ones by a third of the screen. They now stay where they are.
+- **The Vault goes both ways:** pressing Left on the fighter's name also went to the next fighter; it now goes to the previous one.
 - **Throws fixed for everyone:** a fighter being thrown, or caught in a finisher, briefly turned into the thrower's own picture. They now keep their own.
 - **Cleaner edges:** Yosef's sword no longer has a thin see-through line along its edge.
 - **QuantumAI Edition and Divine Edition:** every fighter fights powered up the whole match, with a blue (QuantumAI) or gold (Divine) aura burning around them, a burst and shock ring when it lights, and rising sparks. QuantumAI Edition is free for everyone; Divine Edition costs 500 QAI Credits per fighter, or is free for every fighter with a linked $QAI holder wallet. The Plain look is still there, and so are your own NFTs as skins (The Vault → Wallet & NFTs): they power up in the NFT's own colours, and importing is free during the beta. The old colour skins were retired and their credits refunded.
 - **Online play:** Online → Host a Match / Join a Match, with rollback netcode: Online Versus, Online Arcade (Co-op) and Online Survival (Co-op). See `ONLINE.md` in the download.
 - **Boss Rush:** the five archangels against the powers of darkness, five bouts with no continues. The first clear unlocks the Divine Edition for all five archangels.
-- **Arcade endings** for all 19 fighters.
+- **Arcade endings** for all 20 fighters.
 - **Announcer:** "Choose your character", "Prepare yourself" and the mode names (Kenney, CC0).
 - **Training:** F10 shows hitboxes, and five combo trials to clear.
 - **Smaller download:** fighter sprites are stored with 256-colour palettes, which cuts the fighters from about 800 MB to about 350 MB with no visible change.

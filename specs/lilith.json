@@ -1,0 +1,1465 @@
+{
+  "id": "lilith",
+  "name": "Lilith",
+  "displayname": "LILITH",
+  "author": "QuantumAI",
+  "archetype": "rushdown",
+  "bio": "Older than the garden walls and bound by no one's law. Lilith fights with claws, fangs and witchcraft: she throws black fire, opens hexes under your feet, and what she bites out of you she keeps.",
+  "style": {
+    "body": [
+      150,
+      16,
+      34,
+      255
+    ],
+    "trim": [
+      214,
+      222,
+      236,
+      255
+    ],
+    "skin": [
+      222,
+      184,
+      170,
+      255
+    ],
+    "accent": [
+      226,
+      28,
+      72,
+      255
+    ],
+    "build": "lean"
+  },
+  "art": {
+    "portrait": "art/lilith/portrait.png",
+    "face": "art/lilith/face.png",
+    "source": "art/lilith/source.webp",
+    "sprites": "in-fight sprites drawn frame by frame from the pose sheets in art/lilith/v3/"
+  },
+  "rig": "art/rossella/rig-v2.json",
+  "stats": {
+    "life": 940,
+    "attack": 100,
+    "defence": 94,
+    "back": 10,
+    "front": 12,
+    "height": 104,
+    "walk": 2.95,
+    "run": 6.3,
+    "jump": 8.8,
+    "airjumps": 1
+  },
+  "moves": {
+    "special1": {
+      "name": "Witchfire",
+      "kind": "projectile",
+      "speed": 4.6,
+      "hand": [
+        42,
+        82
+      ]
+    },
+    "special2": {
+      "name": "Night Claws",
+      "multi": true,
+      "desc": "three claw slashes"
+    },
+    "super": {
+      "name": "Witching Hour",
+      "steal": 45
+    },
+    "special3": {
+      "name": "Blood Kiss",
+      "kind": "bite",
+      "desc": "close: bites and steals life"
+    },
+    "combo": {
+      "name": "Black Moon"
+    },
+    "finisher": {
+      "name": "Soul Harvest"
+    },
+    "special4": {
+      "name": "Hex Circle",
+      "kind": "hex"
+    }
+  },
+  "slashes": [
+    [
+      260,
+      3,
+      30,
+      56,
+      0.95,
+      0
+    ],
+    [
+      420,
+      2,
+      18,
+      88,
+      1.0,
+      1
+    ],
+    [
+      1100,
+      2,
+      34,
+      50,
+      0.85,
+      0
+    ],
+    [
+      1100,
+      3,
+      34,
+      64,
+      0.95,
+      1
+    ],
+    [
+      1100,
+      4,
+      36,
+      54,
+      1.1,
+      0
+    ],
+    [
+      3000,
+      2,
+      34,
+      50,
+      0.85,
+      0
+    ],
+    [
+      3000,
+      3,
+      34,
+      62,
+      0.95,
+      1
+    ],
+    [
+      3000,
+      4,
+      36,
+      54,
+      1.1,
+      0
+    ],
+    [
+      3000,
+      6,
+      20,
+      92,
+      1.2,
+      1
+    ]
+  ],
+  "magic": "hex",
+  "quotes": [
+    "I was here before the walls. I will be here after them.",
+    "You will not miss what I took. You will not miss anything.",
+    "Every circle closes."
+  ],
+  "finisher_style": "soul",
+  "theme": "witch",
+  "drawn": {
+    "5-0,188-0,191-13,5005-2,5015-2": {
+      "image": "art/lilith/v3/stand1.webp",
+      "ppu": 6.28,
+      "ground": 668.5,
+      "axis_x": 150.0
+    },
+    "5-1,12-1,47-1,188-1,186-3,190-4,193-15,191-14,5200-3,5900": {
+      "image": "art/lilith/v3/stand2.webp",
+      "ppu": 6.2172,
+      "ground": 649.5,
+      "axis_x": 153.4
+    },
+    "6,10,12-0,40-0,47-0,190-1,193-14,197-2,400-0,400-2,410-0,410-2,420-2,430-0,430-2,440-0,440-2,3000-7,3110-8,3110-12,5120-3,5200-2": {
+      "image": "art/lilith/v3/crouch.webp",
+      "ppu": 5.9158,
+      "ground": 510.5,
+      "axis_x": 155.4
+    },
+    "40-1,187,610-0,3110-10": {
+      "image": "art/lilith/v3/jump1.webp",
+      "ppu": 6.28,
+      "ground": 623.5,
+      "axis_x": 158.0
+    },
+    "105": {
+      "image": "art/lilith/v3/jump3.webp",
+      "ppu": 5.7148,
+      "ground": 590.5,
+      "axis_x": 143.8,
+      "tilt": 6.0
+    },
+    "120,130,131,710": {
+      "image": "art/lilith/v3/guard.webp",
+      "ppu": 6.1418,
+      "ground": 632.5,
+      "axis_x": 148.7
+    },
+    "140": {
+      "image": "art/lilith/v3/guardlow.webp",
+      "ppu": 6.1104,
+      "ground": 470.5,
+      "axis_x": 155.7
+    },
+    "150": {
+      "image": "art/lilith/v3/guard.webp",
+      "ppu": 6.1418,
+      "ground": 632.5,
+      "axis_x": 148.7,
+      "tilt": 5.0
+    },
+    "151": {
+      "image": "art/lilith/v3/guard.webp",
+      "ppu": 6.1418,
+      "ground": 632.5,
+      "axis_x": 148.7,
+      "tilt": 2.0
+    },
+    "152": {
+      "image": "art/lilith/v3/guardlow.webp",
+      "ppu": 6.1104,
+      "ground": 470.5,
+      "axis_x": 155.7,
+      "tilt": 5.0
+    },
+    "153": {
+      "image": "art/lilith/v3/guardlow.webp",
+      "ppu": 6.1104,
+      "ground": 470.5,
+      "axis_x": 155.7,
+      "tilt": 2.0
+    },
+    "154,155,3000-5,3110-9": {
+      "image": "art/lilith/v3/frames/rise2-hd.webp",
+      "ppu": 4.5,
+      "ground": 509.3,
+      "axis_x": 118.2,
+      "reach": [
+        4.0,
+        -113.2,
+        16.7,
+        -87.7
+      ]
+    },
+    "170,175": {
+      "image": "art/lilith/v3/timeover.webp",
+      "ppu": 5.6834,
+      "ground": 603.5,
+      "axis_x": 106.8
+    },
+    "186-0,186-2,190-3": {
+      "image": "art/lilith/v3/enter2.webp",
+      "ppu": 5.9786,
+      "ground": 604.5,
+      "axis_x": 157.1
+    },
+    "186-1": {
+      "image": "art/lilith/v3/win1.webp",
+      "ppu": 5.9409,
+      "ground": 677.5,
+      "axis_x": 118.2
+    },
+    "190-0,5120-2,5200-1": {
+      "image": "art/lilith/v3/getup.webp",
+      "ppu": 6.28,
+      "ground": 470.5,
+      "axis_x": 215.0
+    },
+    "190-2": {
+      "image": "art/lilith/v3/enter1.webp",
+      "ppu": 5.765,
+      "ground": 624.5,
+      "axis_x": 133.1
+    },
+    "192,600-0,600-2,610-2,630-0,630-2,640-2,3000-6,5040-6,5040-7,5210-6,5210-7": {
+      "image": "art/lilith/v3/jump3.webp",
+      "ppu": 5.7148,
+      "ground": 590.5,
+      "axis_x": 143.8
+    },
+    "193-0,193-8,193-4": {
+      "image": "art/lilith/v3/walk1.webp",
+      "ppu": 6.3365,
+      "ground": 659.5,
+      "axis_x": 179.6
+    },
+    "193-3,193-7,193-11": {
+      "image": "art/lilith/v3/walk4.webp",
+      "ppu": 6.2298,
+      "ground": 666.5,
+      "axis_x": 104.2
+    },
+    "193-6,193-2,193-10": {
+      "image": "art/lilith/v3/walk3.webp",
+      "ppu": 6.3616,
+      "ground": 655.5,
+      "axis_x": 180.3
+    },
+    "193-9,193-1,193-5": {
+      "image": "art/lilith/v3/walk2.webp",
+      "ppu": 6.2298,
+      "ground": 665.5,
+      "axis_x": 104.2
+    },
+    "193-12,220-0,220-1,1100-1,3000-1,3110-0": {
+      "image": "art/lilith/v3/hp1.webp",
+      "ppu": 6.167,
+      "ground": 618.5,
+      "axis_x": 191.5,
+      "reach": [
+        16,
+        -66.1,
+        39.8,
+        -49.3
+      ]
+    },
+    "193-13,260-2,810-1,810-2,3000-3,3110-3,3110-7,1100-3": {
+      "image": "art/lilith/v3/frames/toss-hd.webp",
+      "ppu": 4.5,
+      "ground": 458.3,
+      "axis_x": 149.0,
+      "reach": [
+        16,
+        -73.2,
+        40.1,
+        -50.9
+      ]
+    },
+    "194,3100-2,3100-3": {
+      "image": "art/lilith/v3/frames/rush-hd.webp",
+      "ppu": 4.5,
+      "ground": 410.3,
+      "axis_x": 247.2,
+      "reach": [
+        16,
+        -76.9,
+        51.8,
+        -64.1
+      ]
+    },
+    "197-0,197-1,1100-0,3100-1": {
+      "image": "art/lilith/v3/dash.webp",
+      "ppu": 6.28,
+      "ground": 548.5,
+      "axis_x": 255.0
+    },
+    "200-0,200-1,200-3,260-0": {
+      "image": "art/lilith/v3/lp1.webp",
+      "ppu": 6.2612,
+      "ground": 644.5,
+      "axis_x": 164.5
+    },
+    "200-2": {
+      "image": "art/lilith/v3/lp2.webp",
+      "ppu": 6.2612,
+      "ground": 644.5,
+      "axis_x": 164.5,
+      "reach": [
+        16,
+        -88.6,
+        43.3,
+        -79.1
+      ]
+    },
+    "210-0,210-1,210-3": {
+      "image": "art/lilith/v3/mp1.webp",
+      "ppu": 6.2109,
+      "ground": 640.5,
+      "axis_x": 166.2
+    },
+    "210-2": {
+      "image": "art/lilith/v3/mp2.webp",
+      "ppu": 6.167,
+      "ground": 634.5,
+      "axis_x": 191.5,
+      "reach": [
+        16,
+        -90.9,
+        42.2,
+        -79.0
+      ]
+    },
+    "220-2,3110-4": {
+      "image": "art/lilith/v3/hp2.webp",
+      "ppu": 5.9786,
+      "ground": 612.5,
+      "axis_x": 233.2,
+      "reach": [
+        16,
+        -88.1,
+        47.8,
+        -75.4
+      ]
+    },
+    "220-3,260-3,1200-3,1100-4,1300-4": {
+      "image": "art/lilith/v3/hp3.webp",
+      "ppu": 6.2674,
+      "ground": 645.5,
+      "axis_x": 187.6,
+      "reach": [
+        9.9,
+        -91.8,
+        22.6,
+        -74.3
+      ]
+    },
+    "230-0,230-1,230-3": {
+      "image": "art/lilith/v3/lk1.webp",
+      "ppu": 6.0414,
+      "ground": 665.5,
+      "axis_x": 125.1
+    },
+    "230-2": {
+      "image": "art/lilith/v3/lk2.webp",
+      "ppu": 6.0414,
+      "ground": 665.5,
+      "axis_x": 123.1,
+      "reach": [
+        16,
+        -49.6,
+        60.0,
+        -27.4
+      ]
+    },
+    "240-0,240-1,240-3,270-0": {
+      "image": "art/lilith/v3/mk1.webp",
+      "ppu": 6.0476,
+      "ground": 665.5,
+      "axis_x": 123.3
+    },
+    "240-2,3110-2": {
+      "image": "art/lilith/v3/mk2.webp",
+      "ppu": 6.167,
+      "ground": 655.5,
+      "axis_x": 135.5,
+      "reach": [
+        16,
+        -75.2,
+        73.6,
+        -60.1
+      ]
+    },
+    "250-0,250-1,270-1": {
+      "image": "art/lilith/v3/hk1.webp",
+      "ppu": 5.9974,
+      "ground": 659.5,
+      "axis_x": 126.1
+    },
+    "250-2,270-2,3000-4,3110-5": {
+      "image": "art/lilith/v3/hk2.webp",
+      "ppu": 6.079,
+      "ground": 653.5,
+      "axis_x": 166.5,
+      "reach": [
+        16,
+        -107.5,
+        66.6,
+        -78.8
+      ]
+    },
+    "250-3,270-3,3100-4": {
+      "image": "art/lilith/v3/hk3.webp",
+      "ppu": 6.0665,
+      "ground": 663.5,
+      "axis_x": 140.1
+    },
+    "260-1,3110-6,1210-3,1210-4,1300-2,1300-3": {
+      "image": "art/lilith/v3/frames/final-hd.webp",
+      "ppu": 4.5,
+      "ground": 434.3,
+      "axis_x": 209.2,
+      "reach": [
+        16,
+        -90.1,
+        49.0,
+        -66.3
+      ]
+    },
+    "400-1": {
+      "image": "art/lilith/v3/clp.webp",
+      "ppu": 6.01,
+      "ground": 536.5,
+      "axis_x": 153.1,
+      "reach": [
+        16,
+        -74.9,
+        39.8,
+        -63.0
+      ]
+    },
+    "410-1": {
+      "image": "art/lilith/v3/clp.webp",
+      "ppu": 6.01,
+      "ground": 536.5,
+      "axis_x": 153.1,
+      "tilt": -4.0,
+      "reach": [
+        16,
+        -74.9,
+        39.8,
+        -63.0
+      ]
+    },
+    "420-0": {
+      "image": "art/lilith/v3/upper1.webp",
+      "ppu": 6.123,
+      "ground": 467.5,
+      "axis_x": 156.0
+    },
+    "420-1": {
+      "image": "art/lilith/v3/upper2.webp",
+      "ppu": 5.9409,
+      "ground": 665.5,
+      "axis_x": 191.1,
+      "reach": [
+        5.3,
+        -112.0,
+        17.2,
+        -83.4
+      ]
+    },
+    "430-1,440-1,450-1": {
+      "image": "art/lilith/v3/sweep2.webp",
+      "ppu": 6.0979,
+      "ground": 404.5,
+      "axis_x": 150.5,
+      "reach": [
+        16,
+        -17.0,
+        58.1,
+        0.5
+      ]
+    },
+    "450-0,450-2": {
+      "image": "art/lilith/v3/sweep1.webp",
+      "ppu": 6.1858,
+      "ground": 428.5,
+      "axis_x": 135.9
+    },
+    "600-1": {
+      "image": "art/lilith/v3/airp.webp",
+      "ppu": 6.0476,
+      "ground": 589.5,
+      "axis_x": 197.4,
+      "reach": [
+        16,
+        -80.8,
+        41.4,
+        -69.6
+      ]
+    },
+    "610-1,3110-11": {
+      "image": "art/lilith/v3/airh.webp",
+      "ppu": 5.9974,
+      "ground": 513.5,
+      "axis_x": 160.4,
+      "reach": [
+        16,
+        -45.8,
+        54.5,
+        1.2
+      ]
+    },
+    "630-1,640-1": {
+      "image": "art/lilith/v3/airk.webp",
+      "ppu": 5.922,
+      "ground": 406.5,
+      "axis_x": 162.2,
+      "reach": [
+        16,
+        -36.0,
+        69.7,
+        -21.7
+      ]
+    },
+    "640-0,5040-4,5040-5,5210-4,5210-5": {
+      "image": "art/lilith/v3/jump2.webp",
+      "ppu": 5.8341,
+      "ground": 487.5,
+      "axis_x": 125.4
+    },
+    "700,1000-1,1000-2": {
+      "image": "art/lilith/v3/frames/proj2-hd.webp",
+      "ppu": 4.5,
+      "ground": 453.3,
+      "axis_x": 144.7,
+      "reach": [
+        15.6,
+        -92.8,
+        39.5,
+        -70.5
+      ]
+    },
+    "800,810-0,1100-2,1200-1,1200-2,3000-2,3110-1,1210-0": {
+      "image": "art/lilith/v3/frames/grab-hd.webp",
+      "ppu": 4.5,
+      "ground": 451.3,
+      "axis_x": 146.9,
+      "reach": [
+        16,
+        -87.6,
+        43.0,
+        -70.0
+      ]
+    },
+    "1000-0,1000-3,1200-0": {
+      "image": "art/lilith/v3/frames/proj1-hd.webp",
+      "ppu": 4.5,
+      "ground": 453.3,
+      "axis_x": 137.6
+    },
+    "3000-0,3100-0,191-1,191-3,191-5,191-7,191-9,191-11,1300-1": {
+      "image": "art/lilith/v3/frames/power-hd.webp",
+      "ppu": 4.5,
+      "ground": 435.3,
+      "axis_x": 130.4
+    },
+    "5000-0,5002-1": {
+      "image": "art/lilith/v3/hithigh.webp",
+      "ppu": 6.4998,
+      "ground": 648.5,
+      "axis_x": 170.8,
+      "tilt": 4.0
+    },
+    "5000-1,5000-2,5005-0": {
+      "image": "art/lilith/v3/hithigh.webp",
+      "ppu": 6.4998,
+      "ground": 648.5,
+      "axis_x": 170.8,
+      "tilt": 2.0
+    },
+    "5001-0": {
+      "image": "art/lilith/v3/hithigh.webp",
+      "ppu": 6.4998,
+      "ground": 648.5,
+      "axis_x": 170.8,
+      "tilt": 6.0
+    },
+    "5001-1": {
+      "image": "art/lilith/v3/hithigh.webp",
+      "ppu": 6.4998,
+      "ground": 648.5,
+      "axis_x": 170.8,
+      "tilt": 3.0
+    },
+    "5002-0": {
+      "image": "art/lilith/v3/hithigh.webp",
+      "ppu": 6.4998,
+      "ground": 648.5,
+      "axis_x": 170.8,
+      "tilt": 8.0
+    },
+    "5005-1": {
+      "image": "art/lilith/v3/hithigh.webp",
+      "ppu": 6.4998,
+      "ground": 648.5,
+      "axis_x": 170.8,
+      "tilt": -3.0
+    },
+    "5010-0,5012-1": {
+      "image": "art/lilith/v3/hitlow.webp",
+      "ppu": 6.3554,
+      "ground": 598.5,
+      "axis_x": 151.8,
+      "tilt": -4.0
+    },
+    "5010-1,5010-2": {
+      "image": "art/lilith/v3/hitlow.webp",
+      "ppu": 6.3554,
+      "ground": 598.5,
+      "axis_x": 151.8,
+      "tilt": -2.0
+    },
+    "5011-0": {
+      "image": "art/lilith/v3/hitlow.webp",
+      "ppu": 6.3554,
+      "ground": 598.5,
+      "axis_x": 151.8,
+      "tilt": -6.0
+    },
+    "5011-1": {
+      "image": "art/lilith/v3/hitlow.webp",
+      "ppu": 6.3554,
+      "ground": 598.5,
+      "axis_x": 151.8,
+      "tilt": -3.0
+    },
+    "5012-0": {
+      "image": "art/lilith/v3/hitlow.webp",
+      "ppu": 6.3554,
+      "ground": 598.5,
+      "axis_x": 151.8,
+      "tilt": -8.0
+    },
+    "5015-0": {
+      "image": "art/lilith/v3/hitlow.webp",
+      "ppu": 6.3554,
+      "ground": 598.5,
+      "axis_x": 151.8,
+      "tilt": -1.0
+    },
+    "5015-1": {
+      "image": "art/lilith/v3/hitlow.webp",
+      "ppu": 6.3554,
+      "ground": 598.5,
+      "axis_x": 151.8,
+      "tilt": 2.0
+    },
+    "5020-0,5025-0": {
+      "image": "art/lilith/v3/getup.webp",
+      "ppu": 6.28,
+      "ground": 470.5,
+      "axis_x": 215.0,
+      "tilt": 7.0
+    },
+    "5020-1,5021,5022,5025-1": {
+      "image": "art/lilith/v3/getup.webp",
+      "ppu": 6.28,
+      "ground": 470.5,
+      "axis_x": 215.0,
+      "tilt": 3.0
+    },
+    "5030-0": {
+      "image": "art/lilith/v3/launched.webp",
+      "ppu": 6.28,
+      "ground": 592.5,
+      "axis_x": 222.0
+    },
+    "5030-1,5040-2,5040-3,5210-2,5210-3": {
+      "image": "art/lilith/v3/launched.webp",
+      "ppu": 6.28,
+      "ground": 592.5,
+      "axis_x": 222.0,
+      "tilt": 8.0,
+      "pivot": 62
+    },
+    "5035-0": {
+      "image": "art/lilith/v3/launched.webp",
+      "ppu": 6.28,
+      "ground": 592.5,
+      "axis_x": 222.0,
+      "tilt": 14.0,
+      "pivot": 62
+    },
+    "5035-1,5040-0,5040-1,5210-0,5210-1": {
+      "image": "art/lilith/v3/launched.webp",
+      "ppu": 6.28,
+      "ground": 592.5,
+      "axis_x": 222.0,
+      "tilt": 20.0,
+      "pivot": 62
+    },
+    "5035-2": {
+      "image": "art/lilith/v3/launched.webp",
+      "ppu": 6.28,
+      "ground": 592.5,
+      "axis_x": 222.0,
+      "tilt": 26.0,
+      "pivot": 62
+    },
+    "5050-0": {
+      "image": "art/lilith/v3/launched.webp",
+      "ppu": 6.28,
+      "ground": 592.5,
+      "axis_x": 222.0,
+      "tilt": 32.0,
+      "pivot": 62
+    },
+    "5050-1": {
+      "image": "art/lilith/v3/launched.webp",
+      "ppu": 6.28,
+      "ground": 592.5,
+      "axis_x": 222.0,
+      "tilt": 38.0,
+      "pivot": 62
+    },
+    "5050-2": {
+      "image": "art/lilith/v3/launched.webp",
+      "ppu": 6.28,
+      "ground": 592.5,
+      "axis_x": 222.0,
+      "tilt": 44.0,
+      "pivot": 62
+    },
+    "5050-3": {
+      "image": "art/lilith/v3/launched.webp",
+      "ppu": 6.28,
+      "ground": 592.5,
+      "axis_x": 222.0,
+      "tilt": 40.0,
+      "pivot": 62
+    },
+    "5051-0": {
+      "image": "art/lilith/v3/launched.webp",
+      "ppu": 6.28,
+      "ground": 592.5,
+      "axis_x": 222.0,
+      "tilt": 48.0,
+      "pivot": 62
+    },
+    "5051-1": {
+      "image": "art/lilith/v3/launched.webp",
+      "ppu": 6.28,
+      "ground": 592.5,
+      "axis_x": 222.0,
+      "tilt": 54.0,
+      "pivot": 62
+    },
+    "5070-0": {
+      "image": "art/lilith/v3/hitlow.webp",
+      "ppu": 6.3554,
+      "ground": 598.5,
+      "axis_x": 151.8,
+      "tilt": 8.0
+    },
+    "5070-1,5080-1": {
+      "image": "art/lilith/v3/launched.webp",
+      "ppu": 6.28,
+      "ground": 592.5,
+      "axis_x": 222.0,
+      "tilt": 30.0,
+      "pivot": 62
+    },
+    "5070-2,5080-2": {
+      "image": "art/lilith/v3/launched.webp",
+      "ppu": 6.28,
+      "ground": 592.5,
+      "axis_x": 222.0,
+      "tilt": 50.0,
+      "pivot": 62
+    },
+    "5080-0": {
+      "image": "art/lilith/v3/launched.webp",
+      "ppu": 6.28,
+      "ground": 592.5,
+      "axis_x": 222.0,
+      "tilt": 10.0,
+      "pivot": 62
+    },
+    "5090": {
+      "image": "art/lilith/v3/launched.webp",
+      "ppu": 6.28,
+      "ground": 592.5,
+      "axis_x": 222.0,
+      "tilt": 24.0,
+      "pivot": 62
+    },
+    "5160": {
+      "image": "art/lilith/v3/launched.webp",
+      "ppu": 6.28,
+      "ground": 592.5,
+      "axis_x": 222.0,
+      "tilt": 62.0,
+      "pivot": 62
+    },
+    "5100,5170": {
+      "image": "art/lilith/v3/lying.webp",
+      "ppu": 6.28,
+      "ground": 161.8,
+      "axis_x": 370.0
+    },
+    "5101-0": {
+      "image": "art/lilith/v3/lying.webp",
+      "ppu": 6.28,
+      "ground": 155.6,
+      "axis_x": 370.0
+    },
+    "5101-1,5110,5150,5120-0": {
+      "image": "art/lilith/v3/lying.webp",
+      "ppu": 6.28,
+      "ground": 143.0,
+      "axis_x": 370.0
+    },
+    "5120-1,5200-0": {
+      "image": "art/lilith/v3/defeated.webp",
+      "ppu": 6.28,
+      "ground": 315.5,
+      "axis_x": 215.0
+    },
+    "191-0,191-2,191-4,191-6,191-8,191-10,191-12": {
+      "image": "art/lilith/v3/frames/power-hd.webp",
+      "ppu": 4.5,
+      "ground": 439.8,
+      "axis_x": 130.4
+    },
+    "1210-1": {
+      "image": "art/lilith/v3/frames/grab-hd.webp",
+      "ppu": 4.5,
+      "ground": 451.3,
+      "axis_x": 146.9,
+      "tilt": -5.0,
+      "reach": [
+        16,
+        -87.6,
+        43.0,
+        -70.0
+      ]
+    },
+    "1210-2": {
+      "image": "art/lilith/v3/frames/toss-hd.webp",
+      "ppu": 4.5,
+      "ground": 458.3,
+      "axis_x": 149.0,
+      "tilt": -6.0,
+      "reach": [
+        16,
+        -73.2,
+        40.1,
+        -50.9
+      ]
+    },
+    "1300-0": {
+      "image": "art/lilith/v3/frames/rise1-hd.webp",
+      "ppu": 4.5,
+      "ground": 379.3,
+      "axis_x": 129.0
+    }
+  },
+  "loops": {
+    "0": [
+      {
+        "image": "art/lilith/v3/stand2.webp",
+        "ppu": 6.2172,
+        "ground": 649.5,
+        "axis_x": 153.4,
+        "ticks": 8
+      },
+      {
+        "image": "art/lilith/v3/frames/stand2-b1.webp",
+        "ppu": 6.2172,
+        "ground": 656.5,
+        "axis_x": 160.4,
+        "ticks": 8
+      },
+      {
+        "image": "art/lilith/v3/frames/stand2-b2.webp",
+        "ppu": 6.2172,
+        "ground": 656.5,
+        "axis_x": 160.4,
+        "ticks": 8
+      },
+      {
+        "image": "art/lilith/v3/frames/stand2-b3.webp",
+        "ppu": 6.2172,
+        "ground": 656.5,
+        "axis_x": 160.4,
+        "ticks": 10
+      },
+      {
+        "image": "art/lilith/v3/frames/stand2-b2.webp",
+        "ppu": 6.2172,
+        "ground": 656.5,
+        "axis_x": 160.4,
+        "ticks": 8
+      },
+      {
+        "image": "art/lilith/v3/frames/stand2-b1.webp",
+        "ppu": 6.2172,
+        "ground": 656.5,
+        "axis_x": 160.4,
+        "ticks": 8
+      }
+    ],
+    "11": [
+      {
+        "image": "art/lilith/v3/crouch.webp",
+        "ppu": 5.9158,
+        "ground": 510.5,
+        "axis_x": 155.4,
+        "ticks": 9
+      },
+      {
+        "image": "art/lilith/v3/frames/crouch-b1.webp",
+        "ppu": 5.9158,
+        "ground": 517.5,
+        "axis_x": 162.4,
+        "ticks": 9
+      },
+      {
+        "image": "art/lilith/v3/frames/crouch-b2.webp",
+        "ppu": 5.9158,
+        "ground": 517.5,
+        "axis_x": 162.4,
+        "ticks": 9
+      },
+      {
+        "image": "art/lilith/v3/frames/crouch-b3.webp",
+        "ppu": 5.9158,
+        "ground": 517.5,
+        "axis_x": 162.4,
+        "ticks": 11
+      },
+      {
+        "image": "art/lilith/v3/frames/crouch-b2.webp",
+        "ppu": 5.9158,
+        "ground": 517.5,
+        "axis_x": 162.4,
+        "ticks": 9
+      },
+      {
+        "image": "art/lilith/v3/frames/crouch-b1.webp",
+        "ppu": 5.9158,
+        "ground": 517.5,
+        "axis_x": 162.4,
+        "ticks": 9
+      }
+    ],
+    "20": [
+      {
+        "image": "art/lilith/v3/walk1.webp",
+        "ppu": 6.3365,
+        "ground": 659.5,
+        "axis_x": 179.6,
+        "ticks": 5
+      },
+      {
+        "image": "art/lilith/v3/walk2.webp",
+        "ppu": 6.2298,
+        "ground": 665.5,
+        "axis_x": 104.2,
+        "ticks": 5
+      },
+      {
+        "image": "art/lilith/v3/walk3.webp",
+        "ppu": 6.3616,
+        "ground": 655.5,
+        "axis_x": 180.3,
+        "ticks": 5
+      },
+      {
+        "image": "art/lilith/v3/walk4.webp",
+        "ppu": 6.2298,
+        "ground": 666.5,
+        "axis_x": 104.2,
+        "ticks": 5
+      }
+    ],
+    "21": [
+      {
+        "image": "art/lilith/v3/walk4.webp",
+        "ppu": 6.2298,
+        "ground": 666.5,
+        "axis_x": 104.2,
+        "ticks": 6
+      },
+      {
+        "image": "art/lilith/v3/walk3.webp",
+        "ppu": 6.3616,
+        "ground": 655.5,
+        "axis_x": 180.3,
+        "ticks": 6
+      },
+      {
+        "image": "art/lilith/v3/walk2.webp",
+        "ppu": 6.2298,
+        "ground": 665.5,
+        "axis_x": 104.2,
+        "ticks": 6
+      },
+      {
+        "image": "art/lilith/v3/walk1.webp",
+        "ppu": 6.3365,
+        "ground": 659.5,
+        "axis_x": 179.6,
+        "ticks": 6
+      }
+    ],
+    "41": [
+      {
+        "image": "art/lilith/v3/jump1.webp",
+        "ppu": 6.28,
+        "ground": 623.5,
+        "axis_x": 158.0,
+        "ticks": 10
+      },
+      {
+        "image": "art/lilith/v3/jump2.webp",
+        "ppu": 5.8341,
+        "ground": 487.5,
+        "axis_x": 125.4,
+        "ticks": -1
+      }
+    ],
+    "42": [
+      {
+        "image": "art/lilith/v3/jump1.webp",
+        "ppu": 6.28,
+        "ground": 623.5,
+        "axis_x": 158.0,
+        "ticks": 10
+      },
+      {
+        "image": "art/lilith/v3/jump2.webp",
+        "ppu": 5.8341,
+        "ground": 487.5,
+        "axis_x": 125.4,
+        "ticks": -1
+      }
+    ],
+    "43": [
+      {
+        "image": "art/lilith/v3/jump1.webp",
+        "ppu": 6.28,
+        "ground": 623.5,
+        "axis_x": 158.0,
+        "ticks": 10
+      },
+      {
+        "image": "art/lilith/v3/jump2.webp",
+        "ppu": 5.8341,
+        "ground": 487.5,
+        "axis_x": 125.4,
+        "ticks": -1
+      }
+    ],
+    "44": [
+      {
+        "image": "art/lilith/v3/jump2.webp",
+        "ppu": 5.8341,
+        "ground": 487.5,
+        "axis_x": 125.4,
+        "ticks": 6
+      },
+      {
+        "image": "art/lilith/v3/jump3.webp",
+        "ppu": 5.7148,
+        "ground": 590.5,
+        "axis_x": 143.8,
+        "ticks": -1
+      }
+    ],
+    "45": [
+      {
+        "image": "art/lilith/v3/jump2.webp",
+        "ppu": 5.8341,
+        "ground": 487.5,
+        "axis_x": 125.4,
+        "ticks": 6
+      },
+      {
+        "image": "art/lilith/v3/jump3.webp",
+        "ppu": 5.7148,
+        "ground": 590.5,
+        "axis_x": 143.8,
+        "ticks": -1
+      }
+    ],
+    "46": [
+      {
+        "image": "art/lilith/v3/jump3.webp",
+        "ppu": 5.7148,
+        "ground": 590.5,
+        "axis_x": 143.8,
+        "ticks": -1
+      }
+    ],
+    "100": [
+      {
+        "image": "art/lilith/v3/dash.webp",
+        "ppu": 6.28,
+        "ground": 548.5,
+        "axis_x": 255.0,
+        "ticks": 5
+      },
+      {
+        "image": "art/lilith/v3/jump1.webp",
+        "ppu": 6.28,
+        "ground": 636.1,
+        "axis_x": 158.0,
+        "tilt": -10.0,
+        "ticks": 3
+      },
+      {
+        "image": "art/lilith/v3/frames/rush-hd.webp",
+        "ppu": 4.5,
+        "ground": 419.3,
+        "axis_x": 247.2,
+        "reach": [
+          16,
+          -76.9,
+          51.8,
+          -64.1
+        ],
+        "ticks": 5
+      },
+      {
+        "image": "art/lilith/v3/airp.webp",
+        "ppu": 6.0476,
+        "ground": 601.6,
+        "axis_x": 197.4,
+        "tilt": -12.0,
+        "reach": [
+          16,
+          -80.8,
+          41.4,
+          -69.6
+        ],
+        "ticks": 3
+      }
+    ],
+    "180": [
+      {
+        "image": "art/lilith/v3/win1.webp",
+        "ppu": 5.9409,
+        "ground": 677.5,
+        "axis_x": 118.2,
+        "ticks": 9
+      },
+      {
+        "image": "art/lilith/v3/frames/win1-b1.webp",
+        "ppu": 5.9409,
+        "ground": 684.5,
+        "axis_x": 125.2,
+        "ticks": 9
+      },
+      {
+        "image": "art/lilith/v3/frames/win1-b2.webp",
+        "ppu": 5.9409,
+        "ground": 684.5,
+        "axis_x": 125.2,
+        "ticks": 9
+      },
+      {
+        "image": "art/lilith/v3/frames/win1-b3.webp",
+        "ppu": 5.9409,
+        "ground": 684.5,
+        "axis_x": 125.2,
+        "ticks": 11
+      },
+      {
+        "image": "art/lilith/v3/frames/win1-b2.webp",
+        "ppu": 5.9409,
+        "ground": 684.5,
+        "axis_x": 125.2,
+        "ticks": 9
+      },
+      {
+        "image": "art/lilith/v3/frames/win1-b1.webp",
+        "ppu": 5.9409,
+        "ground": 684.5,
+        "axis_x": 125.2,
+        "ticks": 9
+      }
+    ],
+    "181": [
+      {
+        "image": "art/lilith/v3/win2.webp",
+        "ppu": 5.7399,
+        "ground": 626.5,
+        "axis_x": 118.8,
+        "ticks": 9
+      },
+      {
+        "image": "art/lilith/v3/frames/win2-b1.webp",
+        "ppu": 5.7399,
+        "ground": 633.5,
+        "axis_x": 125.8,
+        "ticks": 9
+      },
+      {
+        "image": "art/lilith/v3/frames/win2-b2.webp",
+        "ppu": 5.7399,
+        "ground": 633.5,
+        "axis_x": 125.8,
+        "ticks": 9
+      },
+      {
+        "image": "art/lilith/v3/frames/win2-b3.webp",
+        "ppu": 5.7399,
+        "ground": 633.5,
+        "axis_x": 125.8,
+        "ticks": 11
+      },
+      {
+        "image": "art/lilith/v3/frames/win2-b2.webp",
+        "ppu": 5.7399,
+        "ground": 633.5,
+        "axis_x": 125.8,
+        "ticks": 9
+      },
+      {
+        "image": "art/lilith/v3/frames/win2-b1.webp",
+        "ppu": 5.7399,
+        "ground": 633.5,
+        "axis_x": 125.8,
+        "ticks": 9
+      }
+    ],
+    "182": [
+      {
+        "image": "art/lilith/v3/stand2.webp",
+        "ppu": 6.2172,
+        "ground": 649.5,
+        "axis_x": 153.4,
+        "ticks": 6
+      },
+      {
+        "image": "art/lilith/v3/frames/power-hd.webp",
+        "ppu": 4.5,
+        "ground": 439.8,
+        "axis_x": 130.4,
+        "ticks": 4
+      },
+      {
+        "image": "art/lilith/v3/frames/power-hd.webp",
+        "ppu": 4.5,
+        "ground": 435.3,
+        "axis_x": 130.4,
+        "ticks": 4
+      },
+      {
+        "image": "art/lilith/v3/frames/power-hd.webp",
+        "ppu": 4.5,
+        "ground": 439.8,
+        "axis_x": 130.4,
+        "ticks": 4
+      },
+      {
+        "image": "art/lilith/v3/frames/power-hd.webp",
+        "ppu": 4.5,
+        "ground": 435.3,
+        "axis_x": 130.4,
+        "ticks": 4
+      },
+      {
+        "image": "art/lilith/v3/frames/power-hd.webp",
+        "ppu": 4.5,
+        "ground": 439.8,
+        "axis_x": 130.4,
+        "ticks": 4
+      },
+      {
+        "image": "art/lilith/v3/frames/power-hd.webp",
+        "ppu": 4.5,
+        "ground": 435.3,
+        "axis_x": 130.4,
+        "ticks": 4
+      },
+      {
+        "image": "art/lilith/v3/frames/power-hd.webp",
+        "ppu": 4.5,
+        "ground": 439.8,
+        "axis_x": 130.4,
+        "ticks": 4
+      },
+      {
+        "image": "art/lilith/v3/frames/power-hd.webp",
+        "ppu": 4.5,
+        "ground": 435.3,
+        "axis_x": 130.4,
+        "ticks": 4
+      },
+      {
+        "image": "art/lilith/v3/frames/power-hd.webp",
+        "ppu": 4.5,
+        "ground": 439.8,
+        "axis_x": 130.4,
+        "ticks": 4
+      },
+      {
+        "image": "art/lilith/v3/frames/power-hd.webp",
+        "ppu": 4.5,
+        "ground": 435.3,
+        "axis_x": 130.4,
+        "ticks": 4
+      },
+      {
+        "image": "art/lilith/v3/taunt.webp",
+        "ppu": 6.28,
+        "ground": 597.5,
+        "axis_x": 132.0,
+        "ticks": 34
+      },
+      {
+        "image": "art/lilith/v3/win3.webp",
+        "ppu": 5.7462,
+        "ground": 625.5,
+        "axis_x": 119.0,
+        "ticks": -1
+      }
+    ],
+    "195": [
+      {
+        "image": "art/lilith/v3/guard.webp",
+        "ppu": 6.1418,
+        "ground": 632.5,
+        "axis_x": 148.7,
+        "ticks": 3
+      },
+      {
+        "image": "art/lilith/v3/frames/power-hd.webp",
+        "ppu": 4.5,
+        "ground": 435.3,
+        "axis_x": 130.4,
+        "ticks": 3
+      },
+      {
+        "image": "art/lilith/v3/frames/power-hd.webp",
+        "ppu": 4.5,
+        "ground": 439.8,
+        "axis_x": 130.4,
+        "ticks": 3
+      }
+    ],
+    "196": [
+      {
+        "image": "art/lilith/v3/frames/power-hd.webp",
+        "ppu": 4.5,
+        "ground": 439.8,
+        "axis_x": 130.4,
+        "ticks": 3
+      },
+      {
+        "image": "art/lilith/v3/frames/power-hd.webp",
+        "ppu": 4.5,
+        "ground": 435.3,
+        "axis_x": 130.4,
+        "ticks": 3
+      }
+    ],
+    "5300": [
+      {
+        "image": "art/lilith/v3/dizzy.webp",
+        "ppu": 6.2486,
+        "ground": 659.5,
+        "axis_x": 124.4,
+        "tilt": 2.0,
+        "ticks": 9
+      },
+      {
+        "image": "art/lilith/v3/dizzy.webp",
+        "ppu": 6.2486,
+        "ground": 659.5,
+        "axis_x": 124.4,
+        "ticks": 7
+      },
+      {
+        "image": "art/lilith/v3/dizzy.webp",
+        "ppu": 6.2486,
+        "ground": 659.5,
+        "axis_x": 124.4,
+        "tilt": -2.0,
+        "ticks": 9
+      },
+      {
+        "image": "art/lilith/v3/dizzy.webp",
+        "ppu": 6.2486,
+        "ground": 659.5,
+        "axis_x": 124.4,
+        "ticks": 7
+      }
+    ]
+  },
+  "rig_boxes": true
+}

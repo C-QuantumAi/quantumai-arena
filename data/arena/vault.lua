@@ -50,6 +50,7 @@ vault.FIGHTERS = {
 	{ id = 'raphael', name = 'Archangel Raphael' },
 	{ id = 'uriel', name = 'Archangel Uriel' },
 	{ id = 'metatron', name = 'Metatron' },
+	{ id = 'lilith', name = 'Lilith' },
 }
 -- look ids match charforge SKINS / EDITION_FX (0 Plain, 1 QuantumAI Edition, 2 Divine Edition, 7 own NFT)
 vault.SKINS = {
@@ -715,12 +716,13 @@ function vault.screen()
 		refresh()
 		cursorPosY, moveTxt, item = main.f_menuCommonCalc(t, item, cursorPosY, moveTxt, motif.option_info, motif.option_info.cursor)
 		local it = t[item]
+		local left = it.itemname == 'fighter' and getInput(-1, {'L'})      -- read once: a second look at the same press sees nothing
 		if esc() or getInput(-1, motif.option_info.menu.cancel.key) or (it.itemname == 'back' and getInput(-1, done)) then
 			esc(false)
 			snd(motif.option_info.cancel.snd)
 			break
-		elseif it.itemname == 'fighter' and (getInput(-1, {'L'}) or getInput(-1, {'R'}) or getInput(-1, done)) then
-			fi = getInput(-1, {'L'}) and ((fi - 2) % #vault.FIGHTERS + 1) or (fi % #vault.FIGHTERS + 1)
+		elseif it.itemname == 'fighter' and (left or getInput(-1, {'R'}) or getInput(-1, done)) then
+			fi = left and ((fi - 2) % #vault.FIGHTERS + 1) or (fi % #vault.FIGHTERS + 1)
 			snd(motif.option_info.cursor.move.snd)
 			t = vaultItems(fi)
 		elseif getInput(-1, done) then

@@ -233,7 +233,8 @@ local function pickStage(match, opp)
 		local big = st and pk.stagePrev[st.preview] or pk.stageRand
 		anim(big, W / 2 - 80, 32, 160 / 672)
 		anim(pk.frame[0], W / 2 - 80, 32, 160 / 128, 90 / 128)
-		put(pk.name1, st and st.name:upper() or 'RANDOM STAGE', W / 2 + 88, 44, .42, 255, 200, 160)
+		local nm = st and st.name:upper() or 'RANDOM STAGE'
+		put(pk.name1, nm, W / 2 + 88, 44, .42 * math.min(1, 14.5 / #nm), 255, 200, 160)   -- long names shrink to stay on the screen
 		local y = 58
 		local text = st and st.blurb or 'Any of the stages, picked when the fight starts.'
 		local line = ''

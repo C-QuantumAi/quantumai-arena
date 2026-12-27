@@ -519,6 +519,21 @@ def spec_redsea(img, a):
         drift=[("droplets", particles(W, H, 110, (225, 240, 245), 131, 0.7, 1.7, streak=2), (0.6, 0.25), 0.8, 150)],
     )
 
+def spec_lilith(img, a):
+    H, W = a.shape[:2]
+    lava = mask_fire(a, 0.55) * (region((H, W), (0.255, 0.40, 0.32, 0.76)) + region((H, W), (0.69, 0.19, 0.745, 0.76)) + region((H, W), (0.365, 0.43, 0.39, 0.55)) + region((H, W), (0.61, 0.43, 0.635, 0.55)))
+    fires = mask_fire(a, 0.6) * (region((H, W), (0.04, 0.80, 0.13, 0.96)) + region((H, W), (0.87, 0.80, 0.96, 0.96)) + region((H, W), (0.13, 0.49, 0.18, 0.76)) + region((H, W), (0.82, 0.49, 0.87, 0.76)) + region((H, W), (0.39, 0.68, 0.43, 0.76)) + region((H, W), (0.575, 0.68, 0.61, 0.76)))
+    runes = mask_fire(a, 0.5) * region((H, W), (0.12, 0.755, 0.88, 0.93))
+    return dict(
+        title="Lilith's Layer", gy=1250, floor=None, refl=0,
+        pulses=[("lava", overlay(img, lava, blur=10, gain=1.3), 60, 20, 150),
+                ("fires", overlay(img, fires, blur=0), 15, 0, 110),
+                ("runes", overlay(img, runes, blur=8, gain=1.5), 130, 0, 190)],
+        flashes=[],
+        drift=[("smoke", smoke(W, H, 131, col=(70, 38, 34), amax=65), (-0.2, 0), 0.7, 255),
+               ("embers", particles(W, H, 110, (255, 130, 50), 132, 1.0, 2.6), (0.08, -0.5), 0.85, 230)],
+    )
+
 def spec_coliseum(img, a):
     H, W = a.shape[:2]
     fires = mask_fire(a, 0.55) * region((H, W), (0.25, 0.55, 0.8, 0.72))
@@ -550,6 +565,7 @@ STAGES = [
     ("jericho", "jericho.jpg", "jericho.def", spec_jericho, "The walls of Jericho come down at the trumpet's blast, the Ark carried before them."),
     ("redsea", "redsea.jpg", "redsea.def", spec_redsea, "The Red Sea splits in two, walls of water on either side, as Israel crosses on dry ground."),
     ("ayinsoph", "ayinsoph.jpg", "ayinsoph.def", spec_ayinsoph, "Ayin Soph, the Infinite: a platform before the endless light, the cube of creation turning in the stars."),
+    ("lilith", "lilith.jpg", "lilith.def", spec_lilith, "Lilith's throne room under the earth: lava falls, chains, and a ring of burning runes to fight in."),
 ]
 
 HEAD = """; {title} — QuantumAI Arena stage (tools/hdstageforge.py from art/stages-hd/{src})

@@ -19,6 +19,7 @@ gabriel, stages/sinai.def, order=3
 raphael, stages/eden.def, order=3
 uriel, stages/genesis.def, order=3
 metatron, stages/ayinsoph.def, order=3
+lilith, stages/lilith.def, order=3
 randomselect
 
 [ExtraStages]
@@ -39,6 +40,7 @@ stages/sodom.def
 stages/jericho.def
 stages/redsea.def
 stages/ayinsoph.def
+stages/lilith.def
 
 [Options]
 arcade.maxmatches = 4,0,0,0,0,0,0,0,0,0
@@ -47,7 +49,7 @@ survival.maxmatches = 0,0,0,0,0,0,0,0,0,0
 arcade.ratiomatches = 1,0,0,0
 
 [StoryMode]
-; Story Tower: fourteen chapters, a different fighter in each (data/arena/tower.lua)
+; Story Tower: fifteen chapters, a different fighter in each (data/arena/tower.lua)
 name = tower
 displayname = The Tower
 path = data/arena/tower.lua
