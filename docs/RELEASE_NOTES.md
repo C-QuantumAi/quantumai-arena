@@ -21,7 +21,7 @@ Each file has a `.sha256` next to it to check the download.
 - Import your own MUGEN / Ikemen fighters and stages (400+ supported on the select screen)
 
 **New in this build**
-- **Mature content notice:** the game now shows a 17+ notice after the logo, and on the title screen.
+- **17+ badge:** the game now opens with its own Mature 17+ badge after the logo, a carved stone hexagon with a crackling electric ring, and says so on the title screen. It is our own badge, not a ratings-board icon.
 - **Cleaner lettering:** the big headings in the menus had small holes and spikes in letters like M, A and N. The font is repaired.
 - **New fighter, Cain:** 60 hand-drawn poses with his jawbone blade. Voice of the Blood cuts upwards, Jawbone Fury strikes three times, East of Eden is a flying lunge that goes through projectiles, and Stone of the Field throws a rock. The mark on his forehead flares over the opponent in his Super, and his finisher, Sevenfold, brands it into the ground.
 - **New stage, The Land of Cain:** two smoking altars, sheep, a storm and light breaking through the clouds. It is also the new chapter 15 of the Story Tower, where Yosef faces him.
