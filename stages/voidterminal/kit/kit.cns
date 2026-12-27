@@ -114,7 +114,7 @@ platform = 1
 platformwidth = -374, 374
 platformheight = 0, 50
 platformfence = 0
-sprpriority = -23
+projsprpriority = -23
 
 [State 0, platform 900 built]
 type = VarSet

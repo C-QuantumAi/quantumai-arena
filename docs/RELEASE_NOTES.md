@@ -50,6 +50,7 @@ Each file has a `.sha256` next to it to check the download.
 - **Rising attacks land on the ground:** after a rising attack every fighter sank a little below the floor and stayed there until the next jump. All 20 now land where they should.
 - **Shots and uppercuts hit up close:** projectiles, beams and Gabriel's finisher started behind an opponent standing right in front of you, and some uppercuts only hit the air above his head. They all connect now.
 - **Cleaner hits:** projectiles and beams use the game's own HD spark instead of a big pixelated star, so you can see the effect. Ground cracks in finishers stay on the ground.
+- **Brawl platforms stay behind the fighters:** on all 11 Brawl Room stages the platforms were drawn over anyone standing behind them.
 - **The Vault goes both ways:** pressing Left on the fighter's name also went to the next fighter; it now goes to the previous one.
 - **Throws fixed for everyone:** a fighter being thrown, or caught in a finisher, briefly turned into the thrower's own picture. They now keep their own.
 - **Cleaner edges:** Yosef's sword no longer has a thin see-through line along its edge.

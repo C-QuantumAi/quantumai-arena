@@ -555,7 +555,7 @@ platform = 1
 platformwidth = {-hw}, {hw}
 platformheight = 0, {depth}
 platformfence = 0
-sprpriority = -3
+projsprpriority = -3
 
 [State 0, platform {pid} built]
 type = VarSet
