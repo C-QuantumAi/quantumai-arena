@@ -33,12 +33,12 @@ Yosef ben Ephraim is the strongest, fastest and most durable fighter in the game
 
 | Fighter | Archetype | Specials | Super (1 bar) | Finisher (3 bars) |
 |---|---|---|---|---|
-| **AXIS** | balanced | Lattice Rise (QCF+P), Vector Kick (QCB+K), Packet Burst — projectile (QCB+P) | Full Audit | Root Access — X-cut storm |
+| **AXIS** | balanced, twin charged blades | Lattice Rise (QCF+P), Vector Kick — flying kick, 3 hits (QCB+K), Packet Burst — tumbling data cubes (QCB+P) | Full Audit | Root Access — X-cut storm, inverted screen, ends on one knee behind the planted blades |
 | **Bulwark** | grappler, charged hammer and tower shield | Deadbolt (QCF+P), Vault Slam — command grab, lifted overhead and slammed down (HCB+K), Firewall Rush — shield charge through projectiles (QCB+P), Power Surge — a charge along the ground (QCF+K) | Lockdown | Total Lockout — unblockable grab, hammer slams that break the ground, ends on one knee behind the planted hammer |
 | **Nephilim** | balanced, greatsword | Rune Cleave (QCF+P), Giant's Rise (QCB+K), Titan Charge — charge behind the blade, goes through projectiles (QCB+P), Rune Wave — a cut of light (QCF+K) | Fallen Kingdom | Last Judgement — launch and plunging blade, ends on one knee with the sword in the ground |
 | **Angel of Death** | zoner, flaming greatsword | Soul Flame — projectile (QCF+P), Reaper's Dive (QCB+K), Wing Veil — teleport (QCB+P) | Eyes of the Abyss | Final Reckoning — pillar of hellfire |
 | **General Theodore** | grappler, super-soldier martial artist | Iron Palm Strike (QCF+P), Judo Suplex — command throw (half circle), Breach Tackle — shoulder charge, M4 Burst — 3-round rifle burst (QCF+K), Frag Grenade — lobbed, bounces once and goes off; LK near, MK mid, HK far (QCB+K) | Super Soldier Protocol | Rules of Engagement — unblockable grab, slams that quake the ground |
-| **Cipher** | zoner | Key Shard — projectile (QCF+P), Handshake Kick (QCB+K), Encrypt — teleport (QCB+P) | Replay Attack | Zero-Knowledge Storm — arrow rain |
+| **Cipher** | zoner, bow and shield | Key Shard — an arrow of light (QCF+P), Handshake Kick (QCB+K), Encrypt — teleport (QCB+P) | Replay Attack | Zero-Knowledge Storm — electric arrows rain on the opponent |
 | **Volt** | rushdown | Spike (QCF+P), Triple Fill — 3-hit dash (QCB+K), Short Circuit — low slide (QCB+P) | Market Open | Liquidation — lightning rush |
 | **Yosef ben Ephraim** | balanced, sword | Rising Blade (QCF+P), Iron Heel (QCB+K), Blade Wave — sword-wave projectile (QCB+P) | Wrath of the Judges | Last Stand of Ephraim — launch and plunging blade |
 | **Lior ben Iftah** | zoner, angel | Light of Dawn — projectile (QCF+P), Seraph Kick (QCB+K), Wings of Passage — teleport (QCB+P) | Host of Heaven | The Flaming Sword — pillar of light |
@@ -75,6 +75,8 @@ Hitboxes are measured on the posed rig. The sprites are drawn at 4.5 pixels per 
 **Nephilim** is drawn from 59 poses (`art/nephilim/v3/`), and his portrait is cut from his front photo. `slips` in his `poses.json` marks the slips of paper between strands of hair and in the tears of his cape. His sword wave is `runewave` in `tools/holyfx.py`; the carvings on it are invented, not letters of a real rune row. `"finisher_end": true` holds the last drawing of his finisher.
 
 **Bulwark** is drawn from 59 poses (`art/bulwark/v3/`), and his portrait and icon are cut afresh from his original photo (`art/bulwark/source.jpg`). His far leg and shield were painted fading into the white paper; `unfade` in his `poses.json` takes that mist out again, going by its colour (`veil`, `tint`) so that bare grey plates are left alone. `"specks": "edge"` clears the last paper at his outline without touching the glints on his armour. Power Surge is `surge` in `tools/holyfx.py`, and the lightning in the broken ground of his finisher is `quakebolt`.
+
+**Cipher** and **AXIS** are drawn from 59 poses each (`art/cipher/v3/`, `art/axis/v3/`), with portraits and icons cut afresh from their original photos. `"flames": "blue"` in `poses.json` turns painted blue light (bowstrings, lightning, glow) into see-through light instead of cutting it off as paper; `"blue58"` does so only for faint light, so that glowing blades stay solid. Cipher's arrows are `lightarrow` and `arrowfall` in `tools/holyfx.py`, AXIS's data cubes are `packet`.
 
 **Quake effect:** `quake` in `tools/holyfx.py` (cracks, dust and flying rock) replaces the old blurry ring with square rubble. Every fighter whose moves shake the ground gets it the next time he is built.
 

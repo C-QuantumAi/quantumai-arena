@@ -5273,7 +5273,8 @@ def build(spec, out_root, write_png_dump=False):
         if "mark" in spec["paint"]: table[3440] = [FX("mark", holyfx.TICKS["mark"], frame=i) for i in range(holyfx.FRAMES["mark"])]
         for no, fr in table.items():
             f0 = fr[0][4] if len(fr[0]) > 4 and isinstance(fr[0][4], dict) else {}; kind = f0.get("kind", "")
-            if kind in ("orb", "orb2") and "orb" in spec["paint"]: table[no] = [FX(kind, 3, clsn1=f0["clsn1"], clsn2=f0["clsn2"], frame=i, tint=f0["tint"]) for i in range(holyfx.N)]
+            if kind in ("orb", "orb2") and "orb" in spec["paint"]: bx = spec["paint"].get("orb_box"); table[no] = [FX(kind, 3, clsn1=bx or f0["clsn1"], clsn2=bx or f0["clsn2"], frame=i, tint=f0["tint"]) for i in range(holyfx.N)]
+            if kind == "arrowdown" and kind in spec["paint"]: table[no] = [FX(kind, 3, clsn1=(-9, -92, 9, -52), clsn2=(-9, -92, 9, -52), frame=i, tint=f0["tint"]) for i in range(holyfx.N)]      # it hits once its point is deep in the body, not when it first touches the head
             if kind == "beam" and "beam" in spec["paint"]:
                 wide = no in (3105, 3307, 3327); box = (holyfx.BIG if wide else holyfx.BOX).get(spec["paint"]["beam"], f0["clsn1"]); mx = (spec["moves"]["finisher"] if wide else spec["moves"].get("special4", {})).get("mouth", [20, 0])[0]
                 box = (min(box[0], 10 - mx), *box[1:])      # it leaves the trumpet or the blade, but someone standing right in front of him is hit too

@@ -1,6 +1,6 @@
 """Light and fire painted per pixel for the archangels: the herald's call and the trumpet blast (Gabriel), the breath of
 life (Raphael), the fireball and the jet of fire (Uriel); the stone and the burning mark of Cain; the rune wave of Nephilim; the
-surge of Bulwark.
+surge of Bulwark; the arrows of light of Cipher; the data packets of AXIS.
 render(kind, frame, tint) -> (RGBA image, axis x, axis y, pixels per game unit). frame >= 100: the wide one of a finisher.
 A fighter uses them through "paint" in his spec: {"orb": "fireball", "beam": "firebeam"}."""
 import cv2, numpy as np
@@ -170,6 +170,52 @@ def quake(f, tint=None, charge=None):
 def quakebolt(f, tint=None):
     """The same blow struck by a charged hammer: lightning in the cracks."""
     return quake(f, tint, _r(BOLT, tint))
+
+def lightarrow(f, tint=None):
+    """An arrow of light from Cipher's bow, flying right: a white-hot shaft in a sheath of blue, sparks torn off behind it."""
+    res = 3.8; x0, x1, y0, y1 = -46, 34, -15, 15; x, y, H, W = _grid(x0, x1, y0, y1, res); r = _r(BOLT, tint); out = np.zeros((H, W, 4), np.float32); rng = np.random.default_rng(810 + f)
+    edge = np.clip(np.minimum(np.minimum(x - x0, x1 - x), np.minimum(y - y0, y1 - y)) / 6, 0, 1); fine = np.roll(_noise(H, W, 8 * res, 81, .4), -int(round(W * f * 2 / N)), 1); back = np.clip((x + 44) / 34, 0, 1) * np.clip((28 - x) / 8, 0, 1); beat = 1 + .12 * np.sin(f / N * 4 * np.pi)
+    _over(out, r[2], np.exp(-(y / (4.6 * beat)) ** 2) * back * np.clip(.62 + .2 * fine, 0, 1) * edge); _over(out, r[3], np.exp(-(np.hypot((x - 19) / 1.35, y) / 7.5) ** 2) * .7 * edge)
+    shaft = _poly((H, W), [(-34, -.75), (15, -.9), (15, .9), (-34, .75)], x0, y0, res); head = _poly((H, W), [(30, 0), (12, -5.4), (15.5, 0), (12, 5.4)], x0, y0, res)
+    fins = np.zeros((H, W), np.float32)
+    for k in range(3):
+        a = -32 + 4.6 * k
+        for s in (-1, 1): fins = np.maximum(fins, _poly((H, W), [(a, 0), (a - 5, 3.9 * s), (a - 2.6, 3.9 * s), (a + 2.6, 0)], x0, y0, res))
+    blur = lambda m, s: cv2.GaussianBlur(m, (0, 0), s * res); solid = np.maximum(np.maximum(shaft, head), fins)
+    _over(out, r[4], np.clip(blur(solid, .75) * 1.9, 0, .95) * edge); _over(out, r[5], fins * edge); _over(out, r[6], np.maximum(shaft, head) * edge); _over(out, r[4], np.clip(head - _poly((H, W), [(26.5, 0), (15, -3.2), (17.5, 0), (15, 3.2)], x0, y0, res), 0, 1) * .75 * edge)
+    for k in range(3):      # lightning licking round the shaft
+        a = rng.uniform(-30, 10); s = rng.choice([-1, 1]); b = _bolt([(a, 0), (a - rng.uniform(4, 9), s * rng.uniform(4, 8)), (a - rng.uniform(12, 20), s * rng.uniform(2, 9))], H, W, x0, y0, res, rng, .3, .6); _over(out, r[3], np.clip(blur(b, .9) * 2, 0, .8) * edge); _over(out, r[6], b * .9 * edge)
+    return _done(out, x0, y0, res)
+
+def arrowfall(f, tint=None):
+    """The same arrow, falling from the sky."""
+    im, ax, ay, res = lightarrow(f, tint); return im.rotate(-90, expand=True), im.height - 1 - ay, ax, res
+
+def packet(f, tint=None):
+    """Packets of data cut loose by AXIS: a burning wire cube tumbling forward, smaller ones and streams of code behind it."""
+    res = 3.6; x0, x1, y0, y1 = -58, 30, -29, 29; x, y, H, W = _grid(x0, x1, y0, y1, res); r = _r(BOLT, tint); out = np.zeros((H, W, 4), np.float32); rng = np.random.default_rng(83)
+    edge = np.clip(np.minimum(np.minimum(x - x0, x1 - x), np.minimum(y - y0, y1 - y)) / 6, 0, 1); q = f / N * 2 * np.pi; blur = lambda m, s: cv2.GaussianBlur(m, (0, 0), s * res)
+    tail = np.clip(1 + (x - 4) / 58, 0, 1) * (x < 6); _over(out, r[3], np.exp(-(np.hypot(x - 5, y) / 15) ** 2) * .5 * edge); _over(out, r[2], np.exp(-(y / (11 * np.clip(tail, .15, 1))) ** 2) * tail * .5 * edge)
+    code = np.zeros((H, W), np.uint8)
+    for k in range(13):     # streams of code: short dashes running back
+        yy = -15 + k * 2.5; shift = (f / N * 24 + k * 7.3) % 24
+        for j in range(5):
+            a = -4 - j * 12 - shift + 12; L = (3, 5.5, 2, 7)[(j + k) % 4]
+            if a > 2: continue
+            p = [tuple(int(v * 16) for v in ((np.float32(z) - [x0, y0]) * res)) for z in ((a, yy), (a - L, yy))]; cv2.line(code, p[0], p[1], 255, max(1, int(res * .5)), cv2.LINE_AA, 4)
+    code = code.astype(np.float32) / 255 * np.clip(1 + (x + 4) / 50, 0, 1); _over(out, r[4], np.clip(blur(code, .8) * 1.6, 0, .8) * edge); _over(out, r[5], code * .9 * edge)
+    def cube(cx, cy, R, a, b):
+        v = np.float32([(i, j, k) for i in (-1, 1) for j in (-1, 1) for k in (-1, 1)]) * R / 1.732; ca, sa, cb, sb = np.cos(a), np.sin(a), np.cos(b), np.sin(b)
+        X, Y, Z = v[:, 0] * ca + v[:, 2] * sa, v[:, 1], -v[:, 0] * sa + v[:, 2] * ca; Y, Z = Y * cb - Z * sb, Y * sb + Z * cb; P = np.stack([cx + X, cy + Y], 1); hull = cv2.convexHull(np.float32(P))[:, 0]
+        m = np.zeros((H, W), np.uint8); s = ((P - [x0, y0]) * res * 16).astype(int)
+        for i in range(8):
+            for j in range(i + 1, 8):
+                if bin(i ^ j).count("1") == 1: cv2.line(m, tuple(map(int, s[i])), tuple(map(int, s[j])), int(150 + 105 * np.clip((Z[i] + Z[j]) / (2 * R) + .5, 0, 1)), max(1, int(round(res * R / 13))), cv2.LINE_AA, 4)
+        return _poly((H, W), hull, x0, y0, res), m.astype(np.float32) / 255
+    for cx, cy, R, w in ((-34, -8, 4.2, 1), (-27, 10, 5, 2), (-17, -13, 5.6, 1), (-14, 4, 6.4, 2), (6, 0, 15, 1)):      # a quarter turn per loop looks the same, so they tumble without a jump
+        cy += 1.6 * np.sin(q * w + cx); face, wire = cube(cx, cy, R, q / 4 * w + cx, .5 + .25 * np.sin(q)); _over(out, r[2], np.clip(blur(wire, 2.2) * 2.6, 0, .8) * edge); _over(out, r[1], face * .55 * edge); _over(out, r[3], np.clip(face * .5 * (.6 + .4 * np.sin(y * 1.9 + q * 2)), 0, 1) * edge)
+        _over(out, r[4], np.clip(blur(wire, .7) * 1.8, 0, .95) * edge); _over(out, r[6], np.clip(wire * 1.05, 0, 1) * edge)
+    _over(out, r[6], np.exp(-(np.hypot(x - 6, y) / 4.2) ** 2) * .95 * edge); return _done(out, x0, y0, res)
 
 def _mark(x, y, w):
     """How close a point is to the lines of Cain's mark, as it is cut into his forehead: a ring with a bar in it and seven hooked rays."""

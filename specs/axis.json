@@ -4,7 +4,7 @@
   "displayname": "AXIS",
   "author": "QuantumAI",
   "archetype": "balanced",
-  "bio": "The Vault's own assistant, given a body. Balanced: honest frame data, a rising strike, a sweeping kick, and a lattice-light super.",
+  "bio": "The Vault's own assistant, given a body and a pair of charged blades. Balanced: honest frame data, a rising cut, a flying kick, and a burst of data for anyone who keeps away.",
   "style": {
     "body": [
       20,
@@ -36,7 +36,7 @@
     "portrait": "art/axis/portrait.png",
     "face": "art/axis/face.png",
     "source": "art/axis/source.jpg",
-    "sprites": "in-fight sprites from the side views of the pose sheet art/axis/v2/sheet.jpg (cut-outs in art/axis/v2/); select-screen portrait unchanged"
+    "sprites": "in-fight sprites drawn frame by frame from the pose sheets in art/axis/v3/"
   },
   "rig": "art/axis/rig-v2.json",
   "stats": {
@@ -63,7 +63,11 @@
       "name": "Full Audit"
     },
     "special3": {
-      "name": "Packet Burst"
+      "name": "Packet Burst",
+      "hand": [
+        60,
+        42
+      ]
     },
     "combo": {
       "name": "Checksum Chain"
@@ -79,92 +83,629 @@
   ],
   "finisher_style": "phase",
   "theme": "digital",
-  "drawn": {
-    "120,130,131,154,155,150,151": {
-      "image": "art/axis/v2/side-hd.png",
-      "ppu": 4.399,
-      "ground": 498,
-      "axis_x": 95,
-      "tilt": 2
-    },
-    "41,42,43": {
-      "image": "art/axis/v2/side-hd.png",
-      "ppu": 4.399,
-      "ground": 498,
-      "axis_x": 95,
-      "tilt": -4
-    },
-    "44,45,46": {
-      "image": "art/axis/v2/side-hd.png",
-      "ppu": 4.399,
-      "ground": 498,
-      "axis_x": 95,
-      "tilt": 3
-    },
-    "192": {
-      "image": "art/axis/v2/side-hd.png",
-      "ppu": 4.399,
-      "ground": 498,
-      "axis_x": 95
-    },
-    "5000,5001,5002": {
-      "image": "art/axis/v2/side-hd.png",
-      "ppu": 4.399,
-      "ground": 498,
-      "axis_x": 95,
-      "tilt": 8
-    },
-    "5005": {
-      "image": "art/axis/v2/side-hd.png",
-      "ppu": 4.399,
-      "ground": 498,
-      "axis_x": 95,
-      "tilt": 3
-    },
-    "5010,5011,5012": {
-      "image": "art/axis/v2/side-hd.png",
-      "ppu": 4.399,
-      "ground": 498,
-      "axis_x": 95,
-      "tilt": -7
-    },
-    "5015": {
-      "image": "art/axis/v2/side-hd.png",
-      "ppu": 4.399,
-      "ground": 498,
-      "axis_x": 95,
-      "tilt": -2
-    },
-    "200-1,200-2,200-3,210-1,210-2,210-3,3000-1,3000-3,3110-0,3110-6,600-1,610-1": {
-      "image": "art/axis/v2/punch-hd.png",
-      "ppu": 4.399,
-      "ground": 489,
-      "axis_x": 169
-    },
-    "220-1,220-2,220-3,260-1,260-2,260-3,1000-2,1000-3,3000-5,3110-3,3110-7,3110-9": {
-      "image": "art/axis/v2/stab-hd.png",
-      "ppu": 4.399,
-      "ground": 477,
-      "axis_x": 173
-    },
-    "230-1,230-2,230-3,240-1,240-2,240-3,250-1,250-2,250-3,1100-1,3000-4,3110-2,3110-5,630-1,640-1": {
-      "image": "art/axis/v2/kick-hd.png",
-      "ppu": 4.399,
-      "ground": 490,
-      "axis_x": 174
-    },
-    "1200-1,1200-2": {
-      "image": "art/axis/v2/throw-hd.png",
-      "ppu": 4.399,
-      "ground": 477,
-      "axis_x": 177
-    },
-    "180,181,182,186,190-2,190-3,191,195,196,3100-2,3100-3": {
-      "image": "art/axis/v2/power-hd.png",
-      "ppu": 4.399,
-      "ground": 476,
-      "axis_x": 188
-    }
+  "rig_out": 4.5,
+  "rig_boxes": true,
+  "paint": {
+    "orb": "packet"
   },
-  "rig_out": 3.6
+  "finisher_end": true,
+  "loops": {
+    "0": [
+      {
+        "image": "art/axis/v3/frames/stand2-hd.webp",
+        "ppu": 5.3838,
+        "ground": 617.5,
+        "axis_x": 179.5,
+        "ticks": 8
+      },
+      {
+        "image": "art/axis/v3/frames/stand2-b1.webp",
+        "ppu": 5.3838,
+        "ground": 624.5,
+        "axis_x": 186.5,
+        "ticks": 8
+      },
+      {
+        "image": "art/axis/v3/frames/stand2-b2.webp",
+        "ppu": 5.3838,
+        "ground": 624.5,
+        "axis_x": 186.5,
+        "ticks": 8
+      },
+      {
+        "image": "art/axis/v3/frames/stand2-b3.webp",
+        "ppu": 5.3838,
+        "ground": 624.5,
+        "axis_x": 186.5,
+        "ticks": 10
+      },
+      {
+        "image": "art/axis/v3/frames/stand2-b2.webp",
+        "ppu": 5.3838,
+        "ground": 624.5,
+        "axis_x": 186.5,
+        "ticks": 8
+      },
+      {
+        "image": "art/axis/v3/frames/stand2-b1.webp",
+        "ppu": 5.3838,
+        "ground": 624.5,
+        "axis_x": 186.5,
+        "ticks": 8
+      }
+    ],
+    "11": [
+      {
+        "image": "art/axis/v3/frames/crouch-hd.webp",
+        "ppu": 5.2272,
+        "ground": 534.5,
+        "axis_x": 208.1,
+        "ticks": 9
+      },
+      {
+        "image": "art/axis/v3/frames/crouch-b1.webp",
+        "ppu": 5.2272,
+        "ground": 541.5,
+        "axis_x": 215.1,
+        "ticks": 9
+      },
+      {
+        "image": "art/axis/v3/frames/crouch-b2.webp",
+        "ppu": 5.2272,
+        "ground": 541.5,
+        "axis_x": 215.1,
+        "ticks": 9
+      },
+      {
+        "image": "art/axis/v3/frames/crouch-b3.webp",
+        "ppu": 5.2272,
+        "ground": 541.5,
+        "axis_x": 215.1,
+        "ticks": 11
+      },
+      {
+        "image": "art/axis/v3/frames/crouch-b2.webp",
+        "ppu": 5.2272,
+        "ground": 541.5,
+        "axis_x": 215.1,
+        "ticks": 9
+      },
+      {
+        "image": "art/axis/v3/frames/crouch-b1.webp",
+        "ppu": 5.2272,
+        "ground": 541.5,
+        "axis_x": 215.1,
+        "ticks": 9
+      }
+    ],
+    "20": [
+      {
+        "image": "art/axis/v3/frames/walk1-hd.webp",
+        "ppu": 5.3568,
+        "ground": 619.5,
+        "axis_x": 213.3,
+        "ticks": 5
+      },
+      {
+        "image": "art/axis/v3/frames/walk2-hd.webp",
+        "ppu": 5.3028,
+        "ground": 628.5,
+        "axis_x": 186.6,
+        "ticks": 5
+      },
+      {
+        "image": "art/axis/v3/frames/walk3-hd.webp",
+        "ppu": 5.3514,
+        "ground": 623.5,
+        "axis_x": 208.1,
+        "ticks": 5
+      },
+      {
+        "image": "art/axis/v3/frames/walk4-hd.webp",
+        "ppu": 5.2812,
+        "ground": 632.5,
+        "axis_x": 168.2,
+        "ticks": 5
+      }
+    ],
+    "21": [
+      {
+        "image": "art/axis/v3/frames/walk4-hd.webp",
+        "ppu": 5.2812,
+        "ground": 632.5,
+        "axis_x": 168.2,
+        "ticks": 6
+      },
+      {
+        "image": "art/axis/v3/frames/walk3-hd.webp",
+        "ppu": 5.3514,
+        "ground": 623.5,
+        "axis_x": 208.1,
+        "ticks": 6
+      },
+      {
+        "image": "art/axis/v3/frames/walk2-hd.webp",
+        "ppu": 5.3028,
+        "ground": 628.5,
+        "axis_x": 186.6,
+        "ticks": 6
+      },
+      {
+        "image": "art/axis/v3/frames/walk1-hd.webp",
+        "ppu": 5.3568,
+        "ground": 619.5,
+        "axis_x": 213.3,
+        "ticks": 6
+      }
+    ],
+    "41": [
+      {
+        "image": "art/axis/v3/frames/jump1-hd.webp",
+        "ppu": 5.2704,
+        "ground": 584.5,
+        "axis_x": 224.5,
+        "ticks": 10
+      },
+      {
+        "image": "art/axis/v3/frames/jump2-hd.webp",
+        "ppu": 5.3244,
+        "ground": 526.5,
+        "axis_x": 266.2,
+        "ticks": -1
+      }
+    ],
+    "42": [
+      {
+        "image": "art/axis/v3/frames/jump1-hd.webp",
+        "ppu": 5.2704,
+        "ground": 584.5,
+        "axis_x": 224.5,
+        "ticks": 10
+      },
+      {
+        "image": "art/axis/v3/frames/jump2-hd.webp",
+        "ppu": 5.3244,
+        "ground": 526.5,
+        "axis_x": 266.2,
+        "ticks": -1
+      }
+    ],
+    "43": [
+      {
+        "image": "art/axis/v3/frames/jump1-hd.webp",
+        "ppu": 5.2704,
+        "ground": 584.5,
+        "axis_x": 224.5,
+        "ticks": 10
+      },
+      {
+        "image": "art/axis/v3/frames/jump2-hd.webp",
+        "ppu": 5.3244,
+        "ground": 526.5,
+        "axis_x": 266.2,
+        "ticks": -1
+      }
+    ],
+    "44": [
+      {
+        "image": "art/axis/v3/frames/jump2-hd.webp",
+        "ppu": 5.3244,
+        "ground": 526.5,
+        "axis_x": 266.2,
+        "ticks": 6
+      },
+      {
+        "image": "art/axis/v3/frames/jump3-hd.webp",
+        "ppu": 5.2164,
+        "ground": 601.5,
+        "axis_x": 256.0,
+        "ticks": -1
+      }
+    ],
+    "45": [
+      {
+        "image": "art/axis/v3/frames/jump2-hd.webp",
+        "ppu": 5.3244,
+        "ground": 526.5,
+        "axis_x": 266.2,
+        "ticks": 6
+      },
+      {
+        "image": "art/axis/v3/frames/jump3-hd.webp",
+        "ppu": 5.2164,
+        "ground": 601.5,
+        "axis_x": 256.0,
+        "ticks": -1
+      }
+    ],
+    "46": [
+      {
+        "image": "art/axis/v3/frames/jump3-hd.webp",
+        "ppu": 5.2164,
+        "ground": 601.5,
+        "axis_x": 256.0,
+        "ticks": -1
+      }
+    ],
+    "100": [
+      {
+        "image": "art/axis/v3/frames/dash-hd.webp",
+        "ppu": 5.616,
+        "ground": 556.5,
+        "axis_x": 358.8,
+        "ticks": 3
+      },
+      {
+        "image": "art/axis/v3/frames/dash-b1.webp",
+        "ppu": 5.616,
+        "ground": 570.1,
+        "axis_x": 366.8,
+        "ticks": 3
+      },
+      {
+        "image": "art/axis/v3/frames/dash-b2.webp",
+        "ppu": 5.616,
+        "ground": 575.7,
+        "axis_x": 366.8,
+        "ticks": 3
+      },
+      {
+        "image": "art/axis/v3/frames/dash-b3.webp",
+        "ppu": 5.616,
+        "ground": 575.7,
+        "axis_x": 366.8,
+        "ticks": 4
+      },
+      {
+        "image": "art/axis/v3/frames/dash-b2.webp",
+        "ppu": 5.616,
+        "ground": 570.1,
+        "axis_x": 366.8,
+        "ticks": 3
+      },
+      {
+        "image": "art/axis/v3/frames/dash-b1.webp",
+        "ppu": 5.616,
+        "ground": 564.5,
+        "axis_x": 366.8,
+        "ticks": 3
+      }
+    ],
+    "180": [
+      {
+        "image": "art/axis/v3/frames/win1-hd.webp",
+        "ppu": 5.3298,
+        "ground": 629.5,
+        "axis_x": 148.1,
+        "ticks": 9
+      },
+      {
+        "image": "art/axis/v3/frames/win1-b1.webp",
+        "ppu": 5.3298,
+        "ground": 636.5,
+        "axis_x": 155.1,
+        "ticks": 9
+      },
+      {
+        "image": "art/axis/v3/frames/win1-b2.webp",
+        "ppu": 5.3298,
+        "ground": 636.5,
+        "axis_x": 155.1,
+        "ticks": 9
+      },
+      {
+        "image": "art/axis/v3/frames/win1-b3.webp",
+        "ppu": 5.3298,
+        "ground": 636.5,
+        "axis_x": 155.1,
+        "ticks": 11
+      },
+      {
+        "image": "art/axis/v3/frames/win1-b2.webp",
+        "ppu": 5.3298,
+        "ground": 636.5,
+        "axis_x": 155.1,
+        "ticks": 9
+      },
+      {
+        "image": "art/axis/v3/frames/win1-b1.webp",
+        "ppu": 5.3298,
+        "ground": 636.5,
+        "axis_x": 155.1,
+        "ticks": 9
+      }
+    ],
+    "181": [
+      {
+        "image": "art/axis/v3/frames/win2-hd.webp",
+        "ppu": 5.292,
+        "ground": 670.5,
+        "axis_x": 215.6,
+        "ticks": 9
+      },
+      {
+        "image": "art/axis/v3/frames/win2-b1.webp",
+        "ppu": 5.292,
+        "ground": 677.5,
+        "axis_x": 222.6,
+        "ticks": 9
+      },
+      {
+        "image": "art/axis/v3/frames/win2-b2.webp",
+        "ppu": 5.292,
+        "ground": 677.5,
+        "axis_x": 222.6,
+        "ticks": 9
+      },
+      {
+        "image": "art/axis/v3/frames/win2-b3.webp",
+        "ppu": 5.292,
+        "ground": 677.5,
+        "axis_x": 222.6,
+        "ticks": 11
+      },
+      {
+        "image": "art/axis/v3/frames/win2-b2.webp",
+        "ppu": 5.292,
+        "ground": 677.5,
+        "axis_x": 222.6,
+        "ticks": 9
+      },
+      {
+        "image": "art/axis/v3/frames/win2-b1.webp",
+        "ppu": 5.292,
+        "ground": 677.5,
+        "axis_x": 222.6,
+        "ticks": 9
+      }
+    ],
+    "182": [
+      {
+        "image": "art/axis/v3/frames/stand2-hd.webp",
+        "ppu": 5.3838,
+        "ground": 617.5,
+        "axis_x": 179.5,
+        "ticks": 6
+      },
+      {
+        "image": "art/axis/v3/frames/power-hd.webp",
+        "ppu": 4.5,
+        "ground": 511.8,
+        "axis_x": 237.5,
+        "reach": [
+          2.8,
+          -109.0,
+          47.2,
+          -38.7
+        ],
+        "ticks": 4
+      },
+      {
+        "image": "art/axis/v3/frames/power-hd.webp",
+        "ppu": 4.5,
+        "ground": 507.3,
+        "axis_x": 237.5,
+        "reach": [
+          2.8,
+          -109.0,
+          47.2,
+          -38.7
+        ],
+        "ticks": 4
+      },
+      {
+        "image": "art/axis/v3/frames/power-hd.webp",
+        "ppu": 4.5,
+        "ground": 511.8,
+        "axis_x": 237.5,
+        "reach": [
+          2.8,
+          -109.0,
+          47.2,
+          -38.7
+        ],
+        "ticks": 4
+      },
+      {
+        "image": "art/axis/v3/frames/power-hd.webp",
+        "ppu": 4.5,
+        "ground": 507.3,
+        "axis_x": 237.5,
+        "reach": [
+          2.8,
+          -109.0,
+          47.2,
+          -38.7
+        ],
+        "ticks": 4
+      },
+      {
+        "image": "art/axis/v3/frames/power-hd.webp",
+        "ppu": 4.5,
+        "ground": 511.8,
+        "axis_x": 237.5,
+        "reach": [
+          2.8,
+          -109.0,
+          47.2,
+          -38.7
+        ],
+        "ticks": 4
+      },
+      {
+        "image": "art/axis/v3/frames/power-hd.webp",
+        "ppu": 4.5,
+        "ground": 507.3,
+        "axis_x": 237.5,
+        "reach": [
+          2.8,
+          -109.0,
+          47.2,
+          -38.7
+        ],
+        "ticks": 4
+      },
+      {
+        "image": "art/axis/v3/frames/power-hd.webp",
+        "ppu": 4.5,
+        "ground": 511.8,
+        "axis_x": 237.5,
+        "reach": [
+          2.8,
+          -109.0,
+          47.2,
+          -38.7
+        ],
+        "ticks": 4
+      },
+      {
+        "image": "art/axis/v3/frames/power-hd.webp",
+        "ppu": 4.5,
+        "ground": 507.3,
+        "axis_x": 237.5,
+        "reach": [
+          2.8,
+          -109.0,
+          47.2,
+          -38.7
+        ],
+        "ticks": 4
+      },
+      {
+        "image": "art/axis/v3/frames/power-hd.webp",
+        "ppu": 4.5,
+        "ground": 511.8,
+        "axis_x": 237.5,
+        "reach": [
+          2.8,
+          -109.0,
+          47.2,
+          -38.7
+        ],
+        "ticks": 4
+      },
+      {
+        "image": "art/axis/v3/frames/power-hd.webp",
+        "ppu": 4.5,
+        "ground": 507.3,
+        "axis_x": 237.5,
+        "reach": [
+          2.8,
+          -109.0,
+          47.2,
+          -38.7
+        ],
+        "ticks": 4
+      },
+      {
+        "image": "art/axis/v3/frames/taunt-hd.webp",
+        "ppu": 5.589,
+        "ground": 633.5,
+        "axis_x": 196.6,
+        "ticks": 34
+      },
+      {
+        "image": "art/axis/v3/frames/win3-hd.webp",
+        "ppu": 5.3622,
+        "ground": 629.5,
+        "axis_x": 158.9,
+        "ticks": -1
+      }
+    ],
+    "195": [
+      {
+        "image": "art/axis/v3/frames/guard-hd.webp",
+        "ppu": 5.3028,
+        "ground": 610.5,
+        "axis_x": 206.2,
+        "ticks": 3
+      },
+      {
+        "image": "art/axis/v3/frames/power-hd.webp",
+        "ppu": 4.5,
+        "ground": 507.3,
+        "axis_x": 237.5,
+        "reach": [
+          2.8,
+          -109.0,
+          47.2,
+          -38.7
+        ],
+        "ticks": 3
+      },
+      {
+        "image": "art/axis/v3/frames/power-hd.webp",
+        "ppu": 4.5,
+        "ground": 511.8,
+        "axis_x": 237.5,
+        "reach": [
+          2.8,
+          -109.0,
+          47.2,
+          -38.7
+        ],
+        "ticks": 3
+      }
+    ],
+    "196": [
+      {
+        "image": "art/axis/v3/frames/power-hd.webp",
+        "ppu": 4.5,
+        "ground": 511.8,
+        "axis_x": 237.5,
+        "reach": [
+          2.8,
+          -109.0,
+          47.2,
+          -38.7
+        ],
+        "ticks": 3
+      },
+      {
+        "image": "art/axis/v3/frames/power-hd.webp",
+        "ppu": 4.5,
+        "ground": 507.3,
+        "axis_x": 237.5,
+        "reach": [
+          2.8,
+          -109.0,
+          47.2,
+          -38.7
+        ],
+        "ticks": 3
+      }
+    ],
+    "5300": [
+      {
+        "image": "art/axis/v3/frames/dizzy-hd.webp",
+        "ppu": 5.4162,
+        "ground": 613.5,
+        "axis_x": 170.5,
+        "tilt": 2.0,
+        "ticks": 9
+      },
+      {
+        "image": "art/axis/v3/frames/dizzy-hd.webp",
+        "ppu": 5.4162,
+        "ground": 613.5,
+        "axis_x": 170.5,
+        "ticks": 7
+      },
+      {
+        "image": "art/axis/v3/frames/dizzy-hd.webp",
+        "ppu": 5.4162,
+        "ground": 613.5,
+        "axis_x": 170.5,
+        "tilt": -2.0,
+        "ticks": 9
+      },
+      {
+        "image": "art/axis/v3/frames/dizzy-hd.webp",
+        "ppu": 5.4162,
+        "ground": 613.5,
+        "axis_x": 170.5,
+        "ticks": 7
+      }
+    ]
+  }
 }
