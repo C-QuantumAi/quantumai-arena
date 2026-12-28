@@ -42,6 +42,14 @@ brawl.cfg = {
 	hazards = true,
 }
 
+-- a name that is too long loses its title or surname, never half a word: GOLIATH, LIOR, THEODORE, MICHAEL
+local function shortName(nm, max)
+	if #nm <= max then return nm end
+	local s = nm:gsub(' [Tt][Hh][Ee] .*$', ''):gsub(' [Bb][Ee][Nn] .*$', '')
+	if #s > max then s = s:gsub('^[Tt][Hh][Ee] ', ''):gsub('^[Aa]rchangel ', ''):gsub('^[Gg]eneral ', ''):gsub('^[Pp]haraoh ', ''):gsub('^[Kk]ing ', '') end
+	return #s > max and s:sub(1, max) or s
+end
+
 local function stageName(i)
 	if i == 0 then return 'Random' end
 	return (STAGES[i] or STAGES[1]).name
@@ -327,6 +335,9 @@ function brawl.fighterSelect()
 		if ok and s then selBg = animNew(s, '0,1, 0,0, -1') end
 	end
 	local L = SS.layout(n + 1)                    -- fighters, then Random last (like the select screen)
+	-- the help line stands under the strip (y 226-233): a strip that reaches further down moves up to clear it
+	local low = L.y0 + math.min(L.rows, L.totalRows) * L.pitch - L.gap
+	if low > 220 then L.y0, L.bottom = L.y0 - (low - 220), L.bottom - (low - 220) end      -- (faces reach about 5 below their cell)
 	local function toCell(f) return f == 0 and n + 1 or f end
 	local function toFighter(k) return k == n + 1 and 0 or k end
 	local focus, pl = 'panels', 1
@@ -387,7 +398,7 @@ function brawl.fighterSelect()
 				box(x, y + PH - 13, PW, 13, 8, 10, 18)
 				local f = r[s.fighter]
 				local nm = s.fighter == 0 and 'RANDOM' or (f and f.name or '')
-				if #nm > 18 then nm = nm:sub(1, 17) .. '.' end
+				nm = shortName(nm, 18)
 				say(FS.c, string.upper(nm), x + PW / 2, y + PH - 3.5, .26, 255, 255, 255)
 			end
 			if here then
@@ -442,9 +453,9 @@ function brawl.fighterSelect()
 		end
 		SS.scrollbar(L, box)
 		if focus == 'grid' then
-			say(FS.c, 'Arrows: choose   ·   Enter or Cross/A: pick for P' .. pl .. '   ·   Esc or B/Circle: back', W / 2, 231, .22, 150, 170, 200)
+			say(FS.c, 'Arrows: choose   ·   Enter or Cross/A: pick for P' .. pl .. '   ·   Esc or B/Circle: back', W / 2, 235, .22, 190, 205, 230)
 		else
-			say(FS.c, 'Left/Right: player   ·   Up/Down: Human, CPU, Off   ·   Enter or Cross/A: choose fighter   ·   Esc or B/Circle: back', W / 2, 231, .22, 150, 170, 200)
+			say(FS.c, 'Left/Right: player   ·   Up/Down: Human, CPU, Off   ·   Enter or Cross/A: choose fighter   ·   Esc or B/Circle: back', W / 2, 235, .22, 190, 205, 230)
 		end
 		bgDraw(bg.BGDef, 1)
 		refresh()
@@ -781,7 +792,7 @@ hook.add('loop', 'arena.brawl.hud', function()
 			local ps = st.players and st.players[s.p]
 			local x = x0 + (i - 1) * w
 			local col = COLORS[s.a.slot]
-			draw(hud.name[i], 'P' .. s.a.slot .. '  ' .. s.a.name:upper():sub(1, 12), x, 209, col[1], col[2], col[3], .3)
+			draw(hud.name[i], 'P' .. s.a.slot .. '  ' .. shortName(s.a.name, 13):upper(), x, 209, col[1], col[2], col[3], .3)
 			if ps then
 				if ps.out then
 					draw(hud.pct[i], 'OUT', x, 228, 130, 136, 150, .42)
