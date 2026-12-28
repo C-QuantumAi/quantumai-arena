@@ -1405,7 +1405,7 @@ value = 1122
 [State 1110, held]
 type = TargetBind
 trigger1 = AnimElemTime(2) >= 0 && AnimElemTime(3) < 0
-pos = 2, -66
+pos = 2, -LIFT_AT
 
 [State 1110, ground shakes]
 type = EnvShake
@@ -1421,7 +1421,7 @@ postype = p1
 pos = 52, 0
 sprpriority = 4
 ownpal = 1
-""" if s2.get("lift") else """[State 1110, bind]
+""".replace("LIFT_AT", str(s2.get("lift_at", 66))) if s2.get("lift") else """[State 1110, bind]
 type = TargetBind
 trigger1 = 1
 pos = 22, 0
@@ -1591,6 +1591,59 @@ x = -1
 
 """ for k in range(3))
         o.append(f"""; ── Special 4: {s4['name']} (rifle: a 3-round burst) ─────────────────────
+[Statedef 1300]
+type = S
+movetype = A
+physics = S
+juggle = 3
+velset = 0,0
+ctrl = 0
+anim = 1300
+poweradd = 45
+sprpriority = 2
+
+{shots}[State 1300, end]
+type = ChangeState
+trigger1 = AnimTime = 0
+value = 0
+ctrl = 1
+
+""")
+        s4 = None
+    if s4 and s4.get("kind") == "fan":        # three arrows off one string: high, straight and low
+        ox, oy = s4.get("hand", [34, round(H * 0.6)])
+        shots = "".join(f"""[State 1300, arrow {k + 1}]
+type = Projectile
+trigger1 = AnimElem = 3
+projid = 1300
+projanim = 1250
+projhitanim = 3192
+projremanim = 3192
+projpriority = 1
+projangle = {ang}
+offset = {shot_x(ox)}, -{oy}
+velocity = {vx}, {vy}
+projremovetime = 90
+attr = S, SP
+damage = {round(34 * a)}, 3
+animtype = Medium
+guardflag = MA
+hitflag = MAF
+priority = 4, Hit
+pausetime = 0, 8
+sparkno = S3194
+sparkxy = 0, 0
+hitsound = S5, 1
+guardsound = S6, 0
+ground.type = High
+ground.hittime = 15
+ground.velocity = -4
+air.velocity = -2.5, -4
+air.fall = 1
+projshadow = 0
+
+""" for k, (vx, vy, ang) in enumerate(((7.4, -1.9, 14.4), (7.7, 0, 0), (7.5, 1.25, -9.5))))
+        o.append(f"""; ── Special 4: {s4['name']} (three arrows in a fan) ─────────────────────
 [Statedef 1300]
 type = S
 movetype = A
@@ -3485,6 +3538,30 @@ ownpal = 1
         ex("the volley", "AnimElem = 10", 3440, "10, 0 - ifelse(NumTarget > 0, (Target, Pos Y), 0)", extra="scale = 1.15, 1.15\nremovetime = -2"); ex("ground", "AnimElem = 12", 3230, "30, 0 - Pos Y", postype="p1", extra="scale = 1.7, 1.3")
         raw("[State 3110, volley shake]\ntype = EnvShake\ntrigger1 = AnimElemTime(10) = 4\ntime = 34\nampl = 5")
         raw("[State 3110, volley sound]\ntype = PlaySnd\ntrigger1 = AnimElemTime(10) >= 3 && AnimElemTime(10) <= 21 && (AnimElemTime(10) % 6) = 3\nvalue = S5, 1")
+    elif style == "babel":          # Nimrod — The Tower Falls: spear cuts, arrows from above, then the tower comes down
+        for i in range(1, 9): ex(f"cut {i}", f"AnimElem = {i}", 3200, f"0, -{H // 2 + (i % 3) * 9}", extra=f"facing = {1 if i % 2 else -1}\nscale = {.8 + (i % 3) * .12:.2f}, {.8 + (i % 3) * .12:.2f}")
+        ex("the tower falls", "AnimElem = 10", 3440, "6, 0 - ifelse(NumTarget > 0, (Target, Pos Y), 0)", extra="scale = 1.2, 1.2\nremovetime = -2"); ex("ground", "AnimElem = 12", 3230, "30, 0 - Pos Y", postype="p1", extra="scale = 1.9, 1.4")
+        raw("[State 3110, tower shake]\ntype = EnvShake\ntrigger1 = AnimElemTime(10) = 3\ntime = 46\nampl = 7")
+        raw("[State 3110, brick sound]\ntype = PlaySnd\ntrigger1 = AnimElemTime(10) >= 3 && AnimElemTime(10) <= 27 && (AnimElemTime(10) % 6) = 3\nvalue = S5, 2")
+    elif style == "elah":           # Goliath — Valley of Elah: each blow of the spear shakes the valley, then the hillside comes down
+        for i in (3, 6, 8):
+            ex(f"quake {i}", f"AnimElem = {i}", 3230, "40, 0", postype="p1", extra="scale = 1.25, 1.1")
+            raw(f"[State 3110, blow {i}]\ntype = EnvShake\ntrigger1 = AnimElem = {i}\ntime = 14\nampl = 7")
+        ex("the hillside", "AnimElem = 10", 3440, "6, 0 - ifelse(NumTarget > 0, (Target, Pos Y), 0)", extra="scale = 1.25, 1.25\nremovetime = -2"); ex("great quake", "AnimElem = 12", 3230, "30, 0 - Pos Y", postype="p1", extra="scale = 2.2, 1.6")
+        raw("[State 3110, rock shake]\ntype = EnvShake\ntrigger1 = AnimElemTime(10) = 3\ntime = 48\nampl = 9")
+        raw("[State 3110, rock sound]\ntype = PlaySnd\ntrigger1 = AnimElemTime(10) >= 3 && AnimElemTime(10) <= 27 && (AnimElemTime(10) % 6) = 3\nvalue = S5, 2")
+    elif style == "star":           # David — Shield of David: golden cuts, a launch, and the star is drawn round the opponent and bursts
+        for i in range(1, 9): ex(f"arc {i}", f"AnimElem = {i}", 3210, f"0, -{H // 2 + (i % 3) * 8}", extra=f"facing = {1 if i % 2 else -1}\nvfacing = {1 if i % 3 else -1}")
+        ex("the star", "AnimElem = 8", 3440, f"0, -{round(H * .75)}", extra="scale = 1.2, 1.2\nremovetime = -2"); ex("ground", "AnimElem = 12", 3230, "30, 0 - Pos Y", postype="p1", extra="scale = 1.8, 1.35")
+        for k, x in enumerate((-34, 0, 34)): ex(f"embers {k}", "AnimElem = 12", 3292, f"{x}, -14", extra="scale = 1.5, 1.5")
+        raw("[State 3110, gold]\ntype = AllPalFX\ntrigger1 = AnimElem = 11\ntime = 10\nadd = 60, 44, 6\nmul = 256, 246, 214")
+        raw("[State 3110, star shake]\ntype = EnvShake\ntrigger1 = AnimElem = 12\ntime = 28\nampl = 7")
+    elif style == "sea":            # Moses — The Sea Closes: lightning on his blows, then the water that stood on either side falls in
+        for i in (3, 6): ex(f"bolt {i}", f"AnimElem = {i}", 3220, "0, 0"); raw(f"[State 3110, bolt sound {i}]\ntype = PlaySnd\ntrigger1 = AnimElem = {i}\nvalue = S5, 2")
+        for i in (1, 2, 4, 5, 7, 8): ex(f"spark {i}", f"AnimElem = {i}", 3194, f"0, -{H // 2}", extra="scale = .8, .8")
+        ex("the sea", "AnimElem = 9", 3440, "0, 0 - ifelse(NumTarget > 0, (Target, Pos Y), 0)", extra="scale = 1.35, 1.35\nremovetime = -2"); ex("ground", "AnimElem = 12", 3230, "30, 0 - Pos Y", postype="p1", extra="scale = 1.7, 1.3")
+        raw("[State 3110, deep water]\ntype = AllPalFX\ntrigger1 = AnimElem = 9\ntime = 40\nadd = -10, 12, 26\nmul = 200, 232, 256")
+        raw("[State 3110, sea shake]\ntype = EnvShake\ntrigger1 = AnimElemTime(9) = 14\ntime = 40\nampl = 8")
     elif style == "quake":          # Bulwark — Total Lockout: every hammer slam quakes the ground
         for i in (3, 6, 8):
             ex(f"quake {i}", f"AnimElem = {i}", 3230, "40, 0", postype="p1")
@@ -3672,6 +3749,7 @@ ALT_THEMES = {   # fighter id: three entrances (the first is the signature one);
     "uriel": ["aura", "hero", "holy"], "metatron": ["glyph", "holy", "digital"],
     "lilith": ["witch", "shadow", "hellfire"], "cain": ["shadow", "hero", "aura"],
     "noah": ["vault", "lightning", "aura"], "ramses": ["aura", "blades", "holy"], "titus": ["blades", "vault", "hero"],
+    "nimrod": ["vault", "blades", "lion"], "moses": ["holy", "lightning", "aura"], "david": ["lion", "holy", "blades"], "goliath": ["vault", "aura", "blades"],
 }
 
 RIVALS = {   # fighter id -> in-game names of the fighters it has a rival intro against
@@ -3693,6 +3771,12 @@ RIVALS["titus"] = ["Yosef ben Ephraim", "Pharaoh Ramses"]
 RIVALS["ramses"] += ["General Titus"]
 RIVALS["yosef"] += ["General Titus"]
 RIVALS["israel"] += ["Pharaoh Ramses"]
+RIVALS["nimrod"] = ["Noah"]
+RIVALS["noah"] += ["King Nimrod"]
+RIVALS["moses"] = ["Pharaoh Ramses"]
+RIVALS["ramses"] += ["Moses"]
+RIVALS["david"] = ["Goliath The Philistine"]
+RIVALS["goliath"] = ["King David"]
 RIVALS["satan"] += ["Archangel Michael", "Metatron"]
 RIVALS["nephilim"] += ["Archangel Gabriel", "Noah"]
 RIVALS["angel"] += ["Archangel Raphael"]
@@ -4492,7 +4576,8 @@ FINISHER_STYLE_DESC = {"phase": "rush: a storm of X-cuts, then root access", "pl
                        "walls": "unblockable grab: slams that shake the walls, then the walls come down",
                        "hellfire": "unblockable grab: slams that split the ground and loose hellfire",
                        "soul": "rush: eight gashes, then shadow talons; every hit steals life", "stunt": "rush: pyrotechnics on every hit, then the big explosion", "blades": "rush: charged knife cuts, then a final cross", "mark": "rush: seven cuts, a launch, then the mark is branded into the ground",
-                       "flood": "unblockable grab: hammer blows, then the flood rolls over the opponent", "sun": "rush: golden cuts, a launch, then the sun comes down", "legion": "rush: eight cuts, then the javelins of the legion rain down"}
+                       "flood": "unblockable grab: hammer blows, then the flood rolls over the opponent", "sun": "rush: golden cuts, a launch, then the sun comes down", "legion": "rush: eight cuts, then the javelins of the legion rain down",
+                       "babel": "rush: spear cuts, then the tower comes down on the opponent", "elah": "unblockable grab: spear blows that shake the ground, then the hillside comes down", "star": "rush: golden cuts, a launch, then a star of light bursts", "sea": "rush: staff, serpent and lightning, then the sea closes over the opponent"}
 FINISHER_DESC = {"balanced": "rush, 10-hit cinematic", "grappler": "unblockable grab, 10-hit cinematic",
                  "zoner": "10-hit full-screen beam", "rushdown": "rush, 10-hit cinematic"}
 
@@ -4604,12 +4689,15 @@ def _cutin(which, acc, spec):
         por = I.open(os.path.join(root, spec["art"]["portrait"])).convert("RGBA")
         a = np.array(por.getchannel("A")); rows = np.where(a.max(axis=1) > 40)[0]
         top = int(rows.min()) if len(rows) else 0
+        at = spec["art"].get("head")        # [x, y, width] of the head in the portrait, for fighters whose weapon stands higher or wider than they do
+        if at: top = max(0, at[1] - 8)
         head = por.crop((0, top, por.width, min(por.height, top + int(por.height * 0.42))))
         sc = Hh * 1.12 / head.height
         head = head.resize((int(head.width * sc), int(head.height * sc)), I.LANCZOS)
         ah = np.array(head.getchannel("A")).astype(float)
         cols = ah[: int(head.height * 0.45)].sum(axis=0)
         cxh = int((cols * np.arange(len(cols))).sum() / max(1, cols.sum()))
+        if at: cxh = int((at[0] + at[2] / 2) * sc)
         px = int(W * 0.30) - cxh
         lay = I.new("RGBA", (W, Hh), (0, 0, 0, 0)); lay.paste(head, (px, int(-Hh * 0.04)), head)
         fade = I.new("L", (W, Hh), 0); fd = D.Draw(fade)

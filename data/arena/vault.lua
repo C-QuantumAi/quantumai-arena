@@ -55,6 +55,10 @@ vault.FIGHTERS = {
 	{ id = 'noah', name = 'Noah' },
 	{ id = 'ramses', name = 'Pharaoh Ramses' },
 	{ id = 'titus', name = 'General Titus' },
+	{ id = 'nimrod', name = 'King Nimrod' },
+	{ id = 'moses', name = 'Moses' },
+	{ id = 'david', name = 'King David' },
+	{ id = 'goliath', name = 'Goliath The Philistine' },
 }
 -- look ids match charforge SKINS / EDITION_FX (0 Plain, 1 QuantumAI Edition, 2 Divine Edition, 7 own NFT)
 vault.SKINS = {

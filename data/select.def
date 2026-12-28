@@ -24,6 +24,10 @@ cain, stages/cain.def, order=3
 noah, stages/ark.def, order=3
 ramses, stages/egypt.def, order=3
 titus, stages/coliseum.def, order=3
+nimrod, stages/babylon.def, order=3
+moses, stages/redsea.def, order=3
+david, stages/third-heights/third-heights.def, order=3
+goliath, stages/jericho.def, order=3
 randomselect
 
 [ExtraStages]
@@ -55,7 +59,7 @@ survival.maxmatches = 0,0,0,0,0,0,0,0,0,0
 arcade.ratiomatches = 1,0,0,0
 
 [StoryMode]
-; Story Tower: nineteen chapters, a different fighter in each (data/arena/tower.lua)
+; Story Tower: twenty-two chapters, a different fighter in each (data/arena/tower.lua)
 name = tower
 displayname = The Tower
 path = data/arena/tower.lua

@@ -1,0 +1,1500 @@
+{
+  "id": "nimrod",
+  "name": "King Nimrod",
+  "displayname": "KING NIMROD",
+  "author": "QuantumAI",
+  "archetype": "balanced",
+  "bio": "The mighty hunter, first of the kings, who taught men to bake brick and told them the sky was only the next floor. He fights with a war spear and a horn bow, and he has never missed anything that walks.",
+  "style": {
+    "body": [
+      86,
+      34,
+      38,
+      255
+    ],
+    "trim": [
+      196,
+      150,
+      70,
+      255
+    ],
+    "skin": [
+      196,
+      136,
+      98,
+      255
+    ],
+    "accent": [
+      240,
+      168,
+      64,
+      255
+    ],
+    "build": "heavy"
+  },
+  "rig": "art/israel/rig-v2.json",
+  "stats": {
+    "life": 1145,
+    "attack": 117,
+    "defence": 112,
+    "back": 14,
+    "front": 16,
+    "height": 106,
+    "walk": 2.7,
+    "run": 5.7,
+    "jump": 8.5,
+    "airjumps": 1
+  },
+  "moves": {
+    "special1": {
+      "name": "Mighty Hunter",
+      "kind": "projectile",
+      "speed": 7.6,
+      "hand": [
+        62,
+        98
+      ],
+      "desc": "a hunting arrow"
+    },
+    "special2": {
+      "name": "Lion's Leap",
+      "desc": "leaping spear dive"
+    },
+    "super": {
+      "name": "Before the Lord"
+    },
+    "special3": {
+      "name": "Beast Charge",
+      "kind": "lunge",
+      "desc": "spear charge, goes through projectiles"
+    },
+    "combo": {
+      "name": "Land of Shinar"
+    },
+    "finisher": {
+      "name": "The Tower Falls"
+    },
+    "special4": {
+      "name": "Snare of Shinar",
+      "kind": "fan",
+      "hand": [
+        62,
+        98
+      ],
+      "desc": "three arrows in a fan"
+    }
+  },
+  "quotes": [
+    "I have hunted everything that walks. You were not the hardest.",
+    "One more course of brick, and even the sky will be mine.",
+    "Run. It is more interesting when they run."
+  ],
+  "finisher_style": "babel",
+  "theme": "vault",
+  "themes": [
+    "vault",
+    "blades",
+    "lion"
+  ],
+  "paint": {
+    "orb": "huntarrow",
+    "orb_box": [
+      -18,
+      -8,
+      22,
+      10
+    ],
+    "mark": "babel"
+  },
+  "finisher_end": true,
+  "art": {
+    "portrait": "art/nimrod/portrait.png",
+    "face": "art/nimrod/face.png",
+    "source": "art/nimrod/source.jpg",
+    "sprites": "in-fight sprites drawn frame by frame from the pose sheets in art/nimrod/v3/"
+  },
+  "rig_boxes": true,
+  "rig_out": 4.5,
+  "drawn": {
+    "5-0,188-0,191-13": {
+      "image": "art/nimrod/v3/stand1.webp",
+      "ppu": 4.889,
+      "ground": 651.5,
+      "axis_x": 265.0
+    },
+    "5-1,12-1,47-1,188-1,186-3,190-4,193-15,191-14,5005-2,5015-2,5200-3,5900": {
+      "image": "art/nimrod/v3/stand2.webp",
+      "ppu": 4.8157,
+      "ground": 624.5,
+      "axis_x": 280.7
+    },
+    "6,10,12-0,40-0,47-0,193-14,197-2,400-0,400-2,410-0,410-2,420-2,430-0,430-2,440-0,440-2,1100-2,3000-7,5120-3,5200-2": {
+      "image": "art/nimrod/v3/crouch.webp",
+      "ppu": 4.8646,
+      "ground": 558.5,
+      "axis_x": 273.6
+    },
+    "40-1,154,155,187,610-0,1100-0": {
+      "image": "art/nimrod/v3/jump1.webp",
+      "ppu": 4.8792,
+      "ground": 610.5,
+      "axis_x": 264.5
+    },
+    "105": {
+      "image": "art/nimrod/v3/jump3.webp",
+      "ppu": 4.8059,
+      "ground": 626.5,
+      "axis_x": 260.5,
+      "tilt": 6.0
+    },
+    "120,130,131,710": {
+      "image": "art/nimrod/v3/guard.webp",
+      "ppu": 4.8548,
+      "ground": 643.5,
+      "axis_x": 228.4
+    },
+    "140": {
+      "image": "art/nimrod/v3/guardlow.webp",
+      "ppu": 4.8303,
+      "ground": 500.5,
+      "axis_x": 212.4
+    },
+    "150": {
+      "image": "art/nimrod/v3/guard.webp",
+      "ppu": 4.8548,
+      "ground": 643.5,
+      "axis_x": 228.4,
+      "tilt": 5.0
+    },
+    "151": {
+      "image": "art/nimrod/v3/guard.webp",
+      "ppu": 4.8548,
+      "ground": 643.5,
+      "axis_x": 228.4,
+      "tilt": 2.0
+    },
+    "152": {
+      "image": "art/nimrod/v3/guardlow.webp",
+      "ppu": 4.8303,
+      "ground": 500.5,
+      "axis_x": 212.4,
+      "tilt": 5.0
+    },
+    "153": {
+      "image": "art/nimrod/v3/guardlow.webp",
+      "ppu": 4.8303,
+      "ground": 500.5,
+      "axis_x": 212.4,
+      "tilt": 2.0
+    },
+    "170,175": {
+      "image": "art/nimrod/v3/frames/timeover-hd.webp",
+      "ppu": 4.5,
+      "ground": 671.5,
+      "axis_x": 216.3
+    },
+    "186-0,186-2,190-3,700,1200-3": {
+      "image": "art/nimrod/v3/enter2.webp",
+      "ppu": 4.6494,
+      "ground": 598.5,
+      "axis_x": 228.2,
+      "reach": [
+        16,
+        -102.1,
+        81.8,
+        -61.2
+      ]
+    },
+    "186-1": {
+      "image": "art/nimrod/v3/win1.webp",
+      "ppu": 4.5859,
+      "ground": 636.5,
+      "axis_x": 245.8
+    },
+    "190-0,3110-12": {
+      "image": "art/nimrod/v3/frames/final-hd.webp",
+      "ppu": 4.5,
+      "ground": 568.8,
+      "axis_x": 253.1,
+      "reach": [
+        16,
+        -126.4,
+        46.0,
+        0.4
+      ]
+    },
+    "190-1,5120-2,5200-1": {
+      "image": "art/nimrod/v3/getup.webp",
+      "ppu": 4.9477,
+      "ground": 599.1,
+      "axis_x": 288.4
+    },
+    "190-2": {
+      "image": "art/nimrod/v3/win2.webp",
+      "ppu": 4.5761,
+      "ground": 702.5,
+      "axis_x": 360.4
+    },
+    "192,610-1,1100-1": {
+      "image": "art/nimrod/v3/frames/airh-hd.webp",
+      "ppu": 4.5,
+      "ground": 553.4,
+      "axis_x": 234.7,
+      "reach": [
+        15.3,
+        -78.0,
+        77.1,
+        -8.4
+      ]
+    },
+    "193-0,193-8,193-4": {
+      "image": "art/nimrod/v3/walk1.webp",
+      "ppu": 4.8792,
+      "ground": 632.5,
+      "axis_x": 284.4
+    },
+    "193-3,193-7,193-11": {
+      "image": "art/nimrod/v3/walk4.webp",
+      "ppu": 4.8743,
+      "ground": 638.5,
+      "axis_x": 264.2
+    },
+    "193-6,193-2,193-10": {
+      "image": "art/nimrod/v3/walk3.webp",
+      "ppu": 4.9086,
+      "ground": 633.5,
+      "axis_x": 279.1
+    },
+    "193-9,193-1,193-5": {
+      "image": "art/nimrod/v3/walk2.webp",
+      "ppu": 4.8743,
+      "ground": 642.5,
+      "axis_x": 274.2
+    },
+    "193-12,3000-0,3100-0,191-1,191-3,191-5,191-7,191-9,191-11": {
+      "image": "art/nimrod/v3/frames/power-hd.webp",
+      "ppu": 4.5,
+      "ground": 634.0,
+      "axis_x": 336.0,
+      "reach": [
+        -13.3,
+        -140.9,
+        60.7,
+        -44.8
+      ]
+    },
+    "193-13,220-2,3000-3,3110-2,3110-7": {
+      "image": "art/nimrod/v3/hp2.webp",
+      "ppu": 5.0014,
+      "ground": 611.5,
+      "axis_x": 240.4,
+      "reach": [
+        16,
+        -99.8,
+        113.5,
+        -71.1
+      ]
+    },
+    "194,1200-1,3100-2": {
+      "image": "art/nimrod/v3/frames/rush-hd.webp",
+      "ppu": 4.5,
+      "ground": 502.1,
+      "axis_x": 276.1,
+      "reach": [
+        16,
+        -72.7,
+        102.7,
+        -58.4
+      ]
+    },
+    "197-0,197-1,1200-0,3100-1": {
+      "image": "art/nimrod/v3/dash.webp",
+      "ppu": 4.9232,
+      "ground": 583.5,
+      "axis_x": 271.9
+    },
+    "200-0,200-1,200-3": {
+      "image": "art/nimrod/v3/lp1.webp",
+      "ppu": 4.8254,
+      "ground": 622.5,
+      "axis_x": 301.0
+    },
+    "200-2,3000-1,3110-0": {
+      "image": "art/nimrod/v3/lp2.webp",
+      "ppu": 4.7766,
+      "ground": 600.5,
+      "axis_x": 258.9,
+      "reach": [
+        16,
+        -101.2,
+        103.3,
+        -81.7
+      ]
+    },
+    "210-0,210-1,210-3": {
+      "image": "art/nimrod/v3/mp1.webp",
+      "ppu": 4.8206,
+      "ground": 622.5,
+      "axis_x": 330.3
+    },
+    "210-2,3000-2,3110-1,3110-6": {
+      "image": "art/nimrod/v3/mp2.webp",
+      "ppu": 4.7521,
+      "ground": 595.5,
+      "axis_x": 218.7,
+      "reach": [
+        16,
+        -88.5,
+        86.9,
+        -41.5
+      ]
+    },
+    "220-0,220-1": {
+      "image": "art/nimrod/v3/hp1.webp",
+      "ppu": 4.8988,
+      "ground": 621.5,
+      "axis_x": 355.7
+    },
+    "220-3,260-3,3100-4": {
+      "image": "art/nimrod/v3/hp3.webp",
+      "ppu": 5.0112,
+      "ground": 640.5,
+      "axis_x": 266.5
+    },
+    "230-0,230-1,230-3,270-0,1000-0,1300-0": {
+      "image": "art/nimrod/v3/lk1.webp",
+      "ppu": 4.6641,
+      "ground": 615.5,
+      "axis_x": 176.5
+    },
+    "230-2,1000-1": {
+      "image": "art/nimrod/v3/lk2.webp",
+      "ppu": 4.6543,
+      "ground": 679.5,
+      "axis_x": 157.1,
+      "reach": [
+        16,
+        -108.2,
+        65.5,
+        -94.9
+      ]
+    },
+    "240-0,240-1,240-3": {
+      "image": "art/nimrod/v3/mk1.webp",
+      "ppu": 4.6641,
+      "ground": 680.5,
+      "axis_x": 157.4
+    },
+    "240-2,1000-2,1300-2,1300-3": {
+      "image": "art/nimrod/v3/mk2.webp",
+      "ppu": 4.6592,
+      "ground": 678.5,
+      "axis_x": 228.7,
+      "reach": [
+        16,
+        -112.9,
+        73.2,
+        -85.3
+      ]
+    },
+    "250-0,250-1,270-1": {
+      "image": "art/nimrod/v3/hk1.webp",
+      "ppu": 4.7032,
+      "ground": 617.5,
+      "axis_x": 139.5
+    },
+    "250-2,270-2,3000-4,3110-4": {
+      "image": "art/nimrod/v3/hk2.webp",
+      "ppu": 4.6886,
+      "ground": 602.5,
+      "axis_x": 206.2,
+      "reach": [
+        16,
+        -128.5,
+        70.6,
+        -73.3
+      ]
+    },
+    "250-3,270-3,1000-3,1300-4": {
+      "image": "art/nimrod/v3/hk3.webp",
+      "ppu": 4.713,
+      "ground": 618.5,
+      "axis_x": 149.4
+    },
+    "260-0": {
+      "image": "art/nimrod/v3/frames/proj1-hd.webp",
+      "ppu": 4.5,
+      "ground": 569.0,
+      "axis_x": 336.0
+    },
+    "260-1": {
+      "image": "art/nimrod/v3/frames/proj1-hd.webp",
+      "ppu": 4.5,
+      "ground": 569.0,
+      "axis_x": 336.0,
+      "tilt": -5.0
+    },
+    "260-2": {
+      "image": "art/nimrod/v3/frames/rise2-hd.webp",
+      "ppu": 4.5,
+      "ground": 490.0,
+      "axis_x": 234.7,
+      "reach": [
+        16,
+        -41.4,
+        81.2,
+        -2.5
+      ]
+    },
+    "400-1,3110-3": {
+      "image": "art/nimrod/v3/frames/clp-hd.webp",
+      "ppu": 4.5,
+      "ground": 516.4,
+      "axis_x": 253.1,
+      "reach": [
+        16,
+        -67.7,
+        83.2,
+        -53.4
+      ]
+    },
+    "410-1": {
+      "image": "art/nimrod/v3/frames/clp-hd.webp",
+      "ppu": 4.5,
+      "ground": 516.4,
+      "axis_x": 253.1,
+      "tilt": -4.0,
+      "reach": [
+        16,
+        -67.7,
+        83.2,
+        -53.4
+      ]
+    },
+    "420-0,3110-8": {
+      "image": "art/nimrod/v3/frames/upper1-hd.webp",
+      "ppu": 4.5,
+      "ground": 484.4,
+      "axis_x": 276.1
+    },
+    "420-1,3000-5,3110-9": {
+      "image": "art/nimrod/v3/frames/upper2-hd.webp",
+      "ppu": 4.5,
+      "ground": 720.4,
+      "axis_x": 322.2,
+      "reach": [
+        -4.1,
+        -160.1,
+        59.3,
+        -58
+      ]
+    },
+    "430-1,440-1,450-1": {
+      "image": "art/nimrod/v3/frames/sweep2-hd.webp",
+      "ppu": 4.5,
+      "ground": 475.4,
+      "axis_x": 271.5,
+      "reach": [
+        16,
+        -52.5,
+        81.2,
+        -23.8
+      ]
+    },
+    "450-0,450-2": {
+      "image": "art/nimrod/v3/frames/sweep1-hd.webp",
+      "ppu": 4.5,
+      "ground": 542.4,
+      "axis_x": 276.1
+    },
+    "600-0,600-2,610-2,630-0,630-2,640-2,3000-6,5040-6,5040-7,5210-6,5210-7": {
+      "image": "art/nimrod/v3/jump3.webp",
+      "ppu": 4.8059,
+      "ground": 626.5,
+      "axis_x": 260.5
+    },
+    "600-1": {
+      "image": "art/nimrod/v3/frames/airp-hd.webp",
+      "ppu": 4.5,
+      "ground": 621.4,
+      "axis_x": 216.3,
+      "reach": [
+        16,
+        -101.3,
+        84.9,
+        -42.0
+      ]
+    },
+    "630-1,640-1,3110-11": {
+      "image": "art/nimrod/v3/frames/airk-hd.webp",
+      "ppu": 4.5,
+      "ground": 645.4,
+      "axis_x": 207.1,
+      "reach": [
+        16,
+        -106.6,
+        81.2,
+        -88.2
+      ]
+    },
+    "640-0,5040-4,5040-5,5210-4,5210-5": {
+      "image": "art/nimrod/v3/jump2.webp",
+      "ppu": 4.7766,
+      "ground": 594.5,
+      "axis_x": 263.8
+    },
+    "800,810-0": {
+      "image": "art/nimrod/v3/frames/grab-hd.webp",
+      "ppu": 4.5,
+      "ground": 540.0,
+      "axis_x": 303.7,
+      "reach": [
+        16,
+        -95.5,
+        65.9,
+        -79.1
+      ]
+    },
+    "810-1,810-2": {
+      "image": "art/nimrod/v3/frames/toss-hd.webp",
+      "ppu": 4.5,
+      "ground": 522.0,
+      "axis_x": 234.7,
+      "reach": [
+        16,
+        -75.1,
+        62.4,
+        -44.4
+      ]
+    },
+    "1200-2,3100-3,3110-5": {
+      "image": "art/nimrod/v3/frames/proj2-hd.webp",
+      "ppu": 4.5,
+      "ground": 522.0,
+      "axis_x": 271.5,
+      "reach": [
+        16,
+        -97.6,
+        105.7,
+        -62.8
+      ]
+    },
+    "3110-10": {
+      "image": "art/nimrod/v3/frames/rise1-hd.webp",
+      "ppu": 4.5,
+      "ground": 588.0,
+      "axis_x": 216.3
+    },
+    "5000-0,5002-1": {
+      "image": "art/nimrod/v3/hithigh.webp",
+      "ppu": 4.9526,
+      "ground": 630.5,
+      "axis_x": 273.5,
+      "tilt": 4.0
+    },
+    "5000-1,5000-2,5005-0": {
+      "image": "art/nimrod/v3/hithigh.webp",
+      "ppu": 4.9526,
+      "ground": 630.5,
+      "axis_x": 273.5,
+      "tilt": 2.0
+    },
+    "5001-0": {
+      "image": "art/nimrod/v3/hithigh.webp",
+      "ppu": 4.9526,
+      "ground": 630.5,
+      "axis_x": 273.5,
+      "tilt": 6.0
+    },
+    "5001-1": {
+      "image": "art/nimrod/v3/hithigh.webp",
+      "ppu": 4.9526,
+      "ground": 630.5,
+      "axis_x": 273.5,
+      "tilt": 3.0
+    },
+    "5002-0": {
+      "image": "art/nimrod/v3/hithigh.webp",
+      "ppu": 4.9526,
+      "ground": 630.5,
+      "axis_x": 273.5,
+      "tilt": 8.0
+    },
+    "5005-1": {
+      "image": "art/nimrod/v3/hithigh.webp",
+      "ppu": 4.9526,
+      "ground": 630.5,
+      "axis_x": 273.5,
+      "tilt": -3.0
+    },
+    "5010-0,5012-1": {
+      "image": "art/nimrod/v3/hitlow.webp",
+      "ppu": 4.7228,
+      "ground": 569.5,
+      "axis_x": 188.4,
+      "tilt": -4.0
+    },
+    "5010-1,5010-2": {
+      "image": "art/nimrod/v3/hitlow.webp",
+      "ppu": 4.7228,
+      "ground": 569.5,
+      "axis_x": 188.4,
+      "tilt": -2.0
+    },
+    "5011-0": {
+      "image": "art/nimrod/v3/hitlow.webp",
+      "ppu": 4.7228,
+      "ground": 569.5,
+      "axis_x": 188.4,
+      "tilt": -6.0
+    },
+    "5011-1": {
+      "image": "art/nimrod/v3/hitlow.webp",
+      "ppu": 4.7228,
+      "ground": 569.5,
+      "axis_x": 188.4,
+      "tilt": -3.0
+    },
+    "5012-0": {
+      "image": "art/nimrod/v3/hitlow.webp",
+      "ppu": 4.7228,
+      "ground": 569.5,
+      "axis_x": 188.4,
+      "tilt": -8.0
+    },
+    "5015-0": {
+      "image": "art/nimrod/v3/hitlow.webp",
+      "ppu": 4.7228,
+      "ground": 569.5,
+      "axis_x": 188.4,
+      "tilt": -1.0
+    },
+    "5015-1": {
+      "image": "art/nimrod/v3/hitlow.webp",
+      "ppu": 4.7228,
+      "ground": 569.5,
+      "axis_x": 188.4,
+      "tilt": 2.0
+    },
+    "5020-0,5025-0": {
+      "image": "art/nimrod/v3/getup.webp",
+      "ppu": 4.9477,
+      "ground": 599.1,
+      "axis_x": 288.4,
+      "tilt": 7.0
+    },
+    "5020-1,5021,5022,5025-1": {
+      "image": "art/nimrod/v3/getup.webp",
+      "ppu": 4.9477,
+      "ground": 599.1,
+      "axis_x": 288.4,
+      "tilt": 3.0
+    },
+    "5030-0": {
+      "image": "art/nimrod/v3/launched.webp",
+      "ppu": 4.7668,
+      "ground": 593.5,
+      "axis_x": 321.8
+    },
+    "5030-1,5040-2,5040-3,5210-2,5210-3": {
+      "image": "art/nimrod/v3/launched.webp",
+      "ppu": 4.7668,
+      "ground": 593.5,
+      "axis_x": 321.8,
+      "tilt": 8.0,
+      "pivot": 62
+    },
+    "5035-0": {
+      "image": "art/nimrod/v3/launched.webp",
+      "ppu": 4.7668,
+      "ground": 593.5,
+      "axis_x": 321.8,
+      "tilt": 14.0,
+      "pivot": 62
+    },
+    "5035-1,5040-0,5040-1,5210-0,5210-1": {
+      "image": "art/nimrod/v3/launched.webp",
+      "ppu": 4.7668,
+      "ground": 593.5,
+      "axis_x": 321.8,
+      "tilt": 20.0,
+      "pivot": 62
+    },
+    "5035-2": {
+      "image": "art/nimrod/v3/launched.webp",
+      "ppu": 4.7668,
+      "ground": 593.5,
+      "axis_x": 321.8,
+      "tilt": 26.0,
+      "pivot": 62
+    },
+    "5050-0": {
+      "image": "art/nimrod/v3/launched.webp",
+      "ppu": 4.7668,
+      "ground": 593.5,
+      "axis_x": 321.8,
+      "tilt": 32.0,
+      "pivot": 62
+    },
+    "5050-1": {
+      "image": "art/nimrod/v3/launched.webp",
+      "ppu": 4.7668,
+      "ground": 593.5,
+      "axis_x": 321.8,
+      "tilt": 38.0,
+      "pivot": 62
+    },
+    "5050-2": {
+      "image": "art/nimrod/v3/launched.webp",
+      "ppu": 4.7668,
+      "ground": 593.5,
+      "axis_x": 321.8,
+      "tilt": 44.0,
+      "pivot": 62
+    },
+    "5050-3": {
+      "image": "art/nimrod/v3/launched.webp",
+      "ppu": 4.7668,
+      "ground": 593.5,
+      "axis_x": 321.8,
+      "tilt": 40.0,
+      "pivot": 62
+    },
+    "5051-0": {
+      "image": "art/nimrod/v3/launched.webp",
+      "ppu": 4.7668,
+      "ground": 593.5,
+      "axis_x": 321.8,
+      "tilt": 48.0,
+      "pivot": 62
+    },
+    "5051-1": {
+      "image": "art/nimrod/v3/launched.webp",
+      "ppu": 4.7668,
+      "ground": 593.5,
+      "axis_x": 321.8,
+      "tilt": 54.0,
+      "pivot": 62
+    },
+    "5070-0": {
+      "image": "art/nimrod/v3/hitlow.webp",
+      "ppu": 4.7228,
+      "ground": 569.5,
+      "axis_x": 188.4,
+      "tilt": 8.0
+    },
+    "5070-1,5080-1": {
+      "image": "art/nimrod/v3/launched.webp",
+      "ppu": 4.7668,
+      "ground": 593.5,
+      "axis_x": 321.8,
+      "tilt": 30.0,
+      "pivot": 62
+    },
+    "5070-2,5080-2": {
+      "image": "art/nimrod/v3/launched.webp",
+      "ppu": 4.7668,
+      "ground": 593.5,
+      "axis_x": 321.8,
+      "tilt": 50.0,
+      "pivot": 62
+    },
+    "5080-0": {
+      "image": "art/nimrod/v3/launched.webp",
+      "ppu": 4.7668,
+      "ground": 593.5,
+      "axis_x": 321.8,
+      "tilt": 10.0,
+      "pivot": 62
+    },
+    "5090": {
+      "image": "art/nimrod/v3/launched.webp",
+      "ppu": 4.7668,
+      "ground": 593.5,
+      "axis_x": 321.8,
+      "tilt": 24.0,
+      "pivot": 62
+    },
+    "5160": {
+      "image": "art/nimrod/v3/launched.webp",
+      "ppu": 4.7668,
+      "ground": 593.5,
+      "axis_x": 321.8,
+      "tilt": 62.0,
+      "pivot": 62
+    },
+    "5100,5170": {
+      "image": "art/nimrod/v3/lying.webp",
+      "ppu": 4.8548,
+      "ground": 191.3,
+      "axis_x": 327.7
+    },
+    "5101-0": {
+      "image": "art/nimrod/v3/lying.webp",
+      "ppu": 4.8548,
+      "ground": 186.5,
+      "axis_x": 327.7
+    },
+    "5101-1,5110,5150,5120-0": {
+      "image": "art/nimrod/v3/lying.webp",
+      "ppu": 4.8548,
+      "ground": 176.8,
+      "axis_x": 327.7
+    },
+    "5120-1,5200-0": {
+      "image": "art/nimrod/v3/defeated.webp",
+      "ppu": 4.801,
+      "ground": 434.0,
+      "axis_x": 265.1
+    },
+    "191-0,191-2,191-4,191-6,191-8,191-10,191-12": {
+      "image": "art/nimrod/v3/frames/power-hd.webp",
+      "ppu": 4.5,
+      "ground": 638.5,
+      "axis_x": 336.0,
+      "reach": [
+        -13.3,
+        -140.9,
+        60.7,
+        -44.8
+      ]
+    },
+    "1300-1": {
+      "image": "art/nimrod/v3/frames/heave-hd.webp",
+      "ppu": 4.5,
+      "ground": 593.0,
+      "axis_x": 253.1,
+      "reach": [
+        16,
+        -97.0,
+        71.0,
+        -82.7
+      ]
+    }
+  },
+  "loops": {
+    "0": [
+      {
+        "image": "art/nimrod/v3/stand2.webp",
+        "ppu": 4.8157,
+        "ground": 624.5,
+        "axis_x": 280.7,
+        "ticks": 8
+      },
+      {
+        "image": "art/nimrod/v3/frames/stand2-b1.webp",
+        "ppu": 4.8157,
+        "ground": 631.5,
+        "axis_x": 287.7,
+        "ticks": 8
+      },
+      {
+        "image": "art/nimrod/v3/frames/stand2-b2.webp",
+        "ppu": 4.8157,
+        "ground": 631.5,
+        "axis_x": 287.7,
+        "ticks": 8
+      },
+      {
+        "image": "art/nimrod/v3/frames/stand2-b3.webp",
+        "ppu": 4.8157,
+        "ground": 631.5,
+        "axis_x": 287.7,
+        "ticks": 10
+      },
+      {
+        "image": "art/nimrod/v3/frames/stand2-b2.webp",
+        "ppu": 4.8157,
+        "ground": 631.5,
+        "axis_x": 287.7,
+        "ticks": 8
+      },
+      {
+        "image": "art/nimrod/v3/frames/stand2-b1.webp",
+        "ppu": 4.8157,
+        "ground": 631.5,
+        "axis_x": 287.7,
+        "ticks": 8
+      }
+    ],
+    "11": [
+      {
+        "image": "art/nimrod/v3/crouch.webp",
+        "ppu": 4.8646,
+        "ground": 558.5,
+        "axis_x": 273.6,
+        "ticks": 9
+      },
+      {
+        "image": "art/nimrod/v3/frames/crouch-b1.webp",
+        "ppu": 4.8646,
+        "ground": 565.5,
+        "axis_x": 280.6,
+        "ticks": 9
+      },
+      {
+        "image": "art/nimrod/v3/frames/crouch-b2.webp",
+        "ppu": 4.8646,
+        "ground": 565.5,
+        "axis_x": 280.6,
+        "ticks": 9
+      },
+      {
+        "image": "art/nimrod/v3/frames/crouch-b3.webp",
+        "ppu": 4.8646,
+        "ground": 565.5,
+        "axis_x": 280.6,
+        "ticks": 11
+      },
+      {
+        "image": "art/nimrod/v3/frames/crouch-b2.webp",
+        "ppu": 4.8646,
+        "ground": 565.5,
+        "axis_x": 280.6,
+        "ticks": 9
+      },
+      {
+        "image": "art/nimrod/v3/frames/crouch-b1.webp",
+        "ppu": 4.8646,
+        "ground": 565.5,
+        "axis_x": 280.6,
+        "ticks": 9
+      }
+    ],
+    "20": [
+      {
+        "image": "art/nimrod/v3/walk1.webp",
+        "ppu": 4.8792,
+        "ground": 632.5,
+        "axis_x": 284.4,
+        "ticks": 5
+      },
+      {
+        "image": "art/nimrod/v3/walk2.webp",
+        "ppu": 4.8743,
+        "ground": 642.5,
+        "axis_x": 274.2,
+        "ticks": 5
+      },
+      {
+        "image": "art/nimrod/v3/walk3.webp",
+        "ppu": 4.9086,
+        "ground": 633.5,
+        "axis_x": 279.1,
+        "ticks": 5
+      },
+      {
+        "image": "art/nimrod/v3/walk4.webp",
+        "ppu": 4.8743,
+        "ground": 638.5,
+        "axis_x": 264.2,
+        "ticks": 5
+      }
+    ],
+    "21": [
+      {
+        "image": "art/nimrod/v3/walk4.webp",
+        "ppu": 4.8743,
+        "ground": 638.5,
+        "axis_x": 264.2,
+        "ticks": 6
+      },
+      {
+        "image": "art/nimrod/v3/walk3.webp",
+        "ppu": 4.9086,
+        "ground": 633.5,
+        "axis_x": 279.1,
+        "ticks": 6
+      },
+      {
+        "image": "art/nimrod/v3/walk2.webp",
+        "ppu": 4.8743,
+        "ground": 642.5,
+        "axis_x": 274.2,
+        "ticks": 6
+      },
+      {
+        "image": "art/nimrod/v3/walk1.webp",
+        "ppu": 4.8792,
+        "ground": 632.5,
+        "axis_x": 284.4,
+        "ticks": 6
+      }
+    ],
+    "41": [
+      {
+        "image": "art/nimrod/v3/jump1.webp",
+        "ppu": 4.8792,
+        "ground": 610.5,
+        "axis_x": 264.5,
+        "ticks": 10
+      },
+      {
+        "image": "art/nimrod/v3/jump2.webp",
+        "ppu": 4.7766,
+        "ground": 594.5,
+        "axis_x": 263.8,
+        "ticks": -1
+      }
+    ],
+    "42": [
+      {
+        "image": "art/nimrod/v3/jump1.webp",
+        "ppu": 4.8792,
+        "ground": 610.5,
+        "axis_x": 264.5,
+        "ticks": 10
+      },
+      {
+        "image": "art/nimrod/v3/jump2.webp",
+        "ppu": 4.7766,
+        "ground": 594.5,
+        "axis_x": 263.8,
+        "ticks": -1
+      }
+    ],
+    "43": [
+      {
+        "image": "art/nimrod/v3/jump1.webp",
+        "ppu": 4.8792,
+        "ground": 610.5,
+        "axis_x": 264.5,
+        "ticks": 10
+      },
+      {
+        "image": "art/nimrod/v3/jump2.webp",
+        "ppu": 4.7766,
+        "ground": 594.5,
+        "axis_x": 263.8,
+        "ticks": -1
+      }
+    ],
+    "44": [
+      {
+        "image": "art/nimrod/v3/jump2.webp",
+        "ppu": 4.7766,
+        "ground": 594.5,
+        "axis_x": 263.8,
+        "ticks": 6
+      },
+      {
+        "image": "art/nimrod/v3/jump3.webp",
+        "ppu": 4.8059,
+        "ground": 626.5,
+        "axis_x": 260.5,
+        "ticks": -1
+      }
+    ],
+    "45": [
+      {
+        "image": "art/nimrod/v3/jump2.webp",
+        "ppu": 4.7766,
+        "ground": 594.5,
+        "axis_x": 263.8,
+        "ticks": 6
+      },
+      {
+        "image": "art/nimrod/v3/jump3.webp",
+        "ppu": 4.8059,
+        "ground": 626.5,
+        "axis_x": 260.5,
+        "ticks": -1
+      }
+    ],
+    "46": [
+      {
+        "image": "art/nimrod/v3/jump3.webp",
+        "ppu": 4.8059,
+        "ground": 626.5,
+        "axis_x": 260.5,
+        "ticks": -1
+      }
+    ],
+    "100": [
+      {
+        "image": "art/nimrod/v3/dash.webp",
+        "ppu": 4.9232,
+        "ground": 583.5,
+        "axis_x": 271.9,
+        "ticks": 3
+      },
+      {
+        "image": "art/nimrod/v3/frames/dash-b1.webp",
+        "ppu": 4.9232,
+        "ground": 596.4,
+        "axis_x": 279.9,
+        "ticks": 3
+      },
+      {
+        "image": "art/nimrod/v3/frames/dash-b2.webp",
+        "ppu": 4.9232,
+        "ground": 601.3,
+        "axis_x": 279.9,
+        "ticks": 3
+      },
+      {
+        "image": "art/nimrod/v3/frames/dash-b3.webp",
+        "ppu": 4.9232,
+        "ground": 601.3,
+        "axis_x": 279.9,
+        "ticks": 4
+      },
+      {
+        "image": "art/nimrod/v3/frames/dash-b2.webp",
+        "ppu": 4.9232,
+        "ground": 596.4,
+        "axis_x": 279.9,
+        "ticks": 3
+      },
+      {
+        "image": "art/nimrod/v3/frames/dash-b1.webp",
+        "ppu": 4.9232,
+        "ground": 591.5,
+        "axis_x": 279.9,
+        "ticks": 3
+      }
+    ],
+    "180": [
+      {
+        "image": "art/nimrod/v3/win1.webp",
+        "ppu": 4.5859,
+        "ground": 636.5,
+        "axis_x": 245.8,
+        "ticks": 9
+      },
+      {
+        "image": "art/nimrod/v3/frames/win1-b1.webp",
+        "ppu": 4.5859,
+        "ground": 643.5,
+        "axis_x": 252.8,
+        "ticks": 9
+      },
+      {
+        "image": "art/nimrod/v3/frames/win1-b2.webp",
+        "ppu": 4.5859,
+        "ground": 643.5,
+        "axis_x": 252.8,
+        "ticks": 9
+      },
+      {
+        "image": "art/nimrod/v3/frames/win1-b3.webp",
+        "ppu": 4.5859,
+        "ground": 643.5,
+        "axis_x": 252.8,
+        "ticks": 11
+      },
+      {
+        "image": "art/nimrod/v3/frames/win1-b2.webp",
+        "ppu": 4.5859,
+        "ground": 643.5,
+        "axis_x": 252.8,
+        "ticks": 9
+      },
+      {
+        "image": "art/nimrod/v3/frames/win1-b1.webp",
+        "ppu": 4.5859,
+        "ground": 643.5,
+        "axis_x": 252.8,
+        "ticks": 9
+      }
+    ],
+    "181": [
+      {
+        "image": "art/nimrod/v3/win2.webp",
+        "ppu": 4.5761,
+        "ground": 702.5,
+        "axis_x": 360.4,
+        "ticks": 9
+      },
+      {
+        "image": "art/nimrod/v3/frames/win2-b1.webp",
+        "ppu": 4.5761,
+        "ground": 709.5,
+        "axis_x": 367.4,
+        "ticks": 9
+      },
+      {
+        "image": "art/nimrod/v3/frames/win2-b2.webp",
+        "ppu": 4.5761,
+        "ground": 709.5,
+        "axis_x": 367.4,
+        "ticks": 9
+      },
+      {
+        "image": "art/nimrod/v3/frames/win2-b3.webp",
+        "ppu": 4.5761,
+        "ground": 709.5,
+        "axis_x": 367.4,
+        "ticks": 11
+      },
+      {
+        "image": "art/nimrod/v3/frames/win2-b2.webp",
+        "ppu": 4.5761,
+        "ground": 709.5,
+        "axis_x": 367.4,
+        "ticks": 9
+      },
+      {
+        "image": "art/nimrod/v3/frames/win2-b1.webp",
+        "ppu": 4.5761,
+        "ground": 709.5,
+        "axis_x": 367.4,
+        "ticks": 9
+      }
+    ],
+    "182": [
+      {
+        "image": "art/nimrod/v3/stand2.webp",
+        "ppu": 4.8157,
+        "ground": 624.5,
+        "axis_x": 280.7,
+        "ticks": 6
+      },
+      {
+        "image": "art/nimrod/v3/frames/power-hd.webp",
+        "ppu": 4.5,
+        "ground": 638.5,
+        "axis_x": 336.0,
+        "reach": [
+          -13.3,
+          -140.9,
+          60.7,
+          -44.8
+        ],
+        "ticks": 4
+      },
+      {
+        "image": "art/nimrod/v3/frames/power-hd.webp",
+        "ppu": 4.5,
+        "ground": 634.0,
+        "axis_x": 336.0,
+        "reach": [
+          -13.3,
+          -140.9,
+          60.7,
+          -44.8
+        ],
+        "ticks": 4
+      },
+      {
+        "image": "art/nimrod/v3/frames/power-hd.webp",
+        "ppu": 4.5,
+        "ground": 638.5,
+        "axis_x": 336.0,
+        "reach": [
+          -13.3,
+          -140.9,
+          60.7,
+          -44.8
+        ],
+        "ticks": 4
+      },
+      {
+        "image": "art/nimrod/v3/frames/power-hd.webp",
+        "ppu": 4.5,
+        "ground": 634.0,
+        "axis_x": 336.0,
+        "reach": [
+          -13.3,
+          -140.9,
+          60.7,
+          -44.8
+        ],
+        "ticks": 4
+      },
+      {
+        "image": "art/nimrod/v3/frames/power-hd.webp",
+        "ppu": 4.5,
+        "ground": 638.5,
+        "axis_x": 336.0,
+        "reach": [
+          -13.3,
+          -140.9,
+          60.7,
+          -44.8
+        ],
+        "ticks": 4
+      },
+      {
+        "image": "art/nimrod/v3/frames/power-hd.webp",
+        "ppu": 4.5,
+        "ground": 634.0,
+        "axis_x": 336.0,
+        "reach": [
+          -13.3,
+          -140.9,
+          60.7,
+          -44.8
+        ],
+        "ticks": 4
+      },
+      {
+        "image": "art/nimrod/v3/frames/power-hd.webp",
+        "ppu": 4.5,
+        "ground": 638.5,
+        "axis_x": 336.0,
+        "reach": [
+          -13.3,
+          -140.9,
+          60.7,
+          -44.8
+        ],
+        "ticks": 4
+      },
+      {
+        "image": "art/nimrod/v3/frames/power-hd.webp",
+        "ppu": 4.5,
+        "ground": 634.0,
+        "axis_x": 336.0,
+        "reach": [
+          -13.3,
+          -140.9,
+          60.7,
+          -44.8
+        ],
+        "ticks": 4
+      },
+      {
+        "image": "art/nimrod/v3/frames/power-hd.webp",
+        "ppu": 4.5,
+        "ground": 638.5,
+        "axis_x": 336.0,
+        "reach": [
+          -13.3,
+          -140.9,
+          60.7,
+          -44.8
+        ],
+        "ticks": 4
+      },
+      {
+        "image": "art/nimrod/v3/frames/power-hd.webp",
+        "ppu": 4.5,
+        "ground": 634.0,
+        "axis_x": 336.0,
+        "reach": [
+          -13.3,
+          -140.9,
+          60.7,
+          -44.8
+        ],
+        "ticks": 4
+      },
+      {
+        "image": "art/nimrod/v3/taunt.webp",
+        "ppu": 4.7326,
+        "ground": 632.5,
+        "axis_x": 266.2,
+        "reach": [
+          16,
+          -127.5,
+          99.2,
+          -84.6
+        ],
+        "ticks": 34
+      },
+      {
+        "image": "art/nimrod/v3/win3.webp",
+        "ppu": 4.5859,
+        "ground": 615.5,
+        "axis_x": 248.6,
+        "ticks": -1
+      }
+    ],
+    "195": [
+      {
+        "image": "art/nimrod/v3/guard.webp",
+        "ppu": 4.8548,
+        "ground": 643.5,
+        "axis_x": 228.4,
+        "ticks": 3
+      },
+      {
+        "image": "art/nimrod/v3/frames/power-hd.webp",
+        "ppu": 4.5,
+        "ground": 634.0,
+        "axis_x": 336.0,
+        "reach": [
+          -13.3,
+          -140.9,
+          60.7,
+          -44.8
+        ],
+        "ticks": 3
+      },
+      {
+        "image": "art/nimrod/v3/frames/power-hd.webp",
+        "ppu": 4.5,
+        "ground": 638.5,
+        "axis_x": 336.0,
+        "reach": [
+          -13.3,
+          -140.9,
+          60.7,
+          -44.8
+        ],
+        "ticks": 3
+      }
+    ],
+    "196": [
+      {
+        "image": "art/nimrod/v3/frames/power-hd.webp",
+        "ppu": 4.5,
+        "ground": 638.5,
+        "axis_x": 336.0,
+        "reach": [
+          -13.3,
+          -140.9,
+          60.7,
+          -44.8
+        ],
+        "ticks": 3
+      },
+      {
+        "image": "art/nimrod/v3/frames/power-hd.webp",
+        "ppu": 4.5,
+        "ground": 634.0,
+        "axis_x": 336.0,
+        "reach": [
+          -13.3,
+          -140.9,
+          60.7,
+          -44.8
+        ],
+        "ticks": 3
+      }
+    ],
+    "5300": [
+      {
+        "image": "art/nimrod/v3/dizzy.webp",
+        "ppu": 4.7717,
+        "ground": 617.5,
+        "axis_x": 219.6,
+        "tilt": 2.0,
+        "ticks": 9
+      },
+      {
+        "image": "art/nimrod/v3/dizzy.webp",
+        "ppu": 4.7717,
+        "ground": 617.5,
+        "axis_x": 219.6,
+        "ticks": 7
+      },
+      {
+        "image": "art/nimrod/v3/dizzy.webp",
+        "ppu": 4.7717,
+        "ground": 617.5,
+        "axis_x": 219.6,
+        "tilt": -2.0,
+        "ticks": 9
+      },
+      {
+        "image": "art/nimrod/v3/dizzy.webp",
+        "ppu": 4.7717,
+        "ground": 617.5,
+        "axis_x": 219.6,
+        "ticks": 7
+      }
+    ]
+  }
+}

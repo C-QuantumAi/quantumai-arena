@@ -1,7 +1,9 @@
 """Light and fire painted per pixel for the archangels: the herald's call and the trumpet blast (Gabriel), the breath of
 life (Raphael), the fireball and the jet of fire (Uriel); the stone and the burning mark of Cain; the rune wave of Nephilim; the
 surge of Bulwark; the arrows of light of Cipher; the data packets of AXIS;
-the ball of lightning of Volt; the flood of Noah; the sand and the sun of Ramses; the javelins of Titus.
+the ball of lightning of Volt; the flood of Noah; the sand and the sun of Ramses; the javelins of Titus; the arrows and the falling
+tower of Nimrod; the serpent, the tablets' lightning and the closing sea of Moses; the sling stone and the star of David; the
+javelin and the rockfall of Goliath.
 render(kind, frame, tint) -> (RGBA image, axis x, axis y, pixels per game unit). frame >= 100: the wide one of a finisher.
 A fighter uses them through "paint" in his spec: {"orb": "fireball", "beam": "firebeam"}."""
 import cv2, numpy as np
@@ -10,7 +12,7 @@ N = 8
 FIRE = np.float32([[36, 4, 0], [150, 26, 2], [232, 76, 8], [255, 142, 28], [255, 204, 84], [255, 240, 176], [255, 255, 246]])
 GOLD = np.float32([[60, 30, 0], [150, 84, 12], [226, 150, 40], [255, 198, 84], [255, 228, 148], [255, 246, 212], [255, 255, 250]])
 LIFE = np.float32([[2, 40, 14], [16, 104, 44], [60, 176, 84], [128, 224, 122], [206, 248, 160], [244, 255, 214], [255, 255, 250]])
-BOX = dict(hornblast=(-10, -20, 262, 46), firebeam=(-10, -17, 258, 17))      # where a beam hits (units from its start)
+BOX = dict(hornblast=(-10, -20, 262, 46), firebeam=(-10, -17, 258, 17), sinai=(-10, -18, 262, 18))      # where a beam hits (units from its start)
 BIG = dict(hornblast=(-10, -34, 300, 80))
 _r = lambda ramp, tint: _tinted(tint) if tint else ramp
 
@@ -68,8 +70,8 @@ def lifelight(f, tint=None):
 
 DUST = np.float32([[30, 20, 12], [74, 52, 34], [122, 92, 62], [166, 134, 96], [206, 178, 138], [232, 212, 180], [250, 240, 222]])
 BLOOD = np.float32([[24, 0, 0], [96, 4, 4], [176, 14, 10], [236, 40, 22], [255, 112, 64], [255, 196, 150], [255, 246, 236]])
-FRAMES = dict(mark=16, tidal=18, sunrise=18, pila=16)      # effects that play once instead of looping
-TICKS = dict(mark=3, tidal=3, sunrise=3, pila=3)
+FRAMES = dict(mark=16, tidal=18, sunrise=18, pila=16, babel=20, parting=20, magen=18, rockfall=20)      # effects that play once instead of looping
+TICKS = dict(mark=3, tidal=3, sunrise=3, pila=3, babel=3, parting=3, magen=3, rockfall=3)
 
 def stone(f, tint=None):
     """A stone from the field (Cain), tumbling, with dust torn off behind it. In an edition the dust glows."""
@@ -326,6 +328,128 @@ def strike(f, tint=None):
     for k in (1, 3, 4, 6): s = rng.choice([-1, 1]); L = rng.uniform(26, 46); thin = np.maximum(thin, _bolt([p[k], p[k] + [s * L * .45, L * .55], p[k] + [s * L * .8, L * 1.25]], H, W, x0, y0, res, rng, .22, 1.1))
     _over(out, r[2], np.clip(blur(main, 5.5) * 4.2 + blur(thin, 3) * 1.6, 0, .85) * a * edge); _over(out, r[4], np.clip(blur(main, 1.8) * 2.6 + blur(thin, 1.1) * 1.8, 0, .95) * a * edge); _over(out, r[5], thin * a * edge); _over(out, r[6], np.clip(main * 1.2, 0, 1) * a * edge)
     _over(out, r[3], np.exp(-((x / 34) ** 2 + (y / 7) ** 2)) * .8 * a * edge); _over(out, r[6], np.exp(-((x / 15) ** 2 + (y / 4) ** 2)) * a * edge); return _done(out, x0, y0, res)
+
+def _shaft(H, W, x0, y0, res, out, edge, r, glow, parts, at=(0, 0), ang=0.):
+    """A thrown weapon made of `parts` [(outline, dark, light)], its point `at`, flying along `ang`."""
+    c, n = np.cos(ang), np.sin(ang); T = lambda pts: [(at[0] + u * c - v * n, at[1] + u * n + v * c) for u, v in pts]; whole = np.zeros((H, W), np.float32)
+    for p, _, _ in parts: whole = np.maximum(whole, _poly((H, W), T(p), x0, y0, res))
+    if glow: _over(out, r[3], np.clip(cv2.GaussianBlur(whole, (0, 0), 2.4 * res) * 2.8, 0, .85) * edge); _over(out, r[5], np.clip(cv2.GaussianBlur(whole, (0, 0), .9 * res) * 1.6, 0, .8) * edge)
+    _over(out, (22, 15, 12), cv2.dilate(whole, np.ones((3, 3), np.uint8)) * edge)
+    for p, lo, hi in parts: _over(out, lo, _poly((H, W), T(p), x0, y0, res) * edge); m = np.mean([v for _, v in p]); _over(out, hi, _poly((H, W), T([(u, m + (v - m) * .5 - .25) for u, v in p]), x0, y0, res) * .85 * edge)
+
+HUNT = [([(-34, -.85), (6, -.85), (6, .85), (-34, .85)], (112, 74, 40), (186, 138, 86)), ([(20, 0), (9, -4.2), (5, -1.2), (5, 1.2), (9, 4.2)], (146, 104, 46), (250, 224, 150)), ([(3, -1.5), (7, -1.3), (7, 1.3), (3, 1.5)], (84, 54, 32), (150, 106, 62)),
+        ([(-24, -.6), (-31, -5), (-40, -5), (-34, -.6)], (118, 108, 100), (228, 220, 208)), ([(-24, .6), (-31, 5), (-40, 5), (-34, .6)], (96, 86, 78), (196, 186, 172))]
+KIDON = [([(-70, -1.5), (-22, -1.8), (-22, 1.8), (-70, 1.5)], (92, 56, 34), (156, 104, 64)), ([(-24, -2.7), (-15, -2.3), (-15, 2.3), (-24, 2.7)], (96, 66, 36), (190, 148, 86)), ([(4, 0), (-10, -5.2), (-17, -2), (-17, 2), (-10, 5.2)], (126, 84, 34), (244, 206, 122)), ([(-70, -1.9), (-75, -1.9), (-75, 1.9), (-70, 1.9)], (120, 88, 44), (226, 184, 104))]
+
+def _air(x, y, H, W, res, f, seed, w, x0, x1):
+    n = np.roll(_noise(H, W, 2.2 * res, seed, 9), -int(round(W * f * 2 / N)), 1); return np.exp(-(y / w) ** 2) * np.clip((n - .3) * .7, 0, 1) * np.clip((x - x0) / 30, 0, 1) * np.clip((x1 - x) / 30, 0, 1) * .55
+
+def huntarrow(f, tint=None):
+    """A hunting arrow of Nimrod: reed shaft, bronze point, grey feathers."""
+    res = 4.0; x0, x1, y0, y1 = -48, 30, -10, 10; x, y, H, W = _grid(x0, x1, y0, y1, res); r = _r(SUN, tint); out = np.zeros((H, W, 4), np.float32); edge = np.clip(np.minimum(np.minimum(x - x0, x1 - x), np.minimum(y - y0, y1 - y)) / 3, 0, 1); q = f / N * 2 * np.pi
+    _over(out, (236, 240, 248), _air(x, y, H, W, res, f, 109, 3.6, -46, 16) * edge); _shaft(H, W, x0, y0, res, out, edge, r, bool(tint), HUNT, (0, .35 * np.sin(q)), np.radians(1.2) * np.sin(q)); return _done(out, x0, y0, res)
+
+def kidon(f, tint=None):
+    """The javelin of bronze that Goliath carries between his shoulders."""
+    res = 3.6; x0, x1, y0, y1 = -80, 28, -12, 12; x, y, H, W = _grid(x0, x1, y0, y1, res); r = _r(SUN, tint); out = np.zeros((H, W, 4), np.float32); edge = np.clip(np.minimum(np.minimum(x - x0, x1 - x), np.minimum(y - y0, y1 - y)) / 3, 0, 1); q = f / N * 2 * np.pi
+    _over(out, (236, 240, 248), _air(x, y, H, W, res, f, 111, 5, -78, 18) * edge); _shaft(H, W, x0, y0, res, out, edge, r, bool(tint), KIDON, (18, .5 * np.sin(q)), np.radians(.8) * np.sin(q)); return _done(out, x0, y0, res)
+
+def _boulder(x, y, R, a, res, out, k, seed=0, lo=(46, 36, 30), hi=(222, 202, 172)):
+    """A lump of rock of radius R turned by `a`, cut into flat faces; the light stays where it is."""
+    m = (np.abs(x) < R * 1.35) & (np.abs(y) < R * 1.35); ys, xs = np.where(m.any(1))[0], np.where(m.any(0))[0]
+    if not len(ys) or not len(xs): return
+    w = (slice(ys[0], ys[-1] + 1), slice(xs[0], xs[-1] + 1)); o = out[w]; k = k[w]; x, y = x[w] / R, y[w] / R; u, v = x * np.cos(a) + y * np.sin(a), -x * np.sin(a) + y * np.cos(a); rng = np.random.default_rng(int(seed * 1000) + 7)
+    z, face, G = np.full(x.shape, 9., np.float32), np.zeros(x.shape, int), []
+    for i in range(34):     # planes round a ball: the nearest one is the face you see
+        th, h = i * 2.39996 + rng.uniform(-.35, .35), 1 - (i + .5) / 24; s = np.sqrt(max(1 - h * h, 0)); d = rng.uniform(.84, 1.0); nx, ny, nz = s * np.cos(th), s * np.sin(th), max(h, .03)
+        if h < -.02: break
+        p = (d - nx * u - ny * v) / nz; near = p < z; z = np.where(near, p, z); face[near] = i; X, Y = nx * np.cos(a) - ny * np.sin(a), nx * np.sin(a) + ny * np.cos(a); G.append(np.clip(.36 - .38 * X - .62 * Y + .34 * nz + rng.uniform(-.05, .05), .04, 1))
+    inside = np.clip(z * res * R * .25 + .5, 0, 1); body = (z > 0).astype(np.float32); body = cv2.GaussianBlur(body, (0, 0), .6); ink = cv2.dilate(body, cv2.getStructuringElement(cv2.MORPH_ELLIPSE, (5, 5))); g = np.float32(G)[face]; g = cv2.GaussianBlur(g, (0, 0), max(.5, .035 * R * res)); n = _noise(256, 256, 7, 175)[(np.arange(x.shape[0]) % 256)[:, None], (np.arange(x.shape[1]) + int(seed * 40)) % 256]
+    e = cv2.dilate(face.astype(np.uint8), np.ones((3, 3), np.uint8)) != cv2.erode(face.astype(np.uint8), np.ones((3, 3), np.uint8)); g = np.clip(g + .045 * n - .10 * cv2.GaussianBlur(e.astype(np.float32), (0, 0), .7), 0, 1)[..., None]; _over(o, (20, 14, 10), ink * k); _over(o, np.float32(lo) * (1 - g) + np.float32(hi) * g, body * k)
+
+def slingstone(f, tint=None):
+    """One of the five smooth stones out of the brook: it spins so fast that the air closes behind it."""
+    res = 4.0; x0, x1, y0, y1 = -52, 18, -13, 13; x, y, H, W = _grid(x0, x1, y0, y1, res); r = _r(GOLD, tint); out = np.zeros((H, W, 4), np.float32); edge = np.clip(np.minimum(np.minimum(x - x0, x1 - x), np.minimum(y - y0, y1 - y)) / 4, 0, 1); a = f / N * 2 * np.pi
+    t = np.clip(-x / 50, 0, 1); w = 7.5 * (1 - t) ** .8 + .4; swirl = .5 + .5 * np.sin(x * .55 + y * .35 + a * 2); _over(out, r[3], np.exp(-(y / (w * 1.15)) ** 2) * (1 - t) ** 1.5 * np.clip((5 - x) / 9, 0, 1) * .55 * edge); _over(out, r[5], np.exp(-((np.abs(y) - w * .75) / 1.1) ** 2) * (1 - t) * np.clip((3 - x) / 8, 0, 1) * (.35 + .5 * swirl) * edge)
+    u, v = x * np.cos(a) + y * np.sin(a), -x * np.sin(a) + y * np.cos(a); e = np.hypot(u / 8.4, v / 6.8); z = np.sqrt(np.clip(1 - (x / 8.4) ** 2 - (y / 7.6) ** 2, 0, 1)); g = np.clip(.30 + .62 * z - .34 * x / 8.4 - .55 * y / 7.6 + .06 * np.sin(u * 1.1 + 2) * np.sin(v * .9), 0, 1)[..., None]
+    _over(out, (22, 18, 16), np.clip((1.13 - e) * 26, 0, 1) * edge); _over(out, np.float32([62, 62, 66]) * (1 - g) + np.float32([236, 230, 218]) * g, np.clip((1 - e) * 26, 0, 1) * edge); _over(out, (150, 140, 128), np.exp(-((v + .8 * np.sin(u * .5)) / .6) ** 2) * (e < .93) * .6 * edge); return _done(out, x0, y0, res)
+
+def rockfall(f, tint=None):
+    """The hillside of Elah comes down: boulders fall, crash and stay lying in their dust."""
+    n = FRAMES["rockfall"]; res = 2.4; x0, x1, y0, y1 = -110, 110, -186, 16; x, y, H, W = _grid(x0, x1, y0, y1, res); out = np.zeros((H, W, 4), np.float32); rng = np.random.default_rng(171); fade = 1 - np.clip((f - n + 4.5) / 4, 0, 1); edge = np.clip(np.minimum(x - x0, x1 - x) / 6, 0, 1); d_ = _noise(H, W, 9 * res, 173); dust = np.zeros((H, W), np.float32); L = []
+    for k in range(13):
+        R = (27, 15, 20, 12, 24, 10, 17, 13, 9, 15, 11, 8, 12)[k]; L.append((-64 + 128 * ((k * 5) % 13) / 12 + rng.uniform(-5, 5), R, .8 + k * .72, rng.uniform(0, 6), rng.choice([-1, 1]), rng.uniform(0, 6)))
+    for gx, R, hit, a, s, seed in sorted(L, key=lambda q: -q[1]):
+        gap = hit - f; gy = 6 - R * .72
+        if gap > 0: cy = gy - gap * 44; cx = gx + s * gap * 1.5; ang = a + s * gap * .35
+        else: j = min(1., -gap / 3); b = np.sin(j * np.pi) * R * .35; cy = gy - b; cx = gx + s * j * 5; ang = a - s * j * .3
+        if cy > y0 - R: _boulder(x - cx, y - cy, R, ang, res, out, edge * np.clip((9 - y) / 2, 0, 1), seed)
+        if -7 < gap <= 0: u = -gap / 7; dust = np.maximum(dust, np.exp(-(((x - gx) / (R * (1 + 1.6 * u))) ** 2 + ((y - 4 + 9 * u) / (R * (.35 + .7 * u))) ** 2)) * (1 - u) * np.clip(.8 + .35 * d_, 0, 1))
+    _over(out, np.float32([206, 178, 138]), dust * .85 * edge); return _done(out * fade, x0, y0, res)
+
+def babel(f, tint=None):
+    """The tower falls: courses of mud brick and blue glazed tile come down and break into a heap."""
+    n = FRAMES["babel"]; res = 2.4; x0, x1, y0, y1 = -110, 110, -192, 14; x, y, H, W = _grid(x0, x1, y0, y1, res); out = np.zeros((H, W, 4), np.float32); rng = np.random.default_rng(191); fade = 1 - np.clip((f - n + 4.5) / 4, 0, 1); edge = np.clip(np.minimum(x - x0, x1 - x) / 6, 0, 1); d_ = _noise(H, W, 9 * res, 193); dust = np.zeros((H, W), np.float32)
+    CO = (((92, 58, 34), (164, 112, 70), (206, 160, 110)), ((104, 70, 42), (182, 132, 84), (222, 180, 130)), ((20, 44, 92), (38, 86, 158), (110, 160, 214)), ((112, 76, 24), (196, 146, 54), (244, 212, 124)))
+    for k in range(46):
+        hit = .6 + k * .235; w, h = rng.uniform(13, 25), rng.uniform(7, 11); gx = rng.normal(0, 30 + k * .35); a = rng.uniform(-.9, .9); pile = max(0, 34 - abs(gx) * .55) * (k / 46) ** .8; gy = 4 - h * .45 - pile; s = rng.choice([-1, 1]); spin = rng.uniform(.15, .5) * s; col = CO[(0, 1, 0, 2, 1, 0, 3, 1)[k % 8]]; gap = hit - f
+        if gap > 0: cy = gy - gap * 40; cx = gx - s * gap * 1.6; ang = a + spin * gap
+        else: j = min(1., -gap / 2.5); cy = gy - np.sin(j * np.pi) * 5; cx = gx + s * j * 3; ang = a * (1 - .5 * j)
+        if y0 - 20 < cy:
+            c, q = np.cos(ang), np.sin(ang); P = lambda pts: _poly((H, W), [(cx + u * c - v * q, cy + u * q + v * c) for u, v in pts], x0, y0, res, 2); dp = 3.4 if c > 0 else -3.4; E = edge * np.clip((8 - y) / 2, 0, 1)
+            _over(out, (24, 16, 12), P([(-w / 2 - .8, -h / 2 - .8), (-w / 2 + 2.6, -h / 2 - dp - .8), (w / 2 + 3.6, -h / 2 - dp - .8), (w / 2 + 3.6, h / 2 - dp + .8), (w / 2 + .8, h / 2 + .8), (-w / 2 - .8, h / 2 + .8)]) * E); _over(out, col[2], P([(-w / 2, -h / 2), (-w / 2 + 3, -h / 2 - dp), (w / 2 + 3, -h / 2 - dp), (w / 2, -h / 2)]) * E); _over(out, col[0], P([(w / 2, -h / 2), (w / 2 + 3, -h / 2 - dp), (w / 2 + 3, h / 2 - dp), (w / 2, h / 2)]) * E); _over(out, np.float32(col[1]) * (1 + .10 * np.clip(d_, -1.5, 1.5))[..., None], P([(-w / 2, -h / 2), (w / 2, -h / 2), (w / 2, h / 2), (-w / 2, h / 2)]) * E)
+        if -6 < gap <= 0: u = -gap / 6; dust = np.maximum(dust, np.exp(-(((x - gx) / (14 * (1 + 1.6 * u))) ** 2 + ((y - gy - 4 + 10 * u) / (7 + 9 * u)) ** 2)) * (1 - u) * np.clip(.8 + .35 * d_, 0, 1))
+    _over(out, np.float32([214, 184, 142]), dust * .72 * edge); return _done(out * fade, x0, y0, res)
+
+def magen(f, tint=None):
+    """The shield of David: a six-pointed star of gold is drawn in the air line by line, blazes, and bursts."""
+    n = FRAMES["magen"]; res = 2.5; R0 = 96; x, y, H, W = _grid(-R0, R0, -R0, R0, res); r = _r(GOLD, tint); out = np.zeros((H, W, 4), np.float32); edge = np.clip((R0 - np.maximum(np.abs(x), np.abs(y))) / 10, 0, 1); rad, a = np.hypot(x, y), np.arctan2(y, x); cut = np.clip((f + 1) / 7, 0, 1); t = np.clip((f - 10) / 7, 0, 1); k = 1 + .05 * np.sin(f * 1.3) * (f > 6) + .42 * t ** .7; fade = (1 - t) ** 1.2; R = 58 * k
+    m = np.zeros((H, W), np.uint8); P = lambda ang: (np.float32([R * np.cos(np.radians(ang)), R * np.sin(np.radians(ang))]) + R0) * res * 16
+    for s in (-90, 90):
+        for i in range(3):
+            q = np.clip(cut * 3.4 - i, 0, 1)
+            if q > 0: p0, p1 = P(s + 120 * i), P(s + 120 * (i + 1)); p1 = p0 + (p1 - p0) * q; cv2.line(m, tuple(map(int, p0)), tuple(map(int, p1)), 255, max(1, int(2.5 * res)), cv2.LINE_AA, 4)
+    line = m.astype(np.float32) / 255; ring = np.exp(-((rad - R * 1.13) / 1.8) ** 2) * np.clip((cut * 1.15 - ((a + np.pi / 2) % (2 * np.pi)) / (2 * np.pi)) / .08, 0, 1); line = np.maximum(line, ring * .85); blur = lambda z, s: cv2.GaussianBlur(z, (0, 0), s * res)
+    rays = np.clip(np.cos(a * 12 + f * .10) * .5 + .5, 0, 1) ** 6; _over(out, r[2], np.exp(-(rad / (R * .95)) ** 2) * .50 * cut * fade * edge); _over(out, r[4], rays * np.clip(1 - rad / 94, 0, 1) * np.clip((rad - 8) / 20, 0, 1) * .55 * np.clip((f - 4) / 3, 0, 1) * fade * edge)
+    _over(out, r[2], np.clip(blur(line, 4.5) * 2.4, 0, .9) * fade * edge); _over(out, r[3], np.clip(blur(line, 1.7) * 1.9, 0, 1) * fade * edge); _over(out, r[5], line * fade * edge); _over(out, r[6], np.clip(line * 1.3 - .3, 0, 1) * fade * edge); flash = np.exp(-((f - 8.5) / 1.6) ** 2); _over(out, r[6], np.exp(-(rad / 30) ** 2) * flash * .95 * edge)
+    _over(out, r[5], np.exp(-((rad - 30 - 62 * t) / (3.4 * (1.3 - t))) ** 2) * (t > 0) * (1 - t) * edge); return _done(out, -R0, -R0, res)
+
+def sinai(f, tint=None):
+    """The lightning of the tablets: it leaps straight out from the stone, forking as it goes."""
+    res = 2.6; x0, x1, y0, y1 = -18, 284, -40, 40; x, y, H, W = _grid(x0, x1, y0, y1, res); r = _r(BOLT, tint); out = np.zeros((H, W, 4), np.float32); rng = np.random.default_rng(970 + f); edge = np.clip(np.minimum(np.minimum(x - x0, x1 - x), np.minimum(y - y0, y1 - y)) / 8, 0, 1); blur = lambda m, s: cv2.GaussianBlur(m, (0, 0), s * res); main, thin = np.zeros((H, W), np.float32), np.zeros((H, W), np.float32)
+    for k, (amp, w) in enumerate(((7, 2.6), (13, 1.5), (13, 1.3))):
+        p = [np.float32([0, 0])] + [np.float32([264 * j / 7 + rng.uniform(-8, 8), rng.uniform(-amp, amp) * min(1, j / 2.5)]) for j in range(1, 8)]
+        for u, v in zip(p[:-1], p[1:]): main = np.maximum(main, _bolt([u, v], H, W, x0, y0, res, rng, .10, w) if k else _bolt([v, u], H, W, x0, y0, res, rng, .10, w))
+        for j in rng.choice(np.arange(1, 7), 3, replace=False): s = rng.choice([-1, 1]); L = rng.uniform(22, 40); thin = np.maximum(thin, _bolt([p[j], p[j] + [L * .5, s * L * .35], p[j] + [L, s * L * .75]], H, W, x0, y0, res, rng, .22, .9))
+    _over(out, r[1], np.exp(-(y / 15) ** 2) * np.clip((x + 12) / 18, 0, 1) * np.clip((276 - x) / 60, 0, 1) * .5 * edge); _over(out, r[2], np.clip(blur(main, 5) * 3.4 + blur(thin, 3) * 1.5, 0, .85) * edge); _over(out, r[4], np.clip(blur(main, 1.7) * 2.4 + blur(thin, 1.1) * 1.7, 0, .95) * edge); _over(out, r[5], thin * edge); _over(out, r[6], np.clip(main * 1.15, 0, 1) * edge)
+    _over(out, r[4], np.exp(-(np.hypot(x, y) / 15) ** 2) * .9 * edge); _over(out, r[6], np.exp(-(np.hypot(x, y) / 8.5) ** 2) * edge); return _done(out, x0, y0, res)
+
+_snake = []
+def serpent(f, tint=None):
+    """The staff of Moses turned into a serpent, cut from his own sheet (art/moses/v3/serpent.webp): it glides over the ground and rears its head."""
+    import os
+    from PIL import Image
+    if not _snake: s = np.asarray(Image.open(os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "art", "moses", "v3", "serpent.webp")).convert("RGBA")).astype(np.float32); s[..., :3] *= s[..., 3:] / 255; _snake.append(s)
+    s = _snake[0]; h, w = s.shape[:2]; res = 4.5; x0, x1, y0, y1 = -34, 34, -18, 45; floor = 41; x, y, H, W = _grid(x0, x1, y0, y1, res); r = _r(GOLD, tint); out = np.zeros((H, W, 4), np.float32); edge = np.clip(np.minimum(np.minimum(x - x0, x1 - x), np.minimum(y - y0, y1 - y)) / 3, 0, 1); q = f / N * 2 * np.pi; k = h / 50.
+    up = np.clip((floor - y) / 50, 0, 1.2); dx = 3.6 * np.sin(q) * up ** 1.6 + 1.2 * np.sin(q * 2 + up * 5) * (1 - up).clip(0, 1); dy = .9 * np.cos(q) * up; big = _noise(H, W, 9 * res, 177)
+    dust = np.exp(-((y - floor + 2) / 4.2) ** 2) * np.clip((x + 33) / 14, 0, 1) * np.clip((8 - x) / 26, 0, 1) * np.clip(.7 + .4 * np.roll(big, -int(round(W * f / N)), 1), 0, 1); _over(out, (206, 182, 146), dust * .6 * edge)
+    im = cv2.remap(s, ((x - dx) * k + w * .47).astype(np.float32), ((y - dy - floor) * k + h - 7).astype(np.float32), cv2.INTER_CUBIC, borderMode=cv2.BORDER_CONSTANT, borderValue=0).clip(0, 255); al = im[..., 3] / 255
+    glow = np.clip(cv2.GaussianBlur(al, (0, 0), 2.2 * res) * 1.7, 0, 1) * (.75 if tint else .32); _over(out, r[4], glow * edge); a = al[..., None]; out[..., :3] = im[..., :3] + out[..., :3] * (1 - a); out[..., 3:] = im[..., 3:] + out[..., 3:] * (1 - a); return _done(out, x0, y0, res)
+
+def parting(f, tint=None):
+    """The sea closes: a wall of water stands up on either side, both fall inwards, and they meet in a tower of spray."""
+    n = FRAMES["parting"]; t = (f + .5) / n; res = 2.1; X = 176; x0, x1, y0, y1 = -X, X, -188, 16; x, y, H, W = _grid(x0, x1, y0, y1, res); r = _r(SEA, tint); rng = np.random.default_rng(990 + f); edge = np.clip(np.minimum(np.minimum(x - x0, x1 - x), np.minimum(y - y0, y1 - y)) / 10, 0, 1); out = np.zeros((H, W, 4), np.float32); S = lambda z: np.clip(z, 0, 1) ** 2 * (3 - 2 * np.clip(z, 0, 1))
+    rise, run, fall = S(t / .26), S((t - .22) / .34), S((t - .60) / .40); h = 20 + 132 * rise * (1 - .93 * fall); front = -66 + 104 * run
+    for side in (0, 1):
+        lay = np.zeros((H, W, 4), np.float32); roll = lambda a, s: np.roll(np.roll(a, -int(round(W * f * s * .05)) - side * 37, 1), -int(round(H * f * .02 * s)), 0); _breaker(x, y, H, W, h * (1 if side else .95), 0, res, roll, r, lay, np.clip((y - y0) / 10, 0, 1) * np.clip((y1 - y) / 10, 0, 1) * np.clip((x1 - x) / 10, 0, 1), front, 190, 97 + side * 4)
+        lay = lay[:, ::-1] if side else lay; a = lay[..., 3:] / 255; out = lay + out * (1 - a)
+    e = edge[..., None]; out *= e; meet = np.clip((t - .46) / .16, 0, 1) * (1 - fall); n1 = _noise(H, W, 13 * res, 181, .4); up = np.clip(-y / 178, 0, 1); w = 20 + 26 * up + 6 * n1; _over(out, r[5], np.exp(-(x / w) ** 2) * np.clip((meet * 1.1 - up) / .3, 0, 1) * np.clip(.62 + .34 * n1, 0, 1) * .9 * edge); _over(out, r[6], np.exp(-(x / (w * .55)) ** 2) * np.clip((meet - up) / .35, 0, 1) * np.clip(.55 + .4 * np.roll(n1, 31, 1), 0, 1) * edge)
+    out *= 1 - np.clip((t - .74) / .26, 0, 1) ** 1.3
+    for k in range(int(80 * rise)):
+        if rng.random() < .55 * meet + .12: px, py = rng.normal(0, 34), -rng.uniform(10, 178) * max(meet, .2)
+        else: s = rng.choice([-1, 1]); px, py = s * (rng.uniform(-10, 100) - front), -h * rng.uniform(.6, 1.2)
+        z = rng.uniform(.8, 2.6); _over(out, r[6], np.clip(z + .4 - np.hypot(x - px, y - py) * .9, 0, 1) * .85 * (1 - fall) * edge)
+    return _done(out, x0, y0, res)
 
 def _mark(x, y, w):
     """How close a point is to the lines of Cain's mark, as it is cut into his forehead: a ring with a bar in it and seven hooked rays."""

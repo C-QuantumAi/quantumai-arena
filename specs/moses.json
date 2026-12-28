@@ -1,0 +1,1503 @@
+{
+  "id": "moses",
+  "name": "Moses",
+  "displayname": "MOSES",
+  "author": "QuantumAI",
+  "archetype": "balanced",
+  "bio": "Drawn out of the river, raised in a palace, called from a burning bush. He asked for someone else to be sent. He carries a shepherd's staff in one hand and the Law in the other, and the sea has already moved for him once.",
+  "style": {
+    "body": [
+      156,
+      40,
+      36,
+      255
+    ],
+    "trim": [
+      226,
+      212,
+      184,
+      255
+    ],
+    "skin": [
+      222,
+      166,
+      130,
+      255
+    ],
+    "accent": [
+      126,
+      200,
+      255,
+      255
+    ],
+    "build": "lean"
+  },
+  "rig": "art/israel/rig-v2.json",
+  "stats": {
+    "life": 1155,
+    "attack": 118,
+    "defence": 114,
+    "back": 13,
+    "front": 15,
+    "height": 106,
+    "walk": 2.6,
+    "run": 5.5,
+    "jump": 8.4,
+    "airjumps": 1
+  },
+  "moves": {
+    "special1": {
+      "name": "Raised Staff"
+    },
+    "special2": {
+      "name": "Strike the Rock",
+      "desc": "the staff splits the ground"
+    },
+    "super": {
+      "name": "Ten Plagues"
+    },
+    "special3": {
+      "name": "Staff to Serpent",
+      "hand": [
+        72,
+        41
+      ],
+      "desc": "a snake hunts along the ground"
+    },
+    "combo": {
+      "name": "Out of Egypt"
+    },
+    "finisher": {
+      "name": "The Sea Closes"
+    },
+    "special4": {
+      "name": "Fire of Sinai",
+      "kind": "beam",
+      "mouth": [
+        54,
+        99
+      ],
+      "desc": "lightning out of the tablets",
+      "from": "the tablets"
+    }
+  },
+  "quotes": [
+    "I asked to be excused from this. Repeatedly.",
+    "Stand still, and see.",
+    "The sea moved. You will too."
+  ],
+  "finisher_style": "sea",
+  "theme": "holy",
+  "themes": [
+    "holy",
+    "lightning",
+    "aura"
+  ],
+  "paint": {
+    "orb": "serpent",
+    "orb_box": [
+      -18,
+      -14,
+      28,
+      40
+    ],
+    "beam": "sinai",
+    "mark": "parting"
+  },
+  "finisher_end": true,
+  "art": {
+    "portrait": "art/moses/portrait.png",
+    "face": "art/moses/face.png",
+    "source": "art/moses/source.jpg",
+    "sprites": "in-fight sprites drawn frame by frame from the pose sheets in art/moses/v3/",
+    "head": [
+      172,
+      46,
+      168
+    ]
+  },
+  "rig_boxes": true,
+  "rig_out": 4.5,
+  "drawn": {
+    "5-0,188-0,191-13": {
+      "image": "art/moses/v3/stand1.webp",
+      "ppu": 4.834,
+      "ground": 653.5,
+      "axis_x": 175.0
+    },
+    "5-1,12-1,47-1,188-1,186-3,190-4,193-15,191-14,5005-2,5015-2,5200-3,5900": {
+      "image": "art/moses/v3/stand2.webp",
+      "ppu": 4.7325,
+      "ground": 599.5,
+      "axis_x": 239.9
+    },
+    "6,10,12-0,40-0,47-0,193-14,197-2,400-0,400-2,410-0,410-2,420-2,430-0,430-2,440-0,440-2,1000-5,3000-7,5120-3,5200-2": {
+      "image": "art/moses/v3/crouch.webp",
+      "ppu": 4.6165,
+      "ground": 536.5,
+      "axis_x": 272.2
+    },
+    "40-1,154,155,187,610-0,3110-10": {
+      "image": "art/moses/v3/jump1.webp",
+      "ppu": 4.6358,
+      "ground": 613.5,
+      "axis_x": 254.1
+    },
+    "105": {
+      "image": "art/moses/v3/frames/jump3-hd.webp",
+      "ppu": 4.5,
+      "ground": 640.5,
+      "axis_x": 288.6,
+      "tilt": 6.0
+    },
+    "120,130,131,710": {
+      "image": "art/moses/v3/guard.webp",
+      "ppu": 4.6358,
+      "ground": 578.5,
+      "axis_x": 239.8
+    },
+    "140": {
+      "image": "art/moses/v3/frames/guardlow-hd.webp",
+      "ppu": 4.5,
+      "ground": 434.5,
+      "axis_x": 270.0
+    },
+    "150": {
+      "image": "art/moses/v3/guard.webp",
+      "ppu": 4.6358,
+      "ground": 578.5,
+      "axis_x": 239.8,
+      "tilt": 5.0
+    },
+    "151": {
+      "image": "art/moses/v3/guard.webp",
+      "ppu": 4.6358,
+      "ground": 578.5,
+      "axis_x": 239.8,
+      "tilt": 2.0
+    },
+    "152": {
+      "image": "art/moses/v3/frames/guardlow-hd.webp",
+      "ppu": 4.5,
+      "ground": 434.5,
+      "axis_x": 270.0,
+      "tilt": 5.0
+    },
+    "153": {
+      "image": "art/moses/v3/frames/guardlow-hd.webp",
+      "ppu": 4.5,
+      "ground": 434.5,
+      "axis_x": 270.0,
+      "tilt": 2.0
+    },
+    "170,175": {
+      "image": "art/moses/v3/frames/timeover-hd.webp",
+      "ppu": 4.5,
+      "ground": 585.4,
+      "axis_x": 121.0
+    },
+    "186-0,186-2,190-3,700": {
+      "image": "art/moses/v3/frames/enter2-hd.webp",
+      "ppu": 4.5,
+      "ground": 565.4,
+      "axis_x": 242.0,
+      "reach": [
+        16,
+        -119.4,
+        49.6,
+        -63.6
+      ]
+    },
+    "186-1": {
+      "image": "art/moses/v3/frames/win1-hd.webp",
+      "ppu": 4.5,
+      "ground": 624.5,
+      "axis_x": 172.2
+    },
+    "190-0,3110-12": {
+      "image": "art/moses/v3/frames/final-hd.webp",
+      "ppu": 4.5,
+      "ground": 551.1,
+      "axis_x": 297.9,
+      "reach": [
+        16,
+        -122.5,
+        51.7,
+        -0.0
+      ]
+    },
+    "190-1,5120-2,5200-1": {
+      "image": "art/moses/v3/getup.webp",
+      "ppu": 4.892,
+      "ground": 568.7,
+      "axis_x": 232.8
+    },
+    "190-2": {
+      "image": "art/moses/v3/frames/win2-hd.webp",
+      "ppu": 4.5,
+      "ground": 742.3,
+      "axis_x": 358.4
+    },
+    "192,610-1": {
+      "image": "art/moses/v3/frames/airh-hd.webp",
+      "ppu": 4.5,
+      "ground": 560.3,
+      "axis_x": 270.0,
+      "reach": [
+        16,
+        -72.8,
+        95.6,
+        -2.5
+      ]
+    },
+    "193-0,193-8,193-4": {
+      "image": "art/moses/v3/walk1.webp",
+      "ppu": 4.834,
+      "ground": 614.5,
+      "axis_x": 265.0
+    },
+    "193-3,193-7,193-11": {
+      "image": "art/moses/v3/walk4.webp",
+      "ppu": 4.8147,
+      "ground": 625.5,
+      "axis_x": 244.0
+    },
+    "193-6,193-2,193-10": {
+      "image": "art/moses/v3/walk3.webp",
+      "ppu": 4.805,
+      "ground": 616.5,
+      "axis_x": 243.5
+    },
+    "193-9,193-1,193-5": {
+      "image": "art/moses/v3/walk2.webp",
+      "ppu": 4.8292,
+      "ground": 627.5,
+      "axis_x": 229.8
+    },
+    "193-12": {
+      "image": "art/moses/v3/frames/proj1-hd.webp",
+      "ppu": 4.5,
+      "ground": 667.7,
+      "axis_x": 344.4
+    },
+    "193-13,220-2,3000-3,3110-2": {
+      "image": "art/moses/v3/frames/hp2-hd.webp",
+      "ppu": 4.5,
+      "ground": 563.5,
+      "axis_x": 242.0,
+      "reach": [
+        16,
+        -112.8,
+        128.7,
+        -83.8
+      ]
+    },
+    "194,3100-2": {
+      "image": "art/moses/v3/frames/rush-hd.webp",
+      "ppu": 4.5,
+      "ground": 567.7,
+      "axis_x": 316.5,
+      "reach": [
+        16,
+        -113.7,
+        143.2,
+        -80.6
+      ]
+    },
+    "197-0,197-1,3100-1": {
+      "image": "art/moses/v3/frames/dash-hd.webp",
+      "ppu": 4.5,
+      "ground": 561.4,
+      "axis_x": 251.3
+    },
+    "200-0,200-1,200-3,260-0,1100-0": {
+      "image": "art/moses/v3/frames/lp1-hd.webp",
+      "ppu": 4.5,
+      "ground": 656.5,
+      "axis_x": 344.4
+    },
+    "200-2,3000-1,3110-0": {
+      "image": "art/moses/v3/frames/lp2-hd.webp",
+      "ppu": 4.5,
+      "ground": 540.4,
+      "axis_x": 270.0,
+      "reach": [
+        16,
+        -58.0,
+        81.1,
+        -20.4
+      ]
+    },
+    "210-0,210-1,210-3,1200-0,1200-2": {
+      "image": "art/moses/v3/frames/mp1-hd.webp",
+      "ppu": 4.5,
+      "ground": 551.1,
+      "axis_x": 195.5
+    },
+    "210-2,1200-1,3000-2,3110-4": {
+      "image": "art/moses/v3/frames/mp2-hd.webp",
+      "ppu": 4.5,
+      "ground": 563.4,
+      "axis_x": 195.5,
+      "reach": [
+        16,
+        -61.1,
+        91.4,
+        -2.7
+      ]
+    },
+    "220-0,220-1": {
+      "image": "art/moses/v3/hp1.webp",
+      "ppu": 4.7131,
+      "ground": 599.5,
+      "axis_x": 292.5,
+      "reach": [
+        16,
+        -108.6,
+        101.4,
+        -69.3
+      ]
+    },
+    "220-3,260-3,1200-3": {
+      "image": "art/moses/v3/hp3.webp",
+      "ppu": 4.6455,
+      "ground": 606.5,
+      "axis_x": 124.9
+    },
+    "230-0,230-1,230-3,1300-0,1300-1": {
+      "image": "art/moses/v3/frames/lk1-hd.webp",
+      "ppu": 4.5,
+      "ground": 564.4,
+      "axis_x": 279.3
+    },
+    "230-2,1300-2,1300-3": {
+      "image": "art/moses/v3/frames/lk2-hd.webp",
+      "ppu": 4.5,
+      "ground": 561.4,
+      "axis_x": 279.3,
+      "reach": [
+        16,
+        -112.3,
+        97.6,
+        -71.0
+      ]
+    },
+    "240-0,240-1,240-3,270-0": {
+      "image": "art/moses/v3/frames/mk1-hd.webp",
+      "ppu": 4.5,
+      "ground": 822.3,
+      "axis_x": 265.3
+    },
+    "240-2,3110-1": {
+      "image": "art/moses/v3/frames/mk2-hd.webp",
+      "ppu": 4.5,
+      "ground": 564.1,
+      "axis_x": 270.0,
+      "reach": [
+        16,
+        -46.8,
+        105.9,
+        0.0
+      ]
+    },
+    "250-0,250-1,270-1": {
+      "image": "art/moses/v3/frames/hk1-hd.webp",
+      "ppu": 4.5,
+      "ground": 631.4,
+      "axis_x": 270.0
+    },
+    "250-2,270-2,3000-4,3110-5": {
+      "image": "art/moses/v3/frames/hk2-hd.webp",
+      "ppu": 4.5,
+      "ground": 606.4,
+      "axis_x": 297.9,
+      "reach": [
+        16,
+        -122.3,
+        99.7,
+        -35.5
+      ]
+    },
+    "250-3,270-3,3100-4,1300-4": {
+      "image": "art/moses/v3/frames/hk3-hd.webp",
+      "ppu": 4.5,
+      "ground": 588.4,
+      "axis_x": 265.3
+    },
+    "260-1": {
+      "image": "art/moses/v3/frames/lp1-hd.webp",
+      "ppu": 4.5,
+      "ground": 656.5,
+      "axis_x": 344.4,
+      "tilt": -6.0
+    },
+    "260-2,810-1,810-2": {
+      "image": "art/moses/v3/frames/toss-hd.webp",
+      "ppu": 4.5,
+      "ground": 510.0,
+      "axis_x": 246.7,
+      "reach": [
+        16,
+        -55.4,
+        90.4,
+        -24.4
+      ]
+    },
+    "400-1,1100-2,3110-6": {
+      "image": "art/moses/v3/frames/clp-hd.webp",
+      "ppu": 4.5,
+      "ground": 432.3,
+      "axis_x": 270.0,
+      "reach": [
+        16,
+        -27.8,
+        77.0,
+        -0.9
+      ]
+    },
+    "410-1": {
+      "image": "art/moses/v3/frames/clp-hd.webp",
+      "ppu": 4.5,
+      "ground": 432.3,
+      "axis_x": 270.0,
+      "tilt": -4.0,
+      "reach": [
+        16,
+        -27.8,
+        77.0,
+        -0.9
+      ]
+    },
+    "420-0,1000-0,3110-8": {
+      "image": "art/moses/v3/frames/upper1-hd.webp",
+      "ppu": 4.5,
+      "ground": 426.3,
+      "axis_x": 270.0
+    },
+    "420-1,1000-1,1000-2,1000-3,3000-5": {
+      "image": "art/moses/v3/frames/upper2-hd.webp",
+      "ppu": 4.5,
+      "ground": 769.2,
+      "axis_x": 316.5,
+      "reach": [
+        -18.6,
+        -170.9,
+        37.6,
+        -58
+      ]
+    },
+    "430-1,440-1,450-1": {
+      "image": "art/moses/v3/frames/sweep2-hd.webp",
+      "ppu": 4.5,
+      "ground": 438.3,
+      "axis_x": 270.0,
+      "reach": [
+        2.1,
+        -49.8,
+        103.8,
+        -20.8
+      ]
+    },
+    "450-0,450-2": {
+      "image": "art/moses/v3/frames/sweep1-hd.webp",
+      "ppu": 4.5,
+      "ground": 410.5,
+      "axis_x": 270.0
+    },
+    "600-0,600-2,610-2,630-0,630-2,640-2,1000-4,3000-6,5040-6,5040-7,5210-6,5210-7": {
+      "image": "art/moses/v3/frames/jump3-hd.webp",
+      "ppu": 4.5,
+      "ground": 640.5,
+      "axis_x": 288.6
+    },
+    "600-1": {
+      "image": "art/moses/v3/frames/airp-hd.webp",
+      "ppu": 4.5,
+      "ground": 681.2,
+      "axis_x": 260.7,
+      "reach": [
+        16,
+        -97.6,
+        68.7,
+        -39.7
+      ]
+    },
+    "630-1,640-1,3110-11": {
+      "image": "art/moses/v3/frames/airk-hd.webp",
+      "ppu": 4.5,
+      "ground": 693.5,
+      "axis_x": 279.3,
+      "reach": [
+        16,
+        -100.3,
+        91.4,
+        -9.3
+      ]
+    },
+    "640-0,5040-4,5040-5,5210-4,5210-5": {
+      "image": "art/moses/v3/frames/jump2-hd.webp",
+      "ppu": 4.5,
+      "ground": 590.5,
+      "axis_x": 302.5
+    },
+    "800,810-0": {
+      "image": "art/moses/v3/frames/grab-hd.webp",
+      "ppu": 4.5,
+      "ground": 576.9,
+      "axis_x": 260.7,
+      "reach": [
+        16,
+        -105.4,
+        77.0,
+        -82.7
+      ]
+    },
+    "1100-1,3110-3": {
+      "image": "art/moses/v3/frames/rise2-hd.webp",
+      "ppu": 4.5,
+      "ground": 597.6,
+      "axis_x": 325.8,
+      "reach": [
+        16,
+        -54.2,
+        126.6,
+        0.0
+      ]
+    },
+    "3000-0,3100-0,191-1,191-3,191-5,191-7,191-9,191-11": {
+      "image": "art/moses/v3/frames/power-hd.webp",
+      "ppu": 4.5,
+      "ground": 716.6,
+      "axis_x": 353.7,
+      "reach": [
+        8.3,
+        -122.0,
+        62.5,
+        -72.4
+      ]
+    },
+    "3100-3,3110-7": {
+      "image": "art/moses/v3/frames/heave-hd.webp",
+      "ppu": 4.5,
+      "ground": 611.0,
+      "axis_x": 307.2,
+      "reach": [
+        16,
+        -119.2,
+        128.7,
+        -57.2
+      ]
+    },
+    "3110-9": {
+      "image": "art/moses/v3/frames/rise1-hd.webp",
+      "ppu": 4.5,
+      "ground": 796.9,
+      "axis_x": 372.4,
+      "reach": [
+        16,
+        -135.7,
+        124.5,
+        0.0
+      ]
+    },
+    "5000-0,5002-1": {
+      "image": "art/moses/v3/hithigh.webp",
+      "ppu": 4.689,
+      "ground": 601.5,
+      "axis_x": 213.4,
+      "tilt": 4.0
+    },
+    "5000-1,5000-2,5005-0": {
+      "image": "art/moses/v3/hithigh.webp",
+      "ppu": 4.689,
+      "ground": 601.5,
+      "axis_x": 213.4,
+      "tilt": 2.0
+    },
+    "5001-0": {
+      "image": "art/moses/v3/hithigh.webp",
+      "ppu": 4.689,
+      "ground": 601.5,
+      "axis_x": 213.4,
+      "tilt": 6.0
+    },
+    "5001-1": {
+      "image": "art/moses/v3/hithigh.webp",
+      "ppu": 4.689,
+      "ground": 601.5,
+      "axis_x": 213.4,
+      "tilt": 3.0
+    },
+    "5002-0": {
+      "image": "art/moses/v3/hithigh.webp",
+      "ppu": 4.689,
+      "ground": 601.5,
+      "axis_x": 213.4,
+      "tilt": 8.0
+    },
+    "5005-1": {
+      "image": "art/moses/v3/hithigh.webp",
+      "ppu": 4.689,
+      "ground": 601.5,
+      "axis_x": 213.4,
+      "tilt": -3.0
+    },
+    "5010-0,5012-1": {
+      "image": "art/moses/v3/hitlow.webp",
+      "ppu": 4.6455,
+      "ground": 502.5,
+      "axis_x": 206.6,
+      "tilt": -4.0
+    },
+    "5010-1,5010-2": {
+      "image": "art/moses/v3/hitlow.webp",
+      "ppu": 4.6455,
+      "ground": 502.5,
+      "axis_x": 206.6,
+      "tilt": -2.0
+    },
+    "5011-0": {
+      "image": "art/moses/v3/hitlow.webp",
+      "ppu": 4.6455,
+      "ground": 502.5,
+      "axis_x": 206.6,
+      "tilt": -6.0
+    },
+    "5011-1": {
+      "image": "art/moses/v3/hitlow.webp",
+      "ppu": 4.6455,
+      "ground": 502.5,
+      "axis_x": 206.6,
+      "tilt": -3.0
+    },
+    "5012-0": {
+      "image": "art/moses/v3/hitlow.webp",
+      "ppu": 4.6455,
+      "ground": 502.5,
+      "axis_x": 206.6,
+      "tilt": -8.0
+    },
+    "5015-0": {
+      "image": "art/moses/v3/hitlow.webp",
+      "ppu": 4.6455,
+      "ground": 502.5,
+      "axis_x": 206.6,
+      "tilt": -1.0
+    },
+    "5015-1": {
+      "image": "art/moses/v3/hitlow.webp",
+      "ppu": 4.6455,
+      "ground": 502.5,
+      "axis_x": 206.6,
+      "tilt": 2.0
+    },
+    "5020-0,5025-0": {
+      "image": "art/moses/v3/getup.webp",
+      "ppu": 4.892,
+      "ground": 568.7,
+      "axis_x": 232.8,
+      "tilt": 7.0
+    },
+    "5020-1,5021,5022,5025-1": {
+      "image": "art/moses/v3/getup.webp",
+      "ppu": 4.892,
+      "ground": 568.7,
+      "axis_x": 232.8,
+      "tilt": 3.0
+    },
+    "5030-0": {
+      "image": "art/moses/v3/launched.webp",
+      "ppu": 4.8002,
+      "ground": 510.5,
+      "axis_x": 327.7
+    },
+    "5030-1,5040-2,5040-3,5210-2,5210-3": {
+      "image": "art/moses/v3/launched.webp",
+      "ppu": 4.8002,
+      "ground": 510.5,
+      "axis_x": 327.7,
+      "tilt": 8.0,
+      "pivot": 62
+    },
+    "5035-0": {
+      "image": "art/moses/v3/launched.webp",
+      "ppu": 4.8002,
+      "ground": 510.5,
+      "axis_x": 327.7,
+      "tilt": 14.0,
+      "pivot": 62
+    },
+    "5035-1,5040-0,5040-1,5210-0,5210-1": {
+      "image": "art/moses/v3/launched.webp",
+      "ppu": 4.8002,
+      "ground": 510.5,
+      "axis_x": 327.7,
+      "tilt": 20.0,
+      "pivot": 62
+    },
+    "5035-2": {
+      "image": "art/moses/v3/launched.webp",
+      "ppu": 4.8002,
+      "ground": 510.5,
+      "axis_x": 327.7,
+      "tilt": 26.0,
+      "pivot": 62
+    },
+    "5050-0": {
+      "image": "art/moses/v3/launched.webp",
+      "ppu": 4.8002,
+      "ground": 510.5,
+      "axis_x": 327.7,
+      "tilt": 32.0,
+      "pivot": 62
+    },
+    "5050-1": {
+      "image": "art/moses/v3/launched.webp",
+      "ppu": 4.8002,
+      "ground": 510.5,
+      "axis_x": 327.7,
+      "tilt": 38.0,
+      "pivot": 62
+    },
+    "5050-2": {
+      "image": "art/moses/v3/launched.webp",
+      "ppu": 4.8002,
+      "ground": 510.5,
+      "axis_x": 327.7,
+      "tilt": 44.0,
+      "pivot": 62
+    },
+    "5050-3": {
+      "image": "art/moses/v3/launched.webp",
+      "ppu": 4.8002,
+      "ground": 510.5,
+      "axis_x": 327.7,
+      "tilt": 40.0,
+      "pivot": 62
+    },
+    "5051-0": {
+      "image": "art/moses/v3/launched.webp",
+      "ppu": 4.8002,
+      "ground": 510.5,
+      "axis_x": 327.7,
+      "tilt": 48.0,
+      "pivot": 62
+    },
+    "5051-1": {
+      "image": "art/moses/v3/launched.webp",
+      "ppu": 4.8002,
+      "ground": 510.5,
+      "axis_x": 327.7,
+      "tilt": 54.0,
+      "pivot": 62
+    },
+    "5070-0": {
+      "image": "art/moses/v3/hitlow.webp",
+      "ppu": 4.6455,
+      "ground": 502.5,
+      "axis_x": 206.6,
+      "tilt": 8.0
+    },
+    "5070-1,5080-1": {
+      "image": "art/moses/v3/launched.webp",
+      "ppu": 4.8002,
+      "ground": 510.5,
+      "axis_x": 327.7,
+      "tilt": 30.0,
+      "pivot": 62
+    },
+    "5070-2,5080-2": {
+      "image": "art/moses/v3/launched.webp",
+      "ppu": 4.8002,
+      "ground": 510.5,
+      "axis_x": 327.7,
+      "tilt": 50.0,
+      "pivot": 62
+    },
+    "5080-0": {
+      "image": "art/moses/v3/launched.webp",
+      "ppu": 4.8002,
+      "ground": 510.5,
+      "axis_x": 327.7,
+      "tilt": 10.0,
+      "pivot": 62
+    },
+    "5090": {
+      "image": "art/moses/v3/launched.webp",
+      "ppu": 4.8002,
+      "ground": 510.5,
+      "axis_x": 327.7,
+      "tilt": 24.0,
+      "pivot": 62
+    },
+    "5160": {
+      "image": "art/moses/v3/launched.webp",
+      "ppu": 4.8002,
+      "ground": 510.5,
+      "axis_x": 327.7,
+      "tilt": 62.0,
+      "pivot": 62
+    },
+    "5100,5170": {
+      "image": "art/moses/v3/lying.webp",
+      "ppu": 4.8533,
+      "ground": 205.3,
+      "axis_x": 331.3
+    },
+    "5101-0": {
+      "image": "art/moses/v3/lying.webp",
+      "ppu": 4.8533,
+      "ground": 200.5,
+      "axis_x": 331.3
+    },
+    "5101-1,5110,5150,5120-0": {
+      "image": "art/moses/v3/lying.webp",
+      "ppu": 4.8533,
+      "ground": 190.8,
+      "axis_x": 331.3
+    },
+    "5120-1,5200-0": {
+      "image": "art/moses/v3/defeated.webp",
+      "ppu": 5.153,
+      "ground": 398.7,
+      "axis_x": 287.8
+    },
+    "191-0,191-2,191-4,191-6,191-8,191-10,191-12": {
+      "image": "art/moses/v3/frames/power-hd.webp",
+      "ppu": 4.5,
+      "ground": 721.1,
+      "axis_x": 353.7,
+      "reach": [
+        8.3,
+        -122.0,
+        62.5,
+        -72.4
+      ]
+    }
+  },
+  "loops": {
+    "0": [
+      {
+        "image": "art/moses/v3/stand2.webp",
+        "ppu": 4.7325,
+        "ground": 599.5,
+        "axis_x": 239.9,
+        "ticks": 8
+      },
+      {
+        "image": "art/moses/v3/frames/stand2-b1.webp",
+        "ppu": 4.7325,
+        "ground": 606.5,
+        "axis_x": 246.9,
+        "ticks": 8
+      },
+      {
+        "image": "art/moses/v3/frames/stand2-b2.webp",
+        "ppu": 4.7325,
+        "ground": 606.5,
+        "axis_x": 246.9,
+        "ticks": 8
+      },
+      {
+        "image": "art/moses/v3/frames/stand2-b3.webp",
+        "ppu": 4.7325,
+        "ground": 606.5,
+        "axis_x": 246.9,
+        "ticks": 10
+      },
+      {
+        "image": "art/moses/v3/frames/stand2-b2.webp",
+        "ppu": 4.7325,
+        "ground": 606.5,
+        "axis_x": 246.9,
+        "ticks": 8
+      },
+      {
+        "image": "art/moses/v3/frames/stand2-b1.webp",
+        "ppu": 4.7325,
+        "ground": 606.5,
+        "axis_x": 246.9,
+        "ticks": 8
+      }
+    ],
+    "11": [
+      {
+        "image": "art/moses/v3/crouch.webp",
+        "ppu": 4.6165,
+        "ground": 536.5,
+        "axis_x": 272.2,
+        "ticks": 9
+      },
+      {
+        "image": "art/moses/v3/frames/crouch-b1.webp",
+        "ppu": 4.6165,
+        "ground": 543.5,
+        "axis_x": 279.2,
+        "ticks": 9
+      },
+      {
+        "image": "art/moses/v3/frames/crouch-b2.webp",
+        "ppu": 4.6165,
+        "ground": 543.5,
+        "axis_x": 279.2,
+        "ticks": 9
+      },
+      {
+        "image": "art/moses/v3/frames/crouch-b3.webp",
+        "ppu": 4.6165,
+        "ground": 543.5,
+        "axis_x": 279.2,
+        "ticks": 11
+      },
+      {
+        "image": "art/moses/v3/frames/crouch-b2.webp",
+        "ppu": 4.6165,
+        "ground": 543.5,
+        "axis_x": 279.2,
+        "ticks": 9
+      },
+      {
+        "image": "art/moses/v3/frames/crouch-b1.webp",
+        "ppu": 4.6165,
+        "ground": 543.5,
+        "axis_x": 279.2,
+        "ticks": 9
+      }
+    ],
+    "20": [
+      {
+        "image": "art/moses/v3/walk1.webp",
+        "ppu": 4.834,
+        "ground": 614.5,
+        "axis_x": 265.0,
+        "ticks": 6
+      },
+      {
+        "image": "art/moses/v3/walk2.webp",
+        "ppu": 4.8292,
+        "ground": 627.5,
+        "axis_x": 229.8,
+        "ticks": 6
+      },
+      {
+        "image": "art/moses/v3/walk3.webp",
+        "ppu": 4.805,
+        "ground": 616.5,
+        "axis_x": 243.5,
+        "ticks": 6
+      },
+      {
+        "image": "art/moses/v3/walk4.webp",
+        "ppu": 4.8147,
+        "ground": 625.5,
+        "axis_x": 244.0,
+        "ticks": 6
+      }
+    ],
+    "21": [
+      {
+        "image": "art/moses/v3/walk4.webp",
+        "ppu": 4.8147,
+        "ground": 625.5,
+        "axis_x": 244.0,
+        "ticks": 7
+      },
+      {
+        "image": "art/moses/v3/walk3.webp",
+        "ppu": 4.805,
+        "ground": 616.5,
+        "axis_x": 243.5,
+        "ticks": 7
+      },
+      {
+        "image": "art/moses/v3/walk2.webp",
+        "ppu": 4.8292,
+        "ground": 627.5,
+        "axis_x": 229.8,
+        "ticks": 7
+      },
+      {
+        "image": "art/moses/v3/walk1.webp",
+        "ppu": 4.834,
+        "ground": 614.5,
+        "axis_x": 265.0,
+        "ticks": 7
+      }
+    ],
+    "41": [
+      {
+        "image": "art/moses/v3/jump1.webp",
+        "ppu": 4.6358,
+        "ground": 613.5,
+        "axis_x": 254.1,
+        "ticks": 10
+      },
+      {
+        "image": "art/moses/v3/frames/jump2-hd.webp",
+        "ppu": 4.5,
+        "ground": 590.5,
+        "axis_x": 302.5,
+        "ticks": -1
+      }
+    ],
+    "42": [
+      {
+        "image": "art/moses/v3/jump1.webp",
+        "ppu": 4.6358,
+        "ground": 613.5,
+        "axis_x": 254.1,
+        "ticks": 10
+      },
+      {
+        "image": "art/moses/v3/frames/jump2-hd.webp",
+        "ppu": 4.5,
+        "ground": 590.5,
+        "axis_x": 302.5,
+        "ticks": -1
+      }
+    ],
+    "43": [
+      {
+        "image": "art/moses/v3/jump1.webp",
+        "ppu": 4.6358,
+        "ground": 613.5,
+        "axis_x": 254.1,
+        "ticks": 10
+      },
+      {
+        "image": "art/moses/v3/frames/jump2-hd.webp",
+        "ppu": 4.5,
+        "ground": 590.5,
+        "axis_x": 302.5,
+        "ticks": -1
+      }
+    ],
+    "44": [
+      {
+        "image": "art/moses/v3/frames/jump2-hd.webp",
+        "ppu": 4.5,
+        "ground": 590.5,
+        "axis_x": 302.5,
+        "ticks": 6
+      },
+      {
+        "image": "art/moses/v3/frames/jump3-hd.webp",
+        "ppu": 4.5,
+        "ground": 640.5,
+        "axis_x": 288.6,
+        "ticks": -1
+      }
+    ],
+    "45": [
+      {
+        "image": "art/moses/v3/frames/jump2-hd.webp",
+        "ppu": 4.5,
+        "ground": 590.5,
+        "axis_x": 302.5,
+        "ticks": 6
+      },
+      {
+        "image": "art/moses/v3/frames/jump3-hd.webp",
+        "ppu": 4.5,
+        "ground": 640.5,
+        "axis_x": 288.6,
+        "ticks": -1
+      }
+    ],
+    "46": [
+      {
+        "image": "art/moses/v3/frames/jump3-hd.webp",
+        "ppu": 4.5,
+        "ground": 640.5,
+        "axis_x": 288.6,
+        "ticks": -1
+      }
+    ],
+    "100": [
+      {
+        "image": "art/moses/v3/frames/dash-hd.webp",
+        "ppu": 4.5,
+        "ground": 561.4,
+        "axis_x": 251.3,
+        "ticks": 3
+      },
+      {
+        "image": "art/moses/v3/frames/dash-b1.webp",
+        "ppu": 4.5,
+        "ground": 572.9,
+        "axis_x": 258.3,
+        "ticks": 3
+      },
+      {
+        "image": "art/moses/v3/frames/dash-b2.webp",
+        "ppu": 4.5,
+        "ground": 577.4,
+        "axis_x": 258.3,
+        "ticks": 3
+      },
+      {
+        "image": "art/moses/v3/frames/dash-b3.webp",
+        "ppu": 4.5,
+        "ground": 577.4,
+        "axis_x": 258.3,
+        "ticks": 4
+      },
+      {
+        "image": "art/moses/v3/frames/dash-b2.webp",
+        "ppu": 4.5,
+        "ground": 572.9,
+        "axis_x": 258.3,
+        "ticks": 3
+      },
+      {
+        "image": "art/moses/v3/frames/dash-b1.webp",
+        "ppu": 4.5,
+        "ground": 568.4,
+        "axis_x": 258.3,
+        "ticks": 3
+      }
+    ],
+    "180": [
+      {
+        "image": "art/moses/v3/frames/win1-hd.webp",
+        "ppu": 4.5,
+        "ground": 624.5,
+        "axis_x": 172.2,
+        "ticks": 9
+      },
+      {
+        "image": "art/moses/v3/frames/win1-b1.webp",
+        "ppu": 4.5,
+        "ground": 631.5,
+        "axis_x": 179.2,
+        "ticks": 9
+      },
+      {
+        "image": "art/moses/v3/frames/win1-b2.webp",
+        "ppu": 4.5,
+        "ground": 631.5,
+        "axis_x": 179.2,
+        "ticks": 9
+      },
+      {
+        "image": "art/moses/v3/frames/win1-b3.webp",
+        "ppu": 4.5,
+        "ground": 631.5,
+        "axis_x": 179.2,
+        "ticks": 11
+      },
+      {
+        "image": "art/moses/v3/frames/win1-b2.webp",
+        "ppu": 4.5,
+        "ground": 631.5,
+        "axis_x": 179.2,
+        "ticks": 9
+      },
+      {
+        "image": "art/moses/v3/frames/win1-b1.webp",
+        "ppu": 4.5,
+        "ground": 631.5,
+        "axis_x": 179.2,
+        "ticks": 9
+      }
+    ],
+    "181": [
+      {
+        "image": "art/moses/v3/frames/win2-hd.webp",
+        "ppu": 4.5,
+        "ground": 742.3,
+        "axis_x": 358.4,
+        "ticks": 9
+      },
+      {
+        "image": "art/moses/v3/frames/win2-b1.webp",
+        "ppu": 4.5,
+        "ground": 749.3,
+        "axis_x": 365.4,
+        "ticks": 9
+      },
+      {
+        "image": "art/moses/v3/frames/win2-b2.webp",
+        "ppu": 4.5,
+        "ground": 749.3,
+        "axis_x": 365.4,
+        "ticks": 9
+      },
+      {
+        "image": "art/moses/v3/frames/win2-b3.webp",
+        "ppu": 4.5,
+        "ground": 749.3,
+        "axis_x": 365.4,
+        "ticks": 11
+      },
+      {
+        "image": "art/moses/v3/frames/win2-b2.webp",
+        "ppu": 4.5,
+        "ground": 749.3,
+        "axis_x": 365.4,
+        "ticks": 9
+      },
+      {
+        "image": "art/moses/v3/frames/win2-b1.webp",
+        "ppu": 4.5,
+        "ground": 749.3,
+        "axis_x": 365.4,
+        "ticks": 9
+      }
+    ],
+    "182": [
+      {
+        "image": "art/moses/v3/stand2.webp",
+        "ppu": 4.7325,
+        "ground": 599.5,
+        "axis_x": 239.9,
+        "ticks": 6
+      },
+      {
+        "image": "art/moses/v3/frames/power-hd.webp",
+        "ppu": 4.5,
+        "ground": 721.1,
+        "axis_x": 353.7,
+        "reach": [
+          8.3,
+          -122.0,
+          62.5,
+          -72.4
+        ],
+        "ticks": 4
+      },
+      {
+        "image": "art/moses/v3/frames/power-hd.webp",
+        "ppu": 4.5,
+        "ground": 716.6,
+        "axis_x": 353.7,
+        "reach": [
+          8.3,
+          -122.0,
+          62.5,
+          -72.4
+        ],
+        "ticks": 4
+      },
+      {
+        "image": "art/moses/v3/frames/power-hd.webp",
+        "ppu": 4.5,
+        "ground": 721.1,
+        "axis_x": 353.7,
+        "reach": [
+          8.3,
+          -122.0,
+          62.5,
+          -72.4
+        ],
+        "ticks": 4
+      },
+      {
+        "image": "art/moses/v3/frames/power-hd.webp",
+        "ppu": 4.5,
+        "ground": 716.6,
+        "axis_x": 353.7,
+        "reach": [
+          8.3,
+          -122.0,
+          62.5,
+          -72.4
+        ],
+        "ticks": 4
+      },
+      {
+        "image": "art/moses/v3/frames/power-hd.webp",
+        "ppu": 4.5,
+        "ground": 721.1,
+        "axis_x": 353.7,
+        "reach": [
+          8.3,
+          -122.0,
+          62.5,
+          -72.4
+        ],
+        "ticks": 4
+      },
+      {
+        "image": "art/moses/v3/frames/power-hd.webp",
+        "ppu": 4.5,
+        "ground": 716.6,
+        "axis_x": 353.7,
+        "reach": [
+          8.3,
+          -122.0,
+          62.5,
+          -72.4
+        ],
+        "ticks": 4
+      },
+      {
+        "image": "art/moses/v3/frames/power-hd.webp",
+        "ppu": 4.5,
+        "ground": 721.1,
+        "axis_x": 353.7,
+        "reach": [
+          8.3,
+          -122.0,
+          62.5,
+          -72.4
+        ],
+        "ticks": 4
+      },
+      {
+        "image": "art/moses/v3/frames/power-hd.webp",
+        "ppu": 4.5,
+        "ground": 716.6,
+        "axis_x": 353.7,
+        "reach": [
+          8.3,
+          -122.0,
+          62.5,
+          -72.4
+        ],
+        "ticks": 4
+      },
+      {
+        "image": "art/moses/v3/frames/power-hd.webp",
+        "ppu": 4.5,
+        "ground": 721.1,
+        "axis_x": 353.7,
+        "reach": [
+          8.3,
+          -122.0,
+          62.5,
+          -72.4
+        ],
+        "ticks": 4
+      },
+      {
+        "image": "art/moses/v3/frames/power-hd.webp",
+        "ppu": 4.5,
+        "ground": 716.6,
+        "axis_x": 353.7,
+        "reach": [
+          8.3,
+          -122.0,
+          62.5,
+          -72.4
+        ],
+        "ticks": 4
+      },
+      {
+        "image": "art/moses/v3/frames/taunt-hd.webp",
+        "ppu": 4.5,
+        "ground": 664.4,
+        "axis_x": 246.7,
+        "reach": [
+          16,
+          -141.4,
+          53.2,
+          -98.0
+        ],
+        "ticks": 34
+      },
+      {
+        "image": "art/moses/v3/frames/win3-hd.webp",
+        "ppu": 4.5,
+        "ground": 593.5,
+        "axis_x": 186.2,
+        "ticks": -1
+      }
+    ],
+    "195": [
+      {
+        "image": "art/moses/v3/guard.webp",
+        "ppu": 4.6358,
+        "ground": 578.5,
+        "axis_x": 239.8,
+        "ticks": 3
+      },
+      {
+        "image": "art/moses/v3/frames/power-hd.webp",
+        "ppu": 4.5,
+        "ground": 716.6,
+        "axis_x": 353.7,
+        "reach": [
+          8.3,
+          -122.0,
+          62.5,
+          -72.4
+        ],
+        "ticks": 3
+      },
+      {
+        "image": "art/moses/v3/frames/power-hd.webp",
+        "ppu": 4.5,
+        "ground": 721.1,
+        "axis_x": 353.7,
+        "reach": [
+          8.3,
+          -122.0,
+          62.5,
+          -72.4
+        ],
+        "ticks": 3
+      }
+    ],
+    "196": [
+      {
+        "image": "art/moses/v3/frames/power-hd.webp",
+        "ppu": 4.5,
+        "ground": 721.1,
+        "axis_x": 353.7,
+        "reach": [
+          8.3,
+          -122.0,
+          62.5,
+          -72.4
+        ],
+        "ticks": 3
+      },
+      {
+        "image": "art/moses/v3/frames/power-hd.webp",
+        "ppu": 4.5,
+        "ground": 716.6,
+        "axis_x": 353.7,
+        "reach": [
+          8.3,
+          -122.0,
+          62.5,
+          -72.4
+        ],
+        "ticks": 3
+      }
+    ],
+    "5300": [
+      {
+        "image": "art/moses/v3/dizzy.webp",
+        "ppu": 4.5681,
+        "ground": 594.5,
+        "axis_x": 241.0,
+        "tilt": 2.0,
+        "ticks": 9
+      },
+      {
+        "image": "art/moses/v3/dizzy.webp",
+        "ppu": 4.5681,
+        "ground": 594.5,
+        "axis_x": 241.0,
+        "ticks": 7
+      },
+      {
+        "image": "art/moses/v3/dizzy.webp",
+        "ppu": 4.5681,
+        "ground": 594.5,
+        "axis_x": 241.0,
+        "tilt": -2.0,
+        "ticks": 9
+      },
+      {
+        "image": "art/moses/v3/dizzy.webp",
+        "ppu": 4.5681,
+        "ground": 594.5,
+        "axis_x": 241.0,
+        "ticks": 7
+      }
+    ]
+  }
+}

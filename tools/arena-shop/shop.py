@@ -60,7 +60,7 @@ ROOT = os.path.abspath(os.path.join(HERE, "..", ".."))
 CHAIN_JSON = os.path.join(ROOT, "data", "arena", "chain.json")
 
 FIGHTER_NAMES = {"axis": "AXIS", "bulwark": "Bulwark", "cipher": "Cipher", "volt": "Volt",
-                 "yosef": "Yosef ben Ephraim", "lior": "Lior ben Iftah", "israel": "Israel", "stuntz": "Super Stuntz", "rossella": "Rossella", "sitra": "The Sitra Achra", "satan": "The Satan", "nephilim": "Nephilim", "angel": "Angel of Death", "theodore": "General Theodore", "michael": "Archangel Michael", "gabriel": "Archangel Gabriel", "raphael": "Archangel Raphael", "uriel": "Archangel Uriel", "metatron": "Metatron", "lilith": "Lilith", "cain": "Cain", "noah": "Noah", "ramses": "Pharaoh Ramses", "titus": "General Titus"}
+                 "yosef": "Yosef ben Ephraim", "lior": "Lior ben Iftah", "israel": "Israel", "stuntz": "Super Stuntz", "rossella": "Rossella", "sitra": "The Sitra Achra", "satan": "The Satan", "nephilim": "Nephilim", "angel": "Angel of Death", "theodore": "General Theodore", "michael": "Archangel Michael", "gabriel": "Archangel Gabriel", "raphael": "Archangel Raphael", "uriel": "Archangel Uriel", "metatron": "Metatron", "lilith": "Lilith", "cain": "Cain", "noah": "Noah", "ramses": "Pharaoh Ramses", "titus": "General Titus", "nimrod": "King Nimrod", "moses": "Moses", "david": "King David", "goliath": "Goliath The Philistine"}
 
 # ── config / state ────────────────────────────────────────────────────────
 

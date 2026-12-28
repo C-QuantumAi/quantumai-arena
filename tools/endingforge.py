@@ -72,6 +72,14 @@ ENDINGS = {
              "Ramses crosses the khopeshes on his chest and turns to face the sun. It rises, as it always has, exactly where he told it to."),
     "titus": ("The crowd does not stop for an hour. Titus raises one sword, lowers it, and waits for them to finish.",
              "Rome will build him an arch, and someone will carve this fight on it. He wonders, briefly, how they will draw the other side."),
+    "nimrod": ("The bricks go up again before the dust is down. Nimrod counts the courses, and finds one more than yesterday.",
+             "He looks up at the tower, then past it. He has hunted everything that walks. He puts an arrow to the string and aims at the sky."),
+    "moses": ("The water comes back to where it was. On the far shore, for the first time, no one is giving them orders.",
+             "Moses leans on the staff and looks at the mountains ahead. It is eleven days\' walk from here. He has a feeling it will take longer."),
+    "david": ("They are singing in the streets already, and they have the number wrong again. David has stopped correcting them.",
+             "At night he puts the crown on a chair and takes down the harp. The sling hangs on the nail beside it, where he can reach it."),
+    "goliath": ("No one else comes down into the valley. Goliath waits until dark, to be sure, and then he waits a little longer.",
+             "He picks up the shield. Somewhere on the far hill a boy is putting a stone into a bag, but it is too far away to see."),
 }
 
 def home_stages():

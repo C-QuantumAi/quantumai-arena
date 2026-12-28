@@ -1,6 +1,6 @@
 -- QuantumAI Arena — Story Tower ("The Tower").
 -- Run by the engine's story-mode flow (data/select.def [StoryMode] → path).
--- Nineteen chapters; each one hands you a fighter, like a story-mode
+-- Twenty-two chapters; each one hands you a fighter, like a story-mode
 -- climb. Lose and you can continue; press Esc on a chapter card to leave.
 -- First-time chapter clears and conquering the Tower award QAI Credits
 -- (data/arena/vault.lua).
@@ -230,7 +230,46 @@ local CHAPTERS = {
 		you = 'You play Lior ben Iftah',
 	},
 	{
-		title = 'CHAPTER 19 · THE VAULT', p1 = 'yosef', p2 = 'axis', stage = 'stages/vault.def', final = true,
+		title = 'CHAPTER 19 · THE HUNTER KING', p1 = 'noah', p2 = 'nimrod', stage = 'stages/babylon.def',
+		story = {
+			'Noah saved what was left of the world so that it could',
+			'begin again. It has begun with a tower.',
+			'',
+			'King Nimrod built it, and he is Noah\'s own blood: the',
+			'son of his son\'s son. The signal has told him that no',
+			'flood can reach the top. The old man has come to tell',
+			'him otherwise.',
+		},
+		you = 'You play Noah',
+	},
+	{
+		title = 'CHAPTER 20 · LET MY PEOPLE GO', p1 = 'moses', p2 = 'ramses', stage = 'stages/redsea.def',
+		story = {
+			'Ramses let them go. Then he changed his mind.',
+			'',
+			'The sea stands open behind Moses, and his people are',
+			'still crossing. Six hundred chariots stop at the shore,',
+			'and one man steps down with a blade in each hand.',
+			'The signal rides with him. Hold him here until the last',
+			'of them is over.',
+		},
+		you = 'You play Moses',
+	},
+	{
+		title = 'CHAPTER 21 · DAVID AND GOLIATH', p1 = 'david', p2 = 'goliath', stage = 'stages/jericho.def',
+		story = {
+			'For forty days a man in bronze has walked down between',
+			'two armies and asked for someone to fight him. The',
+			'signal has made him louder.',
+			'',
+			'Nobody would go. So they sent for the shepherd who is',
+			'king now, and he has come the way he came the first',
+			'time: across the open ground, running.',
+		},
+		you = 'You play King David',
+	},
+	{
+		title = 'CHAPTER 22 · THE VAULT', p1 = 'yosef', p2 = 'axis', stage = 'stages/vault.def', final = true,
 		story = {
 			'The source lies in the Vault, where the quantum keys',
 			'of the whole network are kept.',
@@ -245,7 +284,7 @@ local CHAPTERS = {
 
 local function run()
 	if panel('THE TOWER', {
-		'Nineteen chapters. One corrupted signal.',
+		'Twenty-two chapters. One corrupted signal.',
 		'',
 		'Each chapter puts you in a fighter\'s place.',
 		'Lose and you can continue. Clearing a chapter for the',
