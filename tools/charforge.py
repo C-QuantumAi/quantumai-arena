@@ -621,7 +621,7 @@ def anims(arch, fstyle=None, multi2=False, s4=None, s5=None, lift=False, shot=Fa
     A[3200] = [FX("slashx", 2, frame=i) for i in range(7)]
     A[3210] = [FX("arc", 2, frame=i) for i in range(6)]
     A[3220] = [FX("bolt", 2, frame=i) for i in range(8)]
-    A[3230] = [FX("quake", 2, frame=i) for i in range(9)]
+    A[3230] = [FX("quake", 2, frame=i) for i in range(14)]
     A[3270] = [FX("crater", 4 if i < 8 else 5, frame=i) for i in range(12)]
     A[3272] = [FX("debris", 3, frame=i) for i in range(10)]
     A[3274] = [FX("finish", 3 if i < 16 else 4, frame=i) for i in range(21)]
@@ -819,7 +819,7 @@ def write_cmd(path, spec):
     for k in "abc": cmd(fin["name"], f"~D, DF, F, D, DF, F, {k}", 30)
     for k in "xyz": cmd(sup["name"], f"~D, DF, F, D, DF, F, {k}", 30)
     for k in "xyz": cmd(s1["name"], f"~D, DF, F, {k}")
-    for k in "abc": cmd(s2["name"], f"~D, DB, B, {k}" if arch != "grappler" else f"~F, DF, D, DB, B, {k}")
+    for k in "abc": cmd(s2["name"], *((f"~D, DB, B, {k}",) if arch != "grappler" else (f"~F, DF, D, DB, B, {k}", 22)))      # a half circle takes longer to turn
     for k in "xyz": cmd(s3["name"], f"~D, DB, B, {k}")
     if m.get("special4"):
         for k in "abc": cmd(m["special4"]["name"], f"~D, DF, F, {k}")
@@ -4480,7 +4480,7 @@ def write_movelist(path, spec):
     lines = [
         H("Basics"),
         f"Dash / Backdash{T}_F_F / _B_B",
-        f"Double jump{T}_U  _AIR_U",
+        *([f"Double jump{T}_U  _AIR_U"] if spec["stats"].get("airjumps", 1) else []),
         f"Guard {G('(high / low)')}{T}_B / _DB",
         f"Throw {G('(close)')}{T}^D / _F_+^LP_+^MP",
         "",
@@ -4975,18 +4975,6 @@ def _render_fx_units(fx, style, spec):
         d2 = ImageDraw.Draw(img); d2.line(pts, fill=(255, 255, 255, a), width=3 * SS)
         glow.alpha_composite(img)
         return glow.resize(_FXR(w, h), Image.LANCZOS), w // 2, h
-    if kind == "quake":      # ground shockwave: flat ring with rubble
-        import random as _r
-        n = fx["frame"]; w, h = 260, 70
-        img = Image.new("RGBA", (w, h), (0, 0, 0, 0)); d = ImageDraw.Draw(img)
-        a = max(0, 255 - n * 28); rx = 20 + n * 13; ry = 5 + n * 2; cx, cy = w // 2, h - 14
-        d.ellipse([cx - rx, cy - ry, cx + rx, cy + ry], outline=acc[:3] + (a,), width=4)
-        d.ellipse([cx - rx * .7, cy - ry * .7, cx + rx * .7, cy + ry * .7], outline=(255, 240, 200, a // 2), width=2)
-        rr = _r.Random(5)
-        for k in range(10):
-            px = cx + rr.uniform(-rx, rx); py = cy - rr.uniform(0, 8 + n * 4) * (1 - n / 10)
-            s_ = rr.uniform(2, 5); d.rectangle([px - s_, py - s_, px + s_, py + s_], fill=(90, 84, 80, a))
-        return img.filter(ImageFilter.GaussianBlur(.6)), cx, cy
     if kind == "crater":     # landing crater: a dark pit with radial cracks and a broken rim (grows, holds, fades)
         import random as _r
         n = fx["frame"]; w, h = 340, 90
@@ -5185,7 +5173,7 @@ def render_fx(fx, style, spec):
         if fx["kind"] in ("orb", "orb2"):
             img, ax, ay, fx["res"] = hexfx.render("witchfire", fx["frame"], fx.get("tint"), 1.0 if fx["kind"] == "orb" else .8); return img, ax, ay
         if fx["kind"] in hexfx.FRAMES: img, ax, ay, fx["res"] = hexfx.render(fx["kind"], fx["frame"]); return img, ax, ay
-    painted = spec.get("paint", {}).get({"orb2": "orb"}.get(fx["kind"], fx["kind"]))
+    painted = spec.get("paint", {}).get({"orb2": "orb"}.get(fx["kind"], fx["kind"])) or ("quake" if fx["kind"] == "quake" else None)
     if painted:
         import holyfx
         img, ax, ay, fx["res"] = holyfx.render(painted, fx["frame"], fx.get("tint")); return img, ax, ay

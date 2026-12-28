@@ -28,7 +28,8 @@ art/<id>/v3/poses.json says what is on the sheets:
     soft    true for rendered sheets without ink lines: edges and hair are un-mixed from the paper (see cut_soft)
     hold    {pose: [[[x, y], ...], ...]}  outlines of parts that stay solid in a soft cut, such as the shine on a head of hair (as gaps)
     claws   {pose: [[x, y, degrees], ...]}  fingertips that grow a glowing claw (pixels of the cut-out)
-    specks  true for a fighter with nothing white on him: clears the last pinpricks of paper
+    specks  true for a fighter with nothing white on him: clears the last pinpricks of paper ("edge": only those
+            open to the outside, for polished armour)
     flip    [poses]  drawn the wrong way round (mirrored after cutting)
     graft   {new pose: {"base": pose, "parts": [...]}}  a drawing made from two others (see graft)
     armed   {new pose: {"base": pose, "cut": [...], "at": [x, y], "hand": [...]}}  a knife hand given a pistol (see armed)
@@ -38,7 +39,7 @@ art/<id>/v3/poses.json says what is on the sheets:
     fire    {"still": file, "swing": file, "axis": [hilt, tip in the file], "swings": {pose: 1 / -1}, "size": {pose: n}}
             painted fire laid along the blade; "swing" is the fire with a trail, on the side given
     far     0-1, how much darker to make the far wing and limbs that are drawn faded towards the paper
-    unfade  0-1, how much of the white mixed into the tail and far limbs to take out again
+    unfade  0-1, how much of the white mixed into the tail and far limbs to take out again (or a dict, see unfade)
     halo    {pose: [x, y of the crown, tilt of the head in degrees (+ = bowed)]}
     blue_suit  true for a fighter in blue: the automatic swing of blue cloth would move his legs, so only `sway` moves
     sway    {pose: [{"root": [x, y], "deg": n, "poly": [...]}]}  wings that beat with the breath
@@ -169,7 +170,13 @@ def cut_figure(a, lab, fig, others, gaps=(), pad=6, pale=(), erase=(), specks=Fa
         b = c[..., 2]; fine = np.clip(.42 + (b - cv2.GaussianBlur(b, (0, 0), 6)) / 52, 0, 1); fine = np.maximum(fine, np.clip((c.min(2) - 226) / 20, 0, 1))[..., None]      # the drawing inside a cube: bright lines over amber
         cube = np.float32([247, 184, 82]) * (1 - fine) + np.float32([255, 250, 212]) * fine; k_ = core[..., None]; glow = cube * k_ + un * (1 - k_)
         al = np.where(lit, np.maximum(t, core * (.80 + .20 * fine[..., 0])), al); rgb = np.where(lit[..., None], glow, rgb); al = np.where((cv2.dilate(lit.astype(np.uint8), k3) > 0) & ~lit & ~bg, np.maximum(al, .9), al)
-    if specks:      # nothing on this fighter is white: pinpricks of paper between the inks go
+    if specks == "edge":        # bright glints on the metal stay: only what lies open to the paper and is as pale as it goes
+        for _ in range(3):
+            n, l, st, _ = cv2.connectedComponentsWithStats(((rgb.min(2) > 142) & (rgb.max(2) - rgb.min(2) < 40) & (al > .1)).astype(np.uint8), connectivity=8); by = cv2.dilate((al <= .1).astype(np.uint8), k3) > 0
+            for i in range(1, n):
+                m = l == i
+                if st[i, 4] < 70 and (by & m).any(): al[(cv2.dilate(m.astype(np.uint8), k3) > 0) & (rgb.min(2) > 105)] = 0
+    elif specks:      # nothing on this fighter is white: pinpricks of paper between the inks go
         n, l, st, _ = cv2.connectedComponentsWithStats(((rgb.min(2) > 165) & (rgb.max(2) - rgb.min(2) < 30) & (al > .3)).astype(np.uint8), connectivity=8)
         for i in range(1, n):
             if st[i, 4] < 14: al[(cv2.dilate((l == i).astype(np.uint8), k3) > 0) & (rgb.min(2) > 120)] = 0
@@ -367,10 +374,18 @@ def deepen(im, far, blade, s):
 
 def unfade(im, amount, s):
     """Tail and far limbs drawn washed out towards the white paper get their ink back: how light the darkest line
-    nearby is tells how much white was mixed in; `amount` (0-1) of it is taken out."""
-    a = np.asarray(im).astype(np.float32); mn = a[..., :3].min(2); mn[a[..., 3] < 128] = 255; r = max(3, int(round(9 * s))); k = cv2.getStructuringElement(cv2.MORPH_ELLIPSE, (2 * r + 1, 2 * r + 1))
-    f = cv2.GaussianBlur(np.minimum(cv2.dilate(cv2.erode(mn, k), k), 150), (0, 0), 1.6 * s); f = (np.clip((f - 14) / 255, 0, .45) * amount)[..., None]
-    a[..., :3] = np.clip((a[..., :3] - 255 * f) / (1 - f), 0, 255); return Image.fromarray(a.round().astype(np.uint8), "RGBA")
+    nearby is tells how much white was mixed in; `amount` (0-1) of it is taken out.
+    Or {"amount", "veil": [r, g, b] the colour of the mist if it is not white, "ink": how light the lines are
+    where nothing is faded, "near": how far to look for a dark line, "tint": how much greener than red bare metal
+    is, so that plain grey plates far from any line are not taken for faded ones}."""
+    o = dict(dict(veil=[255, 255, 255], ink=14, near=9), **(amount if isinstance(amount, dict) else dict(amount=amount))); V = np.float32(o["veil"])
+    a = np.asarray(im).astype(np.float32); mn = a[..., :3].min(2); mn[a[..., 3] < 128] = 255; r = max(3, int(round(o["near"] * s))); k = cv2.getStructuringElement(cv2.MORPH_ELLIPSE, (2 * r + 1, 2 * r + 1))
+    f = cv2.GaussianBlur(np.minimum(cv2.dilate(cv2.erode(mn, k), k), 150), (0, 0), 1.6 * s); f = np.clip((f - o["ink"]) / V.min(), 0, .45)
+    if "tint" in o:
+        w = (a[..., 3] > 128).astype(np.float32); g = cv2.GaussianBlur((a[..., 1] - a[..., 0]) * w, (0, 0), 7 * s) / (cv2.GaussianBlur(w, (0, 0), 7 * s) + 1e-3)
+        f = np.minimum(f, np.clip((g - o["tint"]) / (V[1] - V[0] - o["tint"]), 0, 1))
+    f = (f * o["amount"])[..., None]
+    a[..., :3] = np.clip((a[..., :3] - V * f) / (1 - f), 0, 255); return Image.fromarray(a.round().astype(np.uint8), "RGBA")
 
 # ── light: burning blades and halos ───────────────────────────────────────────
 _files = {}

@@ -1,6 +1,5 @@
 <#f0f000>:Basics:</>
 Dash / Backdash						_F_F / _B_B
-Double jump						_U  _AIR_U
 Guard <#bebebe>(high / low)</>						_B / _DB
 Throw <#bebebe>(close)</>						^D / _F_+^LP_+^MP
 
@@ -23,6 +22,7 @@ Example						^LP ^MP ^HP _QDF^P
 Deadbolt						_QDF^P
 Vault Slam						_HCB^K
 Firewall Rush <#bebebe>(charge, walks through projectiles)</>						_QDB^P
+Power Surge <#bebebe>(the hammer sends a charge along the ground)</>						_QDF^K
 
 <#f0f000>:Super Move:</>
 Lockdown <#bebebe>(1 bar)</>						_QDF_QDF^P

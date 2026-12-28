@@ -1,8 +1,9 @@
 """Light and fire painted per pixel for the archangels: the herald's call and the trumpet blast (Gabriel), the breath of
-life (Raphael), the fireball and the jet of fire (Uriel); the stone and the burning mark of Cain; the rune wave of Nephilim.
+life (Raphael), the fireball and the jet of fire (Uriel); the stone and the burning mark of Cain; the rune wave of Nephilim; the
+surge of Bulwark.
 render(kind, frame, tint) -> (RGBA image, axis x, axis y, pixels per game unit). frame >= 100: the wide one of a finisher.
 A fighter uses them through "paint" in his spec: {"orb": "fireball", "beam": "firebeam"}."""
-import numpy as np
+import cv2, numpy as np
 from hexfx import _ramp, _tinted, _noise, _grid, _over, _done, _poly
 N = 8
 FIRE = np.float32([[36, 4, 0], [150, 26, 2], [232, 76, 8], [255, 142, 28], [255, 204, 84], [255, 240, 176], [255, 255, 246]])
@@ -96,6 +97,79 @@ def runewave(f, tint=None):
             ax, ay, bx, by = (v * 1.06 for v in (ax, ay, bx, by)); t = np.clip(((x - cx - ax) * (bx - ax) + (y - cy - ay) * (by - ay)) / ((bx - ax) ** 2 + (by - ay) ** 2), 0, 1); d = np.minimum(d, np.hypot(x - cx - ax - t * (bx - ax), y - cy - ay - t * (by - ay)))
         lit = .88 + .12 * np.sin(q + k * 1.7); _over(out, r[0], np.exp(-(d / 3.1) ** 2) * .55 * edge); _over(out, r[3], np.exp(-(d / 1.9) ** 2) * .85 * lit * edge); _over(out, r[6], np.clip(1.5 - d * 1.35, 0, 1) * lit * edge)
     return _done(out, x0, y0, res)
+
+BOLT = np.float32([[2, 12, 34], [6, 46, 104], [18, 104, 190], [54, 168, 240], [128, 216, 255], [206, 242, 255], [255, 255, 255]])
+
+def _bolt(pts, H, W, x0, y0, res, rng, rough, w):
+    """A jagged stroke of lightning through `pts` (units), thinner towards its end -> 0-1 mask."""
+    p = [np.float32(q) for q in pts]
+    for k in range(4):      # break every piece in the middle and push the break sideways
+        q = [p[0]]
+        for a, b in zip(p[:-1], p[1:]):
+            v = b - a; q += [(a + b) / 2 + np.float32([-v[1], v[0]]) * rng.uniform(-rough, rough), b]
+        p = q
+    m = np.zeros((H, W), np.uint8); z = [tuple(int(c) for c in ((q - [x0, y0]) * res * 16).round()) for q in p]; n = len(z) - 1
+    for i in range(n): cv2.line(m, z[i], z[i + 1], 255, max(1, int(round(w * res * (1 - .6 * i / n)))), cv2.LINE_AA, 4)
+    return m.astype(np.float32) / 255
+
+def surge(f, tint=None):
+    """The charge of Bulwark's hammer running along the ground: bolts leap up at its front and crawl along the floor behind it."""
+    res = 3.6; x0, x1, y0, y1 = -62, 42, -46, 27; floor = 18; x, y, H, W = _grid(x0, x1, y0, y1, res); r = _r(BOLT, tint); out = np.zeros((H, W, 4), np.float32); rng = np.random.default_rng(700 + f)
+    edge = np.clip(np.minimum(np.minimum(x - x0, x1 - x), np.minimum(y - y0, y1 - y)) / 6, 0, 1); q = f / N * 2 * np.pi; roll = lambda a, s: np.roll(a, -int(round(W * f * s / N)), 1)
+    fine = roll(_noise(H, W, 9 * res, 61, .5), 1); back = np.clip(1 + (x - 8) / 62, 0, 1) * np.clip((30 - x) / 12, 0, 1)
+    _over(out, r[1], np.exp(-((y - floor) / 5.5) ** 2) * back * .75 * edge); _over(out, r[3], np.exp(-((y - floor + 1) / 2.4) ** 2) * back * np.clip(.7 + .3 * fine, 0, 1) * edge)      # the floor lights up under it
+    wall = np.clip((floor + 1 - y) / 50, 0, 1); lean = x - 9 - 7 * wall; _over(out, r[2], np.exp(-(lean / (15 * (1 - .55 * wall))) ** 2) * (y < floor + 2) * (1 - wall) ** 1.1 * np.clip(.62 + .3 * fine, 0, 1) * edge)
+    main, thin = np.zeros((H, W), np.float32), np.zeros((H, W), np.float32)
+    for k, (bx, top, w) in enumerate(((12, 40, 1.5), (2, 31, 1.15), (21, 25, 1.0), (-11, 19, .8))):      # standing bolts, tallest in front
+        up = top * (.78 + .22 * np.sin(q * 2 + k * 2.3)); b = _bolt([(bx, floor), (bx + 4 + rng.uniform(-3, 3), floor - up * .5), (bx + 9 + rng.uniform(-5, 5), floor - up)], H, W, x0, y0, res, rng, .30, w); main = np.maximum(main, b)
+        s = rng.uniform(.35, .65); a = np.float32([bx + 4 * s, floor - up * s]); thin = np.maximum(thin, _bolt([a, a + [rng.choice([-1, 1]) * rng.uniform(7, 13), -rng.uniform(4, 11)]], H, W, x0, y0, res, rng, .34, .55))
+    for k in range(3):      # and what crawls along the floor behind them
+        a = rng.uniform(-8, 6); b = _bolt([(a, floor - 1), (a - 20, floor - 1 - rng.uniform(1, 7)), (a - rng.uniform(36, 50), floor + rng.uniform(-3, 2))], H, W, x0, y0, res, rng, .16, .8); thin = np.maximum(thin, b)
+    blur = lambda m, s: cv2.GaussianBlur(m, (0, 0), s * res)
+    _over(out, r[2], np.clip(blur(main, 4.2) * 3.2 + blur(thin, 3) * 1.6, 0, .85) * edge); _over(out, r[4], np.clip(blur(main, 1.5) * 2.4 + blur(thin, 1.1) * 1.5, 0, .95) * edge); _over(out, r[5], np.clip(thin * 1.2, 0, 1) * edge); _over(out, r[6], np.clip(main * 1.15, 0, 1) * edge)
+    _over(out, r[6], np.exp(-(((x - 12) / 12) ** 2 + ((y - floor + 1) / 3.2) ** 2)) * .95 * edge)
+    for k in range(7):      # sparks thrown up
+        px, py = rng.uniform(-34, 26), floor - rng.uniform(4, 40); _over(out, r[6], np.clip(1.6 - np.hypot(x - px, y - py) * 1.7, 0, 1) * edge)
+    return _done(out, x0, y0, res)
+
+QUAKE = 14      # frames of a hammer blow on the ground
+
+def quake(f, tint=None, charge=None):
+    """A blow that breaks the ground: cracks run out, dust is thrown up in a ring and lumps of rock fly and fall back.
+    `charge` = colours of the light that burns in the cracks (the hammer of Bulwark)."""
+    import dustforge
+    res = 2.8; x0, x1, y0, y1 = -124, 124, -70, 22; x, y, H, W = _grid(x0, x1, y0, y1, res); out = np.zeros((H, W, 4), np.float32); t = (f + 1) / QUAKE; rng = np.random.default_rng(41); edge = np.clip(np.minimum(np.minimum(x - x0, x1 - x), np.minimum(y - y0, y1 - y)) / 7, 0, 1)
+    px = lambda p: [tuple(int(v) for v in ((np.float32(q) - [x0, y0]) * res * 16).round()) for q in p]
+    grow, fade = min(1, (f + 1) / 4), np.clip((1 - t) * 2.2, 0, 1); m, tips = np.zeros((H, W), np.uint8), []
+    for k in range(11):     # cracks, seen flat on the floor, forking once
+        a = (k + rng.uniform(-.3, .3)) * 2 * np.pi / 11; L = rng.uniform(34, 66); side = rng.uniform(-1, 1); p = [np.float32([0, 0])]
+        for s in range(1, 7): b = a + side * .22 * np.sin(s * 1.7) + rng.uniform(-.28, .28); p.append(p[-1] + np.float32([np.cos(b), np.sin(b) * .2]) * L / 6)
+        q = px(p[:1 + max(1, int(round(6 * grow)))])
+        for i in range(len(q) - 1): cv2.line(m, q[i], q[i + 1], 255, max(1, int(round(res * 1.15 * (1 - i / 7)))), cv2.LINE_AA, 4)
+        fork = p[3] + np.float32([np.cos(a + .7 * np.sign(side)), np.sin(a + .7 * np.sign(side)) * .2]) * L * .3; tips.append(p[-1])
+        if grow > .6: g = px([p[3], fork]); cv2.line(m, g[0], g[1], 255, 1, cv2.LINE_AA, 4)
+    crack = m.astype(np.float32) / 255; blur = lambda s: cv2.GaussianBlur(crack, (0, 0), s * res); pit = np.clip(1.15 - np.hypot(x / 19, y / 4.4), 0, 1) * grow
+    _over(out, (34, 26, 20), np.clip(blur(1.1) * 1.3 + pit * .8, 0, .72) * fade * edge); _over(out, (12, 8, 6), np.clip(crack * 1.2, 0, 1) * fade * edge)
+    if charge is not None:
+        c = np.clip(1.25 - t * 1.5, 0, 1); _over(out, charge[2], np.clip(blur(3.2) * 3.0 + pit * .5, 0, .8) * c * edge); _over(out, charge[4], np.clip(blur(.9) * 1.7, 0, .95) * c * edge); _over(out, charge[6], np.clip(crack * 1.1 + pit ** 2 * .8, 0, 1) * c * edge)
+    old, dustforge.RES = dustforge.RES, res; ring, ax, ay, _ = dustforge.ring(f, QUAKE, 16, 104, 30); dustforge.RES = old      # dust, laid over the cracks
+    r = np.asarray(ring).astype(np.float32); u, v = int(round(-x0 * res)) - ax, int(round(-y0 * res)) - ay; a = np.zeros((H, W), np.float32); c3 = np.zeros((H, W, 3), np.float32)
+    sx, sy, dx, dy = max(0, -u), max(0, -v), max(0, u), max(0, v); h, w = min(r.shape[0] - sy, H - dy), min(r.shape[1] - sx, W - dx); a[dy:dy + h, dx:dx + w] = r[sy:sy + h, sx:sx + w, 3] / 255; c3[dy:dy + h, dx:dx + w] = r[sy:sy + h, sx:sx + w, :3]; _over(out, c3, a * edge)
+    if charge is not None and f < 8:
+        z = np.random.default_rng(900 + f); arcs = np.zeros((H, W), np.float32)
+        for k in range(5): p = tips[int(z.integers(len(tips)))] * z.uniform(.2, .75); up = z.uniform(16, 44) * (1 - f / 9); arcs = np.maximum(arcs, _bolt([p, p + [z.uniform(-6, 6), -up * .5], p + [z.uniform(-12, 12), -up]], H, W, x0, y0, res, z, .3, 1.1))
+        g = cv2.GaussianBlur(arcs, (0, 0), 3 * res); _over(out, charge[2], np.clip(g * 3.4, 0, .85) * edge); _over(out, charge[4], np.clip(cv2.GaussianBlur(arcs, (0, 0), 1.1 * res) * 2.2, 0, .95) * edge); _over(out, charge[6], arcs * edge)
+    for k in range(17):     # lumps of the broken floor
+        X, vx, vy, R, spin, a0 = rng.uniform(-20, 20), rng.uniform(-6.2, 6.2), -rng.uniform(5.5, 13.5), rng.uniform(1.5, 4.4), rng.uniform(-.5, .5), rng.uniform(0, 6); n = int(rng.integers(6, 9)); rad = R * rng.uniform(.72, 1.15, n); T = f + .6
+        cx, cy = X + vx * T * .85, min(3.0, vy * T + .5 * 2.1 * T * T); ang = a0 + spin * (T if cy < 3 else 6) + np.arange(n) * 2 * np.pi / n; q = np.stack([cx + rad * np.cos(ang), cy + rad * np.sin(ang) * .9], 1); mid = np.float32([cx - R * .12, cy - R * .16]); al = np.clip((1 - t) * 3.2, 0, 1)
+        _over(out, (22, 17, 14), cv2.dilate(_poly((H, W), q, x0, y0, res), np.ones((3, 3), np.uint8)) * al * edge)
+        for i in range(n):      # every side catches the light its own way
+            e = (q[i] + q[(i + 1) % n]) / 2 - mid; lit = np.clip(.5 - .5 * (e[0] * .45 + e[1] * .9) / (np.hypot(*e) + 1e-3), 0, 1); _over(out, np.float32([58, 48, 42]) * (1 - lit) + np.float32([186, 168, 146]) * lit, _poly((H, W), [q[i], q[(i + 1) % n], mid], x0, y0, res) * al * edge)
+    return _done(out, x0, y0, res)
+
+def quakebolt(f, tint=None):
+    """The same blow struck by a charged hammer: lightning in the cracks."""
+    return quake(f, tint, _r(BOLT, tint))
 
 def _mark(x, y, w):
     """How close a point is to the lines of Cain's mark, as it is cut into his forehead: a ring with a bar in it and seven hooked rays."""

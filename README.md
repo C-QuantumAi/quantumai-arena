@@ -34,7 +34,7 @@ Yosef ben Ephraim is the strongest, fastest and most durable fighter in the game
 | Fighter | Archetype | Specials | Super (1 bar) | Finisher (3 bars) |
 |---|---|---|---|---|
 | **AXIS** | balanced | Lattice Rise (QCF+P), Vector Kick (QCB+K), Packet Burst — projectile (QCB+P) | Full Audit | Root Access — X-cut storm |
-| **Bulwark** | grappler | Deadbolt (QCF+P), Vault Slam — command grab (HCB+K), Firewall Rush — charge through projectiles (QCB+P) | Lockdown | Total Lockout — unblockable quake grab |
+| **Bulwark** | grappler, charged hammer and tower shield | Deadbolt (QCF+P), Vault Slam — command grab, lifted overhead and slammed down (HCB+K), Firewall Rush — shield charge through projectiles (QCB+P), Power Surge — a charge along the ground (QCF+K) | Lockdown | Total Lockout — unblockable grab, hammer slams that break the ground, ends on one knee behind the planted hammer |
 | **Nephilim** | balanced, greatsword | Rune Cleave (QCF+P), Giant's Rise (QCB+K), Titan Charge — charge behind the blade, goes through projectiles (QCB+P), Rune Wave — a cut of light (QCF+K) | Fallen Kingdom | Last Judgement — launch and plunging blade, ends on one knee with the sword in the ground |
 | **Angel of Death** | zoner, flaming greatsword | Soul Flame — projectile (QCF+P), Reaper's Dive (QCB+K), Wing Veil — teleport (QCB+P) | Eyes of the Abyss | Final Reckoning — pillar of hellfire |
 | **General Theodore** | grappler, super-soldier martial artist | Iron Palm Strike (QCF+P), Judo Suplex — command throw (half circle), Breach Tackle — shoulder charge, M4 Burst — 3-round rifle burst (QCF+K), Frag Grenade — lobbed, bounces once and goes off; LK near, MK mid, HK far (QCB+K) | Super Soldier Protocol | Rules of Engagement — unblockable grab, slams that quake the ground |
@@ -73,6 +73,10 @@ Hitboxes are measured on the posed rig. The sprites are drawn at 4.5 pixels per 
 **Cain** is drawn from 60 poses (`art/cain/v3/`), and his portrait is cut from his front photo. His thrown stone and the burning mark come from `tools/holyfx.py` too; his finisher style is `mark`. He borrows Israel's rig for his hurt boxes only (`rig_boxes`).
 
 **Nephilim** is drawn from 59 poses (`art/nephilim/v3/`), and his portrait is cut from his front photo. `slips` in his `poses.json` marks the slips of paper between strands of hair and in the tears of his cape. His sword wave is `runewave` in `tools/holyfx.py`; the carvings on it are invented, not letters of a real rune row. `"finisher_end": true` holds the last drawing of his finisher.
+
+**Bulwark** is drawn from 59 poses (`art/bulwark/v3/`), and his portrait and icon are cut afresh from his original photo (`art/bulwark/source.jpg`). His far leg and shield were painted fading into the white paper; `unfade` in his `poses.json` takes that mist out again, going by its colour (`veil`, `tint`) so that bare grey plates are left alone. `"specks": "edge"` clears the last paper at his outline without touching the glints on his armour. Power Surge is `surge` in `tools/holyfx.py`, and the lightning in the broken ground of his finisher is `quakebolt`.
+
+**Quake effect:** `quake` in `tools/holyfx.py` (cracks, dust and flying rock) replaces the old blurry ring with square rubble. Every fighter whose moves shake the ground gets it the next time he is built.
 
 **Sprite colours:** body sprites are stored with 256 colours each, picked per picture by `tools/palette8.py` (k-means in Lab). The octree used before muted golds, browns and skin; fighters built before 27 December 2026 keep its result until they are rebuilt. **Ground dust:** `tools/dustforge.py` replaces the engine's low-resolution dust puff and landing rings in `data/fightfx.sff`.
 
