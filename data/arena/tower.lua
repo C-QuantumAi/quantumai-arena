@@ -1,6 +1,6 @@
 -- QuantumAI Arena — Story Tower ("The Tower").
 -- Run by the engine's story-mode flow (data/select.def [StoryMode] → path).
--- Seventeen chapters; each one hands you a fighter, like a story-mode
+-- Nineteen chapters; each one hands you a fighter, like a story-mode
 -- climb. Lose and you can continue; press Esc on a chapter card to leave.
 -- First-time chapter clears and conquering the Tower award QAI Credits
 -- (data/arena/vault.lua).
@@ -205,7 +205,32 @@ local CHAPTERS = {
 		you = 'You play Noah',
 	},
 	{
-		title = 'CHAPTER 17 · THE VAULT', p1 = 'yosef', p2 = 'axis', stage = 'stages/vault.def', final = true,
+		title = 'CHAPTER 17 · THE THRONE OF EGYPT', p1 = 'israel', p2 = 'ramses', stage = 'stages/egypt.def',
+		story = {
+			'Pharaoh Ramses has held Egypt longer than anyone can',
+			'remember, and now he holds the signal too. He has it',
+			'carved on every wall between here and the river.',
+			'',
+			'Israel comes to him with one sentence, and it is short:',
+			'let them go. Ramses hardens his heart and draws both',
+			'blades.',
+		},
+		you = 'You play Israel',
+	},
+	{
+		title = 'CHAPTER 18 · THE TRIUMPH OF ROME', p1 = 'lior', p2 = 'titus', stage = 'stages/coliseum.def',
+		story = {
+			'General Titus has come home to a full Coliseum. He has',
+			'taken a city, and the signal has promised him the rest.',
+			'',
+			'Lior ben Iftah watched that city burn. He does not want',
+			'an arch and he does not want revenge. He wants what was',
+			'carried off, and Titus is standing in front of it.',
+		},
+		you = 'You play Lior ben Iftah',
+	},
+	{
+		title = 'CHAPTER 19 · THE VAULT', p1 = 'yosef', p2 = 'axis', stage = 'stages/vault.def', final = true,
 		story = {
 			'The source lies in the Vault, where the quantum keys',
 			'of the whole network are kept.',
@@ -220,7 +245,7 @@ local CHAPTERS = {
 
 local function run()
 	if panel('THE TOWER', {
-		'Seventeen chapters. One corrupted signal.',
+		'Nineteen chapters. One corrupted signal.',
 		'',
 		'Each chapter puts you in a fighter\'s place.',
 		'Lose and you can continue. Clearing a chapter for the',

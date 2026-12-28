@@ -68,6 +68,10 @@ ENDINGS = {
              "Cain walks on, east of Eden. No one will lift a hand against him, and no one will ask him to stay."),
     "noah": ("The rain stops. For the first time in forty days there is no sound on the water but the ship itself, breathing.",
              "Noah sets down the hammer and opens the window. He lets the dove go, and he waits. He has always been good at waiting."),
+    "ramses": ("The dust settles on the arena, and the scribes are already carving. In stone, he has won before the fight was over.",
+             "Ramses crosses the khopeshes on his chest and turns to face the sun. It rises, as it always has, exactly where he told it to."),
+    "titus": ("The crowd does not stop for an hour. Titus raises one sword, lowers it, and waits for them to finish.",
+             "Rome will build him an arch, and someone will carve this fight on it. He wonders, briefly, how they will draw the other side."),
 }
 
 def home_stages():

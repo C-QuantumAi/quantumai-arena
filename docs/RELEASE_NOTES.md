@@ -12,11 +12,11 @@ A free 2D fighting game built on Ikemen GO. This is a **beta**: expect bugs, and
 Each file has a `.sha256` next to it to check the download.
 
 **What's in it**
-- 22 fighters with entrances, rival intros, EX moves and finishers (new: Archangel Michael, Archangel Gabriel, Archangel Raphael, Archangel Uriel, Metatron, Lilith, Cain and Noah)
+- 24 fighters with entrances, rival intros, EX moves and finishers (new: Archangel Michael, Archangel Gabriel, Archangel Raphael, Archangel Uriel, Metatron, Lilith, Cain, Noah, Pharaoh Ramses and General Titus)
 - Physics-driven hit reactions: fighters recoil, get launched, bounce off the floor and get back up with momentum; capes, wings and robes trail behind their moves
 - 20 HD painted stages (new: Noah's Ark, The Land of Cain, Lilith's Lair, Splitting The Red Sea, Sodom & Gomorrah, The Walls of Jericho, Ayin Soph), and the Brawl Room (up to 4 players) with 11 stages
 - Music on every menu and every stage (tracks by Tanner Helland, CC BY 4.0)
-- Arcade, Versus, Online, Training, Survival, Time Attack, the Story Tower (17 chapters) and Boss Rush
+- Arcade, Versus, Online, Training, Survival, Time Attack, the Story Tower (19 chapters) and Boss Rush
 - Controller support (PlayStation, Xbox, Switch pads); Cross / A confirms, Circle / B goes back
 - Import your own MUGEN / Ikemen fighters and stages (400+ supported on the select screen)
 
@@ -30,6 +30,8 @@ Each file has a `.sha256` next to it to check the download.
 - **Volt is fully redrawn:** 59 new poses replace his old cut-out sprites in every move, with a new selection picture that shows his spear and all his cables. New move, Flash Crash (quarter circle forward + kick): a ball of lightning from his open palm. His finisher now calls real forked lightning down, in blue. With him, every fighter in the game is drawn frame by frame.
 - **New fighter, Noah:** 59 hand-drawn poses with a stone hammer and an axe. Cast Overboard lifts the opponent overhead and slams them down, Break the Waves charges straight through projectiles, and in The Waters Rise his hammer hits the floor and sends up a wave. In his finisher, The Deluge, the flood itself rolls over the opponent.
 - **New stage, Noah's Ark:** the deck of the Ark in the great flood, with driving rain, a moving sea, lightning, lanterns, the animals below deck and a giant climbing over the rail. It is also the new chapter 16 of the Story Tower, where Noah faces Nephilim.
+- **New fighter, Pharaoh Ramses:** 59 hand-drawn poses with a khopesh in each hand and the blue war crown. Chariot of Kadesh cuts three times, Khamsin sends a pillar of sand across the ground, and Winged Sun throws a burning sun. His finisher, Son of Ra, brings the sun down on the opponent. His home stage is the Sands of Egypt, and he is the new chapter 17 of the Story Tower, against Israel.
+- **New fighter, General Titus:** 59 hand-drawn poses with two swords and a red cloak that moves. Gladius Rush thrusts three times, Cohort Charge runs through projectiles behind the blade, and Pilum throws a javelin. In his finisher, Triumph of Rome, the javelins of a whole legion rain down. His home stage is the Roman Coliseum, and he is the new chapter 18 of the Story Tower, against Lior.
 - **New stage, The Land of Cain:** two smoking altars, sheep, a storm and light breaking through the clouds. It is also the new chapter 15 of the Story Tower, where Yosef faces him.
 - **New fighter, Lilith:** 58 hand-drawn poses, claws, fangs and dark magic. Witchfire throws a black fireball, Night Claws tears three times, Hex Circle burns open under the opponent's feet and shadow talons burst out of it, and Blood Kiss is a close grab that bites and gives her the life it takes. Her Super and finisher steal life too, and wings of shadow open behind her.
 - **New stage, Lilith's Lair:** her throne room under the earth, with lava falls, fires, burning runes in the floor and embers in the air. It is also the new chapter 14 of the Story Tower, where Archangel Raphael faces her.
@@ -67,7 +69,7 @@ Each file has a `.sha256` next to it to check the download.
 - **QuantumAI Edition and Divine Edition:** every fighter fights powered up the whole match, with a blue (QuantumAI) or gold (Divine) aura burning around them, a burst and shock ring when it lights, and rising sparks. QuantumAI Edition is free for everyone; Divine Edition costs 500 QAI Credits per fighter, or is free for every fighter with a linked $QAI holder wallet. The Plain look is still there, and so are your own NFTs as skins (The Vault → Wallet & NFTs): they power up in the NFT's own colours, and importing is free during the beta. The old colour skins were retired and their credits refunded.
 - **Online play:** Online → Host a Match / Join a Match, with rollback netcode: Online Versus, Online Arcade (Co-op) and Online Survival (Co-op). See `ONLINE.md` in the download.
 - **Boss Rush:** the five archangels against the powers of darkness, five bouts with no continues. The first clear unlocks the Divine Edition for all five archangels.
-- **Arcade endings** for all 22 fighters.
+- **Arcade endings** for all 24 fighters.
 - **Announcer:** "Choose your character", "Prepare yourself" and the mode names (Kenney, CC0).
 - **Training:** F10 shows hitboxes, and five combo trials to clear.
 - **Smaller download:** fighter sprites are stored with 256-colour palettes, which cuts the fighters from about 800 MB to about 400 MB.

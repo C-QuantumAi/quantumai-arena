@@ -22,6 +22,8 @@ metatron, stages/ayinsoph.def, order=3
 lilith, stages/lilith.def, order=3
 cain, stages/cain.def, order=3
 noah, stages/ark.def, order=3
+ramses, stages/egypt.def, order=3
+titus, stages/coliseum.def, order=3
 randomselect
 
 [ExtraStages]
@@ -53,7 +55,7 @@ survival.maxmatches = 0,0,0,0,0,0,0,0,0,0
 arcade.ratiomatches = 1,0,0,0
 
 [StoryMode]
-; Story Tower: seventeen chapters, a different fighter in each (data/arena/tower.lua)
+; Story Tower: nineteen chapters, a different fighter in each (data/arena/tower.lua)
 name = tower
 displayname = The Tower
 path = data/arena/tower.lua
