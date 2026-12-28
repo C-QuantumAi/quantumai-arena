@@ -66,6 +66,8 @@ ENDINGS = {
                "She was here before the first wall was built. She folds her wings of shadow, takes her throne, and waits for someone else to knock."),
     "cain": ("The blade goes back into his belt. The ground drinks what fell on it, and gives him nothing for it, as always.",
              "Cain walks on, east of Eden. No one will lift a hand against him, and no one will ask him to stay."),
+    "noah": ("The rain stops. For the first time in forty days there is no sound on the water but the ship itself, breathing.",
+             "Noah sets down the hammer and opens the window. He lets the dove go, and he waits. He has always been good at waiting."),
 }
 
 def home_stages():

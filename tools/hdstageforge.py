@@ -547,6 +547,25 @@ def spec_cain(img, a):
                ("chaff", particles(W, H, 80, (226, 200, 130), 152, 1.0, 2.2), (0.4, 0.12), 0.85, 210)],
     )
 
+def spec_ark(img, a):
+    import holyfx, cv2
+    H, W = a.shape[:2]
+    lamps = mask_fire(a, 0.5) * (region((H, W), (0.222, 0.43, 0.248, 0.50)) + region((H, W), (0.515, 0.215, 0.54, 0.25)) + region((H, W), (0.288, 0.235, 0.31, 0.275)) + region((H, W), (0.452, 0.40, 0.468, 0.43)) + region((H, W), (0.51, 0.40, 0.525, 0.43)) + region((H, W), (0.547, 0.395, 0.563, 0.43)))
+    def bolt(pts, seed, w, forks=3):      # lightning over the sea, behind the clouds' edge
+        rng = np.random.default_rng(seed); m = holyfx._bolt(pts, H, W, 0, 0, 1, rng, .13, w); p = np.float32(pts)
+        for k in range(forks): q = p[1 + k % (len(p) - 1)]; s = rng.choice([-1, 1]); L = rng.uniform(40, 80); m = np.maximum(m, holyfx._bolt([q, q + [s * L * .7, L * .5], q + [s * L * 1.2, L]], H, W, 0, 0, 1, rng, .2, w * .55) * .8)
+        return m
+    m = np.maximum(bolt([(2010, 70), (1985, 125), (2030, 180), (2005, 262)], 3, 5), bolt([(1690, 60), (1720, 120), (1700, 190), (1735, 262)], 8, 4)); glow = np.clip(cv2.GaussianBlur(m, (0, 0), 14) * 5 + cv2.GaussianBlur(m, (0, 0), 4) * 2.4, 0, .9)
+    al = np.maximum(m, glow); rgb = np.float32([120, 180, 255]) * (1 - m[..., None]) + 255 * m[..., None]; strike = Image.fromarray(np.dstack([rgb, al * 255]).round().astype(np.uint8), "RGBA")
+    return dict(
+        title="Noah's Ark", gy=1250, floor=None, refl=0,
+        pulses=[("lamps", overlay(img, lamps, blur=0), 23, 0, 90),
+                ("lampglow", overlay(img, lamps, blur=30, gain=1.6), 60, 30, 130)],
+        flashes=[("strike", strike, "bolt")],
+        drift=[("haze", smoke(W, H, 171, col=(120, 140, 150), amax=50), (-0.35, 0), 0.75, 255),
+               ("rain", particles(W, H, 260, (190, 214, 228), 172, 0.7, 1.4, streak=26), (-1.6, 7.5), 0.85, 150)],
+    )
+
 def spec_coliseum(img, a):
     H, W = a.shape[:2]
     fires = mask_fire(a, 0.55) * region((H, W), (0.25, 0.55, 0.8, 0.72))
@@ -580,6 +599,7 @@ STAGES = [
     ("ayinsoph", "ayinsoph.jpg", "ayinsoph.def", spec_ayinsoph, "Ayin Soph, the Infinite: a platform before the endless light, the cube of creation turning in the stars."),
     ("lilith", "lilith.jpg", "lilith.def", spec_lilith, "Lilith's throne room under the earth: lava falls, chains, and a ring of burning runes to fight in."),
     ("cain", "cain.jpg", "cain.def", spec_cain, "The fields where Cain worked the ground: two altars still smoking, the sheep without a shepherd, and a storm coming in."),
+    ("ark", "ark.jpg", "ark.def", spec_ark, "The deck of Noah's Ark in the great flood: rain, lanterns, animals below, and a giant climbing out of the sea."),
 ]
 
 HEAD = """; {title} — QuantumAI Arena stage (tools/hdstageforge.py from art/stages-hd/{src})

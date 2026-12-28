@@ -74,6 +74,7 @@ STAGES = {
     "ayinsoph": "faith",               # Ayin Soph
     "lilith": "reign-of-anarchy",      # Lilith's Lair
     "cain": "march-of-the-zargansk",   # The Land of Cain
+    "ark": "ominosity",                # Noah's Ark
     # brawl
     "skyledger": "cyarons-gate",
     "bastion": "assault-on-mist-castle",

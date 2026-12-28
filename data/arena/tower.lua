@@ -1,6 +1,6 @@
 -- QuantumAI Arena — Story Tower ("The Tower").
 -- Run by the engine's story-mode flow (data/select.def [StoryMode] → path).
--- Sixteen chapters; each one hands you a fighter, like a story-mode
+-- Seventeen chapters; each one hands you a fighter, like a story-mode
 -- climb. Lose and you can continue; press Esc on a chapter card to leave.
 -- First-time chapter clears and conquering the Tower award QAI Credits
 -- (data/arena/vault.lua).
@@ -182,7 +182,7 @@ local CHAPTERS = {
 	{
 		title = 'CHAPTER 15 · THE LAND OF CAIN', p1 = 'yosef', p2 = 'cain', stage = 'stages/cain.def',
 		story = {
-			'The last field before the Vault belongs to no one.',
+			'There is a field on the road that belongs to no one.',
 			'Two altars smoke in it, and only one of them was',
 			'ever answered. The signal has told Cain that Yosef',
 			'is a brother too.',
@@ -193,7 +193,19 @@ local CHAPTERS = {
 		you = 'You play Yosef ben Ephraim',
 	},
 	{
-		title = 'CHAPTER 16 · THE VAULT', p1 = 'yosef', p2 = 'axis', stage = 'stages/vault.def', final = true,
+		title = 'CHAPTER 16 · NOAH\'S ARK', p1 = 'noah', p2 = 'nephilim', stage = 'stages/ark.def',
+		story = {
+			'The rain has started and it will not stop. On the deck',
+			'of the Ark, Noah counts the animals one last time.',
+			'',
+			'Something comes up out of the sea and takes hold of the',
+			'rail. The signal has told Nephilim there is still room.',
+			'There is not. Hold the deck until the water carries you.',
+		},
+		you = 'You play Noah',
+	},
+	{
+		title = 'CHAPTER 17 · THE VAULT', p1 = 'yosef', p2 = 'axis', stage = 'stages/vault.def', final = true,
 		story = {
 			'The source lies in the Vault, where the quantum keys',
 			'of the whole network are kept.',
@@ -208,7 +220,7 @@ local CHAPTERS = {
 
 local function run()
 	if panel('THE TOWER', {
-		'Sixteen chapters. One corrupted signal.',
+		'Seventeen chapters. One corrupted signal.',
 		'',
 		'Each chapter puts you in a fighter\'s place.',
 		'Lose and you can continue. Clearing a chapter for the',
