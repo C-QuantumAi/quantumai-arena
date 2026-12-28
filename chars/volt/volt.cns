@@ -14,8 +14,8 @@ IntPersistIndex = 60
 FloatPersistIndex = 40
 
 [Size]
-xscale = 0.277778
-yscale = 0.277778
+xscale = 0.222222
+yscale = 0.222222
 ground.back = 10
 ground.front = 12
 air.back = 12
@@ -1031,8 +1031,8 @@ unhittable = 0
 type = PalFX
 trigger1 = Time = 0 && var(24) = 1
 time = 18
-add = 127, 120, 45
-sinadd = 85, 80, 30, 6
+add = 48, 98, 127
+sinadd = 32, 65, 85, 6
 trans = none
 
 [State 1000, EX burst]
@@ -1147,8 +1147,8 @@ unhittable = 0
 type = PalFX
 trigger1 = Time = 0 && var(24) = 1
 time = 18
-add = 127, 120, 45
-sinadd = 85, 80, 30, 6
+add = 48, 98, 127
+sinadd = 32, 65, 85, 6
 trans = none
 
 [State 1100, EX burst]
@@ -1187,7 +1187,7 @@ time = 22
 length = 8
 timegap = 2
 framegap = 2
-paladd = 85, 80, 30
+paladd = 32, 65, 85
 palmul = .55, .55, .7
 trans = add
 
@@ -1301,6 +1301,115 @@ value = 0
 ctrl = 1
 
 
+; ── Special 4: Flash Crash (a fast ki-style blast) ─────────────────────
+[Statedef 1300]
+type = S
+movetype = A
+physics = S
+juggle = 2
+velset = 0,0
+ctrl = 0
+anim = 1300
+poweradd = 40
+sprpriority = 2
+
+[State 1300, EX check]
+type = VarSet
+trigger1 = Time = 0
+var(24) = (power >= 500) && (command = "ex4" || command = "m_ex" || (AILevel > 0 && power >= 1500 && random < 260))
+
+[State 1300, EX pay]
+type = PowerAdd
+trigger1 = Time = 0 && var(24) = 1
+value = -500
+
+[State 1300, EX pause]
+type = SuperPause
+trigger1 = Time = 0 && var(24) = 1
+time = 9
+anim = -1
+sound = S20, 0
+movetime = 0
+darken = 0
+p2defmul = 1
+poweradd = 0
+unhittable = 0
+
+[State 1300, EX flash]
+type = PalFX
+trigger1 = Time = 0 && var(24) = 1
+time = 18
+add = 48, 98, 127
+sinadd = 32, 65, 85, 6
+trans = none
+
+[State 1300, EX burst]
+type = Explod
+trigger1 = Time = 0 && var(24) = 1
+anim = 3192
+postype = p1
+pos = 0, -48
+sprpriority = 6
+ownpal = 1
+scale = 1.4, 1.4
+
+[State 1300, EX ring]
+type = Explod
+trigger1 = Time = 0 && var(24) = 1
+anim = 3198
+postype = p1
+pos = 0, 0
+sprpriority = -2
+ownpal = 1
+scale = 1.3, 1
+
+[State 1300, EX zoom]
+type = Zoom
+trigger1 = Time = 0 && var(24) = 1
+pos = ScreenPos X - 160, -30
+scale = 1.14
+time = 14
+lag = .3
+endlag = .2
+
+[State 1300, proj]
+type = Projectile
+trigger1 = AnimElem = 3
+projid = 1300
+projanim = ifelse(map(arena_skin) = 2, 3305, ifelse(map(arena_skin) = 1, 3325, 1250))
+projhitanim = ifelse(map(arena_skin) = 2, 3301, ifelse(map(arena_skin) = 1, 3321, 3192))
+projremanim = ifelse(map(arena_skin) = 2, 3301, ifelse(map(arena_skin) = 1, 3321, 3192))
+projpriority = 1
+offset = ifelse(NumEnemy > 0 && P2Dist X > 0 && P2Dist X < 64, P2Dist X, 64), -86
+velocity = 5.2, 0
+projremovetime = 120
+projhits = 1
+projmisstime = 0
+attr = S, SP
+damage = 58, 4
+animtype = Medium
+guardflag = MA
+hitflag = MAF
+priority = 4, Hit
+pausetime = 0, 12
+sparkno = S3194
+sparkxy = 0, 0
+hitsound = S5, 1
+guardsound = S6, 0
+ground.type = High
+ground.hittime = 18
+ground.velocity = -6
+air.velocity = -2, -4
+air.fall = 1
+projshadow = 0
+
+[State 1300, end]
+type = ChangeState
+trigger1 = AnimTime = 0
+value = 0
+ctrl = 1
+
+
 ; ── Special 3: Short Circuit (low slide, goes under projectiles) ─────────
 [Statedef 1200]
 type = C
@@ -1339,8 +1448,8 @@ unhittable = 0
 type = PalFX
 trigger1 = Time = 0 && var(24) = 1
 time = 18
-add = 127, 120, 45
-sinadd = 85, 80, 30, 6
+add = 48, 98, 127
+sinadd = 32, 65, 85, 6
 trans = none
 
 [State 1200, EX burst]
@@ -1379,7 +1488,7 @@ time = 24
 length = 8
 timegap = 2
 framegap = 2
-paladd = 85, 80, 30
+paladd = 32, 65, 85
 palmul = .55, .55, .7
 trans = add
 
@@ -1563,7 +1672,7 @@ time = 140
 length = 8
 timegap = 2
 framegap = 2
-paladd = 85, 80, 30
+paladd = 32, 65, 85
 palmul = .55, .55, .7
 trans = add
 
@@ -1966,7 +2075,7 @@ ownpal = 1
 type = AllPalFX
 trigger1 = AnimElemTime(10) = 0
 time = 3
-add = 200, 200, 120
+add = 50, 110, 170
 [State 3110, bolt sound 0]
 type = PlaySnd
 trigger1 = AnimElemTime(10) = 0
@@ -1984,7 +2093,7 @@ ownpal = 1
 type = AllPalFX
 trigger1 = AnimElemTime(10) = 6
 time = 3
-add = 200, 200, 120
+add = 50, 110, 170
 [State 3110, bolt sound 1]
 type = PlaySnd
 trigger1 = AnimElemTime(10) = 6
@@ -2002,7 +2111,7 @@ ownpal = 1
 type = AllPalFX
 trigger1 = AnimElemTime(10) = 12
 time = 3
-add = 200, 200, 120
+add = 50, 110, 170
 [State 3110, bolt sound 2]
 type = PlaySnd
 trigger1 = AnimElemTime(10) = 12
@@ -2023,6 +2132,12 @@ physics = S
 anim = 47
 ctrl = 0
 velset = 0,0
+
+[State 3120, holds the last pose]
+type = ChangeAnim
+trigger1 = Time = 0
+value = 3110
+elem = 13
 
 [State 3120, pos]
 type = PosSet
@@ -2142,7 +2257,7 @@ time = 70
 length = 8
 timegap = 2
 framegap = 2
-paladd = 85, 80, 30
+paladd = 32, 65, 85
 palmul = .55, .55, .7
 trans = add
 
@@ -2347,7 +2462,7 @@ projid = 7400
 projanim = 7311
 projhitanim = 7320
 projremanim = -1
-projscale = 0.277778, 0.277778
+projscale = 0.222222, 0.222222
 projpriority = 3
 offset = 18, -55
 velocity = 4.6, -2.6
@@ -2383,7 +2498,7 @@ projid = 7400
 projanim = 7311
 projhitanim = 7320
 projremanim = -1
-projscale = 0.277778, 0.277778
+projscale = 0.222222, 0.222222
 projpriority = 3
 offset = 18, -55
 velocity = 1.2, -7.5
@@ -2419,7 +2534,7 @@ projid = 7400
 projanim = 7311
 projhitanim = 7320
 projremanim = -1
-projscale = 0.277778, 0.277778
+projscale = 0.222222, 0.222222
 projpriority = 3
 offset = 18, -55
 velocity = 1, 6
@@ -2455,7 +2570,7 @@ projid = 7400
 projanim = 7312
 projhitanim = 7320
 projremanim = 7320
-projscale = 0.277778, 0.277778
+projscale = 0.222222, 0.222222
 projpriority = 3
 offset = 18, -55
 velocity = 4.2, -4.2
@@ -2491,7 +2606,7 @@ projid = 7400
 projanim = 7312
 projhitanim = 7320
 projremanim = 7320
-projscale = 0.277778, 0.277778
+projscale = 0.222222, 0.222222
 projpriority = 3
 offset = 18, -55
 velocity = 1.2, -7.5
@@ -2527,7 +2642,7 @@ projid = 7400
 projanim = 7312
 projhitanim = 7320
 projremanim = 7320
-projscale = 0.277778, 0.277778
+projscale = 0.222222, 0.222222
 projpriority = 3
 offset = 18, -55
 velocity = 1, 6
@@ -2563,7 +2678,7 @@ projid = 7400
 projanim = 7313
 projhitanim = 7320
 projremanim = -1
-projscale = 0.277778, 0.277778
+projscale = 0.222222, 0.222222
 projpriority = 3
 offset = 18, -55
 velocity = 8, 0
@@ -2599,7 +2714,7 @@ projid = 7400
 projanim = 7313
 projhitanim = 7320
 projremanim = -1
-projscale = 0.277778, 0.277778
+projscale = 0.222222, 0.222222
 projpriority = 3
 offset = 18, -55
 velocity = 1.2, -7.5
@@ -2635,7 +2750,7 @@ projid = 7400
 projanim = 7313
 projhitanim = 7320
 projremanim = -1
-projscale = 0.277778, 0.277778
+projscale = 0.222222, 0.222222
 projpriority = 3
 offset = 18, -55
 velocity = 1, 6
@@ -2702,7 +2817,7 @@ projid = 7400
 projanim = 7311
 projhitanim = 7320
 projremanim = -1
-projscale = 0.277778, 0.277778
+projscale = 0.222222, 0.222222
 projpriority = 3
 offset = 18, -55
 velocity = 4.6, -2.6
@@ -2738,7 +2853,7 @@ projid = 7400
 projanim = 7311
 projhitanim = 7320
 projremanim = -1
-projscale = 0.277778, 0.277778
+projscale = 0.222222, 0.222222
 projpriority = 3
 offset = 18, -55
 velocity = 1.2, -7.5
@@ -2774,7 +2889,7 @@ projid = 7400
 projanim = 7311
 projhitanim = 7320
 projremanim = -1
-projscale = 0.277778, 0.277778
+projscale = 0.222222, 0.222222
 projpriority = 3
 offset = 18, -55
 velocity = 1, 6
@@ -2810,7 +2925,7 @@ projid = 7400
 projanim = 7312
 projhitanim = 7320
 projremanim = 7320
-projscale = 0.277778, 0.277778
+projscale = 0.222222, 0.222222
 projpriority = 3
 offset = 18, -55
 velocity = 4.2, -4.2
@@ -2846,7 +2961,7 @@ projid = 7400
 projanim = 7312
 projhitanim = 7320
 projremanim = 7320
-projscale = 0.277778, 0.277778
+projscale = 0.222222, 0.222222
 projpriority = 3
 offset = 18, -55
 velocity = 1.2, -7.5
@@ -2882,7 +2997,7 @@ projid = 7400
 projanim = 7312
 projhitanim = 7320
 projremanim = 7320
-projscale = 0.277778, 0.277778
+projscale = 0.222222, 0.222222
 projpriority = 3
 offset = 18, -55
 velocity = 1, 6
@@ -2918,7 +3033,7 @@ projid = 7400
 projanim = 7313
 projhitanim = 7320
 projremanim = -1
-projscale = 0.277778, 0.277778
+projscale = 0.222222, 0.222222
 projpriority = 3
 offset = 18, -55
 velocity = 8, 0
@@ -2954,7 +3069,7 @@ projid = 7400
 projanim = 7313
 projhitanim = 7320
 projremanim = -1
-projscale = 0.277778, 0.277778
+projscale = 0.222222, 0.222222
 projpriority = 3
 offset = 18, -55
 velocity = 1.2, -7.5
@@ -2990,7 +3105,7 @@ projid = 7400
 projanim = 7313
 projhitanim = 7320
 projremanim = -1
-projscale = 0.277778, 0.277778
+projscale = 0.222222, 0.222222
 projpriority = 3
 offset = 18, -55
 velocity = 1, 6
@@ -3277,7 +3392,7 @@ time = 18
 length = 7
 timegap = 1
 framegap = 1
-paladd = 51, 48, 18
+paladd = 19, 39, 51
 palmul = .5, .5, .7
 trans = add
 
@@ -3700,8 +3815,8 @@ trans = add
 type = PalFX
 trigger1 = Anim = 182 && Time = 6
 time = -1
-add = 42, 40, 15
-sinadd = 36, 34, 12, 14
+add = 16, 32, 42
+sinadd = 13, 28, 36, 14
 
 [State 180, shout]
 type = PlaySnd
@@ -3872,8 +3987,8 @@ trans = add
 type = PalFX
 trigger1 = Time % 20 = 0
 time = 20
-add = 42, 40, 15
-sinadd = 36, 34, 12, 10
+add = 16, 32, 42
+sinadd = 13, 28, 36, 10
 
 [State 195, rumble]
 type = EnvShake
@@ -3927,7 +4042,7 @@ time = 12
 length = 6
 timegap = 1
 framegap = 1
-paladd = 42, 40, 15
+paladd = 16, 32, 42
 palmul = .5, .5, .7
 trans = add
 
@@ -3996,7 +4111,7 @@ time = 12
 length = 6
 timegap = 1
 framegap = 1
-paladd = 42, 40, 15
+paladd = 16, 32, 42
 palmul = .5, .5, .7
 trans = add
 
@@ -4526,7 +4641,7 @@ anim = 7300 + map(arena_hold)
 id = 7300
 postype = p1
 pos = 16, -56
-scale = 0.277778, 0.277778
+scale = 0.222222, 0.222222
 bindtime = -1
 removetime = -1
 ownpal = 1

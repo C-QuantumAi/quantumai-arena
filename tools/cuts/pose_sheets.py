@@ -41,6 +41,7 @@ art/<id>/v3/poses.json says what is on the sheets:
             painted fire laid along the blade; "swing" is the fire with a trail, on the side given
     far     0-1, how much darker to make the far wing and limbs that are drawn faded towards the paper
     unfade  0-1, how much of the white mixed into the tail and far limbs to take out again (or a dict, see unfade)
+    unfade_in  {pose: [{"poly": [...], "amount", "near", ...}]}  the same for one faded limb or weapon, inside its outline
     halo    {pose: [x, y of the crown, tilt of the head in degrees (+ = bowed)]}
     blue_suit  true for a fighter in blue: the automatic swing of blue cloth would move his legs, so only `sway` moves
     sway    {pose: [{"root": [x, y], "deg": n, "poly": [...]}]}  wings that beat with the breath
@@ -602,10 +603,13 @@ def cmd_spec(cid):
             if unit * s < OUT:     # a figure drawn small: enlarge it cleanly instead of leaving that to the game
                 k = OUT / (unit * s); im = SC.hd_upscale(im, k); h = im.height
             if cfg.get("unfade"): im = unfade(im, cfg["unfade"], s * k)
+            for o in cfg.get("unfade_in", {}).get(name, ()):       # one faded limb or weapon, inside its outline
+                a = np.asarray(im).astype(np.float32); m = np.zeros(a.shape[:2], np.float32); cv2.fillPoly(m, [(np.float32(o["poly"]) * s * k).astype(np.int32)], 1); m = cv2.GaussianBlur(m, (0, 0), 3 * s * k)[..., None]
+                im = Image.fromarray((np.asarray(unfade(im, {q: v for q, v in o.items() if q != "poly"}, s * k)).astype(np.float32) * m + a * (1 - m)).round().astype(np.uint8), "RGBA")
             if cfg.get("far"):
                 im = deepen(im, cfg["far"], cfg.get("blade", {}).get(name), s * k)
             plain = im; im, px, py = dress(im, cfg, d, name, s * k, step if "breath" in extra else order.index(name) % 4)
-            lit = im is not plain or bool(cfg.get("far") or cfg.get("unfade"))
+            lit = im is not plain or bool(cfg.get("far") or cfg.get("unfade") or name in cfg.get("unfade_in", {}))
             if step:
                 at = lambda q: (q[0] * s * k + px, q[1] * s * k + py)
                 wings = [(at(w["root"]), w["deg"], [at(q) for q in w["poly"]]) for w in cfg.get("sway", {}).get(name, ())]

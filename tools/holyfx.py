@@ -1,6 +1,7 @@
 """Light and fire painted per pixel for the archangels: the herald's call and the trumpet blast (Gabriel), the breath of
 life (Raphael), the fireball and the jet of fire (Uriel); the stone and the burning mark of Cain; the rune wave of Nephilim; the
-surge of Bulwark; the arrows of light of Cipher; the data packets of AXIS.
+surge of Bulwark; the arrows of light of Cipher; the data packets of AXIS;
+the ball of lightning of Volt; the flood of Noah; the sand and the sun of Ramses; the javelins of Titus.
 render(kind, frame, tint) -> (RGBA image, axis x, axis y, pixels per game unit). frame >= 100: the wide one of a finisher.
 A fighter uses them through "paint" in his spec: {"orb": "fireball", "beam": "firebeam"}."""
 import cv2, numpy as np
@@ -67,8 +68,8 @@ def lifelight(f, tint=None):
 
 DUST = np.float32([[30, 20, 12], [74, 52, 34], [122, 92, 62], [166, 134, 96], [206, 178, 138], [232, 212, 180], [250, 240, 222]])
 BLOOD = np.float32([[24, 0, 0], [96, 4, 4], [176, 14, 10], [236, 40, 22], [255, 112, 64], [255, 196, 150], [255, 246, 236]])
-FRAMES = dict(mark=16)      # effects that play once instead of looping
-TICKS = dict(mark=3)
+FRAMES = dict(mark=16, tidal=18, sunrise=18, pila=16)      # effects that play once instead of looping
+TICKS = dict(mark=3, tidal=3, sunrise=3, pila=3)
 
 def stone(f, tint=None):
     """A stone from the field (Cain), tumbling, with dust torn off behind it. In an edition the dust glows."""
@@ -216,6 +217,115 @@ def packet(f, tint=None):
         cy += 1.6 * np.sin(q * w + cx); face, wire = cube(cx, cy, R, q / 4 * w + cx, .5 + .25 * np.sin(q)); _over(out, r[2], np.clip(blur(wire, 2.2) * 2.6, 0, .8) * edge); _over(out, r[1], face * .55 * edge); _over(out, r[3], np.clip(face * .5 * (.6 + .4 * np.sin(y * 1.9 + q * 2)), 0, 1) * edge)
         _over(out, r[4], np.clip(blur(wire, .7) * 1.8, 0, .95) * edge); _over(out, r[6], np.clip(wire * 1.05, 0, 1) * edge)
     _over(out, r[6], np.exp(-(np.hypot(x - 6, y) / 4.2) ** 2) * .95 * edge); return _done(out, x0, y0, res)
+
+def arcball(f, tint=None):
+    """A ball of lightning thrown from Volt's open palm: a white core in a cage of arcs, sparks torn off behind it."""
+    res = 3.8; x0, x1, y0, y1 = -44, 26, -24, 24; x, y, H, W = _grid(x0, x1, y0, y1, res); r = _r(BOLT, tint); out = np.zeros((H, W, 4), np.float32); rng = np.random.default_rng(860 + f); edge = np.clip(np.minimum(np.minimum(x - x0, x1 - x), np.minimum(y - y0, y1 - y)) / 6, 0, 1); rad = np.hypot(x - 4, y); blur = lambda m, s: cv2.GaussianBlur(m, (0, 0), s * res)
+    fine = np.roll(_noise(H, W, 7 * res, 91, .5), -int(round(W * f * 2 / N)), 1); tail = np.clip(1 + (x - 2) / 46, 0, 1) * (x < 6); _over(out, r[2], np.exp(-(y / (10 * np.clip(tail, .1, 1))) ** 2) * tail * np.clip(.62 + .3 * fine, 0, 1) * edge); _over(out, r[2], np.exp(-(rad / 17) ** 2) * .85 * edge)
+    _over(out, r[3], np.clip((13.5 - rad) / 4, 0, 1) * .75 * edge); _over(out, r[4], np.exp(-((rad - 12) / 1.7) ** 2) * (.7 + .3 * fine) * edge); arcs = np.zeros((H, W), np.float32)
+    for k in range(7):      # arcs from the core to the shell and a little beyond
+        a = k * 2 * np.pi / 7 + rng.uniform(-.4, .4); L = rng.uniform(12, 19); m = np.float32([4 + 7 * np.cos(a + .3), 7 * np.sin(a + .3)]); arcs = np.maximum(arcs, _bolt([(4, 0), m, (4 + L * np.cos(a), L * np.sin(a))], H, W, x0, y0, res, rng, .26, .95))
+    for k in range(3): a = rng.uniform(-8, 0); arcs = np.maximum(arcs, _bolt([(a, rng.uniform(-6, 6)), (a - 14, rng.uniform(-9, 9)), (a - rng.uniform(22, 32), rng.uniform(-9, 9))], H, W, x0, y0, res, rng, .2, .7))
+    _over(out, r[4], np.clip(blur(arcs, 1.1) * 2.2, 0, .9) * edge); _over(out, r[6], np.clip(arcs * 1.1, 0, 1) * edge); _over(out, r[5], np.clip((8 - rad) / 3, 0, 1) * edge); _over(out, r[6], np.clip((5.6 - rad) / 2.2, 0, 1) * edge)
+    for k in range(6): px, py = rng.uniform(-36, 16), rng.uniform(-15, 15); _over(out, r[6], np.clip(1.5 - np.hypot(x - px, y - py) * 1.8, 0, 1) * edge)
+    return _done(out, x0, y0, res)
+
+SEA = np.float32([[4, 22, 34], [10, 56, 74], [24, 104, 122], [70, 158, 170], [146, 208, 210], [214, 240, 238], [255, 255, 255]])
+
+def _breaker(x, y, H, W, h, floor, res, roll, r, out, edge, front, length, seed):
+    """A wave running to the right: hollow face, a lip curling over it, foam on the crest and along the floor. `h` high, `front` = where its foot is."""
+    n1, n2 = roll(_noise(H, W, .34 * h * res, seed, .8), 1), roll(_noise(H, W, .085 * h * res, seed + 1, .8), 2); v = (floor - y) / h; up = np.clip(v, 0, 1.6); S = lambda z: np.clip(z, 0, 1) ** 2 * (3 - 2 * np.clip(z, 0, 1))
+    face = front - h * (.12 + .46 * np.sin(np.clip(v / .80, 0, 1) * np.pi) ** .8 * np.clip(1.15 - v, 0, 1)) + h * .20 * S((v - .62) / .3)      # hollow below, thrown forward at the top
+    cx = front - .30 * h; back = np.clip(1 - np.clip((cx - x) / length, 0, 1) ** 1.8, 0, 1); lip = np.clip(1 - np.clip((x - cx) / (.44 * h), 0, 1) ** 2.4, 0, 1); top = np.where(x < cx, back, lip) * (1 + .055 * n1 * np.clip((x - cx + length) / (.5 * length), 0, 1))
+    body = S((v + .01) / .03) * S((top - v) / .06) * S((face - x) / (.06 * h) + .5) * S((x - cx + length) / (.10 * h)); depth = np.clip(top - v, 0, 1)
+    along = (x - face) / h; streak = np.sin(along * 23 + v * 5 + n1 * 1.3) * .5 + .5; streak2 = np.sin(along * 51 - v * 9 + n1 * 2.2) * .5 + .5      # water drawn up the hollow face
+    col = np.clip(.15 + .30 * up + (.17 * streak ** 2 + .09 * streak2 ** 3) * (.35 + up) + .03 * n2 + .24 * np.exp(-(along / .13) ** 2) * up, .05, .78); _over(out, _ramp(col, r), body * .95 * edge)
+    crest = np.exp(-(depth / (.085 + .035 * n1.clip(-1.4, 1.4))) ** 2) * S((v - .10) / .35); foot = np.exp(-((v - .035) / (.055 + .02 * n1.clip(-1, 1))) ** 2) * S((front + .16 * h - x) / (.16 * h)) * S((x - cx + 1.12 * length) / (.35 * length)); foam = np.clip((crest * body + foot) * (1.05 + .42 * n2), 0, 1); _over(out, r[5], foam * .8 * edge); _over(out, r[6], S(foam * 1.5 - .55) * edge)
+    lipx, lipy = front - .11 * h, floor - .75 * h; q = np.hypot((x - lipx) / 1.2, y - lipy) / (.20 * h); a = np.arctan2(y - lipy, x - lipx); part = S((np.cos(a + .55) + .70) / 1.1); curl = np.exp(-((q - 1 + .09 * n2 + .05 * n1) / (.24 + .10 * part)) ** 2) * part; _over(out, r[4], np.clip(curl * 1.15, 0, .92) * edge); _over(out, r[6], S(curl * (1.05 + .45 * n2) * 1.15 - .22) * edge)
+
+def flood(f, tint=None):
+    """The water Noah's hammer calls up: a breaking wave running along the ground."""
+    res = 3.6; x0, x1, y0, y1 = -66, 40, -50, 27; floor = 18; x, y, H, W = _grid(x0, x1, y0, y1, res); r = _r(SEA, tint); out = np.zeros((H, W, 4), np.float32); rng = np.random.default_rng(870 + f); edge = np.clip(np.minimum(np.minimum(x - x0, x1 - x), np.minimum(y - y0, y1 - y)) / 5, 0, 1); roll = lambda a, s: np.roll(a, -int(round(W * f * s / N)), 1)
+    _over(out, r[1], np.exp(-((y - floor - 1) / 3.5) ** 2) * np.clip((x + 60) / 30, 0, 1) * np.clip((30 - x) / 12, 0, 1) * .5 * edge); _breaker(x, y, H, W, 50 + 3 * np.sin(f / N * 2 * np.pi), floor, res, roll, r, out, edge, 27, 62, 95)
+    for k in range(26):     # drops thrown off the crest
+        px, py, s = rng.uniform(-24, 34), floor - rng.uniform(22, 62), rng.uniform(.5, 1.5); _over(out, r[6], np.clip(s + .5 - np.hypot(x - px, (y - py)) * 1.5, 0, 1) * .9 * edge)
+    return _done(out, x0, y0, res)
+
+def tidal(f, tint=None):
+    """The flood itself: one great wave rises, breaks and falls away."""
+    n = FRAMES["tidal"]; t = (f + .5) / n; res = 2.1; x0, x1, y0, y1 = -170, 170, -188, 16; floor = 0; x, y, H, W = _grid(x0, x1, y0, y1, res); r = _r(SEA, tint); out = np.zeros((H, W, 4), np.float32); rng = np.random.default_rng(890 + f); edge = np.clip(np.minimum(np.minimum(x - x0, x1 - x), np.minimum(y - y0, y1 - y)) / 10, 0, 1)
+    rise = np.clip(t / .34, 0, 1); rise = rise * rise * (3 - 2 * rise); fall = np.clip((t - .55) / .45, 0, 1); h = 26 + 138 * rise * (1 - fall ** 1.4 * .92); roll = lambda a, s: np.roll(np.roll(a, -int(round(W * f * s * .055)), 1), -int(round(H * f * .02 * s)), 0); _breaker(x, y, H, W, h, floor, res, roll, r, out, edge, -30 + 150 * t, 120 + 60 * t, 97)
+    out *= 1 - np.clip((t - .72) / .28, 0, 1) ** 1.3
+    for k in range(int(70 * rise)):
+        a = rng.uniform(0, 1); px, py, s = -30 + 150 * t - rng.uniform(-.55, 1.0) * h, floor - h * rng.uniform(.55, 1.28) * (1 - .4 * fall), rng.uniform(.8, 2.8); _over(out, r[6], np.clip(s + .4 - np.hypot(x - px, y - py) * .9, 0, 1) * .85 * (1 - fall) * edge)
+    return _done(out, x0, y0, res)
+
+SAND = np.float32([[58, 36, 16], [112, 76, 38], [164, 120, 66], [204, 162, 100], [230, 196, 138], [248, 226, 180], [255, 248, 224]])
+SUN = np.float32([[88, 26, 0], [176, 70, 4], [232, 128, 12], [255, 184, 44], [255, 222, 116], [255, 244, 196], [255, 255, 248]])
+
+def khamsin(f, tint=None):
+    """The desert wind of Ramses: a whirling pillar of sand crossing the ground."""
+    res = 3.0; x0, x1, y0, y1 = -46, 46, -78, 45; floor = 40; x, y, H, W = _grid(x0, x1, y0, y1, res); r = _r(SAND, tint); out = np.zeros((H, W, 4), np.float32); rng = np.random.default_rng(920); edge = np.clip(np.minimum(np.minimum(x - x0, x1 - x), np.minimum(y - y0, y1 - y)) / 6, 0, 1); q = f / N * 2 * np.pi
+    up = np.clip((floor - y) / 108, 0, 1); cx = 5 * np.sin(up * 5.2 + q) * (.35 + up) + 4 * up; w = 5.5 + 25 * up ** 1.15 + 1.6 * np.sin(up * 17 - q * 2); u = (x - cx) / w; ang = np.arcsin(np.clip(u, -1, 1)); n = np.roll(_noise(H, W, 5 * res, 101, 5), int(W * f / N), 1); big = _noise(H, W, 16 * res, 102, 1.2)
+    turn = np.sin(ang * 2.2 + up * 26 - q * 2 + big * .7); turn2 = np.sin(ang * 4.1 - up * 47 - q * 3 + big); edge_ = np.clip((1.10 + .06 * n - np.abs(u)) / .30, 0, 1) * np.clip((floor + 1 - y) / 2, 0, 1) * np.clip((.90 + .07 * n + .05 * big - up) / .20, 0, 1)
+    lit = np.clip(.50 + .22 * turn + .13 * turn2 + .18 * np.cos(ang + .7) - .10 * up + .06 * n, .06, .96); _over(out, _ramp(lit, r), edge_ * np.clip(.74 + .22 * turn + .12 * turn2, .30, 1) * edge)
+    _over(out, r[5], np.clip(turn * .9 - .55, 0, 1) * edge_ * .8 * edge); base = np.exp(-((y - floor + 4) / 6.5) ** 2) * np.exp(-((x) / 30) ** 2) * np.clip(.7 + .3 * n, 0, 1); _over(out, r[3], base * .85 * edge)
+    for k in range(30):     # grains and small stones carried round
+        a0, h_, s = rng.uniform(0, 6.28), rng.uniform(.02, .98), rng.uniform(.5, 1.5); a = a0 + q * (1 if k % 3 else 2); W_ = 7 + 29 * h_; px = 5 * np.sin(h_ * 5.2 + q) * (.35 + h_) + 4 * h_ + W_ * np.cos(a); py = floor - 108 * h_ + 2.5 * np.sin(a); _over(out, r[1] if np.sin(a) < 0 else r[5], np.clip(s + .4 - np.hypot((x - px) / 1.7, y - py) * 1.6, 0, 1) * edge)
+    return _done(out, x0, y0, res)
+
+def _disc(x, y, R, q, r, out, edge, k=1.0, H=0, W=0, res=1, seed=103):
+    """A burning sun of radius R: white heart, boiling gold, tongues of fire round its rim."""
+    rad, a = np.hypot(x, y), np.arctan2(y, x); n = _noise(H, W, .45 * R * res, seed); rim = R * (1 + .16 * np.sin(a * 9 + q * 2 + 1.5 * np.sin(a * 4 - q)) + .10 * np.sin(a * 17 - q * 3)); _over(out, r[2], np.exp(-(np.clip(rad - R * .8, 0, None) / (R * .62)) ** 2) * .62 * k * edge)
+    _over(out, r[3], np.clip((rim * 1.10 - rad) / (R * .16), 0, 1) * .92 * k * edge); heat = np.clip(1.02 - .52 * (rad / R) ** 2 + .10 * n, .3, 1); _over(out, _ramp(heat, r), np.clip((R - rad) / (R * .10), 0, 1) * k * edge); _over(out, r[6], np.clip((R * .46 - rad) / (R * .3), 0, 1) * k * edge)
+
+def sundisk(f, tint=None):
+    """A winged sun sent forward (Ramses)."""
+    res = 3.6; x0, x1, y0, y1 = -50, 34, -30, 30; x, y, H, W = _grid(x0, x1, y0, y1, res); r = _r(SUN, tint); out = np.zeros((H, W, 4), np.float32); edge = np.clip(np.minimum(np.minimum(x - x0, x1 - x), np.minimum(y - y0, y1 - y)) / 6, 0, 1); q = f / N * 2 * np.pi; fine = np.roll(_noise(H, W, 8 * res, 105, .5), -int(round(W * f * 2 / N)), 1); t = np.clip((6 - x) / 52, 0, 1)
+    _over(out, r[2], np.clip((1.05 - np.abs(y) / (13 * (1 - t) ** .7 + .5)) / .5 + .3 * fine * (.3 + t) - .6 * t, 0, 1) * (x < 10) * .8 * edge); beat = 1 + .10 * np.sin(q)
+    for s in (-1, 1):       # wings of three rows of feathers, swept back
+        for k in range(8):
+            a = np.radians(118 + k * 8.5); L = (25 - 1.5 * k) * beat; c, d = np.cos(a), np.sin(a) * s; p = np.float32([(6 + 4 * c, 4 * d), (6 + .55 * L * c - 2.6 * d * s * s, .55 * L * d + 2.6 * c * s), (6 + L * c, L * d), (6 + .62 * L * c + 1.6 * d, .62 * L * d - 1.6 * c)]); m = _poly((H, W), p, x0, y0, res); _over(out, r[0], cv2.dilate(m, np.ones((3, 3), np.uint8)) * .75 * edge); _over(out, r[3 + (k % 2)], m * edge); _over(out, r[5], cv2.erode(m, np.ones((5, 5), np.uint8)) * .55 * edge)
+    _disc(x - 6, y, 11.5, q, r, out, edge, 1, H, W, res); return _done(out, x0, y0, res)
+
+def sunrise(f, tint=None):
+    """The sun of Ramses comes down: it blazes up, rays turn round it, and it goes out in a ring of gold."""
+    n = FRAMES["sunrise"]; t = (f + .5) / n; res = 2.2; R0 = 118; x, y, H, W = _grid(-R0, R0, -R0, R0, res); r = _r(SUN, tint); out = np.zeros((H, W, 4), np.float32); edge = np.clip((R0 - np.maximum(np.abs(x), np.abs(y))) / 12, 0, 1); rad, a = np.hypot(x, y), np.arctan2(y, x); grow = 1 - (1 - np.clip(t / .3, 0, 1)) ** 3; fade = 1 - np.clip((t - .55) / .45, 0, 1); q = f * .42
+    rays = np.clip(np.cos(a * 12 + q * .5) * .5 + .5, 0, 1) ** 5 * .8 + np.clip(np.cos(a * 7 - q * .35 + 1) * .5 + .5, 0, 1) ** 8 * .6; L = 104 * grow; _over(out, r[3], rays * np.clip(1 - rad / L, 0, 1) ** .8 * np.clip((rad - 14) / 14, 0, 1) * .85 * fade * edge); _over(out, r[2], np.exp(-(rad / (52 * grow + 1)) ** 2) * .6 * fade * edge); _disc(x, y, 34 * grow * (1 - .55 * (1 - fade)) + 1, q, r, out, edge, fade, H, W, res)
+    ring = 26 + 84 * np.clip((t - .18) / .6, 0, 1); _over(out, r[5], np.exp(-((rad - ring) / (3.4 * (1.2 - t))) ** 2) * (t > .18) * np.clip(1.4 - 1.5 * t, 0, 1) * edge); return _done(out, -R0, -R0, res)
+
+def _pilum(x, y, H, W, x0, y0, res, out, edge, r, glow, at=(0, 0), ang=0., s=1.0):
+    """One Roman javelin, its point `at`, flying along `ang`: ash shaft, long iron shank, barbed point."""
+    c, n = np.cos(ang), np.sin(ang); T = lambda pts: [(at[0] + (u * c - v * n) * s, at[1] + (u * n + v * c) * s) for u, v in pts]; k3 = np.ones((3, 3), np.uint8)
+    parts = [([(-66, -1.15), (-25, -1.35), (-25, 1.35), (-66, 1.15)], (126, 82, 44), (190, 138, 84)), ([(-27, -1.9), (-20, -1.7), (-20, 1.7), (-27, 1.9)], (92, 58, 34), (176, 134, 70)), ([(-20, -.62), (-6, -.5), (-6, .5), (-20, .62)], (92, 96, 104), (206, 212, 220)), ([(0, 0), (-7.5, -2.5), (-6, 0), (-7.5, 2.5)], (108, 112, 122), (236, 240, 246)), ([(-66, 0), (-73, -1.9), (-71, 0), (-73, 1.9)], (110, 24, 20), (196, 60, 44))]
+    whole = np.zeros((H, W), np.float32)
+    for p, _, _ in parts: whole = np.maximum(whole, _poly((H, W), T(p), x0, y0, res))
+    if glow: _over(out, r[3], np.clip(cv2.GaussianBlur(whole, (0, 0), 2.4 * res) * 2.8, 0, .85) * edge); _over(out, r[5], np.clip(cv2.GaussianBlur(whole, (0, 0), .9 * res) * 1.6, 0, .8) * edge)
+    _over(out, (22, 15, 12), cv2.dilate(whole, k3) * edge)
+    for p, lo, hi in parts: m = _poly((H, W), T(p), x0, y0, res); _over(out, lo, m * edge); up = _poly((H, W), T([(u, v * .55 - .28) for u, v in p]), x0, y0, res); _over(out, hi, up * .85 * edge)
+
+def pilum(f, tint=None):
+    """A Roman javelin thrown by Titus, with the air it cuts. In an edition it burns with that edition's light."""
+    res = 3.6; x0, x1, y0, y1 = -72, 26, -11, 11; x, y, H, W = _grid(x0, x1, y0, y1, res); r = _r(SUN, tint); out = np.zeros((H, W, 4), np.float32); edge = np.clip(np.minimum(np.minimum(x - x0, x1 - x), np.minimum(y - y0, y1 - y)) / 4, 0, 1); q = f / N * 2 * np.pi
+    n = np.roll(_noise(H, W, 2.2 * res, 107, 9), -int(round(W * f * 2 / N)), 1); _over(out, (236, 240, 248), np.exp(-(y / 4.2) ** 2) * np.clip((n - .3) * .7, 0, 1) * np.clip((x + 70) / 30, 0, 1) * np.clip((14 - x) / 30, 0, 1) * .5 * edge); _pilum(x, y, H, W, x0, y0, res, out, edge, r, bool(tint), (20, .5 * np.sin(q)), np.radians(.8) * np.sin(q)); return _done(out, x0, y0, res)
+
+def pila(f, tint=None):
+    """The volley of the legion: javelins fall out of the sky, strike and stand quivering in the ground."""
+    n = FRAMES["pila"]; res = 2.4; x0, x1, y0, y1 = -96, 96, -170, 12; x, y, H, W = _grid(x0, x1, y0, y1, res); r = _r(SUN, tint); out = np.zeros((H, W, 4), np.float32); rng = np.random.default_rng(131); edge = np.clip(np.minimum(np.minimum(x - x0, x1 - x), np.minimum(y - y0, y1 - y)) / 6, 0, 1); fade = 1 - np.clip((f - n + 4.5) / 4, 0, 1); d_ = _noise(H, W, 8 * res, 133)
+    for k in range(9):
+        gx, lean, hit = -72 + 18 * k + rng.uniform(-6, 6), np.radians(74 + rng.uniform(-9, 9)), 1 + (k * 5 % 9) * .55; gap = max(0., hit - f); gy = 3 + (k % 3) * 2.2; p = (gx - np.cos(lean) * gap * 62, gy - np.sin(lean) * gap * 62); shake = np.radians(3.4) * np.sin((f - hit) * 2.6) * np.exp(-(f - hit) * .45) if gap == 0 else 0
+        if p[1] > y0 - 70: _pilum(x, y, H, W, x0, y0, res, out, edge * (np.clip((gy + 1 - y) / 1.5, 0, 1) if gap == 0 else 1), r, bool(tint), (p[0] + 5 * np.cos(lean) * (gap == 0), p[1] + 5 * np.sin(lean) * (gap == 0)), lean + shake, .98)
+        if gap == 0 and f - hit < 5: u = (f - hit) / 5; _over(out, np.float32([206, 178, 138]), np.exp(-(((x - gx) / (6 + 15 * u)) ** 2 + ((y - gy + 5 * u) / (3 + 6 * u)) ** 2)) * np.clip(.8 + .4 * d_, 0, 1) * (1 - u) * .85 * edge)
+    return _done(out * fade, x0, y0, res)
+
+def strike(f, tint=None):
+    """Lightning out of the sky: it flashes twice, forks, and lights up the ground where it lands."""
+    res = 3.0; x0, x1, y0, y1 = -48, 48, -262, 10; x, y, H, W = _grid(x0, x1, y0, y1, res); r = _r(BOLT, tint); out = np.zeros((H, W, 4), np.float32); rng = np.random.default_rng(940 + f // 2); edge = np.clip(np.minimum(np.minimum(x - x0, x1 - x), y1 - y) / 6, 0, 1); a = (1, 1, .62, 1, .9, .6, .34, .14)[f]; blur = lambda m, s: cv2.GaussianBlur(m, (0, 0), s * res)
+    p = [np.float32([rng.uniform(-10, 10), -266])] + [np.float32([rng.uniform(-15, 15) * (1 - k / 9), -266 + 266 * k / 8]) for k in range(1, 8)] + [np.float32([0, 0])]; main = np.zeros((H, W), np.float32); thin = np.zeros_like(main)
+    for u, v in zip(p[:-1], p[1:]): main = np.maximum(main, _bolt([v, u], H, W, x0, y0, res, rng, .16, 2.3))
+    for k in (1, 3, 4, 6): s = rng.choice([-1, 1]); L = rng.uniform(26, 46); thin = np.maximum(thin, _bolt([p[k], p[k] + [s * L * .45, L * .55], p[k] + [s * L * .8, L * 1.25]], H, W, x0, y0, res, rng, .22, 1.1))
+    _over(out, r[2], np.clip(blur(main, 5.5) * 4.2 + blur(thin, 3) * 1.6, 0, .85) * a * edge); _over(out, r[4], np.clip(blur(main, 1.8) * 2.6 + blur(thin, 1.1) * 1.8, 0, .95) * a * edge); _over(out, r[5], thin * a * edge); _over(out, r[6], np.clip(main * 1.2, 0, 1) * a * edge)
+    _over(out, r[3], np.exp(-((x / 34) ** 2 + (y / 7) ** 2)) * .8 * a * edge); _over(out, r[6], np.exp(-((x / 15) ** 2 + (y / 4) ** 2)) * a * edge); return _done(out, x0, y0, res)
 
 def _mark(x, y, w):
     """How close a point is to the lines of Cain's mark, as it is cut into his forehead: a ring with a bar in it and seven hooked rays."""
