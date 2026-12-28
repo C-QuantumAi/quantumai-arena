@@ -9,7 +9,7 @@
 - Dizzy, guard-break, tag-switch effects — Shiyo Kakuge
 - Lifebar voice lines — Miguel Young
 
-Files: `data/fight.def`, `data/fight.sff`, `data/fight.snd`, `data/fightfx.air`, `data/fightfx.sff`, `data/gofx/`, `data/common.snd`, `data/system.snd`, `data/glyphs.sff`, `data/arena/fonts/`.
+Files: `data/fight.def`, `data/fight.sff`, `data/fight.snd`, `data/fightfx.air`, `data/fightfx.sff`, `data/gofx/`, `data/common.snd`, `data/system.snd`, `data/glyphs.sff`, `data/arena/fonts/`. In `fightfx` the ground dust and landing rings (60, 61, 62, 120) are our own (`tools/dustforge.py`).
 
 Deliberately **not** used: Elecbyte's Kung Fu Man characters, Elecbyte stages and the MUGEN bitmap fonts (CC BY-NC — non-commercial).
 

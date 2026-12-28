@@ -24,6 +24,7 @@ art/<id>/v3/poses.json says what is on the sheets:
     flames  true for a fighter with painted fire ("green": wisps of green light): what has no ink line fades out instead of ending in paper
     corners true to clear the last slivers of paper in tight corners between feathers, hair and cape
     solid   {pose: [[[x, y], ...], ...]}  outlines of white cloth or pale steel that must not be taken for paper (as gaps)
+    slips   {pose: [[x, y], ...]}  slips of paper between strands of hair or in small tears of the cape, thinned out (as gaps)
     soft    true for rendered sheets without ink lines: edges and hair are un-mixed from the paper (see cut_soft)
     hold    {pose: [[[x, y], ...], ...]}  outlines of parts that stay solid in a soft cut, such as the shine on a head of hair (as gaps)
     claws   {pose: [[x, y, degrees], ...]}  fingertips that grow a glowing claw (pixels of the cut-out)
@@ -73,7 +74,7 @@ def figures(a):
             rows.append([i])
     return [(i, *map(int, st[i, :4])) for r in rows for i in sorted(r, key=lambda i: st[i, 0])], lab
 
-def cut_figure(a, lab, fig, others, gaps=(), pad=6, pale=(), erase=(), specks=False, trail=(), keep=(), light=None, flames=False, corners=False, solid=()):
+def cut_figure(a, lab, fig, others, gaps=(), pad=6, pale=(), erase=(), specks=False, trail=(), keep=(), light=None, flames=False, corners=False, solid=(), slips=()):
     """One figure as RGBA: only its own pixels, paper made clear, edge pixels unmixed from white."""
     me, x, y, w, h = fig
     if len(trail): pad = 44
@@ -179,6 +180,16 @@ def cut_figure(a, lab, fig, others, gaps=(), pad=6, pale=(), erase=(), specks=Fa
             u, v, q, t = st[i, :4]; win = (slice(max(0, v - 4), v + t + 4), slice(max(0, u - 4), u + q + 4)); m = l[win] == i; g = (cv2.dilate(m.astype(np.uint8), np.ones((5, 5), np.uint8)) > 0) & ~m & (al[win] > .3)
             if (by[win] & m).sum() < 2 or not g.any() or np.median(d[win][g]) < 96 or np.percentile(d[win][g], 25) < 72: continue
             a_ = np.clip((d[win] - 9) / (np.median(d[win][g]) * .95), 0, 1); al[win] = np.where(m, np.minimum(al[win], a_), al[win]); rgb[win] = np.where(m[..., None], c[win][g].mean(0), rgb[win])
+    if len(slips):      # paper left between strands of hair and in tears of the cape, marked by hand: thinned by how pale it is
+        n, l, st, _ = cv2.connectedComponentsWithStats(((rgb.min(2) > 140) & (rgb.max(2) - rgb.min(2) < 34) & (al > .25)).astype(np.uint8), connectivity=8)
+        for gx, gy in slips:
+            u, v = int(gx + x - x0), int(gy + y - y0); q = l[max(0, v - 3):v + 4, max(0, u - 3):u + 4]; q = q[q > 0]
+            if not q.size: continue
+            m = l == int(np.bincount(q).argmax())
+            if m.sum() > 260: continue
+            m = cv2.dilate(m.astype(np.uint8), k3) > 0; g = (cv2.dilate(m.astype(np.uint8), np.ones((5, 5), np.uint8)) > 0) & ~m & (al > .5) & (rgb.min(2) < 140)
+            if g.sum() < 3: al[m] = np.minimum(al[m], np.clip((d[m] - 9) / 190, 0, 1)); continue
+            al[m] = np.minimum(al[m], np.clip((d[m] - 9) / max(np.median(d[g]) * .95 - 9, 40), 0, 1)); rgb[m] = np.where((rgb[m].min(1) > 110)[:, None], np.median(rgb[g], axis=0), rgb[m])
     for poly in solid:      # white cloth or a pale blade taken for paper
         m = cv2.fillPoly(np.zeros(d.shape, np.uint8), [np.int32(poly) + [x - x0, y - y0]], 1) > 0; al[m] = 1; rgb[m] = c[m]
     streak = np.zeros(d.shape, np.float32)
@@ -504,7 +515,7 @@ def cmd_cut(cid):
         if len(figs) != len(sh["poses"]):
             sys.exit(f"{sh['file']}: found {len(figs)} figures, poses.json names {len(sh['poses'])}")
         for f, name in zip(figs, sh["poses"]):
-            im = cut_soft(a, lab, f, [g[0] for g in figs if g[0] != f[0]], cfg.get("gaps", {}).get(name, ()), cfg["scale"].get(name, 1), cfg.get("hold", {}).get(name, ())) if cfg.get("soft") else cut_figure(a, lab, f, [g[0] for g in figs if g[0] != f[0]], cfg.get("gaps", {}).get(name, ()), pale=cfg.get("pale", {}).get(name, ()), erase=cfg.get("erase", {}).get(name, ()), specks=cfg.get("specks", False), trail=cfg.get("trail", {}).get(name, ()), keep=cfg.get("keep", {}).get(name, ()), light=cfg["light"].get(name, ()) if "light" in cfg else None, flames=cfg.get("flames", False), corners=cfg.get("corners", False), solid=cfg.get("solid", {}).get(name, ()))
+            im = cut_soft(a, lab, f, [g[0] for g in figs if g[0] != f[0]], cfg.get("gaps", {}).get(name, ()), cfg["scale"].get(name, 1), cfg.get("hold", {}).get(name, ())) if cfg.get("soft") else cut_figure(a, lab, f, [g[0] for g in figs if g[0] != f[0]], cfg.get("gaps", {}).get(name, ()), pale=cfg.get("pale", {}).get(name, ()), erase=cfg.get("erase", {}).get(name, ()), specks=cfg.get("specks", False), trail=cfg.get("trail", {}).get(name, ()), keep=cfg.get("keep", {}).get(name, ()), light=cfg["light"].get(name, ()) if "light" in cfg else None, flames=cfg.get("flames", False), corners=cfg.get("corners", False), solid=cfg.get("solid", {}).get(name, ()), slips=cfg.get("slips", {}).get(name, ()))
             if name in cfg.get("claws", {}): im = claws(im, cfg["claws"][name], cfg["scale"].get(name, 1))
             im.save(os.path.join(d, name + ".webp"), quality=96, method=5, alpha_quality=100)
             print(name, im.size)

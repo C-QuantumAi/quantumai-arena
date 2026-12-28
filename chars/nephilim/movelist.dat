@@ -22,7 +22,8 @@ Example						^LP ^MP ^HP _QDF^P
 <#f0f000>:Special Moves:</>
 Rune Cleave						_QDF^P
 Giant's Rise						_QDB^K
-Titan Charge <#bebebe>(slow projectile)</>						_QDB^P
+Titan Charge <#bebebe>(charge behind the blade, goes through projectiles)</>						_QDB^P
+Rune Wave <#bebebe>(a cut of light)</>						_QDF^K
 
 <#f0f000>:Super Move:</>
 Fallen Kingdom <#bebebe>(1 bar)</>						_QDF_QDF^P

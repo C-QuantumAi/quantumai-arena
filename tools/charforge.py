@@ -714,8 +714,8 @@ def mirror_arms(p):
 # ─────────────────────────────────────────────────────────────────────────
 # 3. Writers: SFFv2 (PNG32), AIR, CMD, CNS, DEF
 # ─────────────────────────────────────────────────────────────────────────
-# Body sprites (solid painted figures) are stored as 256-colour PNGs with a dithered palette:
-# about a fifth of the size, and at game scale they look the same. The engine decodes every
+# Body sprites (solid painted figures) are stored as 256-colour PNGs, the colours picked for each one (palette8.py):
+# about a third of the size, and the painting keeps its hues. The engine decodes every
 # PNG sprite to full colour when it loads (format 12), so nothing changes in the game.
 # Soft sprites (glows, auras, smoke: lots of see-through pixels) and the select-screen
 # portraits (groups 9000 to 19999) stay full colour. SPRITE_COLORS=0 turns this off.
@@ -730,7 +730,8 @@ def _sprite_png(g, img):
     vis = int((a > 0).sum())
     if vis == 0 or int(((a > 0) & (a < 250)).sum()) > 0.2 * vis:
         return png
-    q = img.quantize(SPRITE_COLORS, method=Image.Quantize.FASTOCTREE, dither=Image.Dither.FLOYDSTEINBERG)
+    import palette8
+    q = palette8.reduce(img, SPRITE_COLORS)
     b2 = io.BytesIO(); q.save(b2, "PNG", optimize=True); p2 = b2.getvalue()
     return p2 if len(p2) < len(png) else png
 
@@ -948,7 +949,7 @@ def write_cmd(path, spec):
     if s3.get("kind") == "bite":
         ai(1200, 5, ["trigger1 = statetype != A && ctrl && p2bodydist x < 14 && p2statetype != A && p2statetype != L && p2movetype != H"])
         ai(1200, 4, ["trigger1 = statetype != A && ctrl && life < lifemax / 2 && p2bodydist x < 14 && p2statetype != A && p2statetype != L && p2movetype != H"])
-    else: ai(1200, 1, ["trigger1 = statetype != A && ctrl && p2bodydist x " + ("> 100 && NumProjID(1200) = 0" if arch == "balanced" else ("> 140" if arch == "zoner" else "< 110"))])
+    else: ai(1200, 1, ["trigger1 = statetype != A && ctrl && p2bodydist x " + ("> 100 && NumProjID(1200) = 0" if arch == "balanced" and s3.get("kind") != "lunge" else ("> 140" if arch == "zoner" else "< 110"))])
     ai(800, 4, ["trigger1 = statetype = S && ctrl && p2bodydist x < 12 && p2statetype != A"])
     # AI combos: keep going while the hits land
     ai(3000, 40, ["triggerall = power >= 1000", f"trigger1 = {SPECIALS} && movehit"])
@@ -2009,7 +2010,7 @@ value = 0
 ctrl = 1
 
 """)
-    if arch == "balanced":
+    if arch == "balanced" and s3.get("kind") != "lunge":
         o.append(f"""; ── Special 3: {s3['name']} (slow projectile) ─────────────────────────
 [Statedef 1200]
 type = S
@@ -2790,6 +2791,13 @@ ampl = 2
 
 """)
         o.append("".join(hits))
+        kneel = """[State 3120, holds the last pose]
+type = ChangeAnim
+trigger1 = Time = 0
+value = 3110
+elem = 13
+
+""" if spec.get("finisher_end") else ""      # his own drawing of the end of the finisher: kneeling, blade in the ground
         o.append(f"""[State 3110, launch]
 type = TargetState
 trigger1 = AnimElem = 10
@@ -2868,7 +2876,7 @@ anim = 47
 ctrl = 0
 velset = 0,0
 
-[State 3120, pos]
+{kneel}[State 3120, pos]
 type = PosSet
 trigger1 = Time = 0
 y = 0
@@ -3055,7 +3063,7 @@ paladd = {acc[0] // 3}, {acc[1] // 3}, {acc[2] // 3}
 palmul = .55, .55, .7
 trans = add
 """
-    for st, t in ((1100, 22), (3000, 70), (3110, 140)) + (((1200, 24),) if arch in ("grappler", "rushdown") else ()):
+    for st, t in ((1100, 22), (3000, 70), (3110, 140)) + (((1200, 24),) if arch in ("grappler", "rushdown") or spec["moves"]["special3"].get("kind") == "lunge" else ()):
         text = _insert_after_header(text, st, ai(st, t))
     # 3. camera zoom on super and finisher
     zoom = lambda st, t, sc: f"""[State {st}, zoom]
@@ -4279,7 +4287,7 @@ y = 0
 [State 7010, move]
 type = ChangeState
 trigger1 = Time >= 3
-value = {ASSIST_STATE[arch]}
+value = {1100 if spec['moves']['special3'].get('kind') == 'lunge' else ASSIST_STATE[arch]}
 
 """
     skins = "".join(f"""[State -3, skin {n} {name}]

@@ -24,6 +24,7 @@ Each file has a `.sha256` next to it to check the download.
 - **17+ badge:** the game now opens with its own Mature 17+ badge after the logo, a carved stone hexagon with a crackling electric ring, and says so on the title screen. It is our own badge, not a ratings-board icon.
 - **Cleaner lettering:** the big headings in the menus had small holes and spikes in letters like M, A and N. The font is repaired.
 - **New fighter, Cain:** 60 hand-drawn poses with his jawbone blade. Voice of the Blood cuts upwards, Jawbone Fury strikes three times, East of Eden is a flying lunge that goes through projectiles, and Stone of the Field throws a rock. The mark on his forehead flares over the opponent in his Super, and his finisher, Sevenfold, brands it into the ground.
+- **Nephilim is fully redrawn:** 59 new poses replace his old cut-out sprites in every move, with a new selection picture that shows his whole head. Titan Charge is now a real charge behind the point of his greatsword and goes through projectiles. New move, Rune Wave (quarter circle forward + kick): he cuts the air and sends a crescent of light with burning runes. Last Judgement ends on one knee with the sword planted in the ground.
 - **New stage, The Land of Cain:** two smoking altars, sheep, a storm and light breaking through the clouds. It is also the new chapter 15 of the Story Tower, where Yosef faces him.
 - **New fighter, Lilith:** 58 hand-drawn poses, claws, fangs and dark magic. Witchfire throws a black fireball, Night Claws tears three times, Hex Circle burns open under the opponent's feet and shadow talons burst out of it, and Blood Kiss is a close grab that bites and gives her the life it takes. Her Super and finisher steal life too, and wings of shadow open behind her.
 - **New stage, Lilith's Lair:** her throne room under the earth, with lava falls, fires, burning runes in the floor and embers in the air. It is also the new chapter 14 of the Story Tower, where Archangel Raphael faces her.
@@ -53,7 +54,7 @@ Each file has a `.sha256` next to it to check the download.
 - **Throws hold their ground:** a fighter holding an opponent slid backwards through the whole throw, the bigger ones by a third of the screen. They now stay where they are.
 - **Rising attacks land on the ground:** after a rising attack every fighter sank a little below the floor and stayed there until the next jump. All 20 now land where they should.
 - **Shots and uppercuts hit up close:** projectiles, beams and Gabriel's finisher started behind an opponent standing right in front of you, and some uppercuts only hit the air above his head. They all connect now.
-- **Cleaner hits:** projectiles and beams use the game's own HD spark instead of a big pixelated star, so you can see the effect. Ground cracks in finishers stay on the ground.
+- **Cleaner hits:** projectiles and beams use the game's own HD spark instead of a big pixelated star, so you can see the effect. Ground cracks in finishers stay on the ground. The dust under a sliding fighter and the ring where one lands are redrawn too: they were blocks of a few pixels.
 - **Brawl platforms stay behind the fighters:** on all 11 Brawl Room stages the platforms were drawn over anyone standing behind them.
 - **The Vault goes both ways:** pressing Left on the fighter's name also went to the next fighter; it now goes to the previous one.
 - **Throws fixed for everyone:** a fighter being thrown, or caught in a finisher, briefly turned into the thrower's own picture. They now keep their own.
@@ -64,7 +65,7 @@ Each file has a `.sha256` next to it to check the download.
 - **Arcade endings** for all 21 fighters.
 - **Announcer:** "Choose your character", "Prepare yourself" and the mode names (Kenney, CC0).
 - **Training:** F10 shows hitboxes, and five combo trials to clear.
-- **Smaller download:** fighter sprites are stored with 256-colour palettes, which cuts the fighters from about 800 MB to about 350 MB with no visible change.
+- **Smaller download:** fighter sprites are stored with 256-colour palettes, which cuts the fighters from about 800 MB to about 400 MB.
 
 **Fixed in this build**
 - Six music tracks never played (Assault On Mist Castle, Cyaron's Gate, Deeper, Destiny, Find You, King of the Desert): the title menu, the options and the victory screen now have music, and Sodom & Gomorrah, Desert Storm, Sky Ledger and Bastion Spire play their own track, not the stand-in.
