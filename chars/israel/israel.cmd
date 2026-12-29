@@ -61,17 +61,17 @@ time = 15
 [Command]
 name = "Jericho Slam"
 command = ~F, DF, D, DB, B, a
-time = 15
+time = 22
 
 [Command]
 name = "Jericho Slam"
 command = ~F, DF, D, DB, B, b
-time = 15
+time = 22
 
 [Command]
 name = "Jericho Slam"
 command = ~F, DF, D, DB, B, c
-time = 15
+time = 22
 
 [Command]
 name = "Lion's Charge"

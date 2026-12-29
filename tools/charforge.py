@@ -3464,7 +3464,7 @@ ownpal = 1
             ex(f"spark {i}", f"AnimElem = {i}", 3194, f"0, -{H // 2}", extra="scale = .8, .8")
         for k, t in enumerate((0, 6, 12)):
             ex(f"bolt {k}", f"AnimElemTime(10) = {t}", 3220, "0, 0")
-            raw(f"[State 3110, bolt flash {k}]\ntype = AllPalFX\ntrigger1 = AnimElemTime(10) = {t}\ntime = 3\nadd = 50, 110, 170")
+            raw(f"[State 3110, bolt flash {k}]\ntype = AllPalFX\ntrigger1 = AnimElemTime(10) = {t}\ntime = 3\nadd = {'50, 110, 170' if spec["style"]["accent"][2] > spec["style"]["accent"][1] else '200, 200, 120'}")      # blue bolts flash blue, the rest warm
             raw(f"[State 3110, bolt sound {k}]\ntype = PlaySnd\ntrigger1 = AnimElemTime(10) = {t}\nvalue = S5, 2")
         ex("judgement bolt", "AnimElem = 12", 3220, "0, 0", extra="scale = 1.6, 1.4")
     elif style == "walls":          # Israel — Walls of Jericho: each slam shakes the walls, then they come down

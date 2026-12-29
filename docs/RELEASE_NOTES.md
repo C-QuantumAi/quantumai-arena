@@ -21,6 +21,8 @@ Each file has a `.sha256` next to it to check the download.
 - Import your own MUGEN / Ikemen fighters and stages (400+ supported on the select screen)
 
 **New in this build**
+- **Richer colours on every fighter:** all 28 fighters are rebuilt. The 16 older ones have colours about three times closer to the original paintings: smooth cloth and skin instead of stripes and speckles. Everyone gets clean outlines, and small details such as gemstones keep their real colours. The fighters take just under 50 MB more.
+- **Easier grabs:** the half-circle grabs of Israel, The Satan and General Theodore accept slower stick movements, like those of Bulwark, Noah and Goliath.
 - **17+ badge:** the game now opens with its own Mature 17+ badge after the logo, a carved stone hexagon with a crackling electric ring, and says so on the title screen. It is our own badge, not a ratings-board icon.
 - **Cleaner lettering:** the big headings in the menus had small holes and spikes in letters like M, A and N. The font is repaired.
 - **New fighter, Cain:** 60 hand-drawn poses with his jawbone blade. Voice of the Blood cuts upwards, Jawbone Fury strikes three times, East of Eden is a flying lunge that goes through projectiles, and Stone of the Field throws a rock. The mark on his forehead flares over the opponent in his Super, and his finisher, Sevenfold, brands it into the ground.
@@ -77,7 +79,7 @@ Each file has a `.sha256` next to it to check the download.
 - **Arcade endings** for all 28 fighters.
 - **Announcer:** "Choose your character", "Prepare yourself" and the mode names (Kenney, CC0).
 - **Training:** F10 shows hitboxes, and five combo trials to clear.
-- **Smaller download:** fighter sprites are stored with 256-colour palettes, which cuts the fighters from about 800 MB to about 400 MB.
+- **Smaller download:** fighter sprites are stored with 256-colour palettes, less than half the size of full colour.
 
 **Fixed in this build**
 - Six music tracks never played (Assault On Mist Castle, Cyaron's Gate, Deeper, Destiny, Find You, King of the Desert): the title menu, the options and the victory screen now have music, and Sodom & Gomorrah, Desert Storm, Sky Ledger and Bastion Spire play their own track, not the stand-in.
