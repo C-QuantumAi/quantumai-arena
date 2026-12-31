@@ -28,6 +28,12 @@ nimrod, stages/babylon.def, order=3
 moses, stages/redsea.def, order=3
 david, stages/third-heights/third-heights.def, order=3
 goliath, stages/jericho.def, order=3
+samael, stages/throne.def, order=3
+shemyaza, stages/frozen.def, order=3
+kokabiel, stages/ledger.def, order=3
+azazel, stages/sands.def, order=3
+armilus, stages/endtimes.def, order=3
+makeda, stages/sheba.def, order=3
 randomselect
 
 [ExtraStages]
@@ -51,6 +57,12 @@ stages/ayinsoph.def
 stages/lilith.def
 stages/cain.def
 stages/ark.def
+stages/frozen.def
+stages/apocalypse.def
+stages/sands.def
+stages/throne.def
+stages/endtimes.def
+stages/sheba.def
 
 [Options]
 arcade.maxmatches = 4,0,0,0,0,0,0,0,0,0
@@ -59,7 +71,7 @@ survival.maxmatches = 0,0,0,0,0,0,0,0,0,0
 arcade.ratiomatches = 1,0,0,0
 
 [StoryMode]
-; Story Tower: twenty-two chapters, a different fighter in each (data/arena/tower.lua)
+; Story Tower: twenty-nine chapters, a different fighter in each (data/arena/tower.lua)
 name = tower
 displayname = The Tower
 path = data/arena/tower.lua

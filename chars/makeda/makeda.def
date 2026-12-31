@@ -1,0 +1,32 @@
+; Queen Makeda — QuantumAI Arena (charforge)
+[Info]
+name = "Queen Makeda"
+displayname = "QUEEN MAKEDA"
+versiondate = 11,17,2026
+mugenversion = 1.1
+author = "QuantumAI"
+pal.defaults = 1
+localcoord = 320,240
+portraitscale = .25
+
+[Files]
+cmd = makeda.cmd
+cns = makeda.cns
+st = makeda.cns
+stcommon = common1.cns
+sprite = makeda.sff
+anim = makeda.air
+sound =
+movelist = movelist.dat
+pal1 =
+
+[Palette Keymap]
+x = 1
+y = 1
+z = 1
+a = 1
+b = 1
+c = 1
+
+[Arcade]
+ending.storyboard = ending.def

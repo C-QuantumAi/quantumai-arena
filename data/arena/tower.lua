@@ -1,6 +1,6 @@
 -- QuantumAI Arena — Story Tower ("The Tower").
 -- Run by the engine's story-mode flow (data/select.def [StoryMode] → path).
--- Twenty-two chapters; each one hands you a fighter, like a story-mode
+-- Twenty-nine chapters; each one hands you a fighter, like a story-mode
 -- climb. Lose and you can continue; press Esc on a chapter card to leave.
 -- First-time chapter clears and conquering the Tower award QAI Credits
 -- (data/arena/vault.lua).
@@ -269,7 +269,97 @@ local CHAPTERS = {
 		you = 'You play King David',
 	},
 	{
-		title = 'CHAPTER 22 · THE VAULT', p1 = 'yosef', p2 = 'axis', stage = 'stages/vault.def', final = true,
+		title = 'CHAPTER 22 · THE QUEEN OF THE SOUTH', p1 = 'makeda', p2 = 'titus', stage = 'stages/sheba.def',
+		story = {
+			'Rome sent an army to Sheba once, for the incense. It',
+			'ran out of water six days from the walls.',
+			'',
+			'General Titus has brought more water. The signal told',
+			'him what is behind the great dam, and what it would',
+			'cost her to lose it. Queen Makeda comes down the',
+			'temple steps to ask him one hard question.',
+		},
+		you = 'You play Queen Makeda',
+	},
+	{
+		title = 'CHAPTER 23 · THE OATH OF HERMON', p1 = 'michael', p2 = 'shemyaza', stage = 'stages/frozen.def',
+		story = {
+			'Two hundred of them swore an oath on a mountain once,',
+			'so that no one could go back alone. Their captain has',
+			'slipped his chains.',
+			'',
+			'Where he came down, the war stopped in the middle of',
+			'a morning and froze. Nothing moves in that city but',
+			'him. Michael lands in the snow to finish it.',
+		},
+		you = 'You play Archangel Michael',
+	},
+	{
+		title = 'CHAPTER 24 · BURIED IN DUDAEL', p1 = 'raphael', p2 = 'azazel', stage = 'stages/sands.def',
+		story = {
+			'Raphael has done this before. He tied Azazel hand and',
+			'foot and left him in the desert, under sharp stones.',
+			'',
+			'Someone has moved the stones. Egypt is down there, and',
+			'Rome, and the swords of both, and now they hum with',
+			'the signal. The healer goes back to close the place',
+			'a second time.',
+		},
+		you = 'You play Archangel Raphael',
+	},
+	{
+		title = 'CHAPTER 25 · THE STAR READER', p1 = 'uriel', p2 = 'kokabiel', stage = 'stages/ledger.def',
+		story = {
+			'The stars over the Sky Ledger are in the wrong order.',
+			'Someone has moved them to spell the signal out, and',
+			'every node on the network is reading it.',
+			'',
+			'Only one angel ever taught that alphabet. Uriel keeps',
+			'the lights of heaven, and wants them put back.',
+		},
+		you = 'You play Archangel Uriel',
+	},
+	{
+		title = 'CHAPTER 26 · SAMAEL\'S THRONE', p1 = 'moses', p2 = 'samael', stage = 'stages/throne.def',
+		story = {
+			'They say the angel with the sword came for Moses once,',
+			'and went home without him. This is the home.',
+			'',
+			'Bones to the ceiling, green water, and a chair at the',
+			'end. The signal only had to ask Samael one question.',
+			'Moses comes down the steps with the staff he had the',
+			'last time.',
+		},
+		you = 'You play Moses',
+	},
+	{
+		title = 'CHAPTER 27 · APOCALYPSE NOW', p1 = 'rossella', p2 = 'satan', stage = 'stages/apocalypse.def',
+		story = {
+			'The fork reaches the streets. The last train has stopped',
+			'on its bridge, and there is lava where the avenue was.',
+			'',
+			'Rossella fought for the signal once, at Jericho. She',
+			'remembers all of it. The one who gave the orders is',
+			'standing at the crossing, waiting for the light to',
+			'change.',
+		},
+		you = 'You play Rossella',
+	},
+	{
+		title = 'CHAPTER 28 · END OF TIMES', p1 = 'yosef', p2 = 'armilus', stage = 'stages/endtimes.def',
+		story = {
+			'Every old book gets to this page. A king comes out of a',
+			'stone, asks the whole world for its crowns, and the',
+			'world hands them over.',
+			'',
+			'One city is left, and one man from the house of Joseph',
+			'walks out to meet him. The books do not agree on how it',
+			'ends. Yosef has read them all.',
+		},
+		you = 'You play Yosef ben Ephraim',
+	},
+	{
+		title = 'CHAPTER 29 · THE VAULT', p1 = 'yosef', p2 = 'axis', stage = 'stages/vault.def', final = true,
 		story = {
 			'The source lies in the Vault, where the quantum keys',
 			'of the whole network are kept.',
@@ -284,7 +374,7 @@ local CHAPTERS = {
 
 local function run()
 	if panel('THE TOWER', {
-		'Twenty-two chapters. One corrupted signal.',
+		'Twenty-nine chapters. One corrupted signal.',
 		'',
 		'Each chapter puts you in a fighter\'s place.',
 		'Lose and you can continue. Clearing a chapter for the',

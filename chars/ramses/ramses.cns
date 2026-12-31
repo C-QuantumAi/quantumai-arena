@@ -1375,7 +1375,7 @@ endlag = .2
 type = Projectile
 trigger1 = AnimElem = 3
 projid = 1300
-projanim = ifelse(map(arena_skin) = 2, 3305, ifelse(map(arena_skin) = 1, 3325, 1250))
+projanim = ifelse(map(arena_skin) = 2, 3304, ifelse(map(arena_skin) = 1, 3324, 1050))
 projhitanim = ifelse(map(arena_skin) = 2, 3301, ifelse(map(arena_skin) = 1, 3321, 3192))
 projremanim = ifelse(map(arena_skin) = 2, 3301, ifelse(map(arena_skin) = 1, 3321, 3192))
 projpriority = 1
@@ -3163,6 +3163,11 @@ value = 1904
 [State 190, rival Moses]
 type = ChangeState
 trigger1 = P2Name = "Moses" && Random % 2 = 0
+value = 1904
+
+[State 190, rival Queen Makeda]
+type = ChangeState
+trigger1 = P2Name = "Queen Makeda" && Random % 2 = 0
 value = 1904
 
 [State 190, pick 0]

@@ -25,6 +25,7 @@ art/<id>/v3/poses.json says what is on the sheets:
             "light": blue and golden light together ("dull" {pose: [[[x, y], ...], ...]}: white hair and cream cloth to leave out of it,
             "core" the same way: a white-hot heart too wide to be found by itself, "void": paper between two glows that looks like one);
             "blue62": only light fainter than that, for glowing blades that must stay solid; "flames_in" sets it for single poses): what has no ink line fades out instead of ending in paper
+    exact   true where gaps lie inside each other (wheels, rings, chain links): each point clears only the patch it is the centre of
     corners true to clear the last slivers of paper in tight corners between feathers, hair and cape
     solid   {pose: [[[x, y], ...], ...]}  outlines of white cloth or pale steel that must not be taken for paper (as gaps)
     slips   {pose: [[x, y], ...]}  slips of paper between strands of hair or in small tears of the cape, thinned out (as gaps)
@@ -79,7 +80,7 @@ def figures(a):
             rows.append([i])
     return [(i, *map(int, st[i, :4])) for r in rows for i in sorted(r, key=lambda i: st[i, 0])], lab
 
-def cut_figure(a, lab, fig, others, gaps=(), pad=6, pale=(), erase=(), specks=False, trail=(), keep=(), light=None, flames=False, corners=False, solid=(), slips=(), dull=(), core=(), void=()):
+def cut_figure(a, lab, fig, others, gaps=(), pad=6, pale=(), erase=(), specks=False, trail=(), keep=(), light=None, flames=False, corners=False, solid=(), slips=(), dull=(), core=(), void=(), exact=False):
     """One figure as RGBA: only its own pixels, paper made clear, edge pixels unmixed from white."""
     me, x, y, w, h = fig
     if len(trail): pad = 44
@@ -104,8 +105,15 @@ def cut_figure(a, lab, fig, others, gaps=(), pad=6, pale=(), erase=(), specks=Fa
         lit &= cv2.dilate(cv2.morphologyEx(lit.astype(np.uint8), cv2.MORPH_OPEN, np.ones((3, 3), np.uint8)), np.ones((3, 3), np.uint8)) > 0        # not the bright rims of feathers next to it
         _, l = cv2.connectedComponents((near | lit).astype(np.uint8), connectivity=4); bg = np.isin(l, list(set(np.unique(np.concatenate([l[0], l[-1], l[:, 0], l[:, -1]]))) - {0})) & near
     n, l, st, _ = cv2.connectedComponentsWithStats(((d < 14) & (sat < 10) & ~bg).astype(np.uint8), connectivity=8)
-    left = [tuple(g) for g in gaps]
+    left = [tuple(g) for g in gaps]; taken = set()
+    if exact:       # rings inside rings: several patches share a centre, so each point takes its own patch and no other
+        mid = np.array([[x0 + st[i, 0] + st[i, 2] // 2 - x, y0 + st[i, 1] + st[i, 3] // 2 - y] for i in range(1, n)]).reshape(-1, 2)
+        for g in list(left):
+            for j in np.flatnonzero(np.abs(mid - g).max(1) == 0):
+                if j not in taken and st[j + 1, 4] >= 6:
+                    bg |= (cv2.dilate((l == j + 1).astype(np.uint8), np.ones((3, 3), np.uint8)) > 0) & (d < 40); taken.add(j); left.remove(g); break
     for i in range(1, n):
+        if exact and i - 1 in taken: continue
         gx, gy = x0 + st[i, 0] + st[i, 2] // 2 - x, y0 + st[i, 1] + st[i, 3] // 2 - y
         hit = [g for g in left if abs(gx - g[0]) <= 7 and abs(gy - g[1]) <= 7]
         if hit and st[i, 4] >= 6:
@@ -562,7 +570,7 @@ def cmd_cut(cid):
         if len(figs) != len(sh["poses"]):
             sys.exit(f"{sh['file']}: found {len(figs)} figures, poses.json names {len(sh['poses'])}")
         for f, name in zip(figs, sh["poses"]):
-            im = cut_soft(a, lab, f, [g[0] for g in figs if g[0] != f[0]], cfg.get("gaps", {}).get(name, ()), cfg["scale"].get(name, 1), cfg.get("hold", {}).get(name, ())) if cfg.get("soft") else cut_figure(a, lab, f, [g[0] for g in figs if g[0] != f[0]], cfg.get("gaps", {}).get(name, ()), pale=cfg.get("pale", {}).get(name, ()), erase=cfg.get("erase", {}).get(name, ()), specks=cfg.get("specks", False), trail=cfg.get("trail", {}).get(name, ()), keep=cfg.get("keep", {}).get(name, ()), light=cfg["light"].get(name, ()) if "light" in cfg else None, flames=cfg.get("flames_in", {}).get(name, cfg.get("flames", False)), corners=cfg.get("corners", False), solid=cfg.get("solid", {}).get(name, ()), slips=cfg.get("slips", {}).get(name, ()), dull=cfg.get("dull", {}).get(name, ()), core=cfg.get("core", {}).get(name, ()), void=cfg.get("void", {}).get(name, ()))
+            im = cut_soft(a, lab, f, [g[0] for g in figs if g[0] != f[0]], cfg.get("gaps", {}).get(name, ()), cfg["scale"].get(name, 1), cfg.get("hold", {}).get(name, ())) if cfg.get("soft") else cut_figure(a, lab, f, [g[0] for g in figs if g[0] != f[0]], cfg.get("gaps", {}).get(name, ()), pale=cfg.get("pale", {}).get(name, ()), erase=cfg.get("erase", {}).get(name, ()), specks=cfg.get("specks", False), trail=cfg.get("trail", {}).get(name, ()), keep=cfg.get("keep", {}).get(name, ()), light=cfg["light"].get(name, ()) if "light" in cfg else None, flames=cfg.get("flames_in", {}).get(name, cfg.get("flames", False)), corners=cfg.get("corners", False), exact=cfg.get("exact", False), solid=cfg.get("solid", {}).get(name, ()), slips=cfg.get("slips", {}).get(name, ()), dull=cfg.get("dull", {}).get(name, ()), core=cfg.get("core", {}).get(name, ()), void=cfg.get("void", {}).get(name, ()))
             if name in cfg.get("claws", {}): im = claws(im, cfg["claws"][name], cfg["scale"].get(name, 1))
             im.save(os.path.join(d, name + ".webp"), quality=96, method=5, alpha_quality=100)
             print(name, im.size)

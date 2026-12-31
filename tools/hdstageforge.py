@@ -566,6 +566,84 @@ def spec_ark(img, a):
                ("rain", particles(W, H, 260, (190, 214, 228), 172, 0.7, 1.4, streak=26), (-1.6, 7.5), 0.85, 150)],
     )
 
+def spec_frozen(img, a):
+    H, W = a.shape[:2]
+    sun = mask_bright(a, 0.84) * region((H, W), (0.56, 0.02, 0.76, 0.28))
+    return dict(
+        title="Frozen in Time", gy=1245, floor=None, refl=0,
+        pulses=[("sun", overlay(img, sun, blur=26, gain=1.0), 210, 0, 60)],
+        flashes=[],
+        drift=[("haze", smoke(W, H, 181, col=(206, 220, 234), amax=55), (0.5, 0), 0.75, 255),
+               ("snow", particles(W, H, 230, (240, 247, 255), 182, 1.2, 3.0), (0.5, 1.1), 0.85, 230)],
+    )
+
+def spec_apocalypse(img, a):
+    H, W = a.shape[:2]
+    lava = mask_fire(a, 0.66) * region((H, W), (0.40, 0.57, 0.61, 0.675))
+    fires = mask_fire(a, 0.72) * (region((H, W), (0.08, 0.10, 0.14, 0.23)) + region((H, W), (0.23, 0.20, 0.305, 0.40)) + region((H, W), (0.38, 0.16, 0.44, 0.28)) + region((H, W), (0.58, 0.14, 0.635, 0.24)) + region((H, W), (0.67, 0.03, 0.78, 0.18)) + region((H, W), (0.735, 0.12, 0.825, 0.35)) + region((H, W), (0.055, 0.47, 0.12, 0.60)) + region((H, W), (0.23, 0.53, 0.29, 0.64)) + region((H, W), (0.70, 0.51, 0.76, 0.64)) + region((H, W), (0.875, 0.48, 0.95, 0.60)))
+    neon = mask_cyan(a, 0.45) * region((H, W), (0.565, 0.42, 0.61, 0.53)); walk = mask_fire(a, 0.6) * region((H, W), (0.795, 0.48, 0.815, 0.515))
+    return dict(
+        title="Apocalypse Now", gy=1245, floor=None, refl=0,
+        pulses=[("lava", overlay(img, lava, blur=10, gain=1.3), 70, 20, 150),
+                ("fires", overlay(img, np.clip(fires, 0, 1), blur=0), 15, 0, 110),
+                ("neon", overlay(img, neon, blur=5, gain=1.6), 13, 0, 200),
+                ("walk", overlay(img, walk, blur=6, gain=1.6), 48, 0, 220)],
+        flashes=[],
+        drift=[("smoke", smoke(W, H, 191, col=(64, 38, 30), amax=70), (0.35, 0), 0.7, 255),
+               ("embers", particles(W, H, 130, (255, 130, 45), 192, 1.0, 2.8), (0.2, -0.5), 0.85, 230)],
+    )
+
+def spec_sands(img, a):
+    H, W = a.shape[:2]
+    sun = mask_bright(a, 0.88) * region((H, W), (0.60, 0.0, 0.82, 0.18))
+    return dict(
+        title="Sands of Time", gy=1245, floor=None, refl=0,
+        pulses=[("sun", overlay(img, sun, blur=24, gain=1.0), 170, 0, 60)],
+        flashes=[],
+        drift=[("dust", smoke(W, H, 201, col=(224, 192, 140), amax=50), (0.5, 0), 0.75, 255),
+               ("sand", particles(W, H, 150, (250, 220, 160), 202, 0.7, 1.7), (1.4, 0.1), 0.85, 190)],
+    )
+
+def spec_throne(img, a):
+    H, W = a.shape[:2]; h, s, v = hsv(a)
+    green = smooth(h, 70, 95) * (1 - smooth(h, 185, 200)) * smooth(v, .42, .70); water = green * (region((H, W), (0.30, 0.47, 0.40, 0.70)) + region((H, W), (0.69, 0.57, 0.76, 0.67)) + region((H, W), (0.36, 0.65, 0.70, 0.70)))
+    torch = np.clip(mask_fire(a, 0.55) * (region((H, W), (0.165, 0.37, 0.19, 0.44)) + region((H, W), (0.85, 0.36, 0.875, 0.43)) + region((H, W), (0.498, 0.50, 0.522, 0.56)) + region((H, W), (0.64, 0.50, 0.665, 0.56)) + region((H, W), (0.55, 0.42, 0.565, 0.46)) + region((H, W), (0.652, 0.42, 0.665, 0.46))), 0, 1); witch = mask_bright(a, 0.5) * smooth(s, .25, .45) * (region((H, W), (0.175, 0.56, 0.215, 0.65)) + region((H, W), (0.80, 0.56, 0.84, 0.65)))
+    return dict(
+        title="Samael's Throne", gy=1245, floor=None, refl=0,
+        pulses=[("water", overlay(img, water, blur=12, gain=1.3), 120, 10, 120),
+                ("torches", overlay(img, torch, blur=0), 15, 0, 110),
+                ("witchfire", overlay(img, np.clip(witch, 0, 1), blur=9, gain=1.4), 40, 20, 170)],
+        flashes=[],
+        drift=[("smoke", smoke(W, H, 211, col=(34, 60, 54), amax=60), (-0.2, 0), 0.7, 255),
+               ("wisps", particles(W, H, 80, (120, 240, 150), 212, 1.0, 2.4), (0.05, -0.35), 0.85, 210)],
+    )
+
+def spec_endtimes(img, a):
+    H, W = a.shape[:2]
+    fires = mask_fire(a, 0.55) * (region((H, W), (0.10, 0.61, 0.137, 0.71)) + region((H, W), (0.87, 0.61, 0.907, 0.71)) + region((H, W), (0.005, 0.375, 0.03, 0.425)) + region((H, W), (0.795, 0.345, 0.825, 0.39)))
+    sun = mask_bright(a, 0.78) * region((H, W), (0.0, 0.0, 0.26, 0.24))
+    return dict(
+        title="End of Times", gy=1245, floor=None, refl=0,
+        pulses=[("fires", overlay(img, fires, blur=0), 15, 0, 110),
+                ("sun", overlay(img, sun, blur=28, gain=1.0), 200, 0, 60)],
+        flashes=[],
+        drift=[("smoke", smoke(W, H, 221, col=(120, 110, 98), amax=48), (0.3, 0), 0.75, 255),
+               ("ash", particles(W, H, 110, (214, 200, 182), 222, 0.9, 2.2), (0.15, 0.35), 0.85, 190)],
+    )
+
+def spec_sheba(img, a):
+    H, W = a.shape[:2]
+    fires = mask_fire(a, 0.6) * (region((H, W), (0.05, 0.635, 0.095, 0.68)) + region((H, W), (0.91, 0.63, 0.95, 0.68)) + region((H, W), (0.715, 0.40, 0.735, 0.425)))
+    sun = mask_bright(a, 0.86) * region((H, W), (0.10, 0.10, 0.28, 0.27))
+    return dict(
+        title="Land of Sheba", gy=1245, floor=None, refl=0,
+        pulses=[("fires", overlay(img, fires, blur=0), 15, 0, 110),
+                ("sun", overlay(img, sun, blur=26, gain=1.0), 190, 0, 60)],
+        flashes=[],
+        drift=[("dust", smoke(W, H, 231, col=(230, 194, 136), amax=44), (0.35, 0), 0.75, 255),
+               ("motes", particles(W, H, 90, (255, 222, 150), 232, 0.8, 1.9), (0.3, -0.1), 0.85, 190)],
+    )
+
 def spec_coliseum(img, a):
     H, W = a.shape[:2]
     fires = mask_fire(a, 0.55) * region((H, W), (0.25, 0.55, 0.8, 0.72))
@@ -600,6 +678,12 @@ STAGES = [
     ("lilith", "lilith.jpg", "lilith.def", spec_lilith, "Lilith's throne room under the earth, a ring of burning runes."),
     ("cain", "cain.jpg", "cain.def", spec_cain, "Two altars still smoking, the sheep without a shepherd."),
     ("ark", "ark.jpg", "ark.def", spec_ark, "The deck in the great flood, a giant climbing out of the sea."),
+    ("frozen", "frozen.jpg", "frozen.def", spec_frozen, "A dead city under snow, the tanks still where they stopped."),
+    ("apocalypse", "apocalypse.jpg", "apocalypse.def", spec_apocalypse, "The last train stands over a street of fire and lava."),
+    ("sands", "sands.jpg", "sands.def", spec_sands, "Egypt, Rome and a dragon, all under the same sand."),
+    ("throne", "throne.jpg", "throne.def", spec_throne, "A cave of bones and green water, and his chair at the end of it."),
+    ("endtimes", "endtimes.jpg", "endtimes.def", spec_endtimes, "The holy city after the last war, the fires still burning."),
+    ("sheba", "sheba.jpg", "sheba.def", spec_sheba, "The queen's temple above the great dam, incense on every step."),
 ]
 
 HEAD = """; {title} — QuantumAI Arena stage (tools/hdstageforge.py from art/stages-hd/{src})

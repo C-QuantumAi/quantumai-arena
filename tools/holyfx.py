@@ -3,7 +3,7 @@ life (Raphael), the fireball and the jet of fire (Uriel); the stone and the burn
 surge of Bulwark; the arrows of light of Cipher; the data packets of AXIS;
 the ball of lightning of Volt; the flood of Noah; the sand and the sun of Ramses; the javelins of Titus; the arrows and the falling
 tower of Nimrod; the serpent, the tablets' lightning and the closing sea of Moses; the sling stone and the star of David; the
-javelin and the rockfall of Goliath.
+javelin and the rockfall of Goliath. The powers of the fallen angels are in fallenfx.py.
 render(kind, frame, tint) -> (RGBA image, axis x, axis y, pixels per game unit). frame >= 100: the wide one of a finisher.
 A fighter uses them through "paint" in his spec: {"orb": "fireball", "beam": "firebeam"}."""
 import cv2, numpy as np
@@ -15,6 +15,9 @@ LIFE = np.float32([[2, 40, 14], [16, 104, 44], [60, 176, 84], [128, 224, 122], [
 BOX = dict(hornblast=(-10, -20, 262, 46), firebeam=(-10, -17, 258, 17), sinai=(-10, -18, 262, 18))      # where a beam hits (units from its start)
 BIG = dict(hornblast=(-10, -34, 300, 80))
 _r = lambda ramp, tint: _tinted(tint) if tint else ramp
+import fallenfx
+from fallenfx import viper, gall, gallsword, axewheel, chains, star, starbeam, meteor, dagger, bladebed, darkstar, eagle, abyss, blacklion, saba, stele      # the fallen angels, Armilus and Queen Makeda
+BOX.update(fallenfx.BOX)
 
 def fireball(f, tint=None):
     """A ball of fire flying right, its flames streaming behind."""
@@ -72,6 +75,7 @@ DUST = np.float32([[30, 20, 12], [74, 52, 34], [122, 92, 62], [166, 134, 96], [2
 BLOOD = np.float32([[24, 0, 0], [96, 4, 4], [176, 14, 10], [236, 40, 22], [255, 112, 64], [255, 196, 150], [255, 246, 236]])
 FRAMES = dict(mark=16, tidal=18, sunrise=18, pila=16, babel=20, parting=20, magen=18, rockfall=20)      # effects that play once instead of looping
 TICKS = dict(mark=3, tidal=3, sunrise=3, pila=3, babel=3, parting=3, magen=3, rockfall=3)
+FRAMES.update(fallenfx.FRAMES); TICKS.update(fallenfx.TICKS)
 
 def stone(f, tint=None):
     """A stone from the field (Cain), tumbling, with dust torn off behind it. In an edition the dust glows."""

@@ -146,7 +146,7 @@ local function faceAnim(row)
 		end
 	end
 	a = a or animGetPreloadedCharData(ch.char_ref, 9000, 0)
-	if a then animSetLayerno(a, 1) faces[key] = a end
+	if a then animSetLayerno(a, 0) faces[key] = a end     -- layer 0: the selection frame is drawn over the face
 	return a, ch
 end
 

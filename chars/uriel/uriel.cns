@@ -3104,6 +3104,11 @@ type = ChangeState
 trigger1 = P2Name = "The Sitra Achra" && Random % 2 = 0
 value = 1904
 
+[State 190, rival Kokabiel]
+type = ChangeState
+trigger1 = P2Name = "Kokabiel" && Random % 2 = 0
+value = 1904
+
 [State 190, pick 0]
 type = ChangeState
 trigger1 = Random % 3 = 0

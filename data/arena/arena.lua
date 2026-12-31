@@ -20,6 +20,16 @@ local arena = {}
 -- the motif is 16:9: localcoord 427x240 (1920x1080 = 4.5 px per unit); Lua screens lay out from this width
 arena.W = 427
 
+-- Fighters' small faces (25 units, drawn for a 320-wide screen) fill their cell exactly. Without this they came out a third
+-- larger, and in the Brawl Room and Arcade's opponent pick they hid the selection frame and the players' colour bars.
+do
+	local p = motif and motif.select_info and motif.select_info.portrait
+	if p and p.scale and p.scale[1] then
+		local k = 27 / 25 * 320 / arena.W
+		p.scale = { p.scale[1] * k, p.scale[2] * k }
+	end
+end
+
 -- ── The Arena layout ───────────────────────────────────────────────────────
 -- Button roles (characters' CMD files): x/y/z = light/medium/heavy punch,
 -- a/b/c = light/medium/heavy kick, d = throw, s = start, m = pause menu.

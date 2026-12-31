@@ -20,4 +20,10 @@ return {
 	{ id = "lilith", name = "Lilith's Lair", def = "stages/lilith.def", preview = 17, blurb = "Lilith's throne room under the earth, a ring of burning runes." },
 	{ id = "cain", name = "The Land of Cain", def = "stages/cain.def", preview = 18, blurb = "Two altars still smoking, the sheep without a shepherd." },
 	{ id = "ark", name = "Noah's Ark", def = "stages/ark.def", preview = 19, blurb = "The deck in the great flood, a giant climbing out of the sea." },
+	{ id = "frozen", name = "Frozen in Time", def = "stages/frozen.def", preview = 20, blurb = "A dead city under snow, the tanks still where they stopped." },
+	{ id = "apocalypse", name = "Apocalypse Now", def = "stages/apocalypse.def", preview = 21, blurb = "The last train stands over a street of fire and lava." },
+	{ id = "sands", name = "Sands of Time", def = "stages/sands.def", preview = 22, blurb = "Egypt, Rome and a dragon, all under the same sand." },
+	{ id = "throne", name = "Samael's Throne", def = "stages/throne.def", preview = 23, blurb = "A cave of bones and green water, and his chair at the end of it." },
+	{ id = "endtimes", name = "End of Times", def = "stages/endtimes.def", preview = 24, blurb = "The holy city after the last war, the fires still burning." },
+	{ id = "sheba", name = "Land of Sheba", def = "stages/sheba.def", preview = 25, blurb = "The queen's temple above the great dam, incense on every step." },
 }

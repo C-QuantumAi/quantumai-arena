@@ -1995,6 +1995,7 @@ ctrl = 1
         s4 = None
     if s4:
         beam = s4.get("kind") == "beam"
+        own_orb = {"orb", "orb2"} <= set(spec.get("paint", {})) and spec["moves"]["special1"].get("kind") != "projectile"      # two painted projectiles: orb2 is Special 3, orb is this one
         ox, oy = s4.get("hand", [34, round(H * 0.6)])     # where the blast leaves the hands
         bx, by = s4.get("mouth", [26, round(H * 0.8)])     # where the beam starts: units forward and up
         o.append(f"""; ── Special 4: {s4['name']} ({'a beam from ' + s4.get('from', 'the eyes') if beam else 'a fast ki-style blast'}) ─────────────────────
@@ -2013,7 +2014,7 @@ sprpriority = 2
 type = Projectile
 trigger1 = AnimElem = 3
 projid = 1300
-projanim = {1350 if beam else 1250}
+projanim = {1350 if beam else 1050 if own_orb else 1250}
 projhitanim = 3192
 projremanim = 3192
 projpriority = 1
@@ -3562,6 +3563,37 @@ ownpal = 1
         ex("the sea", "AnimElem = 9", 3440, "0, 0 - ifelse(NumTarget > 0, (Target, Pos Y), 0)", extra="scale = 1.35, 1.35\nremovetime = -2"); ex("ground", "AnimElem = 12", 3230, "30, 0 - Pos Y", postype="p1", extra="scale = 1.7, 1.3")
         raw("[State 3110, deep water]\ntype = AllPalFX\ntrigger1 = AnimElem = 9\ntime = 40\nadd = -10, 12, 26\nmul = 200, 232, 256")
         raw("[State 3110, sea shake]\ntype = EnvShake\ntrigger1 = AnimElemTime(9) = 14\ntime = 40\nampl = 8")
+    elif style == "gall":           # Samael — One Drop of Gall: eight charges are read, then the sword of the angel of death comes down
+        for i in range(1, 9): ex(f"cut {i}", f"AnimElem = {i}", 3200, f"0, -{H // 2 + (i % 3) * 9}", extra=f"facing = {1 if i % 2 else -1}\nscale = {.85 + (i % 3) * .12:.2f}, {.85 + (i % 3) * .12:.2f}")
+        ex("the sword", "AnimElemTime(10) = 6", 3440, "ifelse(NumTarget > 0, (Target, Vel X) * 12, 0), 0 - ifelse(NumTarget > 0, (Target, Pos Y), 0)", extra="scale = 1.25, 1.25\nremovetime = -2"); ex("ground", "AnimElem = 12", 3230, "30, 0 - Pos Y", postype="p1", extra="scale = 1.8, 1.35")
+        raw("[State 3110, the light goes out]\ntype = AllPalFX\ntrigger1 = AnimElem = 10\ntime = 18\nadd = 10, -14, -14\nmul = 176, 128, 132"); raw("[State 3110, red flash]\ntype = AllPalFX\ntrigger1 = AnimElem = 12\ntime = 8\nadd = 110, 8, 14\nmul = 256, 196, 196")
+        raw("[State 3110, sword shake]\ntype = EnvShake\ntrigger1 = AnimElem = 12\ntime = 36\nampl = 9")
+    elif style == "abyss":          # Armilus — End of Days: the dark star opens behind the opponent, pulls in the ground, closes and bursts with the launch
+        for i in (3, 5, 7): ex(f"quake {i}", f"AnimElem = {i}", 3230, "40, 0", postype="p1", extra="scale = 1, .9")
+        ex("the dark star", "AnimElem = 2", 3440, "-24, 0 - ifelse(NumTarget > 0, (Target, Pos Y), 0)", extra="scale = 1.6, 1.6\nremovetime = -2\nignorehitpause = 0"); out[-1] = out[-1].replace("sprpriority = 6", "sprpriority = -1")
+        ex("great quake", "AnimElem = 12", 3230, "30, 0 - Pos Y", postype="p1", extra="scale = 2.1, 1.5")
+        raw("[State 3110, the light goes]\ntype = AllPalFX\ntrigger1 = AnimElem = 2\ntime = 42\nadd = 0, -8, -2\nmul = 222, 190, 214"); raw("[State 3110, the pull]\ntype = EnvShake\ntrigger1 = AnimElem = 2 || AnimElem = 6\ntime = 24\nampl = 5")
+        raw("[State 3110, the burst]\ntype = AllPalFX\ntrigger1 = AnimElemTime(2) = 42\ntime = 10\nadd = 130, 60, 84\nmul = 256, 220, 230"); raw("[State 3110, burst shake]\ntype = EnvShake\ntrigger1 = AnimElemTime(2) = 42\ntime = 44\nampl = 10")
+        raw("[State 3110, burst sound]\ntype = PlaySnd\ntrigger1 = AnimElemTime(2) = 42\nvalue = S5, 2")
+    elif style == "stele":          # Queen Makeda — Stones of Aksum: golden blows, a launch, then the great stele comes up through the floor under the opponent
+        for i in range(1, 9): ex(f"arc {i}", f"AnimElem = {i}", 3210, f"0, -{H // 2 + (i % 3) * 8}", extra=f"facing = {1 if i % 2 else -1}\nvfacing = {1 if i % 3 else -1}")
+        ex("the stones", "AnimElemTime(10) = 10", 3440, "ifelse(NumTarget > 0, (Target, Vel X) * 8, 0), 0 - ifelse(NumTarget > 0, (Target, Pos Y), 0)", extra="scale = 1.1, 1.1\nremovetime = -2"); out[-1] = out[-1].replace("sprpriority = 6", "sprpriority = -1"); ex("ground", "AnimElem = 12", 3230, "30, 0 - Pos Y", postype="p1", extra="scale = 2, 1.4")
+        for k, x in enumerate((-40, 0, 40)): ex(f"embers {k}", "AnimElem = 12", 3292, f"{x}, -14", extra="scale = 1.6, 1.6")
+        raw("[State 3110, morning]\ntype = AllPalFX\ntrigger1 = AnimElem = 12\ntime = 12\nadd = 74, 52, 10\nmul = 256, 244, 214")
+        raw("[State 3110, stone shake]\ntype = EnvShake\ntrigger1 = AnimElemTime(10) = 10\ntime = 42\nampl = 8"); raw("[State 3110, stone sound]\ntype = PlaySnd\ntrigger1 = AnimElemTime(10) = 11 || AnimElemTime(10) = 23\nvalue = S5, 2")
+    elif style == "bound":          # Shemyaza — Bound Beneath the Hills: chains come out of the ground with the second blow, draw tight, and burst with the launch
+        for i in (3, 6, 8):
+            ex(f"quake {i}", f"AnimElem = {i}", 3230, "40, 0", postype="p1", extra="scale = 1.1, 1")
+            raw(f"[State 3110, blow {i}]\ntype = EnvShake\ntrigger1 = AnimElem = {i}\ntime = 12\nampl = 6")
+        ex("the chains", "AnimElem = 2", 3440, "0, 0 - ifelse(NumTarget > 0, (Target, Pos Y), 0)", extra="scale = 1.05, 1.05\nremovetime = -2"); ex("great quake", "AnimElem = 12", 3230, "30, 0 - Pos Y", postype="p1", extra="scale = 2.1, 1.5")
+        raw("[State 3110, the deep]\ntype = AllPalFX\ntrigger1 = AnimElem = 2\ntime = 36\nadd = -6, -10, 14\nmul = 200, 192, 256"); raw("[State 3110, chain sound]\ntype = PlaySnd\ntrigger1 = AnimElem = 2 || AnimElem = 5 || AnimElem = 10\nvalue = S5, 2")
+        raw("[State 3110, last shake]\ntype = EnvShake\ntrigger1 = AnimElem = 10\ntime = 40\nampl = 8")
+    elif style == "forge":          # Azazel — Dudael: burning cuts, a launch, and the opponent comes down on every blade he ever forged
+        for i in range(1, 9): ex(f"arc {i}", f"AnimElem = {i}", 3210, f"0, -{H // 2 + (i % 3) * 8}", extra=f"facing = {1 if i % 2 else -1}\nvfacing = {1 if i % 3 else -1}")
+        ex("the blades", "AnimElemTime(10) = 12", 3440, "ifelse(NumTarget > 0, (Target, Vel X) * 8, 0), 0 - ifelse(NumTarget > 0, (Target, Pos Y), 0)", extra="scale = 1.15, 1.15\nremovetime = -2"); ex("ground", "AnimElem = 12", 3230, "30, 0 - Pos Y", postype="p1", extra="scale = 2, 1.4")
+        for k, x in enumerate((-40, 0, 40)): ex(f"embers {k}", "AnimElem = 12", 3292, f"{x}, -14", extra="scale = 1.6, 1.6")
+        raw("[State 3110, forge flash]\ntype = AllPalFX\ntrigger1 = AnimElem = 12\ntime = 10\nadd = 100, 40, 0\nmul = 256, 220, 190")
+        raw("[State 3110, blade shake]\ntype = EnvShake\ntrigger1 = AnimElemTime(10) = 12\ntime = 40\nampl = 8"); raw("[State 3110, blade sound]\ntype = PlaySnd\ntrigger1 = AnimElemTime(10) = 13 || AnimElemTime(10) = 18 || AnimElemTime(10) = 23\nvalue = S5, 1")
     elif style == "quake":          # Bulwark — Total Lockout: every hammer slam quakes the ground
         for i in (3, 6, 8):
             ex(f"quake {i}", f"AnimElem = {i}", 3230, "40, 0", postype="p1")
@@ -3781,6 +3813,22 @@ RIVALS["satan"] += ["Archangel Michael", "Metatron"]
 RIVALS["nephilim"] += ["Archangel Gabriel", "Noah"]
 RIVALS["angel"] += ["Archangel Raphael"]
 RIVALS["sitra"] += ["Archangel Uriel"]
+RIVALS["samael"] = ["Moses", "Archangel Michael", "Lilith"]
+RIVALS["shemyaza"] = ["Archangel Michael", "Nephilim"]
+RIVALS["azazel"] = ["Archangel Raphael"]
+RIVALS["kokabiel"] = ["Archangel Uriel"]
+RIVALS["moses"] += ["Samael The Fallen Angel"]
+RIVALS["michael"] += ["Shemyaza The Fallen Angel", "Samael The Fallen Angel"]
+RIVALS["lilith"] += ["Samael The Fallen Angel"]
+RIVALS["nephilim"] += ["Shemyaza The Fallen Angel"]
+RIVALS["raphael"] += ["Azazel The Fallen Angel"]
+RIVALS["uriel"] += ["Kokabiel"]
+RIVALS["armilus"] = ["Yosef ben Ephraim", "King David"]
+RIVALS["makeda"] = ["General Titus", "Pharaoh Ramses"]
+RIVALS["titus"] += ["Queen Makeda"]
+RIVALS["ramses"] += ["Queen Makeda"]
+RIVALS["yosef"] += ["Armilus"]
+RIVALS["david"] += ["Armilus"]
 
 def entrance_state(spec, H, ex):
     """State 190 picks one of three entrance states (1901-1903) at random; imported/unknown fighters get their single theme."""
@@ -4577,7 +4625,8 @@ FINISHER_STYLE_DESC = {"phase": "rush: a storm of X-cuts, then root access", "pl
                        "hellfire": "unblockable grab: slams that split the ground and loose hellfire",
                        "soul": "rush: eight gashes, then shadow talons; every hit steals life", "stunt": "rush: pyrotechnics on every hit, then the big explosion", "blades": "rush: charged knife cuts, then a final cross", "mark": "rush: seven cuts, a launch, then the mark is branded into the ground",
                        "flood": "unblockable grab: hammer blows, then the flood rolls over the opponent", "sun": "rush: golden cuts, a launch, then the sun comes down", "legion": "rush: eight cuts, then the javelins of the legion rain down",
-                       "babel": "rush: spear cuts, then the tower comes down on the opponent", "elah": "unblockable grab: spear blows that shake the ground, then the hillside comes down", "star": "rush: golden cuts, a launch, then a star of light bursts", "sea": "rush: staff, serpent and lightning, then the sea closes over the opponent"}
+                       "babel": "rush: spear cuts, then the tower comes down on the opponent", "elah": "unblockable grab: spear blows that shake the ground, then the hillside comes down", "star": "rush: golden cuts, a launch, then a star of light bursts", "sea": "rush: staff, serpent and lightning, then the sea closes over the opponent",
+                       "stele": "rush: golden blows, a launch, then the great stele of Aksum comes up through the floor", "abyss": "rush: a dark star opens behind the opponent, pulls in the ground, closes and bursts", "gall": "rush: eight cuts, then the sword of the angel of death comes down", "bound": "unblockable grab: chains out of the ground draw tight round the opponent and burst", "forge": "rush: burning cuts, a launch, then blades burst out of the ground"}
 FINISHER_DESC = {"balanced": "rush, 10-hit cinematic", "grappler": "unblockable grab, 10-hit cinematic",
                  "zoner": "10-hit full-screen beam", "rushdown": "rush, 10-hit cinematic"}
 

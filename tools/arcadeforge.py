@@ -30,6 +30,12 @@ STAGES = [
     ("lilith", "Lilith's Lair", "stages/lilith.def", "Lilith's throne room under the earth, a ring of burning runes."),
     ("cain", "The Land of Cain", "stages/cain.def", "Two altars still smoking, the sheep without a shepherd."),
     ("ark", "Noah's Ark", "stages/ark.def", "The deck in the great flood, a giant climbing out of the sea."),
+    ("frozen", "Frozen in Time", "stages/frozen.def", "A dead city under snow, the tanks still where they stopped."),
+    ("apocalypse", "Apocalypse Now", "stages/apocalypse.def", "The last train stands over a street of fire and lava."),
+    ("sands", "Sands of Time", "stages/sands.def", "Egypt, Rome and a dragon, all under the same sand."),
+    ("throne", "Samael's Throne", "stages/throne.def", "A cave of bones and green water, and his chair at the end of it."),
+    ("endtimes", "End of Times", "stages/endtimes.def", "The holy city after the last war, the fires still burning."),
+    ("sheba", "Land of Sheba", "stages/sheba.def", "The queen's temple above the great dam, incense on every step."),
 ]
 import os, sys
 from PIL import Image, ImageDraw, ImageFilter, ImageFont

@@ -75,6 +75,12 @@ STAGES = {
     "lilith": "reign-of-anarchy",      # Lilith's Lair
     "cain": "march-of-the-zargansk",   # The Land of Cain
     "ark": "ominosity",                # Noah's Ark
+    "frozen": "cyarons-gate",          # Frozen in Time
+    "apocalypse": "assault-on-mist-castle",  # Apocalypse Now
+    "sands": "crossroads",             # Sands of Time
+    "throne": "dark-knight",           # Samael's Throne
+    "endtimes": "fate",                # End of Times
+    "sheba": "the-journey",            # Land of Sheba
     # brawl
     "skyledger": "cyarons-gate",
     "bastion": "assault-on-mist-castle",

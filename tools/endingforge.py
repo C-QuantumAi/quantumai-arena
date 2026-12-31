@@ -80,6 +80,18 @@ ENDINGS = {
              "At night he puts the crown on a chair and takes down the harp. The sling hangs on the nail beside it, where he can reach it."),
     "goliath": ("No one else comes down into the valley. Goliath waits until dark, to be sure, and then he waits a little longer.",
              "He picks up the shield. Somewhere on the far hill a boy is putting a stone into a bag, but it is too far away to see."),
+    "samael": ("It is quiet again. Samael turns the sword so that the drop at its point will not fall on anyone by accident.",
+             "He opens the list and finds a name he wrote there himself, a long time ago. He looks at it for a while, and closes the book."),
+    "shemyaza": ("The broken chains drag behind him up the mountain. Shemyaza stands where two hundred of them once held out their hands.",
+             "Snow has covered the place. He says the oath again, out loud, all of it, and waits to hear if anyone answers."),
+    "kokabiel": ("He lies on his back on the warm stones and counts. It takes Kokabiel most of the night, and he gets the same number as before.",
+             "One of them is out of place. He thinks about it, and decides to leave it there for someone down here to find."),
+    "azazel": ("The forge is still warm. Azazel hangs up the sword and starts on the next one before he has thought about who it is for.",
+             "Far out in the desert a goat is coming over the dune with a red thread on its horn. He puts out a bowl of water."),
+    "armilus": ("They bring him the last crown on a cushion. Armilus puts it on, and it does not fit over the others.",
+             "He stands in the empty city until evening. The crack beside his eye is a little longer than it was this morning."),
+    "makeda": ("The caravan is loaded before the heat comes up. Makeda walks along it once and touches every animal on the neck.",
+             "She still has one question left, folded in her sleeve. She has decided it is a better question than anyone here deserves."),
 }
 
 def home_stages():
