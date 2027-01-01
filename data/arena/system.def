@@ -194,6 +194,10 @@ title.text.survival = Survival
 title.text.timeattack = Time Attack
 title.text.training = Training Mode
 title.text.watch = Watch Mode
+; Enter / Start picks here as in every other menu (the engine leaves s out on this screen; data/arena/arena.lua does the fighter cells)
+done.key = a, b, c, x, y, z, s
+p1.teammenu.done.key = a, b, c, x, y, z, s
+p2.teammenu.done.key = a, b, c, x, y, z, s
 teammenu.move.wrapping = 1
 ; the engine ships Tag hidden (blank label); our fighters, HUD and Throw+Special switch support it
 teammenu.itemname.tag = Tag

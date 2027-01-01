@@ -92,6 +92,7 @@ Each file has a `.sha256` next to it to check the download.
 - **Smaller download:** fighter sprites are stored with 256-colour palettes, less than half the size of full colour.
 
 **Fixed in this build**
+- **Enter and the arrow keys work on the fighter select screen:** before, only the punch and kick keys picked a fighter there, and only WASD moved player 1. In Versus on one keyboard, Enter also picks for player 2 once player 1 has chosen, for laptops without a number pad. The keys are now written at the bottom of the screen.
 - **Health bars and names are always readable:** the bars, names, faces, timer and win marks are now drawn in front of the fighters, so wings, swords and tall fighters no longer cover them.
 - **Every fighter has their own win lines:** five each, 170 in all, and no two fighters share one. Three are theirs in any look, one is for the QuantumAI Edition and one for the Divine Edition.
 - **Win screen matches the look you wore:** the two editions' lines were mixed up, and Rossella's edition portrait now shows there too.

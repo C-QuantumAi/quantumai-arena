@@ -49,6 +49,8 @@ If two actions share a key, both are shown in red. Keyboard and controller bindi
 | Start | Enter | Numpad Enter |
 | Pause Menu | Esc (fixed) | Esc (fixed) |
 
+**Picking a fighter:** Enter picks, and so does any punch or kick key. When one person is choosing (Arcade, Story Tower, Training, Survival), the arrow keys and WASD both move. In Versus on one keyboard, player 1 uses WASD and Enter, and player 2 uses the arrows and Numpad Enter; once player 1 has picked, the main Enter also picks for player 2, for keyboards without a number pad. To fight without a number pad, give player 2 other keys under **Controls → Keyboard**, or use a controller.
+
 Players 3 and 4 have no keyboard keys by default and are expected to use controllers.
 
 ### Controllers — detected automatically

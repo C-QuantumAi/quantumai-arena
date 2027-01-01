@@ -917,6 +917,68 @@ do
 	end
 end
 
+-- ── Fighter select with a keyboard ──
+-- Every menu takes Enter and the arrows, but the engine's select screen only read the punch and
+-- kick keys, and only WASD for player 1: someone who came in with the arrows and Enter was stuck.
+-- On that screen now:
+--  · Enter (Start) picks a fighter and a team, for both players;
+--  · with one person choosing (Arcade, Story, Training, Survival ...) both key sets work, so WASD
+--    or the arrows, and Enter, J or the numpad;
+--  · with two people on one keyboard, once player 1 has picked, the main Enter also picks for
+--    player 2, whose own Enter is on the numpad (many laptops have none).
+do
+	local rawInput, rawPal = getInput, main.f_btnPalNo
+	local function here() return arena.screenTag == 'select' and not main.coop and not (gameMode() or ''):match('^netplay') end
+	local function alone() return here() and main.cpuSide[2] end
+	local function helpTwo() return here() and not main.cpuSide[1] and not main.cpuSide[2] and start.p[1].selEnd and not start.p[2].selEnd end
+	local function only(p) return type(p) == 'table' and #p == 1 and p[1] or p end
+	local function asks(key, ...)
+		for _, v in ipairs({...}) do
+			if v == key then return true end
+			if type(v) == 'table' then for _, k in ipairs(v) do if k == key then return true end end end
+		end
+		return false
+	end
+	getInput = function(p, ...)
+		local one = only(p)
+		if one == 1 and alone() then return rawInput({1, 2}, ...) end
+		local hit = rawInput(p, ...)
+		if not hit and one == 2 and asks('s', ...) and helpTwo() then hit = rawInput(1, 's') end
+		return hit
+	end
+	main.f_btnPalNo = function(p)
+		local n = rawPal(p)
+		if n == 0 and commandGetState(p, 's') then n = 1 end
+		if n == 0 and p == 1 and alone() then
+			n = rawPal(2)
+			if n == 0 and commandGetState(2, 's') then n = 1 end
+		elseif n == 0 and p == 2 and helpTwo() and commandGetState(1, 's') then
+			n = 1
+		end
+		return n
+	end
+	-- the keys, in one line at the bottom
+	local hint
+	hook.add('start.f_selectScreen', 'arena.selecthint', function()
+		if hint == nil then
+			local ok, f = pcall(fontNew, 'Open_Sans.def', -1)
+			hint = ok and f and textImgNew() or false
+			if hint then textImgSetFont(hint, f) textImgSetLocalcoord(hint, 427, 240) textImgSetAlign(hint, 0) end
+		end
+		-- only while the keys it names are the ones in use
+		if not hint or gameOption('Keys_P1.left') ~= 'a' or gameOption('Keys_P1.start') ~= 'RETURN' or gameOption('Keys_P2.left') ~= 'LEFT' or gameOption('Keys_P2.start') ~= 'KP_ENTER' then return end
+		local text = 'Arrows or WASD: choose   ·   Enter or Cross/A: pick   ·   Esc or B/Circle: back'
+		if here() and not main.cpuSide[1] and not main.cpuSide[2] then
+			text = 'P1: WASD, then Enter   ·   P2: arrows, then numpad Enter (or Enter once P1 has picked)   ·   Cross/A on a controller'
+		end
+		textImgSetText(hint, text)
+		textImgSetScale(hint, .26, .26)
+		textImgSetPos(hint, 213.5, 237)
+		textImgSetColor(hint, 150, 170, 200, 255)
+		textImgDraw(hint)
+	end)
+end
+
 -- ── Announcer voice (data/arena/voice.snd, tools/voiceforge.py; Kenney CC0) ──
 -- "Choose your character" on the select screen, "Prepare yourself" on the Versus screen,
 -- and the mode's name when it starts. The round calls ("Round 1", "Fight", "K.O.", "Perfect")
