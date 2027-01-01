@@ -78,9 +78,13 @@
   },
   "quotes": [
     "We swore it together. I am the only one still keeping it.",
-    "I was sent to watch you. I have seen enough.",
-    "Seventy generations in the dark. You lasted one minute."
+    "Two hundred of us came down the mountain. You met the captain.",
+    "Pull on the chain again. I enjoy the company."
   ],
+  "edition_quotes": {
+    "divine": "Every link of this chain was gilded. It weighs the same.",
+    "quantum": "I hang between two places, and you lost in both."
+  },
   "finisher_style": "bound",
   "theme": "shadow",
   "themes": [

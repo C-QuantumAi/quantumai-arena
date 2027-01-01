@@ -73,8 +73,8 @@ down.friction.threshold = .05
 victory1 = "Two knives. One of me. Not enough of you."
 victory2 = "Too slow."
 victory3 = "The ruins taught me better."
-victory4 = "Rossella - Divine Edition. Light answers to no one."
-victory5 = "Rossella - QuantumAI Edition. Every outcome collapsed in my favour."
+victory4 = "I found this light in the rubble. Finders keepers."
+victory5 = "By the time you saw me, I was a rumor."
 
 ;----------------------------------------------------------------------------
 ; Normals — the four-frame rhythm: wind-up, hit frame (Clsn1 from the AIR), recovery
@@ -3864,6 +3864,11 @@ type = PlaySnd
 trigger1 = Time = 6
 value = S20, 0
 
+[State 190, own quote]
+type = VictoryQuote
+trigger1 = Time = 0
+value = 1 + Random % 3
+
 [State 180, edition 2 motes]
 type = Explod
 trigger1 = map(arena_skin) = 2 && (Anim = 180 || Anim = 181 || Anim = 182) && Time % 14 = 4
@@ -3909,7 +3914,7 @@ removetime = -1
 scale = 0.93, 0.93
 [State 190, edition 2 quote]
 type = VictoryQuote
-trigger1 = map(arena_skin) = 2 && Time = 0
+trigger1 = map(arena_skin) = 2 && Time = 0 && Random < 400
 value = 4
 
 [State 180, edition 1 motes]
@@ -3957,7 +3962,7 @@ removetime = -1
 scale = 0.93, 0.93
 [State 190, edition 1 quote]
 type = VictoryQuote
-trigger1 = map(arena_skin) = 1 && Time = 0
+trigger1 = map(arena_skin) = 1 && Time = 0 && Random < 400
 value = 5
 
 

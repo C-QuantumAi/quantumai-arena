@@ -85,9 +85,13 @@
   },
   "quotes": [
     "I was old when these walls were new.",
-    "Kneel. The stone remembers.",
-    "Rise again. I have time."
+    "My footprints are lakes now. You fell in one.",
+    "I slept a thousand years. You barely woke me."
   ],
+  "edition_quotes": {
+    "divine": "My fathers fell from the light. I kept a piece of it.",
+    "quantum": "Even my atoms are giants."
+  },
   "finisher_style": "plunge",
   "theme": "vault",
   "rig_out": 4.5,

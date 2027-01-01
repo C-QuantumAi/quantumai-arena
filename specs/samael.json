@@ -81,10 +81,14 @@
     }
   },
   "quotes": [
-    "I do not hate you. I only keep the list.",
-    "One drop. It has never taken two.",
+    "Nothing personal. I accuse everyone.",
+    "You tasted it, didn't you? That was the gall.",
     "I asked one question in a garden. Look at all this."
   ],
+  "edition_quotes": {
+    "divine": "Even the prosecution wears gold in that court.",
+    "quantum": "The venom picked its victim before I drew the sword."
+  },
   "finisher_style": "gall",
   "theme": "shadow",
   "themes": [

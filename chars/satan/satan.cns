@@ -70,11 +70,11 @@ down.bounce.groundlevel = 12
 down.friction.threshold = .05
 
 [Quotes]
-victory1 = "Every fighter kneels eventually."
-victory2 = "I was here before your first breath."
+victory1 = "Temptation was the easy way. You chose the other one."
+victory2 = "Do come back. There is always room."
 victory3 = "Burn quietly."
-victory4 = "The Satan - Divine Edition. Light answers to no one."
-victory5 = "The Satan - QuantumAI Edition. Every outcome collapsed in my favour."
+victory4 = "I wore gold long before I wore horns."
+victory5 = "I have made a deal with every one of your possible selves."
 
 ;----------------------------------------------------------------------------
 ; Normals — the four-frame rhythm: wind-up, hit frame (Clsn1 from the AIR), recovery
@@ -3767,6 +3767,11 @@ type = PlaySnd
 trigger1 = Time = 6
 value = S20, 0
 
+[State 190, own quote]
+type = VictoryQuote
+trigger1 = Time = 0
+value = 1 + Random % 3
+
 [State 180, edition 2 motes]
 type = Explod
 trigger1 = map(arena_skin) = 2 && (Anim = 180 || Anim = 181 || Anim = 182) && Time % 14 = 4
@@ -3812,7 +3817,7 @@ removetime = -1
 scale = 1.12, 1.12
 [State 190, edition 2 quote]
 type = VictoryQuote
-trigger1 = map(arena_skin) = 2 && Time = 0
+trigger1 = map(arena_skin) = 2 && Time = 0 && Random < 400
 value = 4
 
 [State 180, edition 1 motes]
@@ -3860,7 +3865,7 @@ removetime = -1
 scale = 1.12, 1.12
 [State 190, edition 1 quote]
 type = VictoryQuote
-trigger1 = map(arena_skin) = 1 && Time = 0
+trigger1 = map(arena_skin) = 1 && Time = 0 && Random < 400
 value = 5
 
 

@@ -169,10 +169,14 @@
     }
   },
   "quotes": [
-    "God heals. I was sent to show you how.",
-    "Be still. This will only hurt you.",
+    "God heals. I only hold the bandage.",
+    "This will sting. Then it will mend.",
     "Even Asmodeus was bound. So are you."
   ],
+  "edition_quotes": {
+    "divine": "The road is long. I brought enough light for two.",
+    "quantum": "I can mend you down to the last cell. Ask nicely."
+  },
   "theme": "holy",
   "drawn": {
     "5-0,188-0,191-13,5005-2,5015-2": {

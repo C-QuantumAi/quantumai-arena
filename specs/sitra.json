@@ -74,8 +74,12 @@
   "quotes": [
     "Every light casts me.",
     "Three crowns. One hunger.",
-    "You came this far just to kneel."
+    "Feed the roots on your way down."
   ],
+  "edition_quotes": {
+    "divine": "Paint me gold. The tree is still dead inside.",
+    "quantum": "I am the part of the answer your machine leaves out."
+  },
   "finisher_style": "light_pillar",
   "finisher_desc": "a pillar of black fire called down on the opponent",
   "theme": "shadow",

@@ -73,8 +73,8 @@ down.friction.threshold = .05
 victory1 = "Forty days I asked for a man. They sent you."
 victory2 = "Is there anyone else? Is there anyone at all?"
 victory3 = "Tell the shepherds to bring something bigger than a stone."
-victory4 = "Goliath The Philistine - Divine Edition. Light answers to no one."
-victory5 = "Goliath The Philistine - QuantumAI Edition. Every outcome collapsed in my favour."
+victory4 = "Bronze was for the valley. Gold is for the parade."
+victory5 = "Measure me again. I grew."
 
 ;----------------------------------------------------------------------------
 ; Normals — the four-frame rhythm: wind-up, hit frame (Clsn1 from the AIR), recovery
@@ -3849,6 +3849,11 @@ type = PlaySnd
 trigger1 = Time = 6
 value = S20, 0
 
+[State 190, own quote]
+type = VictoryQuote
+trigger1 = Time = 0
+value = 1 + Random % 3
+
 [State 180, edition 2 motes]
 type = Explod
 trigger1 = map(arena_skin) = 2 && (Anim = 180 || Anim = 181 || Anim = 182) && Time % 14 = 4
@@ -3894,7 +3899,7 @@ removetime = -1
 scale = 1.17, 1.17
 [State 190, edition 2 quote]
 type = VictoryQuote
-trigger1 = map(arena_skin) = 2 && Time = 0
+trigger1 = map(arena_skin) = 2 && Time = 0 && Random < 400
 value = 4
 
 [State 180, edition 1 motes]
@@ -3942,7 +3947,7 @@ removetime = -1
 scale = 1.17, 1.17
 [State 190, edition 1 quote]
 type = VictoryQuote
-trigger1 = map(arena_skin) = 1 && Time = 0
+trigger1 = map(arena_skin) = 1 && Time = 0 && Random < 400
 value = 5
 
 

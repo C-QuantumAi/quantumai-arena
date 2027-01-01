@@ -82,6 +82,10 @@
     "I have fought a lion and a bear. Neither of them talked this much.",
     "The sword was never the point."
   ],
+  "edition_quotes": {
+    "divine": "Somebody hand me my harp. This one deserves a song.",
+    "quantum": "The sling let go once. The stone took every path."
+  },
   "finisher_style": "star",
   "theme": "lion",
   "themes": [

@@ -172,8 +172,12 @@
   "quotes": [
     "Who is like God? Not you.",
     "I cast down the dragon. You are smaller.",
-    "Stand with Heaven, or fall before it."
+    "I brought an army. I left it outside."
   ],
+  "edition_quotes": {
+    "divine": "This sword was drawn in Heaven. It has not dimmed since.",
+    "quantum": "You guarded one side. I came from all of them."
+  },
   "theme": "hero",
   "drawn": {
     "5-0,188-0,191-13,5005-2,5015-2": {

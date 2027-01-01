@@ -710,6 +710,10 @@
     "Bring me the crown. Then bring me the next one.",
     "I came out of a stone. What did you think would break?"
   ],
+  "edition_quotes": {
+    "divine": "Ten nations melted down their treasure for this. It fits.",
+    "quantum": "The machines were asked who rules tomorrow. They all gave my name."
+  },
   "finisher_style": "abyss",
   "theme": "shadow",
   "themes": [

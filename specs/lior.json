@@ -169,9 +169,13 @@
   },
   "quotes": [
     "I was sent. You were warned.",
-    "Stand down. Heaven is watching.",
+    "I hold the gate. Nobody holds me.",
     "Go in peace, or go down."
   ],
+  "edition_quotes": {
+    "divine": "Dawn comes early when I am on watch.",
+    "quantum": "I crossed the space between us without crossing it."
+  },
   "finisher_style": "light_pillar",
   "theme": "holy",
   "drawn": {

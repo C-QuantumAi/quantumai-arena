@@ -82,6 +82,10 @@
     "You never had the key.",
     "Distance is a feature."
   ],
+  "edition_quotes": {
+    "divine": "Even the sun sends its light as an arrow.",
+    "quantum": "The moment you read the message, it changed."
+  },
   "finisher_style": "arrow_rain",
   "theme": "glyph",
   "rig_out": 4.5,

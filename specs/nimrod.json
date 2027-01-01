@@ -89,6 +89,10 @@
     "One more course of brick, and even the sky will be mine.",
     "Run. It is more interesting when they run."
   ],
+  "edition_quotes": {
+    "divine": "The top floor is solid gold. I have seen the plans.",
+    "quantum": "One language, all ones and zeros. Now I can finish my tower."
+  },
   "finisher_style": "babel",
   "theme": "vault",
   "themes": [

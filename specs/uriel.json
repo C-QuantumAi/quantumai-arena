@@ -179,10 +179,14 @@
     }
   },
   "quotes": [
-    "I am the fire of God. Did you think you would not burn?",
+    "The fire of God does not go out. You did.",
     "The light sees everything. Including your guard.",
     "Ash and light. Choose."
   ],
+  "edition_quotes": {
+    "divine": "It is noon. There are no shadows left to hide in.",
+    "quantum": "The blue part of the flame is the hottest."
+  },
   "theme": "aura",
   "drawn": {
     "5-0,188-0,191-13,5005-2,5015-2": {

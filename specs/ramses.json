@@ -85,6 +85,10 @@
     "The river rises when I say so.",
     "Kneel. Egypt is watching."
   ],
+  "edition_quotes": {
+    "divine": "My father the sun lent me his armor.",
+    "quantum": "Hit one statue of me and a thousand hit back."
+  },
   "finisher_style": "sun",
   "theme": "aura",
   "themes": [

@@ -93,7 +93,8 @@ Each file has a `.sha256` next to it to check the download.
 
 **Fixed in this build**
 - **Health bars and names are always readable:** the bars, names, faces, timer and win marks are now drawn in front of the fighters, so wings, swords and tall fighters no longer cover them.
-- **Win screen matches the look you wore:** QuantumAI and Divine Edition winners say their own line (the two were mixed up), and Rossella's edition portrait shows there too.
+- **Every fighter has their own win lines:** five each, 170 in all, and no two fighters share one. Three are theirs in any look, one is for the QuantumAI Edition and one for the Divine Edition.
+- **Win screen matches the look you wore:** the two editions' lines were mixed up, and Rossella's edition portrait now shows there too.
 - Six music tracks never played (Assault On Mist Castle, Cyaron's Gate, Deeper, Destiny, Find You, King of the Desert): the title menu, the options and the victory screen now have music, and Sodom & Gomorrah, Desert Storm, Sky Ledger and Bastion Spire play their own track, not the stand-in.
 - Supers no longer flash the whole fighter bright blue.
 - No more thin black strip at the edge of the screen when a hard hit shakes an arcade stage, or along the bottom of the menus.

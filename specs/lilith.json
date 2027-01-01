@@ -162,10 +162,14 @@
   ],
   "magic": "hex",
   "quotes": [
-    "I was here before the walls. I will be here after them.",
+    "I left the garden on my own two feet.",
     "You will not miss what I took. You will not miss anything.",
-    "Every circle closes."
+    "Leave a window open. I like to be invited."
   ],
+  "edition_quotes": {
+    "divine": "They hang gold amulets to keep me out. I collect them.",
+    "quantum": "I cast it tomorrow. You felt it today."
+  },
   "finisher_style": "soul",
   "theme": "witch",
   "drawn": {

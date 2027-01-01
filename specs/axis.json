@@ -81,6 +81,10 @@
     "Approval denied.",
     "Nothing left this device. Not even you."
   ],
+  "edition_quotes": {
+    "divine": "My permission level is higher than you can read.",
+    "quantum": "I ran this fight ten thousand times before you blinked."
+  },
   "finisher_style": "phase",
   "theme": "digital",
   "rig_out": 4.5,

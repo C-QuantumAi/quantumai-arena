@@ -71,10 +71,10 @@ down.friction.threshold = .05
 
 [Quotes]
 victory1 = "The walls have stood for three thousand years. So will I."
-victory2 = "Blue and white. Remember the colours."
+victory2 = "Blue and white. Remember the colors."
 victory3 = "Get up. I'll wait."
-victory4 = "Israel - Divine Edition. Light answers to no one."
-victory5 = "Israel - QuantumAI Edition. Every outcome collapsed in my favour."
+victory4 = "Jerusalem turns gold at sunset. So do I."
+victory5 = "This blue was mine long before the lights came on."
 
 ;----------------------------------------------------------------------------
 ; Normals — the four-frame rhythm: wind-up, hit frame (Clsn1 from the AIR), recovery
@@ -3931,6 +3931,11 @@ type = PlaySnd
 trigger1 = Time = 6
 value = S20, 0
 
+[State 190, own quote]
+type = VictoryQuote
+trigger1 = Time = 0
+value = 1 + Random % 3
+
 [State 180, edition 2 motes]
 type = Explod
 trigger1 = map(arena_skin) = 2 && (Anim = 180 || Anim = 181 || Anim = 182) && Time % 14 = 4
@@ -3976,7 +3981,7 @@ removetime = -1
 scale = 1.01, 1.01
 [State 190, edition 2 quote]
 type = VictoryQuote
-trigger1 = map(arena_skin) = 2 && Time = 0
+trigger1 = map(arena_skin) = 2 && Time = 0 && Random < 400
 value = 4
 
 [State 180, edition 1 motes]
@@ -4024,7 +4029,7 @@ removetime = -1
 scale = 1.01, 1.01
 [State 190, edition 1 quote]
 type = VictoryQuote
-trigger1 = map(arena_skin) = 1 && Time = 0
+trigger1 = map(arena_skin) = 1 && Time = 0 && Random < 400
 value = 5
 
 

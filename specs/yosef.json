@@ -171,10 +171,14 @@
     }
   },
   "quotes": [
-    "Stand your ground, or step aside.",
+    "The lion on my armor is only there to warn you.",
     "My father's sword does not miss twice.",
     "Ephraim remembers."
   ],
+  "edition_quotes": {
+    "divine": "Ten strikes. The sun was on all ten.",
+    "quantum": "You blocked the blade. You did not block the wave."
+  },
   "finisher_style": "plunge",
   "theme": "lion",
   "win": "power_pose",

@@ -85,6 +85,10 @@
     "Stop loss? Never set one.",
     "Fast hands, no fees."
   ],
+  "edition_quotes": {
+    "divine": "I bought gold at the bottom. You were the bottom.",
+    "quantum": "Low latency. High voltage."
+  },
   "finisher_style": "lightning",
   "theme": "lightning",
   "rig_out": 4.5,

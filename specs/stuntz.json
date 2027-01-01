@@ -89,6 +89,10 @@
     "No doubles. No retakes.",
     "Again! From the top!"
   ],
+  "edition_quotes": {
+    "divine": "Give me golden hour and one camera.",
+    "quantum": "We shot every ending. This is the one they kept."
+  },
   "finisher_style": "stunt",
   "finisher_desc": "rush: a take full of pyrotechnics, then a diving stomp into the big explosion",
   "theme": "stunt",

@@ -81,6 +81,10 @@
     "Is there anyone else? Is there anyone at all?",
     "Tell the shepherds to bring something bigger than a stone."
   ],
+  "edition_quotes": {
+    "divine": "Bronze was for the valley. Gold is for the parade.",
+    "quantum": "Measure me again. I grew."
+  },
   "finisher_style": "elah",
   "theme": "vault",
   "themes": [

@@ -73,8 +73,8 @@ down.friction.threshold = .05
 victory1 = "Rome does not retreat. It surrounds."
 victory2 = "Send word to the Senate: it is done."
 victory3 = "They will build an arch where you fell."
-victory4 = "General Titus - Divine Edition. Light answers to no one."
-victory5 = "General Titus - QuantumAI Edition. Every outcome collapsed in my favour."
+victory4 = "Mint the coin. My face on one side, your back on the other."
+victory5 = "One legion, every road at once."
 
 ;----------------------------------------------------------------------------
 ; Normals — the four-frame rhythm: wind-up, hit frame (Clsn1 from the AIR), recovery
@@ -3844,6 +3844,11 @@ type = PlaySnd
 trigger1 = Time = 6
 value = S20, 0
 
+[State 190, own quote]
+type = VictoryQuote
+trigger1 = Time = 0
+value = 1 + Random % 3
+
 [State 180, edition 2 motes]
 type = Explod
 trigger1 = map(arena_skin) = 2 && (Anim = 180 || Anim = 181 || Anim = 182) && Time % 14 = 4
@@ -3889,7 +3894,7 @@ removetime = -1
 scale = 0.99, 0.99
 [State 190, edition 2 quote]
 type = VictoryQuote
-trigger1 = map(arena_skin) = 2 && Time = 0
+trigger1 = map(arena_skin) = 2 && Time = 0 && Random < 400
 value = 4
 
 [State 180, edition 1 motes]
@@ -3937,7 +3942,7 @@ removetime = -1
 scale = 0.99, 0.99
 [State 190, edition 1 quote]
 type = VictoryQuote
-trigger1 = map(arena_skin) = 1 && Time = 0
+trigger1 = map(arena_skin) = 1 && Time = 0 && Random < 400
 value = 5
 
 

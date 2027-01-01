@@ -187,6 +187,10 @@
     "I stand in the presence of God. You stand in my way.",
     "The trumpet sounds once. Listen."
   ],
+  "edition_quotes": {
+    "divine": "Do not be afraid. I say that to everyone first.",
+    "quantum": "The message arrived before I left."
+  },
   "theme": "holy",
   "drawn": {
     "5-0,188-0,193-9,193-1,193-5,191-13,5005-2,5015-2,1200-4": {

@@ -70,11 +70,11 @@ down.bounce.groundlevel = 12
 down.friction.threshold = .05
 
 [Quotes]
-victory1 = "Stand your ground, or step aside."
+victory1 = "The lion on my armor is only there to warn you."
 victory2 = "My father's sword does not miss twice."
 victory3 = "Ephraim remembers."
-victory4 = "Yosef ben Ephraim - Divine Edition. Light answers to no one."
-victory5 = "Yosef ben Ephraim - QuantumAI Edition. Every outcome collapsed in my favour."
+victory4 = "Ten strikes. The sun was on all ten."
+victory5 = "You blocked the blade. You did not block the wave."
 
 ;----------------------------------------------------------------------------
 ; Normals — the four-frame rhythm: wind-up, hit frame (Clsn1 from the AIR), recovery
@@ -3633,6 +3633,11 @@ type = PlaySnd
 trigger1 = Time = 6
 value = S20, 0
 
+[State 190, own quote]
+type = VictoryQuote
+trigger1 = Time = 0
+value = 1 + Random % 3
+
 [State 180, edition 2 motes]
 type = Explod
 trigger1 = map(arena_skin) = 2 && (Anim = 180 || Anim = 181 || Anim = 182) && Time % 14 = 4
@@ -3678,7 +3683,7 @@ removetime = -1
 scale = 0.97, 0.97
 [State 190, edition 2 quote]
 type = VictoryQuote
-trigger1 = map(arena_skin) = 2 && Time = 0
+trigger1 = map(arena_skin) = 2 && Time = 0 && Random < 400
 value = 4
 
 [State 180, edition 1 motes]
@@ -3726,7 +3731,7 @@ removetime = -1
 scale = 0.97, 0.97
 [State 190, edition 1 quote]
 type = VictoryQuote
-trigger1 = map(arena_skin) = 1 && Time = 0
+trigger1 = map(arena_skin) = 1 && Time = 0 && Random < 400
 value = 5
 
 

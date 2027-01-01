@@ -87,6 +87,10 @@
     "You knocked. I answered.",
     "Try the password again. Slowly."
   ],
+  "edition_quotes": {
+    "divine": "Gold in the vault, gold on the door. You only saw the door.",
+    "quantum": "They built me to stop machines that do not exist yet. You exist."
+  },
   "finisher_style": "quake",
   "theme": "vault",
   "rig_out": 4.5,

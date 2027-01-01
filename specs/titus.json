@@ -82,6 +82,10 @@
     "Send word to the Senate: it is done.",
     "They will build an arch where you fell."
   ],
+  "edition_quotes": {
+    "divine": "Mint the coin. My face on one side, your back on the other.",
+    "quantum": "One legion, every road at once."
+  },
   "finisher_style": "legion",
   "theme": "blades",
   "themes": [

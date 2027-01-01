@@ -80,6 +80,10 @@
     "Two by two. You came alone.",
     "I built it. You laughed. Listen to the water."
   ],
+  "edition_quotes": {
+    "divine": "I waited a long time for that rainbow. Come and stand under it.",
+    "quantum": "Particles come in pairs too. I checked."
+  },
   "finisher_style": "flood",
   "theme": "vault",
   "themes": [

@@ -88,6 +88,10 @@
     "Look up. That one is for you.",
     "I drew you a map of heaven. You used it to find a fight."
   ],
+  "edition_quotes": {
+    "divine": "I put the sun back where I found it. Mostly.",
+    "quantum": "That star died long ago. Its light still hit you."
+  },
   "finisher_style": "arrow_rain",
   "finisher_desc": "he calls the stars by name, and they fall on the opponent",
   "theme": "glyph",

@@ -84,6 +84,10 @@
     "Too slow.",
     "The ruins taught me better."
   ],
+  "edition_quotes": {
+    "divine": "I found this light in the rubble. Finders keepers.",
+    "quantum": "By the time you saw me, I was a rumor."
+  },
   "finisher_style": "blades",
   "finisher_desc": "rush: a storm of charged knife cuts, then a final cross",
   "theme": "blades",

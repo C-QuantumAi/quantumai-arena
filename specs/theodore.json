@@ -94,6 +94,10 @@
     "Twenty years of training. You had twenty seconds.",
     "Enhanced? No. Prepared."
   ],
+  "edition_quotes": {
+    "divine": "I earned every medal. This one glows.",
+    "quantum": "Command upgraded the suit. The soldier was already done."
+  },
   "finisher_style": "quake",
   "theme": "hero",
   "finisher_desc": "unblockable grab: a judo throw, wrestling slams that quake the ground, then the final suplex",

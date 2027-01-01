@@ -17,7 +17,7 @@ Usage:
 
 No third-party deps beyond Pillow.
 """
-import json, math, os, re, struct, sys, zlib, io, hashlib
+import glob, json, math, os, re, struct, sys, zlib, io, hashlib
 from PIL import Image, ImageDraw, ImageFilter
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from hdraw import HD
@@ -1090,8 +1090,8 @@ down.friction.threshold = .05
 victory1 = "{S['quotes'][0]}"
 victory2 = "{S['quotes'][1]}"
 victory3 = "{S['quotes'][2]}"
-victory4 = "{S['name']} - Divine Edition. Light answers to no one."
-victory5 = "{S['name']} - QuantumAI Edition. Every outcome collapsed in my favour."
+victory4 = "{S['edition_quotes']['divine']}"
+victory5 = "{S['edition_quotes']['quantum']}"
 
 ;----------------------------------------------------------------------------
 ; Normals — the four-frame rhythm: wind-up, hit frame (Clsn1 from the AIR), recovery
@@ -4036,15 +4036,16 @@ flag = Intro
             + flash(13, "200, 190, 140", 18) + shake(12, 14, 4) + snd(12, "S5, 2") + done)
 
 def edition_win(ex, H):
-    """Win-pose extras for the editions (2 Divine: gold, 1 QuantumAI: blue) and their own win quote."""
-    out = ""
+    """Win-pose extras for the editions (2 Divine: gold, 1 QuantumAI: blue) and the line on the win screen:
+    one of the fighter's own three, or (four times in ten) the one that goes with the edition worn."""
+    out = _sc("own quote", "VictoryQuote", "Time = 0", value="1 + Random % 3")
     for sk, (b, col) in EDITION_FX.items():
         c = f"map(arena_skin) = {sk}"
         out += ex(180, f"edition {sk} motes", f"{c} && (Anim = 180 || Anim = 181 || Anim = 182) && Time % 14 = 4", b + 3, pos="0, -10", prio=5, extra="trans = add")
         out += ex(180, f"edition {sk} burst", f"{c} && Time = 12", b + 1, pos=f"0, -{round(H * 0.6)}", prio=5, extra="trans = add\nscale = 1.4, 1.4")
         out += ex(180, f"edition {sk} ring", f"{c} && (Time = 10 || Time = 40)", b + 2, prio=-1, extra="trans = add")
         out += ex(180, f"edition {sk} aura", f"{c} && Time = 14", f"QF{ {1: 300, 2: 310}[sk] }", prio=-1, extra=f"bindtime = -1\nremovetime = -1\nscale = {aura_scale(H)}, {aura_scale(H)}")
-        out += _sc(f"edition {sk} quote", "VictoryQuote", f"{c} && Time = 0", value=EDITION_QUOTE[sk])
+        out += _sc(f"edition {sk} quote", "VictoryQuote", f"{c} && Time = 0 && Random < 400", value=EDITION_QUOTE[sk])
     return out
 
 def showcase_states(spec, H):
@@ -5401,8 +5402,22 @@ ignorehitpause = 1
 9000,1 = 9010,1
 """
 
+def check_quotes(spec):
+    """Every win line belongs to one fighter only: stop the build if another spec already has one of these."""
+    def lines(s):
+        own = list(s.get("quotes", [])) + list(s.get("edition_quotes", {}).values())
+        return {re.sub(r"[^a-z0-9]+", " ", q.lower()).strip(): q for q in own}
+    mine = lines(spec)
+    if len(mine) != 5: raise SystemExit(f"{spec['id']}: needs 3 different quotes and edition_quotes divine and quantum")
+    for p in sorted(glob.glob(os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "specs", "*.json"))):
+        other = json.load(open(p, encoding="utf-8"))
+        if other.get("id") == spec["id"]: continue
+        for k in mine.keys() & lines(other).keys():
+            raise SystemExit(f"{spec['id']}: win line already used by {other.get('id')}: {mine[k]}")
+
 def build(spec, out_root, write_png_dump=False):
     global RIG_OUT
+    check_quotes(spec)
     # very large paintings (big wings + robe) are drawn at a slightly lower resolution so
     # the sprite file stays well under GitHub's 100 MB per-file limit
     RIG_OUT = spec.get("rig_out", 4.5)

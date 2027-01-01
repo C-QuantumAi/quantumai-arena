@@ -72,10 +72,14 @@
     }
   },
   "quotes": [
-    "Every name is already written.",
+    "I have more eyes than you have excuses.",
     "Your time was never yours.",
-    "I have watched you since the first breath."
+    "Everyone opens the door for me in the end."
   ],
+  "edition_quotes": {
+    "divine": "Tonight I came with the lamp lit. It changes nothing.",
+    "quantum": "You were alive and dead at once. I only looked."
+  },
   "finisher_style": "hellfire",
   "theme": "shadow",
   "drawn": {

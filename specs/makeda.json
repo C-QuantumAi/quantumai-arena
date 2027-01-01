@@ -82,9 +82,13 @@
   },
   "quotes": [
     "I had one more question for you. Never mind.",
-    "He does not bite. He decides.",
-    "Gold, incense, and you on the floor. Write it in that order."
+    "Mind the lion. He has opinions.",
+    "I brought spices, gold and riddles. You brought a short fight."
   ],
+  "edition_quotes": {
+    "divine": "I gave a king one hundred and twenty talents. You get none.",
+    "quantum": "The riddle had two answers at once. You missed both."
+  },
   "finisher_style": "stele",
   "theme": "aura",
   "themes": [

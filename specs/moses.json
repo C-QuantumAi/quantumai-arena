@@ -86,6 +86,10 @@
     "Stand still, and see.",
     "The sea moved. You will too."
   ],
+  "edition_quotes": {
+    "divine": "My face still shines from the mountain. Look away if you must.",
+    "quantum": "I split a sea. You thought an atom would be hard?"
+  },
   "finisher_style": "sea",
   "theme": "holy",
   "themes": [

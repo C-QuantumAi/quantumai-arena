@@ -83,6 +83,10 @@
     "Send me another goat.",
     "They buried me under sharp stones. I made something of them."
   ],
+  "edition_quotes": {
+    "divine": "I beat this gold thin myself. It still cuts.",
+    "quantum": "I forged this edge one atom at a time."
+  },
   "finisher_style": "forge",
   "theme": "hellfire",
   "themes": [

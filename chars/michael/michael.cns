@@ -72,9 +72,9 @@ down.friction.threshold = .05
 [Quotes]
 victory1 = "Who is like God? Not you."
 victory2 = "I cast down the dragon. You are smaller."
-victory3 = "Stand with Heaven, or fall before it."
-victory4 = "Archangel Michael - Divine Edition. Light answers to no one."
-victory5 = "Archangel Michael - QuantumAI Edition. Every outcome collapsed in my favour."
+victory3 = "I brought an army. I left it outside."
+victory4 = "This sword was drawn in Heaven. It has not dimmed since."
+victory5 = "You guarded one side. I came from all of them."
 
 ;----------------------------------------------------------------------------
 ; Normals — the four-frame rhythm: wind-up, hit frame (Clsn1 from the AIR), recovery
@@ -3886,6 +3886,11 @@ type = PlaySnd
 trigger1 = Time = 6
 value = S20, 0
 
+[State 190, own quote]
+type = VictoryQuote
+trigger1 = Time = 0
+value = 1 + Random % 3
+
 [State 180, edition 2 motes]
 type = Explod
 trigger1 = map(arena_skin) = 2 && (Anim = 180 || Anim = 181 || Anim = 182) && Time % 14 = 4
@@ -3931,7 +3936,7 @@ removetime = -1
 scale = 1.04, 1.04
 [State 190, edition 2 quote]
 type = VictoryQuote
-trigger1 = map(arena_skin) = 2 && Time = 0
+trigger1 = map(arena_skin) = 2 && Time = 0 && Random < 400
 value = 4
 
 [State 180, edition 1 motes]
@@ -3979,7 +3984,7 @@ removetime = -1
 scale = 1.04, 1.04
 [State 190, edition 1 quote]
 type = VictoryQuote
-trigger1 = map(arena_skin) = 1 && Time = 0
+trigger1 = map(arena_skin) = 1 && Time = 0 && Random < 400
 value = 5
 
 

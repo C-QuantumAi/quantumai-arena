@@ -176,6 +176,10 @@
     "Every line meets. Every angle closes.",
     "I keep the records. Yours ends here."
   ],
+  "edition_quotes": {
+    "divine": "I wear the light of the Throne. Lower your eyes.",
+    "quantum": "Even uncertainty has a measure. I wrote it down."
+  },
   "theme": "glyph",
   "drawn": {
     "5-0,188-0,3100-0": {

@@ -73,8 +73,8 @@ down.friction.threshold = .05
 victory1 = "I asked to be excused from this. Repeatedly."
 victory2 = "Stand still, and see."
 victory3 = "The sea moved. You will too."
-victory4 = "Moses - Divine Edition. Light answers to no one."
-victory5 = "Moses - QuantumAI Edition. Every outcome collapsed in my favour."
+victory4 = "My face still shines from the mountain. Look away if you must."
+victory5 = "I split a sea. You thought an atom would be hard?"
 
 ;----------------------------------------------------------------------------
 ; Normals — the four-frame rhythm: wind-up, hit frame (Clsn1 from the AIR), recovery
@@ -3806,6 +3806,11 @@ type = PlaySnd
 trigger1 = Time = 6
 value = S20, 0
 
+[State 190, own quote]
+type = VictoryQuote
+trigger1 = Time = 0
+value = 1 + Random % 3
+
 [State 180, edition 2 motes]
 type = Explod
 trigger1 = map(arena_skin) = 2 && (Anim = 180 || Anim = 181 || Anim = 182) && Time % 14 = 4
@@ -3851,7 +3856,7 @@ removetime = -1
 scale = 0.99, 0.99
 [State 190, edition 2 quote]
 type = VictoryQuote
-trigger1 = map(arena_skin) = 2 && Time = 0
+trigger1 = map(arena_skin) = 2 && Time = 0 && Random < 400
 value = 4
 
 [State 180, edition 1 motes]
@@ -3899,7 +3904,7 @@ removetime = -1
 scale = 0.99, 0.99
 [State 190, edition 1 quote]
 type = VictoryQuote
-trigger1 = map(arena_skin) = 1 && Time = 0
+trigger1 = map(arena_skin) = 1 && Time = 0 && Random < 400
 value = 5
 
 

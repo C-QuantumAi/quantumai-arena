@@ -88,9 +88,13 @@
   },
   "quotes": [
     "The walls have stood for three thousand years. So will I.",
-    "Blue and white. Remember the colours.",
+    "Blue and white. Remember the colors.",
     "Get up. I'll wait."
   ],
+  "edition_quotes": {
+    "divine": "Jerusalem turns gold at sunset. So do I.",
+    "quantum": "This blue was mine long before the lights came on."
+  },
   "finisher_style": "walls",
   "finisher_desc": "unblockable grab: fist slams that shake the walls, then the walls come down",
   "theme": "hero",

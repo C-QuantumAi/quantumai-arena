@@ -86,10 +86,14 @@
     }
   },
   "quotes": [
-    "Every fighter kneels eventually.",
-    "I was here before your first breath.",
+    "Temptation was the easy way. You chose the other one.",
+    "Do come back. There is always room.",
     "Burn quietly."
   ],
+  "edition_quotes": {
+    "divine": "I wore gold long before I wore horns.",
+    "quantum": "I have made a deal with every one of your possible selves."
+  },
   "finisher_style": "hellfire",
   "finisher_desc": "unblockable grab: slams that split the ground and loose hellfire",
   "theme": "hellfire",

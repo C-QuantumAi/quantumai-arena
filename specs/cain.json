@@ -92,6 +92,10 @@
     "The ground will not hold you either.",
     "Strike me, and it comes back sevenfold."
   ],
+  "edition_quotes": {
+    "divine": "This time, my offering burned bright.",
+    "quantum": "There is a world where the rock stayed in the field. This is not it."
+  },
   "finisher_style": "mark",
   "theme": "shadow",
   "themes": [
