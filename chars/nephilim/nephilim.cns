@@ -3887,7 +3887,7 @@ scale = 1.30, 1.30
 [State 190, edition 2 quote]
 type = VictoryQuote
 trigger1 = map(arena_skin) = 2 && Time = 0
-value = 3
+value = 4
 
 [State 180, edition 1 motes]
 type = Explod
@@ -3935,7 +3935,7 @@ scale = 1.30, 1.30
 [State 190, edition 1 quote]
 type = VictoryQuote
 trigger1 = map(arena_skin) = 1 && Time = 0
-value = 4
+value = 5
 
 
 ; ── Power Charge (hold LK+MK): fills the Quantum gauge, open to attack ──

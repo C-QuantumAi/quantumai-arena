@@ -425,7 +425,7 @@ def FX(kind, ticks, clsn1=None, clsn2=None, frame=0, tint=None):
 # its own coloured effects: anim numbers base+0.. (3320 blue for QuantumAI, 3300 gold for Divine):
 # +0 aura, +1 burst, +2 ring, +3 motes, +4/+5 projectiles, +6 beam, +7 zoner beam
 EDITION_FX = {2: (3300, (255, 205, 70)), 1: (3320, (90, 190, 255))}
-EDITION_QUOTE = {2: 3, 1: 4}
+EDITION_QUOTE = {2: 4, 1: 5}     # victory4 and victory5 under [Quotes]: the engine counts from 1
 EDITION_ENTRANCE = {2: 1905, 1: 1906}
 EDITION_NAME = {2: "Divine Edition", 1: "QuantumAI Edition"}
 def skinanim(base, off):

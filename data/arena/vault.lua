@@ -321,6 +321,22 @@ if type(start) == 'table' and type(start.f_animGet) == 'function' then
 	end
 end
 
+-- the win screen's big portrait is made by the engine: just before, tell it which picture the winner needs
+-- (a list: the first one the fighter has is used, so other fighters keep their own)
+hook.add('game.victory_init', 'arena.look', function()
+	local worn = false
+	pcall(function()
+		for i = 1, 8 do
+			if player(i) and win() then
+				local f, sk = fighterByName(name()), tonumber(map('arena_skin'))
+				if f and f.look and (sk == 1 or sk == 2) then worn = true end
+			end
+		end
+	end)
+	pcall(player, 1)
+	pcall(modifyMotif, 'victory_screen.p1.spr', worn and '9010, 1, 9000, 1' or '9000, 1')
+end)
+
 -- the faces in the select screen's strip are made once by the engine: make them again when the look changes
 local lookRows, lookCount = {}, -1
 local function refreshCells()
