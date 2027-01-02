@@ -931,6 +931,7 @@ def build(only=None):
     for sid, src, defpath, spec_fn, blurb in STAGES:
         if only and sid not in only: continue
         img = Image.open(os.path.join(ROOT, "art", "stages-hd", src)).convert("RGB")
+        bright = img
         if sid in BEHIND_BARS:      # bright lettering right behind the life bars and the clock: turned down, so both can be read
             y0, y1, keep = BEHIND_BARS[sid]; y = np.arange(img.height, dtype=np.float32); t = np.clip((y - y0) / 30, 0, 1) * np.clip((y1 - y) / 30, 0, 1)
             img = Image.fromarray((np.asarray(img).astype(np.float32) * (1 - (1 - keep) * t)[:, None, None]).round().clip(0, 255).astype(np.uint8))
@@ -1054,7 +1055,7 @@ def build(only=None):
         open(dpath, "w").write(txt + "\n" + "\n".join(bgs) + "\n" + "\n".join(actions))
         import music; music.apply(dpath, sid)
         # arcade preview: the painting framed like the in-game view, with the glow layers at mid strength
-        prev = preview(img, sp, gy)
+        prev = preview(bright if sid in BEHIND_BARS else img, sp, gy)
         prev.save(os.path.join(ROOT, "art", "stage-previews", sid + ".png"))
         print(f"{sid}: {len(sprites)} sprites -> {dpath} ({os.path.getsize(os.path.join(os.path.dirname(dpath), sff)) // 1024} KB)")
 
