@@ -20,6 +20,15 @@ local arena = {}
 -- the motif is 16:9: localcoord 427x240 (1920x1080 = 4.5 px per unit); Lua screens lay out from this width
 arena.W = 427
 
+-- the interface kit (frames, titles, lists, hints): every screen below is drawn with it
+do
+	local f, err = loadfile('data/arena/neon.lua')
+	local ok, n
+	if f then ok, n = pcall(f, arena) end
+	if ok and type(n) == 'table' and n.ready() then arena.neon = n arenaNeon = n
+	else print('neon.lua: ' .. tostring(err or n)) end
+end
+
 -- Fighters' small faces (25 units, drawn for a 320-wide screen) fill their cell exactly. Without this they came out a third
 -- larger, and in the Brawl Room and Arcade's opponent pick they hid the selection frame and the players' colour bars.
 do
@@ -303,11 +312,13 @@ end
 
 function arena.pollControllers()
 	if not HAS_DETECT then return end
-	local changed = false
+	local changed, moved = false, false
+	local seated = arena.seats and arena.seats.active      -- a two-player mode has given out the devices (seats.lua)
 	for s = 0, 3 do
 		local info = getJoystickInfo(s)
 		local p = playerForSlot(s)
-		if info ~= nil and p == nil then
+		if (info and info.instance) ~= seen[s] then moved = true end
+		if info ~= nil and p == nil and not seated then
 			-- a controller on a slot no player uses (e.g. it connected after another
 			-- device took the first slot): give it to the first player without one
 			for q = 1, gameOption('Config.Players') do
@@ -352,7 +363,7 @@ function arena.pollControllers()
 	for s = 0, 3 do
 		if getJoystickInfo(s) ~= nil then n = n + 1; only = s end
 	end
-	if n == 1 then
+	if n == 1 and not seated then
 		local owner = playerForSlot(only)
 		if owner ~= nil and owner ~= 1 then
 			local s1 = slotForPlayer(1)
@@ -369,6 +380,24 @@ function arena.pollControllers()
 	if changed then
 		saveState()
 		options.f_saveCfg(false)
+	end
+	if seated and moved then pcall(arena.seats.refresh) end
+	syncRumble()
+end
+
+-- seats were given out or handed back: who is connected, whose colour is on the light bar
+function arena.padsMoved()
+	if not HAS_DETECT then return end
+	arena.connected = {}
+	for s = 0, 3 do
+		local info = getJoystickInfo(s)
+		local p = info and playerForSlot(s)
+		if p then
+			arena.connected[p] = arena.describe(info)
+			local c = arena.ledColors[p] or arena.ledColors[1]
+			setJoystickLED(s, c[1], c[2], c[3])
+			setJoystickPlayerIndex(s, p - 1)
+		end
 	end
 	syncRumble()
 end
@@ -392,6 +421,13 @@ function arena.drawToast()
 		textImgSetAlign(toastText, 0)
 	end
 	local a = math.min(255, toast.timer * 8)
+	if arena.neon then
+		local N = arena.neon
+		local w = math.min(arena.W - 20, N.width(toast.text, 7.4) + 26)
+		if a > 120 then N.band(arena.W / 2 - w / 2, 207, w, 14) end
+		N.say(toast.text, arena.W / 2, 216.6, 7.4, { align = 0, c = N.ICE, a = a / 255, max = w - 14 })
+		return
+	end
 	textImgSetText(toastText, toast.text)
 	textImgSetPos(toastText, arena.W / 2, 224)
 	textImgSetColor(toastText, 120, 220, 255, a)
@@ -402,6 +438,7 @@ local frame = 0
 local function tick()
 	frame = frame + 1
 	if frame % 20 == 0 then arena.pollControllers() end
+	if arena.seats then pcall(arena.seats.tick) end
 	arena.drawToast()
 end
 arena.tick = HAS_DETECT and tick or nil
@@ -498,30 +535,28 @@ options.t_vardisplay['buttonnames'] = function()
 	return NAME_TITLES[state.names] or 'Auto'
 end
 
--- ── Stone hexagon title menu ───────────────────────────────────────────────
--- The title menu (and its Versus / Settings submenus) is drawn as a zigzag of
--- carved stone hexagons from data/arena/menu.sff (tools/uiforge.py) instead of
--- the engine's text list. Navigation is unchanged: Up/Left = previous,
+-- ── The title menu: metal hexagons ─────────────────────────────────────────
+-- The title menu (and its submenus) is a zigzag of metal hexagons from data/arena/menu.sff (tools/neonforge.py: MENU,
+-- the numbers below are its order) instead of the engine's text list. Navigation is unchanged: Up/Left = previous,
 -- Down/Right = next, any attack button = select.
 local HEX = { arcade = 1, menuversus = 2, versus = 3, teamversus = 4, survival = 5, training = 6, watch = 7,
 	addfighters = 8, menusettings = 9, controls = 10, options = 11, exit = 12, back = 13,
-	storymode = 14, tower = 15, vault = 16, extras = 17, brawl = 18 }
+	storymode = 14, tower = 15, vault = 16, extras = 17, brawl = 18, menunetwork = 19, serverhost = 20, serverjoin = 21,
+	bossrush = 22, timeattack = 23, netplayversus = 24, netplayteamcoop = 25, netplaysurvivalcoop = 26 }
 local HEX_STEP, HEX_Y, HEX_ZIG = 38, 148, 23
-local menuSff, hexAnims, auraAnim, hexFont, hexText
+local menuSff, hexAnims
+local VERSION = 'v0.1.5-beta'
 function arena.drawHexMenu(t, item)
 	if menuSff == nil then
 		local ok, sff = pcall(sffNew, 'data/arena/menu.sff')
 		menuSff = (ok and sff) or false
-		if menuSff then
-			hexAnims = {}
-			auraAnim = animNew(menuSff, '53,0, 0,0, 4\n53,1, 0,0, 4\n53,2, 0,0, 4')
-			animSetScale(auraAnim, .27, .27)
-		end
+		hexAnims = {}
 	end
 	if not menuSff then return false end
+	local N = arena.neon
 	local n = #t
 	local x0 = 160 - (n - 1) * HEX_STEP / 2   -- Lua anims are placed in a 320x240 frame centred on the screen
-	for pass = 1, 2 do   -- inactive hexagons first, the selected one on top
+	for pass = 1, 2 do   -- the others first, the chosen one on top
 		for i, it in ipairs(t) do
 			local active = (i == item)
 			if (pass == 2) == active then
@@ -532,31 +567,54 @@ function arena.drawHexMenu(t, item)
 				if hexAnims[key] == nil then
 					hexAnims[key] = animNew(menuSff, (active and 52 or 51) .. ',' .. idx .. ', 0,0, -1')
 				end
-				if active then
-					animSetPos(auraAnim, x, y); animUpdate(auraAnim); animDraw(auraAnim)
-				end
 				local a = hexAnims[key]
-				local sc = active and .27 or .25
-				animSetScale(a, sc, sc); animSetPos(a, x, y); animUpdate(a); animDraw(a)
-				if idx == 0 then   -- an item without its own hexagon: live label
-					if hexText == nil then
-						hexFont = fontNew('Cinzel_Bold.def', 7)
-						hexText = textImgNew(); textImgSetFont(hexText, hexFont)
-						textImgSetLocalcoord(hexText, 320, 240); textImgSetAlign(hexText, 0)
+				animSetScale(a, 1 / 4.5, 1 / 4.5) animSetPos(a, x, y) animUpdate(a) animDraw(a)
+				if idx == 0 and N then   -- an item without its own hexagon (a saved address, say): its name, live
+					local lines = N.wrap(string.upper(it.displayname or it.itemname), 34, 6)
+					for k, l in ipairs(lines) do
+						if k <= 3 then N.say(l, x + (arena.W - 320) / 2, y + 2 + (k - (math.min(3, #lines) + 1) / 2) * 6.4, 6, { align = 0, font = 'bold', c = active and N.GOLD or N.WHITE, max = 36 }) end
 					end
-					textImgSetText(hexText, string.upper(it.displayname or it.itemname))
-					textImgSetPos(hexText, x, y + 2)
-					textImgSetColor(hexText, 222, 228, 236, 255)
-					textImgDraw(hexText)
 				end
 			end
 		end
 	end
 	return true
 end
+-- the foot of the title screen: the game and its version, what it is, the token
+function arena.drawTitleFoot()
+	local N = arena.neon
+	if not N then return end
+	N.veil(0, 227, arena.W, 13, .42)
+	N.tex('foot_l', 0, 219) N.tex('foot_r', arena.W - 66, 219)
+	N.say('QuantumAI Arena', 6.5, 229.6, 8.4, { font = 'bold', c = { 150, 232, 250 } })
+	N.say(VERSION .. '  ·  Beta Mode', 6.6, 236.6, 5.4, { c = N.SOFT })
+	N.say('mature content, 17+   ·   free to play   ·   offline', arena.W / 2, 236, 7.2, { align = 0, c = { 206, 220, 232 } })
+	N.tex('coin', arena.W - 45, 224.6)
+	N.say('$QAI', arena.W - 32, 233.2, 9, { font = 'bold', c = { 150, 232, 250 } })
+end
+
+-- ── Options, Controls, the pause menus, replays: panels and rows in the same style ─
+-- what the line at the foot says; a screen can bring its own (opts.neon = { title, sub, right, hints, x, w, ... })
+local LIST_HINTS = { { 'ud', 'Navigate' }, { 'ok', 'Select' }, { 'lr', 'Adjust setting' }, { 'back', 'Back' } }
+local PLAIN_HINTS = { { 'ud', 'Navigate' }, { 'ok', 'Select' }, { 'back', 'Back' } }
+local KEY_HINTS = { { 'all', 'Navigate' }, { 'ok', 'Press a new key or button' }, { 'back', 'Back' } }
+local function drawKeyPane(N, t, item, cursorPosY, opts, pane, pn)
+	local top, w = 50, 200
+	local x = pane == 1 and 9 or arena.W - 9 - w
+	local c = N.PLAYER[((pn or pane) - 1) % 4 + 1]
+	if pane == 1 then N.headline(N.titleOf(motif.option_info.title.TextSpriteData)) end
+	local d = pn and arena.connected[pn]
+	local what = keyCfgType == 'Joystick' and (d and d.model or 'No controller') or 'Keyboard'
+	local lw = N.say('PLAYER ' .. (pn or pane), x + 4, 46.4, 8.4, { font = 'bold', c = c })
+	N.say(what, x + 10 + lw, 46.4, 7, { c = N.SOFT, max = w - lw - 16 })
+	N.list(t, item, cursorPosY, { x = x, w = w, top = top, pitch = math.min(10.4, 158 / #t), size = 7, icons = false, flat = true, active = not opts.forceInactive })
+	if pane == 2 then N.hints(KEY_HINTS) end
+end
 local NO_ITEMS = {}
 local origDraw = main.f_menuCommonDraw
 main.f_menuCommonDraw = function(t, item, cursorPosY, moveTxt, sec, bg, skipClear, opts)
+	local N = arena.neon
+	local keyPane, keyPn
 	if keyCfgType ~= nil and opts and opts.offx ~= nil and sec == motif.option_info.keymenu then
 		local pane = (opts.offx == motif.option_info.keymenu.p2.menuoffset[1]) and 2 or 1
 		local pn
@@ -566,6 +624,7 @@ main.f_menuCommonDraw = function(t, item, cursorPosY, moveTxt, sec, bg, skipClea
 				break
 			end
 		end
+		keyPane, keyPn = pane, pn
 		local pno = motif.option_info.keymenu['p' .. pane].playerno
 		arena.playernoText = arena.playernoText or {}
 		arena.playernoText[pane] = arena.playernoText[pane] or pno.text
@@ -581,26 +640,154 @@ main.f_menuCommonDraw = function(t, item, cursorPosY, moveTxt, sec, bg, skipClea
 		else
 			pno.text = arena.playernoText[pane]
 		end
+		if N then pno.text = '' end      -- written by drawKeyPane
 	end
+	if N then N.tick() end
 	-- title menu: hexagons instead of the text list
-	local hex = (sec == motif.title_info and menuSff ~= false)
-	if not skipClear then
-		clearColor(bg.bgclearcolor[1], bg.bgclearcolor[2], bg.bgclearcolor[3])
+	if sec == motif.title_info then
+		local hex = menuSff ~= false
+		if not skipClear then clearColor(bg.bgclearcolor[1], bg.bgclearcolor[2], bg.bgclearcolor[3]) end
 		origDraw(hex and NO_ITEMS or t, item, cursorPosY, moveTxt, sec, bg, true, opts)
 		if hex and not arena.drawHexMenu(t, item) then
 			origDraw(t, item, cursorPosY, moveTxt, sec, bg, true, opts)   -- menu.sff missing: plain list
 		end
-		if HAS_DETECT then tick() else arena.drawToast() end
-		refresh()
+		pcall(arena.drawTitleFoot)
+		if not skipClear then
+			if HAS_DETECT then tick() else arena.drawToast() end
+			if arena.seats then pcall(arena.seats.title) end
+			refresh()
+		end
 		return
 	end
-	if not HAS_DETECT then
-		return origDraw(t, item, cursorPosY, moveTxt, sec, bg, skipClear, opts)
+	if not skipClear then clearColor(bg.bgclearcolor[1], bg.bgclearcolor[2], bg.bgclearcolor[3]) end
+	if N then
+		opts = opts or {}
+		N.layer = (main.pauseMenuActive or (skipClear and sec ~= motif.option_info and not keyPane)) and 2 or 0
+		if main.f_preloadTick then main.f_preloadTick(2) end
+		if not opts.skipBG0 then bgDraw(bg.BGDef, 0) end
+		if keyPane then
+			drawKeyPane(N, t, item, cursorPosY, opts, keyPane, keyPn)
+		else
+			local o = opts.neon or {}
+			local ti = sec.title and sec.title.TextSpriteData
+			N.watch(ti, sec.title and sec.title.text)
+			N.headline(o.title or N.titleOf(ti), o.sub, o.right)
+			if o.before then o.before(N) end
+			N.list(t, item, cursorPosY, { x = o.x, w = o.w, top = o.top or 39, rows = sec.menu and sec.menu.window and sec.menu.window.visibleitems or 12 })
+			local turns = false
+			for _, row in ipairs(t) do
+				local _, kind = N.rowValue(row)
+				if kind == 'turn' then turns = true break end
+			end
+			N.hints(o.hints or (turns and LIST_HINTS or PLAIN_HINTS))
+		end
+		N.layer = 0
+		if not opts.skipBG1 then bgDraw(bg.BGDef, 1) end
+	else
+		origDraw(t, item, cursorPosY, moveTxt, sec, bg, true, opts)
 	end
-	origDraw(t, item, cursorPosY, moveTxt, sec, bg, skipClear, opts)
-	-- key screens draw two panes per frame: tick once, after the right pane
-	if sec == motif.option_info.keymenu and opts and opts.offx == motif.option_info.keymenu.p2.menuoffset[1] then
-		tick()
+	if not skipClear then
+		if HAS_DETECT then tick() else arena.drawToast() end
+		refresh()
+	elseif HAS_DETECT and keyPane == 2 then
+		tick()      -- key screens draw two panes per frame: once, after the right one
+	end
+end
+if arena.neon then
+	arena.neon.watch(motif.option_info.title.TextSpriteData, motif.option_info.title.text)
+	arena.neon.watch(motif.select_info.title.TextSpriteData, '')
+	-- every notice of the engine and of our screens: the same page of text
+	local origWarning = main.f_warning
+	main.f_warning = function(text, sec, background, overlay, titleData, textData, ...)
+		if titleData ~= nil or textData ~= nil then return origWarning(text, sec, background, overlay, titleData, textData, ...) end
+		local ti = motif.warning_info.title.TextSpriteData
+		arena.neon.watch(ti, motif.warning_info.title.text)
+		local lines = {}
+		local body = tostring(text):gsub('\\n', '\n')      -- on a line of its own: gsub gives two values, and this Lua stumbles over them in a ..
+		body = body .. '\n'
+		for l in body:gmatch('(.-)\n') do lines[#lines + 1] = l end
+		local r = arena.neon.message(arena.neon.titleOf(ti), lines, { bg = background })
+		if resetTokenGuard then pcall(resetTokenGuard) end
+		return r
+	end
+	arena.neon.watch(motif.warning_info.title.TextSpriteData, motif.warning_info.title.text)
+	-- typing something (an address, a port, a resolution): the engine's keys, our panel and a field with a cursor in it
+	main.f_drawInput = function(textData, text, sec, background, overlay, defaultInput)
+		local N, input, frame = arena.neon, defaultInput or '', 0
+		local body = tostring(text):gsub('\\n', '\n')
+		local lines = {}
+		for l in (body .. '\n'):gmatch('(.-)\n') do
+			if l ~= '' then for _, part in ipairs(N.wrap(l, 260, 8.4)) do lines[#lines + 1] = part end end
+		end
+		local h = #lines * 12 + 44
+		local y = 118 - h / 2
+		resetKey()
+		while true do
+			if esc() then input = '' break end
+			if getKey(sec.textinput.confirm.keycode) then break
+			elseif getKey(sec.textinput.trim.keycode) then input = input:sub(2)
+			elseif getKey(sec.textinput.truncate.keycode) then input = input:sub(1, -2)
+			elseif getKey(sec.textinput.paste.keycode) then input = input .. getClipboardString()
+			else input = input .. getKeyText() end
+			resetKey()
+			frame = frame + 1
+			N.tick()
+			clearColor(background.bgclearcolor[1], background.bgclearcolor[2], background.bgclearcolor[3])
+			bgDraw(background.BGDef, 0)
+			N.veil(0, 0, arena.W, 240, .62)
+			N.panel(arena.W / 2 - 150, y, 300, h, 'cyan', .60)
+			for i, l in ipairs(lines) do N.say(l, arena.W / 2, y + 8 + i * 12 - 2, 8.4, { align = 0, max = 276 }) end
+			local fy = y + h - 29
+			N.veil(arena.W / 2 - 130, fy, 260, 17, .7, 2, 6, 11)
+			N.frame(arena.W / 2 - 130, fy, 260, 17, 'p1')
+			local w = math.min(244, N.say(input, arena.W / 2 - 123, fy + 12, 9.4, { max = 244 }) or 0)
+			if frame % 50 < 30 then N.box(arena.W / 2 - 122 + w, fy + 4, .9, 9.5, N.CYAN[1], N.CYAN[2], N.CYAN[3]) end
+			N.hints({ { 'key_enter', 'Done' }, { 'key_esc', 'Cancel' }, 'Insert: paste' })
+			bgDraw(background.BGDef, 1)
+			if main.f_preloadTick then main.f_preloadTick(2) end
+			refresh()
+		end
+		resetKey()
+		if resetTokenGuard then pcall(resetTokenGuard) end
+		return input
+	end
+	-- the command list of the pause menus: the same head, panel and foot round the engine's list
+	if type(menu) == 'table' and type(menu.f_commandlistRender) == 'function' then
+		local origRender = menu.f_commandlistRender
+		menu.f_commandlistRender = function(sec, t, ...)
+			local N = arena.neon
+			N.layer = 2
+			pcall(function()
+				local m = sec.movelist
+				N.headline(t.name or '', 'Command list')
+				N.panel(m.pos[1] - 14, 38, m.window.width + 28, 184, 'cyan', .66)
+				N.hints({ { 'ud', 'Scroll' }, { 'lr', 'Other fighter' }, { 'back', 'Back' } })
+			end)
+			N.layer = 0
+			return origRender(sec, t, ...)
+		end
+	end
+end
+
+-- ── Enter in the pause menu ───────────────────────────────────────────────
+-- Options / Start closes the pause menu on a controller, and the keyboard's Enter is the same button. But on a
+-- keyboard Enter means "choose this", so while the pause menu is open a press that comes from the keyboard chooses.
+do
+	local orig = getInput
+	local ENTER = { RETURN = true, KP_ENTER = true }
+	local function has(k, c)
+		if type(k) ~= 'table' then return k == c end
+		for _, v in ipairs(k) do if v == c then return true end end
+		return false
+	end
+	function getInput(p, ...)
+		if not main.pauseMenuActive or not ENTER[getKey() or ''] then return orig(p, ...) end
+		for _, k in ipairs({ ... }) do
+			if has(k, 'a') or has(k, 'x') then      -- the "choose" keys
+				if orig(p, 's') or orig(p, k) then return true end
+			elseif not has(k, 's') and orig(p, k) then return true end
+		end
+		return false
 	end
 end
 
@@ -876,6 +1063,15 @@ do
 	else
 		print('training.lua: ' .. tostring(terr))
 	end
+	for _, name in ipairs({ 'seats', 'tutorial' }) do      -- who plays with what, the first-start screen; the tutorial
+		local sf, serr = loadfile('data/arena/' .. name .. '.lua')
+		if sf then
+			local ok, t = pcall(sf, arena)
+			if ok then arena[name] = t else print(name .. '.lua: ' .. tostring(t)) end
+		else
+			print(name .. '.lua: ' .. tostring(serr))
+		end
+	end
 	local bf, berr = loadfile('data/arena/brawl.lua')
 	if bf then
 		local ok, b = pcall(bf, arena)
@@ -910,6 +1106,7 @@ do
 		local origRefresh = refresh
 		if type(origRefresh) == 'function' then
 			refresh = function(...)
+				if arena.screenTag == 'versus' and arena.drawVersus then pcall(arena.drawVersus) end
 				if arena.screenTag then pcall(arena.vault.drawScreenBadges, arena.screenTag) end
 				return origRefresh(...)
 			end
@@ -957,26 +1154,130 @@ do
 		end
 		return n
 	end
-	-- the keys, in one line at the bottom
-	local hint
-	hook.add('start.f_selectScreen', 'arena.selecthint', function()
-		if hint == nil then
-			local ok, f = pcall(fontNew, 'Open_Sans.def', -1)
-			hint = ok and f and textImgNew() or false
-			if hint then textImgSetFont(hint, f) textImgSetLocalcoord(hint, 427, 240) textImgSetAlign(hint, 0) end
+end
+
+-- ── Fighter select and Versus screen ──
+-- The engine draws the picture, the big portraits, the cells and the cursors; the title, the players' plates, the
+-- FIGHTERS tab and the line with the keys are drawn here.
+do
+	local N = arena.neon
+	local function nameOf(ref, side)
+		local ok, n = pcall(start.f_getName, ref, side)
+		return ok and n or ''
+	end
+	local function nameList(list, side)
+		local out = {}
+		for _, v in ipairs(list or {}) do if v.ref ~= nil then out[#out + 1] = tostring(nameOf(v.ref, side)):upper() end end
+		return table.concat(out, '  ·  ')
+	end
+	local plate = N and N.plate
+	local thumbs, byName
+	local function stageCard(name)
+		if thumbs == nil then
+			thumbs, byName = {}, {}
+			local f = loadfile('data/arena/arcade_stages.lua')
+			local ok, list = pcall(f or function() end)
+			local oks, sff = pcall(sffNew, 'data/arena/arcade.sff')
+			if ok and type(list) == 'table' and oks and sff then
+				for _, st in ipairs(list) do byName[st.name:lower()] = st.preview end
+				thumbs.sff = sff
+			end
 		end
-		-- only while the keys it names are the ones in use
-		if not hint or gameOption('Keys_P1.left') ~= 'a' or gameOption('Keys_P1.start') ~= 'RETURN' or gameOption('Keys_P2.left') ~= 'LEFT' or gameOption('Keys_P2.start') ~= 'KP_ENTER' then return end
-		local text = 'Arrows or WASD: choose   ·   Enter or Cross/A: pick   ·   Esc or B/Circle: back'
-		if here() and not main.cpuSide[1] and not main.cpuSide[2] then
-			text = 'P1: WASD, then Enter   ·   P2: arrows, then numpad Enter (or Enter once P1 has picked)   ·   Cross/A on a controller'
+		local w, h = 104, 58.5
+		local x, y = arena.W / 2 - w / 2, 41
+		N.veil(x, y, w, h, .86)
+		local p = byName[name:lower()]
+		if p and thumbs.sff then
+			if thumbs[p] == nil then thumbs[p] = animNew(thumbs.sff, '2,' .. p .. ', 0,0, -1') or false end
+			local a = thumbs[p]
+			if a then
+				animSetScale(a, w / 672, h / 378) animSetPos(a, x - (arena.W - 320) / 2, y)
+				animUpdate(a) animDraw(a)
+			end
+		else N.say('?', arena.W / 2, y + h / 2 + 12, 34, { font = 'title', align = 0, c = N.ICE }) end
+		N.frame(x, y, w, h, 'p1')
+		N.center('left', x - 9, y + h / 2, 1.5)
+		N.center('right', x + w + 9, y + h / 2, 1.5)
+		N.band(x - 12, y + h + 3, w + 24, 16)
+		N.say(name:upper(), arena.W / 2, y + h + 14, 8, { font = 'bold', align = 0, c = { 236, 242, 247 }, max = w + 4 })
+	end
+	-- how the team fights (Team Versus and the like): the engine reads the keys, the list is drawn here
+	local teams = {}
+	do
+		local orig = start.f_teamMenu
+		if type(orig) == 'function' then
+			start.f_teamMenu = function(side, t, ...)
+				teams[side] = t
+				return orig(side, t, ...)
+			end
 		end
-		textImgSetText(hint, text)
-		textImgSetScale(hint, .26, .26)
-		textImgSetPos(hint, 213.5, 237)
-		textImgSetColor(hint, 150, 170, 200, 255)
-		textImgDraw(hint)
+	end
+	local HOW = { single = 'one fighter', simul = 'all fight at the same time', tag = 'one fights, swap whenever you like', turns = 'the next one steps in when one falls' }
+	local function teamList(side)
+		local p, t = start.p[side], teams[side]
+		if not p or p.teamEnd or type(t) ~= 'table' or #t < 2 then return false end
+		local n = { simul = p.numSimul, tag = p.numTag, turns = p.numTurns }
+		local rows = {}
+		for i, it in ipairs(t) do
+			rows[i] = { itemname = 'team', displayname = it.displayname, vardisplay = n[it.itemname] and ('< ' .. n[it.itemname] .. ' fighters >') or '1 fighter', plain = true }
+		end
+		local w = 142
+		local x = side == 1 and 12 or arena.W - 12 - w
+		local i = math.max(1, math.min(#t, p.teamMenu or 1))
+		local y = N.list(rows, i, i, { x = x, w = w, top = 41, pitch = 13, icons = false })
+		N.say(HOW[t[i].itemname] or '', x + w / 2, y - 3 + 8, 6.6, { align = 0, c = side == 1 and { 170, 226, 248 } or { 250, 206, 172 }, max = w - 8 })
+		return true
+	end
+	local PICK = { { 'all', 'choose' }, { 'ok', 'pick' }, { 'back', 'back' } }
+	hook.add('start.f_selectScreen', 'arena.select', function()
+		if not N then return end
+		N.tick()
+		local si = motif.select_info
+		local top = si.pos and tonumber(si.pos[2]) or 159
+		-- the title on its shield
+		N.veil(0, 0, arena.W, 30, .24)
+		N.center('emblem', arena.W / 2, 19)
+		N.metal(N.titleOf(si.title.TextSpriteData), arena.W / 2, 15.4, .74, 150)
+		for _, k in ipairs({ 'active', 'active2', 'done' }) do if si.stage and si.stage[k] then N.watch(si.stage[k].TextSpriteData, '', 'stage') end end
+		-- the players
+		local cpu2 = main.cpuSide and main.cpuSide[2]
+		for side = 1, 2 do
+			local p = start.p[side]
+			local picked = p and p.selEnd
+			local name = p and nameList(p.t_selTemp, side) or ''
+			local status
+			if side == 2 and cpu2 and name == '' then
+				status = (gameMode() or '') == 'arcade' and 'Your opponent: you choose next' or 'The computer'
+			else status = picked and 'Ready to fight' or 'Choose your fighter' end
+			if teamList(side) then status = (side == 2 and cpu2) and 'Choose the other team' or 'Choose your team' end
+			plate(side, top - 46, name, status, side == 2 and name == '')
+		end
+		N.center('tab', arena.W / 2, top - 8)
+		-- a fine line round every face
+		local cols, rows, cell, gap = tonumber(si.columns) or 1, tonumber(si.rows) or 1, si.cell.size[1], si.cell.spacing[1]
+		local faces = 0
+		for _, ch in ipairs(main.t_selChars or {}) do if (ch.hidden or 0) < 2 and ch.char ~= 'randomselect' then faces = faces + 1 end end
+		for k = 0, math.min(cols * rows, faces) - 1 do
+			N.tex('cell_face', si.pos[1] + (k % cols) * (cell + gap), top + math.floor(k / cols) * (cell + gap), cell, cell)
+		end
+		-- the stage of a Versus fight: its picture, its name, arrows on both sides
+		if main.stageMenu and start.p[1].selEnd and start.p[2].selEnd and start.p[1].teamEnd and start.p[2].teamEnd then
+			local text = N.titleOf('stage')
+			local name = text:match('^Stage%s*%d*:%s*(.+)$') or text
+			if name ~= '' then stageCard(name) end
+		end
+		local who = arena.seats and arena.seats.hint()      -- two people: who has what
+		if who then N.footnote(who) else N.hints(PICK) end
 	end)
+	-- Versus: the names on their plates (the engine has just drawn the portraits; called once per frame from refresh)
+	function arena.drawVersus()
+		if not N then return end
+		for side = 1, 2 do
+			local p = start.p[side]
+			local name = p and nameList(p.t_selected, side) or ''
+			if name ~= '' then plate(side, 184, name, side == 2 and main.cpuSide and main.cpuSide[2] and 'The computer' or 'Ready to fight') end
+		end
+	end
 end
 
 -- ── Announcer voice (data/arena/voice.snd, tools/voiceforge.py; Kenney CC0) ──

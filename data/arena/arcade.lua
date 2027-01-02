@@ -8,6 +8,7 @@
 
 local W = 427                 -- motif width (16:9)
 local MAX_MATCHES = 6
+local N = arenaNeon           -- the interface kit: data/arena/neon.lua
 
 -- the roster: every playable fighter on the select screen (Arena and imported)
 local roster = {}
@@ -36,38 +37,14 @@ local function pkInit()
 	if pk.ready ~= nil then return pk.ready end
 	local ok, sff = pcall(sffNew, 'data/arena/arcade.sff')
 	if not ok or not sff then pk.ready = false return false end
-	pk.frame = { [0] = animNew(sff, '1,0, 0,0, -1'), [1] = animNew(sff, '1,1, 0,0, -1') }
 	pk.dim = animNew(sff, '1,2, 0,0, -1')
 	pk.rand = animNew(sff, '1,3, 0,0, -1')
-	pk.big = fontNew('Cinzel_Black.def', -1)
-	pk.small = fontNew('Open_Sans.def', -1)
-	local function txt(font, align)
-		local ti = textImgNew()
-		textImgSetFont(ti, font)
-		textImgSetLocalcoord(ti, W, 240)
-		textImgSetAlign(ti, align or 0)
-		return ti
-	end
-	pk.title, pk.name1, pk.name2, pk.vs, pk.hint = txt(pk.big, 0), txt(pk.big, 1), txt(pk.big, -1), txt(pk.big, 0), txt(pk.small, 0)
 	pk.faces, pk.ports, pk.mine = {}, {}, {}
 	pk.stagePrev = {}
 	for _, st in ipairs(STAGES) do pk.stagePrev[st.preview] = animNew(sff, '2,' .. st.preview .. ', 0,0, -1') end
 	pk.stageRand = animNew(sff, '2,99, 0,0, -1')
-	pk.line = txt(pk.small, 0)
-	if rectNew then
-		local okr, r = pcall(rectNew)
-		if okr and r then pk.rect = r rectSetLocalcoord(r, W, 240) end
-	end
 	pk.ready = true
 	return true
-end
-
-local function put(ti, text, x, y, sc, r, g, b)
-	textImgSetText(ti, text)
-	textImgSetScale(ti, sc, sc)
-	textImgSetPos(ti, x, y)
-	textImgSetColor(ti, r or 234, g or 240, b or 250, 255)
-	textImgDraw(ti)
 end
 
 -- Lua anims are placed in a 320x240 frame centred on the 427-wide screen
@@ -118,29 +95,33 @@ local function pickOpponent(match, beaten)
 	local done = motif.option_info.menu.done.key
 	local snd = function(s) sndPlay(motif.Snd, s[1], s[2]) end
 	local bg = motif.selectbgdef
+	local frame = 0
 	bgReset(bg.BGDef)
 	resetKey(); esc(false)
 	while true do
 		clearColor(bg.bgclearcolor[1], bg.bgclearcolor[2], bg.bgclearcolor[3])
 		bgDraw(bg.BGDef, 0)
-		put(pk.title, 'MATCH ' .. match .. ' / ' .. total .. '  ·  CHOOSE YOUR OPPONENT', W / 2, 20, .42)
+		frame = frame + 1
+		N.tick()
+		N.veil(0, 0, W, 34, .30)          -- the title's band, behind the heads
 		-- you, on the left
 		if arenaVault then arenaVault.viewer = nil end   -- your own fighter wears what you equipped, the others the CPU's edition
 		local a = charSprite(pk.mine, p1f, 1)
 		if arenaVault then arenaVault.viewer = 'cpu' end
-		if a then anim(a, 6, 34, charScale(p1f), nil, 1) end
-		put(pk.name1, (p1.displayname or p1.name or ''):upper(), 8, y0 - 20, .5, 200, 220, 255)
+		if a then anim(a, 6, y0 - 142, charScale(p1f), nil, 1) end
 		-- the opponent under the cursor, on the right
 		local f = roster[i]
 		if f then
 			local b = charSprite(pk.ports, f, 1)
-			if b then anim(b, W - 6, 34, charScale(f), nil, -1) end
-			put(pk.name2, f.name:upper(), W - 8, y0 - 20, .5, 255, 200, 160)
+			if b then anim(b, W - 6, y0 - 142, charScale(f), nil, -1) end
 		else
-			anim(pk.rand, W - 126, 50, 120 / 128, 120 / 128)
-			put(pk.name2, 'RANDOM', W - 8, y0 - 20, .5, 255, 200, 160)
+			N.tex('cell_random', W - 122, y0 - 128, 84, 84)
 		end
-		put(pk.vs, 'VS', W / 2, 120, 1.2, 255, 150, 60)
+		N.headline('CHOOSE YOUR OPPONENT', 'Match ' .. match .. ' / ' .. total, nil, true)
+		N.center('vs', W / 2, y0 - 62, .8)
+		N.plate(1, y0 - 46, tostring(p1.displayname or p1.name or ''):upper(), 'You')
+		N.plate(2, y0 - 46, f and tostring(f.name):upper() or 'RANDOM', f and beaten[f.ref] and 'Beaten already' or 'Choose opponent')
+		N.center('tab', W / 2, y0 - 8)
 		-- the strip: same cells, size and place as the select screen
 		SS.keepVisible(L, i)
 		for k = 1, n do
@@ -154,21 +135,16 @@ local function pickOpponent(match, beaten)
 						if face then anim(face, x, y, charScale(g) * CELL / 25) end
 					end
 					if beaten[g.ref] then anim(pk.dim, x, y, CELL / 128) end
+					N.tex('cell_face', x, y, CELL, CELL)
 				elseif not SS.random(L, x, y) then
 					anim(pk.rand, x, y, CELL / 128)
 				end
-				anim(pk.frame[k == i and 1 or 0], x, y, CELL / 128)
 			end
 		end
-		if pk.rect then
-			SS.scrollbar(L, function(x, y, w, h, r, g, b)
-				rectSetColor(pk.rect, r, g, b)
-				rectSetWindow(pk.rect, x, y, x + w, y + h)
-				rectUpdate(pk.rect)
-				rectDraw(pk.rect, 0)
-			end)
-		end
-		put(pk.hint, 'Arrows: choose   ·   Enter or Cross/A: fight   ·   Esc or B/Circle: quit Arcade', W / 2, y0 - 7, .26, 150, 170, 200)
+		local cx, cy = SS.cellXY(L, i)
+		if cx then N.mark('cursor', 2, cx, cy, CELL) end
+		SS.scrollbar(L, N.box)
+		N.hints({ { 'all', 'choose' }, { 'ok', 'fight' }, { 'back', 'quit Arcade' } })
 		refresh()
 		-- input
 		if esc() or getInput(-1, motif.option_info.menu.cancel.key) then
@@ -222,41 +198,50 @@ local function pickStage(match, opp)
 	local done = motif.option_info.menu.done.key
 	local snd = function(s) sndPlay(motif.Snd, s[1], s[2]) end
 	local bg = motif.selectbgdef
+	local frame = 0
 	bgReset(bg.BGDef)
 	resetKey(); esc(false)
 	while true do
 		clearColor(bg.bgclearcolor[1], bg.bgclearcolor[2], bg.bgclearcolor[3])
 		bgDraw(bg.BGDef, 0)
-		put(pk.title, 'MATCH ' .. match .. ' / ' .. total .. '  ·  CHOOSE THE STAGE', W / 2, 20, .42)
+		frame = frame + 1
+		N.tick()
+		N.veil(0, 0, W, 240, .30)
+		N.headline('CHOOSE THE STAGE', 'Match ' .. match .. ' / ' .. total)
 		local st = STAGES[i]
 		-- the big preview
 		local big = st and pk.stagePrev[st.preview] or pk.stageRand
-		anim(big, W / 2 - 80, 32, 160 / 672)
-		anim(pk.frame[0], W / 2 - 80, 32, 160 / 128, 90 / 128)
-		local nm = st and st.name:upper() or 'RANDOM STAGE'
-		put(pk.name1, nm, W / 2 + 88, 44, .42 * math.min(1, 14.5 / #nm), 255, 200, 160)   -- long names shrink to stay on the screen
-		local y = 58
-		local text = st and st.blurb or 'Any of the stages, picked when the fight starts.'
-		local line = ''
-		for word in text:gmatch('%S+') do
-			if #line + #word > 22 and line ~= '' then put(pk.line, line, W / 2 + 88 + 56, y, .26) y = y + 9 line = word
-			else line = (line == '') and word or (line .. ' ' .. word) end
-		end
-		if line ~= '' then put(pk.line, line, W / 2 + 88 + 56, y, .26) end
+		local bx, by, bw, bh = x0, 38, 151, 85
+		anim(big, bx, by, bw / 672, bh / 378)
+		N.frame(bx, by, bw, bh, 'p1')
+		-- its name and what it is
+		local tx, tw = bx + bw + 12, x0 + cols * GX - (GX - CW_) - bx - bw - 12
+		N.say(st and st.name:upper() or 'RANDOM STAGE', tx, by + 15, 12, { font = 'title', c = { 224, 236, 244 }, max = tw })
+		N.tex('rule', tx - 20, by + 17.6, tw + 40, 3)
+		for k, l in ipairs(N.wrap(st and st.blurb or 'Any of the stages, picked when the fight starts.', tw, 8)) do N.say(l, tx, by + 20 + k * 10, 8) end
+		N.say((i <= #STAGES and (i .. ' / ' .. #STAGES) or 'any of ' .. #STAGES), tx, by + bh - 2, 7, { font = 'bold', c = N.CYAN })
 		-- the cards
+		local hx, hy
 		for k = 1, n do
 			local c, r = (k - 1) % cols, math.floor((k - 1) / cols) - top
 			if r >= 0 and r < VIS then
 				local x, yy = x0 + c * GX, y0 + r * GY
 				local s2 = STAGES[k]
-				anim(s2 and pk.stagePrev[s2.preview] or pk.stageRand, x, yy, CW_ / 672)
-				anim(pk.frame[k == i and 1 or 0], x, yy, CW_ / 128, CH_ / 128)
+				anim(s2 and pk.stagePrev[s2.preview] or pk.stageRand, x, yy, CW_ / 672, CH_ / 378)
+				if k == i then hx, hy = x, yy else N.frame(x, yy, CW_, CH_, 'off') end
 			end
 		end
-		-- scroll hints: more stages above / below
-		if top > 0 then put(pk.hint, 'more stages above  ( Up )', W / 2, y0 - 5, .26, 255, 220, 140) end
-		if top + VIS < rows then put(pk.hint, 'more stages below  ( Down )', W / 2, y0 + VIS * GY - 1, .26, 255, 220, 140) end
-		put(pk.hint, 'Arrows: choose   ·   Enter or Cross/A: fight   ·   Esc or B/Circle: back to opponents', W / 2, 236, .26, 150, 170, 200)
+		if hx then
+			N.frame(hx, hy, CW_, CH_, 'p1')
+			N.frame(hx - 1, hy - 1, CW_ + 2, CH_ + 2, 'pick', { a = .75 + .25 * math.sin(frame / 9) })
+		end
+		-- more stages above / below
+		if rows > VIS then
+			local sx, sh = x0 + cols * GX - (GX - CW_) + 5, VIS * GY - (GY - CH_)
+			N.veil(sx, y0, 1.6, sh, .7, 40, 70, 90)
+			N.box(sx, y0 + sh * top / rows, 1.6, sh * VIS / rows, N.CYAN[1], N.CYAN[2], N.CYAN[3])
+		end
+		N.hints({ { 'all', 'choose' }, { 'ok', 'fight' }, { 'back', 'back to opponents' } })
 		refresh()
 		if esc() or getInput(-1, motif.option_info.menu.cancel.key) then
 			esc(false)

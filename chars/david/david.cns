@@ -3186,6 +3186,31 @@ type = ChangeState
 trigger1 = P2Name = "Armilus" && Random % 2 = 0
 value = 1904
 
+[State 190, rival King Jeroboam]
+type = ChangeState
+trigger1 = P2Name = "King Jeroboam" && Random % 2 = 0
+value = 1904
+
+[State 190, rival King Achish]
+type = ChangeState
+trigger1 = P2Name = "King Achish" && Random % 2 = 0
+value = 1904
+
+[State 190, rival King Shaul]
+type = ChangeState
+trigger1 = P2Name = "King Shaul" && Random % 2 = 0
+value = 1904
+
+[State 190, rival Samael The Fallen Angel]
+type = ChangeState
+trigger1 = P2Name = "Samael The Fallen Angel" && Random % 2 = 0
+value = 1904
+
+[State 190, rival King Antiochus IV Epiphanes]
+type = ChangeState
+trigger1 = P2Name = "King Antiochus IV Epiphanes" && Random % 2 = 0
+value = 1904
+
 [State 190, pick 0]
 type = ChangeState
 trigger1 = Random % 3 = 0

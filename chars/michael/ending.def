@@ -50,7 +50,7 @@ layer3.layerno = 2
 [Scene 1]
 fadein.time = 12
 fadein.col = 0, 0, 0
-end.time = 390
+end.time = 430
 fadeout.time = 16
 fadeout.col = 0, 0, 0
 clearcolor = 0, 0, 0
@@ -63,7 +63,7 @@ layer1.spr = 1, 0
 layer1.offset = 6, 240
 layer1.scale = 0.3821, 0.3821
 layer1.layerno = 1
-layer2.text = He returns to the head of the heavenly host. The\ndragon was cast down once, and the gates will\nhold.
+layer2.text = Then he goes back up to the court and takes his\nplace at the right. The Accuser has already\nstarted talking. Michael stands up.
 layer2.font = 1, 0, 1, 236, 240, 250, 255, -1
 layer2.offset = 196, 101
 layer2.scale = 0.34, 0.34

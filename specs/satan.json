@@ -4,7 +4,7 @@
   "displayname": "THE SATAN",
   "author": "QuantumAI",
   "archetype": "grappler",
-  "bio": "The Adversary, risen from the burning ruins of a cathedral. Molten veins, iron scales, a tail like a lash. He doesn't chase: he waits for you to come close, then takes hold and does not let go.",
+  "bio": "The Accuser. In the book of Job he stands among the sons of God, and has to ask before he may touch anything. He comes down and leads people astray, goes back up and reports them, and then he is sent to collect. Molten veins, iron scales, a tail like a lash. He waits for you to come close, then takes hold and does not let go.",
   "style": {
     "body": [
       36,
@@ -91,7 +91,7 @@
     "Burn quietly."
   ],
   "edition_quotes": {
-    "divine": "I wore gold long before I wore horns.",
+    "divine": "Job kept his gold in the end. You will not.",
     "quantum": "I have made a deal with every one of your possible selves."
   },
   "finisher_style": "hellfire",
@@ -1356,5 +1356,9 @@
         "ticks": 7
       }
     ]
+  },
+  "impact": {
+    "orb": "coal",
+    "beam": "fire"
   }
 }

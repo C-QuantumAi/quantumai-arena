@@ -8,7 +8,7 @@ yosef, stages/rooftop.def, order=2
 lior, stages/third-heights/third-heights.def, order=3
 israel, stages/rooftop.def, order=3
 stuntz, stages/mempool.def, order=3
-rossella, stages/genesis.def, order=3
+rossella, stages/mempool.def, order=3
 sitra, stages/sodom.def, order=3
 satan, stages/vault.def, order=3
 nephilim, stages/ledger.def, order=3
@@ -34,6 +34,19 @@ kokabiel, stages/apocalypse.def, order=3
 azazel, stages/sands.def, order=3
 armilus, stages/endtimes.def, order=3
 makeda, stages/sheba.def, order=3
+samson, stages/den.def, order=3
+jeroboam, stages/bethel.def, order=3
+cush, stages/cush.def, order=3
+achish, stages/gath.def, order=3
+shaul, stages/shaul.def, order=3
+maccabee, stages/revolt.def, order=3
+antiochus, stages/revolt.def, order=3
+solomon, stages/palace.def, order=3
+ashmedai, stages/palace.def, order=3
+agag, stages/agag.def, order=3
+lot, stages/sodom.def, order=3
+delilah, stages/prayer.def, order=3
+shoshana, stages/genesis.def, order=3
 randomselect
 
 [ExtraStages]
@@ -63,6 +76,15 @@ stages/sands.def
 stages/throne.def
 stages/endtimes.def
 stages/sheba.def
+stages/bethel.def
+stages/den.def
+stages/cush.def
+stages/gath.def
+stages/shaul.def
+stages/revolt.def
+stages/palace.def
+stages/agag.def
+stages/prayer.def
 
 [Options]
 arcade.maxmatches = 4,0,0,0,0,0,0,0,0,0
@@ -71,9 +93,9 @@ survival.maxmatches = 0,0,0,0,0,0,0,0,0,0
 arcade.ratiomatches = 1,0,0,0
 
 [StoryMode]
-; Story Tower: twenty-nine chapters, a different fighter in each (data/arena/tower.lua)
+; The story: thirty-seven chapters in five parts, told from the sources (data/arena/tower.lua, data/arena/story.lua)
 name = tower
-displayname = The Tower
+displayname = The Story
 path = data/arena/tower.lua
 unlock = true
 

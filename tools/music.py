@@ -1,6 +1,6 @@
 """Background music: which track plays where.
 
-All tracks are by Tanner Helland (https://github.com/tannerhelland/free-music),
+The stages' and menus' tracks are by Tanner Helland (https://github.com/tannerhelland/free-music),
 licensed CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/). They are
 re-encoded (loudness-normalised to -16 LUFS, Ogg Vorbis q3) into sound/; see
 sound/CREDITS.txt. Only his original compositions are used (no covers).
@@ -42,6 +42,17 @@ TRACKS = {
     "wild-waters": "Wild Waters",
 }
 
+# file in sound/ -> original title, by Kevin MacLeod (incompetech.com), CC BY 4.0. Played by data/arena/tower.lua: the
+# choir and drums of the last battle of the story, and the quiet choir behind its cards.
+MACLEOD = {
+    "magistar": "Magistar",
+    "arcadia": "Arcadia",
+    "five-armies": "Five Armies",
+    "truth-of-the-legend": "Truth of the Legend",
+    "all-this": "All This",
+    "ascending-the-vale": "Ascending the Vale",
+}
+
 # menus (data/arena/system.def [Music])
 MOTIF = {
     "title.bgm": "destiny",        # title screen and main menu
@@ -81,6 +92,15 @@ STAGES = {
     "throne": "dark-knight",           # Samael's Throne
     "endtimes": "fate",                # End of Times
     "sheba": "the-journey",            # Land of Sheba
+    "bethel": "reign-of-anarchy",      # The Temple and The Calf
+    "den": "retribution",              # Samson's Den
+    "cush": "king-of-the-desert",      # Land of Cush
+    "gath": "tiberian-national-anthem",  # Land of Gath
+    "shaul": "all-this",               # King Shaul's Throne
+    "revolt": "five-armies",           # Maccabean Revolt
+    "palace": "ascending-the-vale",    # King Solomon's Palace
+    "agag": "truth-of-the-legend",     # Agag's Defeat
+    "prayer": "defiance",              # Samson's Last Prayer
     # brawl
     "skyledger": "cyarons-gate",
     "bastion": "assault-on-mist-castle",
@@ -131,6 +151,10 @@ def credits():
              ""]
     for f, t in TRACKS.items():
         lines.append("%-28s \"%s\" by Tanner Helland (CC BY 4.0)" % (f + ".ogg", t))
+    lines += ["", "And six tracks by Kevin MacLeod, https://incompetech.com", "Licence: Creative Commons: By Attribution 4.0, https://creativecommons.org/licenses/by/4.0/",
+              "Changes: re-encoded to Ogg Vorbis and loudness-normalised; otherwise unchanged.", ""]
+    for f, t in MACLEOD.items():
+        lines.append("%-28s \"%s\" by Kevin MacLeod (incompetech.com), CC BY 4.0" % (f + ".ogg", t))
     return "\n".join(lines) + "\n"
 
 

@@ -41,8 +41,8 @@ topscale = 1
 botscale = 1.2
 
 [Bound]
-screenleft = 15
-screenright = 15
+screenleft = 30
+screenright = 30
 
 [StageInfo]
 zoffset = 205

@@ -41,8 +41,8 @@ topscale = 1
 botscale = 1.2
 
 [Bound]
-screenleft = 15
-screenright = 15
+screenleft = 30
+screenright = 30
 
 [StageInfo]
 zoffset = 205
@@ -75,7 +75,7 @@ type = normal
 spriteno = 0, 2
 start = 0, 205
 delta = 0.17, 0.3
-scalestart = 0.195377, 0.195377
+scalestart = 0.183989, 0.183989
 mask = 1
 layerno = 0
 
@@ -84,7 +84,7 @@ type = normal
 spriteno = 0, 1
 start = 0, 205
 delta = 0.17, 0.3
-scalestart = 0.195377, 0.195377
+scalestart = 0.183989, 0.183989
 mask = 1
 layerno = 0
 
@@ -93,16 +93,16 @@ type = normal
 spriteno = 0, 0
 start = 0, 205
 delta = 0.17, 0.3
-scalestart = 0.195377, 0.195377
+scalestart = 0.183989, 0.183989
 mask = 1
 layerno = 0
 shader.name = living
 shader.param0 = 0.53261
-shader.param1 = 0.44743
+shader.param1 = 0.42135
 shader.param2 = 1.4
 shader.param3 = 0.0
 shader.param4 = 2576.0
-shader.param5 = 1341.0
+shader.param5 = 1424.0
 shader.param6 = 1.0
 shader.param7 = 1.0
 shader.param8 = 0.62
@@ -121,7 +121,7 @@ type = anim
 actionno = 100
 start = 0, 205
 delta = 0.17, 0.3
-scalestart = 0.390754, 0.390754
+scalestart = 0.367978, 0.367978
 mask = 1
 layerno = 0
 
@@ -130,7 +130,7 @@ type = anim
 actionno = 101
 start = 0, 205
 delta = 0.17, 0.3
-scalestart = 0.390754, 0.390754
+scalestart = 0.367978, 0.367978
 mask = 1
 layerno = 0
 
@@ -139,34 +139,70 @@ type = anim
 actionno = 102
 start = 0, 205
 delta = 0.17, 0.3
-scalestart = 0.195377, 0.195377
+scalestart = 0.183989, 0.183989
+mask = 1
+layerno = 0
+
+[BG globe]
+type = anim
+actionno = 103
+start = 0, 205
+delta = 0.17, 0.3
+scalestart = 0.183989, 0.183989
+mask = 1
+layerno = 0
+
+[BG tracks]
+type = anim
+actionno = 104
+start = 0, 205
+delta = 0.17, 0.3
+scalestart = 0.183989, 0.183989
+mask = 1
+layerno = 0
+
+[BG sparks]
+type = anim
+actionno = 105
+start = 0, 205
+delta = 0.17, 0.3
+scalestart = 0.183989, 0.183989
 mask = 1
 layerno = 0
 
 [BG flare]
 type = anim
-actionno = 103
+actionno = 106
 start = 0, 205
 delta = 0.17, 0.3
-scalestart = 0.195377, 0.195377
+scalestart = 0.183989, 0.183989
+mask = 1
+layerno = 0
+
+[BG flare1]
+type = anim
+actionno = 107
+start = 0, 205
+delta = 0.17, 0.3
+scalestart = 0.183989, 0.183989
 mask = 1
 layerno = 0
 
 [BG vapor0]
 type = normal
 spriteno = 901, 0
-start = -251.646, -21.637
+start = -236.978, -19.467
 delta = 0.17, 0.3
-scalestart = 6.291139, 6.390257
+scalestart = 5.924446, 5.954553
 mask = 1
 layerno = 0
 shader.name = vapor
-shader.param0 = 1.92095
+shader.param0 = 1.80899
 shader.param1 = 0.4
 shader.param2 = 0.53261
-shader.param3 = 0.44743
+shader.param3 = 0.42135
 shader.param4 = 0.012
-shader.param5 = 0.62
+shader.param5 = 0.58
 shader.param6 = 0.14
 shader.param7 = 0.9
 shader.param8 = 0.4
@@ -180,16 +216,16 @@ shader.tex1.spr = 900, 2
 [BG vapor1]
 type = normal
 spriteno = 901, 0
-start = -251.646, -21.637
+start = -236.978, -19.467
 delta = 0.17, 0.3
-scalestart = 6.291139, 6.390257
+scalestart = 5.924446, 5.954553
 mask = 1
 layerno = 0
 shader.name = vapor
-shader.param0 = 1.92095
-shader.param1 = 0.8
+shader.param0 = 1.80899
+shader.param1 = 0.7
 shader.param2 = 0.53261
-shader.param3 = 0.44743
+shader.param3 = 0.42135
 shader.param4 = 0.045
 shader.param5 = 0.86
 shader.param6 = 0.08
@@ -205,14 +241,14 @@ shader.tex1.spr = 900, 2
 [BG motes2]
 type = normal
 spriteno = 901, 0
-start = -251.646, -21.637
+start = -236.978, -19.467
 delta = 0.17, 0.3
-scalestart = 6.291139, 6.390257
+scalestart = 5.924446, 5.954553
 mask = 1
 layerno = 0
 shader.name = motes
 shader.param0 = 2576.0
-shader.param1 = 1341.0
+shader.param1 = 1424.0
 shader.param2 = 16.0
 shader.param3 = 9.0
 shader.param4 = 200.0
@@ -228,25 +264,44 @@ shader.param13 = 4.0
 shader.param14 = 0.0
 shader.param15 = 0.0
 
+[BG spray3]
+type = normal
+spriteno = 901, 0
+start = -236.978, -19.467
+delta = 0.17, 0.3
+scalestart = 5.924446, 5.954553
+mask = 1
+layerno = 0
+shader.name = spray
+shader.param0 = 2576.0
+shader.param1 = 1424.0
+shader.param2 = 4.0
+shader.param3 = 0.0
+shader.param4 = 1.0
+shader.param5 = 0.7
+shader.param6 = 0.36
+shader.param7 = 620.0
+shader.tex1.spr = 900, 3
+
 [BG rain]
 type = normal
 spriteno = 1, 0
 start = 0, 205
 delta = 0.6, 0.5
-scalestart = 0.195377, 0.195377
+scalestart = 0.183989, 0.183989
 mask = 1
 layerno = 0
 tile = 1,1
 velocity = 0, 0.4
 trans = add
-alpha = 120,256
+alpha = 110,256
 
 [BG dust]
 type = normal
 spriteno = 2, 0
 start = 0, 205
 delta = 0.8, 0.5
-scalestart = 0.195377, 0.195377
+scalestart = 0.183989, 0.183989
 mask = 1
 layerno = 0
 tile = 1,1
@@ -310,19 +365,91 @@ shader.name = rest
 102,0, 0,0, 2, , AS5D256
 
 [Begin Action 103]
-103,0, 0,0, 8, , AS70D256
-103,0, 0,0, 8, , AS75D256
-103,0, 0,0, 8, , AS91D256
-103,0, 0,0, 8, , AS114D256
-103,0, 0,0, 8, , AS142D256
-103,0, 0,0, 8, , AS170D256
-103,0, 0,0, 8, , AS193D256
-103,0, 0,0, 8, , AS209D256
-103,0, 0,0, 8, , AS215D256
-103,0, 0,0, 8, , AS209D256
-103,0, 0,0, 8, , AS193D256
-103,0, 0,0, 8, , AS170D256
-103,0, 0,0, 8, , AS142D256
-103,0, 0,0, 8, , AS114D256
-103,0, 0,0, 8, , AS91D256
-103,0, 0,0, 8, , AS75D256
+103,0, 0,0, 3, , AS0D256
+103,0, 0,0, 3, , AS7D256
+103,0, 0,0, 3, , AS27D256
+103,0, 0,0, 3, , AS58D256
+103,0, 0,0, 3, , AS94D256
+103,0, 0,0, 3, , AS131D256
+103,0, 0,0, 3, , AS162D256
+103,0, 0,0, 3, , AS182D256
+103,0, 0,0, 3, , AS190D256
+103,0, 0,0, 3, , AS182D256
+103,0, 0,0, 3, , AS162D256
+103,0, 0,0, 3, , AS131D256
+103,0, 0,0, 3, , AS95D256
+103,0, 0,0, 3, , AS58D256
+103,0, 0,0, 3, , AS27D256
+103,0, 0,0, 3, , AS7D256
+
+[Begin Action 104]
+104,0, 0,0, 5, , AS0D256
+104,0, 0,0, 5, , AS6D256
+104,0, 0,0, 5, , AS23D256
+104,0, 0,0, 5, , AS49D256
+104,0, 0,0, 5, , AS79D256
+104,0, 0,0, 5, , AS110D256
+104,0, 0,0, 5, , AS136D256
+104,0, 0,0, 5, , AS153D256
+104,0, 0,0, 5, , AS160D256
+104,0, 0,0, 5, , AS153D256
+104,0, 0,0, 5, , AS136D256
+104,0, 0,0, 5, , AS110D256
+104,0, 0,0, 5, , AS80D256
+104,0, 0,0, 5, , AS49D256
+104,0, 0,0, 5, , AS23D256
+104,0, 0,0, 5, , AS6D256
+
+[Begin Action 105]
+105,0, 0,0, 1, , AS0D256
+105,0, 0,0, 1, , AS6D256
+105,0, 0,0, 1, , AS24D256
+105,0, 0,0, 1, , AS52D256
+105,0, 0,0, 1, , AS84D256
+105,0, 0,0, 1, , AS117D256
+105,0, 0,0, 1, , AS145D256
+105,0, 0,0, 1, , AS163D256
+105,0, 0,0, 1, , AS170D256
+105,0, 0,0, 1, , AS163D256
+105,0, 0,0, 1, , AS145D256
+105,0, 0,0, 1, , AS117D256
+105,0, 0,0, 1, , AS85D256
+105,0, 0,0, 1, , AS52D256
+105,0, 0,0, 1, , AS24D256
+105,0, 0,0, 1, , AS6D256
+
+[Begin Action 106]
+106,0, 0,0, 8, , AS70D256
+106,0, 0,0, 8, , AS75D256
+106,0, 0,0, 8, , AS91D256
+106,0, 0,0, 8, , AS114D256
+106,0, 0,0, 8, , AS142D256
+106,0, 0,0, 8, , AS170D256
+106,0, 0,0, 8, , AS193D256
+106,0, 0,0, 8, , AS209D256
+106,0, 0,0, 8, , AS215D256
+106,0, 0,0, 8, , AS209D256
+106,0, 0,0, 8, , AS193D256
+106,0, 0,0, 8, , AS170D256
+106,0, 0,0, 8, , AS142D256
+106,0, 0,0, 8, , AS114D256
+106,0, 0,0, 8, , AS91D256
+106,0, 0,0, 8, , AS75D256
+
+[Begin Action 107]
+107,0, 0,0, 1, , AS70D256
+107,0, 0,0, 1, , AS75D256
+107,0, 0,0, 1, , AS91D256
+107,0, 0,0, 1, , AS114D256
+107,0, 0,0, 1, , AS142D256
+107,0, 0,0, 1, , AS170D256
+107,0, 0,0, 1, , AS193D256
+107,0, 0,0, 1, , AS209D256
+107,0, 0,0, 1, , AS215D256
+107,0, 0,0, 1, , AS209D256
+107,0, 0,0, 1, , AS193D256
+107,0, 0,0, 1, , AS170D256
+107,0, 0,0, 1, , AS142D256
+107,0, 0,0, 1, , AS114D256
+107,0, 0,0, 1, , AS91D256
+107,0, 0,0, 1, , AS75D256

@@ -1331,5 +1331,9 @@
       }
     ]
   },
-  "wide": true
+  "wide": true,
+  "impact": {
+    "orb": "soul",
+    "beam": "fire"
+  }
 }

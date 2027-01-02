@@ -222,7 +222,7 @@ jobs:
           GOARCH: ${{ matrix.cfg.goarch }}
           CGO_ENABLED: "1"
           APP_VERSION: ${{ env.VERSION }}
-          APP_COPYRIGHT: "(c) 2022-2026 QuantumAI. Inspired by Ikemen GO - QuantumAI Arena"
+          APP_COPYRIGHT: "(c) 2022-2027 QuantumAI. Inspired by Ikemen GO - QuantumAI Arena"
         run: |
           go env -w GO111MODULE=on
           go mod download

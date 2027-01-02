@@ -348,17 +348,34 @@ def spec_heaven(img, a):
     )
 
 def spec_mempool(img, a):
-    H, W = a.shape[:2]
-    signs = mask_cyan(a, 0.55) * region((H, W), (0.0, 0.0, 1.0, 0.3))
-    lights = mask_white(a, 0.88, 0.3) * region((H, W), (0.0, 0.25, 1.0, 0.62))
+    H, W = a.shape[:2]      # the last 83 rows of the picture are the same floor, continued towards the viewer
+    signs = mask_cyan(a, 0.55) * region((H, W), (0.0, 0.0, 1.0, 0.27))
+    lights = mask_white(a, 0.88, 0.3) * region((H, W), (0.0, 0.30, 1.0, 0.58))
+    h, s, v = hsv(a); neon = smooth(v, 0.55, 0.85) * smooth(s, 0.18, 0.4) * smooth(h, 160, 175) * (1 - smooth(h, 290, 310))
     return dict(
-        title="Mempool Station", gy=1160, floor=None, refl=35,
+        title="Mempool Station", gy=1220, floor=None, refl=35,
         pulses=[("signs", overlay(img, signs, blur=10, gain=1.3), 60, 20, 170),
                 ("lights", overlay(img, lights, blur=14, gain=1.2), 11, 40, 150),
-                ("network", overlay(img, mask_cyan(a, 0.6) * region((H, W), (0.5, 0.6, 0.85, 0.9)), blur=6, gain=1.4), 40, 0, 150)],
+                ("network", overlay(img, mask_cyan(a, 0.6) * region((H, W), (0.52, 0.62, 0.83, 0.81)), blur=6, gain=1.4), 40, 0, 150),
+                ("globe", overlay(img, neon * region((H, W), (0.915, 0.53, 0.97, 0.625)), blur=6, gain=1.5), 54, 0, 190),
+                ("tracks", overlay(img, neon * region((H, W), (0.0, 0.80, 1.0, 0.945)), blur=6, gain=1.3), 84, 0, 160),
+                ("sparks", overlay(img, mask_fire(a, 0.6) * (region((H, W), (0.195, 0.47, 0.245, 0.59)) + region((H, W), (0.785, 0.55, 0.825, 0.64)) + region((H, W), (0.215, 0.83, 0.235, 0.86)) + region((H, W), (0.855, 0.82, 0.90, 0.87))), blur=3, gain=1.3), 7, 0, 170)],
         flashes=[],
-        drift=[("rain", datarain(2576, 1341, (90, 255, 160), 41), (0, 0.4), 0.6, 120),
-               ("dust", particles(2576, 1341, 70, (170, 230, 255), 42, 0.8, 1.8), (0.1, -0.05), 0.8, 150)],
+        drift=[("rain", datarain(W, H, (90, 255, 160), 41), (0, 0.4), 0.6, 110),
+               ("dust", particles(W, H, 70, (170, 230, 255), 42, 0.8, 1.8), (0.1, -0.05), 0.8, 150)],
+    )
+
+def spec_prayer(img, a):
+    H, W = a.shape[:2]
+    fires = mask_fire(a, 0.55) * (region((H, W), (0.070, 0.565, 0.112, 0.67)) + region((H, W), (0.895, 0.565, 0.935, 0.67)) + region((H, W), (0.202, 0.195, 0.232, 0.26)) + region((H, W), (0.774, 0.20, 0.804, 0.262)) + region((H, W), (0.350, 0.485, 0.370, 0.53)) + region((H, W), (0.422, 0.46, 0.440, 0.515)) + region((H, W), (0.385, 0.47, 0.394, 0.495)) + region((H, W), (0.608, 0.485, 0.625, 0.54)) + region((H, W), (0.338, 0.28, 0.35, 0.315)) + region((H, W), (0.649, 0.28, 0.66, 0.315)))
+    sky = mask_bright(a, 0.84) * region((H, W), (0.38, 0.0, 0.62, 0.06))
+    return dict(
+        title="Samson's Last Prayer", gy=1246, floor=None, refl=0,
+        pulses=[("fires", overlay(img, fires, blur=0), 15, 0, 110),
+                ("sky", overlay(img, sky, blur=30, gain=1.0), 200, 0, 70)],
+        flashes=[],
+        drift=[("dust", smoke(W, H, 321, col=(222, 196, 158), amax=38), (0.25, 0), 0.75, 255),
+               ("motes", particles(W, H, 120, (255, 228, 176), 322, 0.8, 1.9), (0.1, 0.1), 0.85, 190)],
     )
 
 def spec_desert(img, a):
@@ -644,6 +661,111 @@ def spec_sheba(img, a):
                ("motes", particles(W, H, 90, (255, 222, 150), 232, 0.8, 1.9), (0.3, -0.1), 0.85, 190)],
     )
 
+def spec_bethel(img, a):
+    H, W = a.shape[:2]; h, sat, v = hsv(a)
+    fires = mask_fire(a, 0.55) * (region((H, W), (0.18, 0.53, 0.222, 0.60)) + region((H, W), (0.782, 0.54, 0.822, 0.60)) + region((H, W), (0.32, 0.41, 0.36, 0.45)) + region((H, W), (0.65, 0.41, 0.686, 0.45)) + region((H, W), (0.424, 0.60, 0.446, 0.64)) + region((H, W), (0.554, 0.60, 0.577, 0.64)))
+    sun = mask_bright(a, 0.86) * region((H, W), (0.05, 0.12, 0.30, 0.30)); calf = smooth(v, .58, .86) * smooth(sat, .30, .5) * region((H, W), (0.45, 0.46, 0.545, 0.62))      # the gold answers the fires
+    return dict(
+        title="The Temple and The Calf", gy=1245, floor=None, refl=0,
+        pulses=[("fires", overlay(img, fires, blur=0), 15, 0, 110),
+                ("calf", overlay(img, calf, blur=5, gain=1.1), 96, 0, 120),
+                ("sun", overlay(img, sun, blur=26, gain=1.0), 190, 0, 60)],
+        flashes=[],
+        drift=[("dust", smoke(W, H, 241, col=(226, 198, 150), amax=44), (0.35, 0), 0.75, 255),
+               ("motes", particles(W, H, 90, (255, 222, 150), 242, 0.8, 1.9), (0.3, -0.1), 0.85, 190)],
+    )
+
+def spec_den(img, a):
+    H, W = a.shape[:2]
+    fires = mask_fire(a, 0.55) * (region((H, W), (0.18, 0.60, 0.22, 0.67)) + region((H, W), (0.782, 0.60, 0.822, 0.67)) + region((H, W), (0.245, 0.235, 0.264, 0.272)) + region((H, W), (0.408, 0.42, 0.428, 0.446)) + region((H, W), (0.515, 0.41, 0.543, 0.444)))
+    sun = mask_bright(a, 0.86) * region((H, W), (0.0, 0.0, 0.24, 0.22))
+    return dict(
+        title="Samson's Den", gy=1245, floor=None, refl=0,
+        pulses=[("fires", overlay(img, fires, blur=0), 15, 0, 110),
+                ("sun", overlay(img, sun, blur=28, gain=1.0), 190, 0, 60)],
+        flashes=[],
+        drift=[("dust", smoke(W, H, 251, col=(228, 194, 138), amax=44), (0.35, 0), 0.75, 255),
+               ("chaff", particles(W, H, 110, (255, 220, 130), 252, 0.8, 1.9, streak=3), (0.7, 0.08), 0.85, 180)],
+    )
+
+def spec_cush(img, a):
+    H, W = a.shape[:2]
+    fires = mask_fire(a, 0.55) * (region((H, W), (0.16, 0.51, 0.216, 0.635)) + region((H, W), (0.79, 0.52, 0.85, 0.635)))
+    sun = mask_bright(a, 0.88) * region((H, W), (0.70, 0.16, 0.835, 0.36))
+    return dict(
+        title="Land of Cush", gy=1245, floor=None, refl=0,
+        pulses=[("fires", overlay(img, fires, blur=0), 15, 0, 110),
+                ("sun", overlay(img, sun, blur=26, gain=1.0), 190, 0, 64)],
+        flashes=[],
+        drift=[("sand", particles(W, H, 120, (236, 200, 140), 261, 0.7, 1.7, streak=5), (-0.9, 0.05), 0.85, 180),
+               ("motes", particles(W, H, 80, (255, 222, 150), 262, 0.8, 1.9), (-0.25, -0.1), 0.85, 190)],
+    )
+
+def spec_gath(img, a):
+    H, W = a.shape[:2]
+    fires = mask_fire(a, 0.55) * (region((H, W), (0.034, 0.58, 0.088, 0.68)) + region((H, W), (0.912, 0.58, 0.967, 0.68)) + region((H, W), (0.41, 0.345, 0.431, 0.378)) + region((H, W), (0.278, 0.555, 0.307, 0.602)) + region((H, W), (0.325, 0.53, 0.344, 0.565)) + region((H, W), (0.418, 0.53, 0.438, 0.56)))
+    sky = mask_bright(a, 0.86) * region((H, W), (0.0, 0.0, 0.48, 0.20))
+    return dict(
+        title="Land of Gath", gy=1245, floor=None, refl=0,
+        pulses=[("fires", overlay(img, fires, blur=0), 15, 0, 110),
+                ("break", overlay(img, sky, blur=28, gain=1.0), 210, 0, 54)],
+        flashes=[],
+        drift=[("smoke", smoke(W, H, 271, col=(126, 118, 108), amax=48), (0.35, 0), 0.75, 255),
+               ("ash", particles(W, H, 100, (210, 200, 186), 272, 0.9, 2.1), (0.2, 0.3), 0.85, 180)],
+    )
+
+def spec_revolt(img, a):
+    H, W = a.shape[:2]
+    fires = mask_fire(a, 0.55) * (region((H, W), (0.085, 0.585, 0.122, 0.685)) + region((H, W), (0.354, 0.58, 0.384, 0.67)) + region((H, W), (0.218, 0.265, 0.265, 0.345)) + region((H, W), (0.338, 0.49, 0.37, 0.55)) + region((H, W), (0.855, 0.285, 0.898, 0.345)))
+    sky = mask_bright(a, 0.86) * region((H, W), (0.16, 0.0, 0.42, 0.22))
+    return dict(
+        title="Maccabean Revolt", gy=1245, floor=None, refl=0,
+        pulses=[("fires", overlay(img, fires, blur=0), 15, 0, 110),
+                ("break", overlay(img, sky, blur=28, gain=1.0), 210, 0, 58)],
+        flashes=[],
+        drift=[("smoke", smoke(W, H, 281, col=(132, 122, 110), amax=46), (0.4, 0), 0.75, 255),
+               ("ash", particles(W, H, 110, (214, 202, 186), 282, 0.9, 2.1), (0.3, 0.25), 0.85, 180)],
+    )
+
+def spec_palace(img, a):
+    H, W = a.shape[:2]
+    fires = mask_fire(a, 0.55) * (region((H, W), (0.134, 0.59, 0.174, 0.665)) + region((H, W), (0.826, 0.585, 0.866, 0.665)) + region((H, W), (0.362, 0.515, 0.403, 0.545)) + region((H, W), (0.598, 0.515, 0.639, 0.545)))
+    gold = mask_fire(a, 0.6) * region((H, W), (0.455, 0.33, 0.545, 0.615))
+    return dict(
+        title="King Solomon's Palace", gy=1245, floor=None, refl=14,
+        pulses=[("fires", overlay(img, fires, blur=0), 15, 0, 110),
+                ("gold", overlay(img, gold, blur=14, gain=1.0), 170, 0, 54)],
+        flashes=[],
+        drift=[("incense", smoke(W, H, 291, col=(226, 212, 186), amax=36), (0.15, 0), 0.75, 255),
+               ("motes", particles(W, H, 110, (255, 226, 160), 292, 0.8, 1.9), (0.12, -0.12), 0.85, 190)],
+    )
+
+def spec_shaul(img, a):
+    H, W = a.shape[:2]
+    fires = mask_fire(a, 0.55) * (region((H, W), (0.088, 0.56, 0.13, 0.645)) + region((H, W), (0.872, 0.565, 0.914, 0.645)) + region((H, W), (0.204, 0.33, 0.219, 0.39)) + region((H, W), (0.781, 0.33, 0.797, 0.39)) + region((H, W), (0.346, 0.515, 0.368, 0.55)) + region((H, W), (0.632, 0.512, 0.654, 0.55)))
+    sun = mask_bright(a, 0.86) * region((H, W), (0.60, 0.0, 0.74, 0.28))
+    return dict(
+        title="King Shaul's Throne", gy=1245, floor=None, refl=0,
+        pulses=[("fires", overlay(img, fires, blur=0), 15, 0, 110),
+                ("sun", overlay(img, sun, blur=26, gain=1.0), 190, 0, 56)],
+        flashes=[],
+        drift=[("dust", smoke(W, H, 301, col=(214, 192, 156), amax=38), (0.2, 0), 0.75, 255),
+               ("motes", particles(W, H, 110, (255, 224, 160), 302, 0.8, 1.9), (0.15, -0.1), 0.85, 190)],
+    )
+
+def spec_agag(img, a):
+    H, W = a.shape[:2]
+    fires = mask_fire(a, 0.55) * (region((H, W), (0.072, 0.57, 0.107, 0.672)) + region((H, W), (0.897, 0.56, 0.932, 0.672)) + region((H, W), (0.20, 0.20, 0.23, 0.265)) + region((H, W), (0.349, 0.30, 0.369, 0.342)) + region((H, W), (0.757, 0.245, 0.777, 0.283)))
+    sun = mask_bright(a, 0.86) * region((H, W), (0.10, 0.0, 0.50, 0.24))
+    return dict(
+        title="Agag's Defeat", gy=1312, floor=None, refl=0,
+        pulses=[("fires", overlay(img, fires, blur=0), 15, 0, 110),
+                ("sun", overlay(img, sun, blur=28, gain=1.0), 200, 0, 60)],
+        flashes=[],
+        drift=[("dust", smoke(W, H, 311, col=(224, 190, 142), amax=46), (0.4, 0), 0.75, 255),
+               ("ash", particles(W, H, 110, (224, 206, 180), 312, 0.9, 2.1), (0.35, 0.15), 0.85, 180)],
+    )
+
 def spec_coliseum(img, a):
     H, W = a.shape[:2]
     fires = mask_fire(a, 0.55) * region((H, W), (0.25, 0.55, 0.8, 0.72))
@@ -662,7 +784,7 @@ STAGES = [
     ("genesis", "genesis.jpg", "genesis.def", spec_genesis, "A volcano erupts under a lightning storm, the world being made."),
     ("third-heights", "third-heights.jpg", "third-heights/third-heights.def", spec_temple, "The Temple courtyard, as the fire on the altar rises like a lion."),
     ("vault", "vault.jpg", "vault.def", spec_gates, "The gates of hell stand open, lava pouring down the cavern walls."),
-    ("mempool", "mempool.jpg", "mempool.def", spec_mempool, "A QuantumAI subway station, late night on the local track."),
+    ("mempool", "mempool.jpg", "mempool.def", spec_mempool, "Late night on the local track. A train is coming in, and the wires are loose."),
     ("desert", "desert.jpg", "desert.def", spec_desert, "A desert military base as a sandstorm rolls in."),
     ("eden", "eden.jpg", "eden.def", spec_eden, "The Garden of Eden: the tree of life, golden vines and still water."),
     ("heaven", "heaven.jpg", "heaven/heaven.def", spec_heaven, "The gates of heaven above the clouds, two angels standing guard."),
@@ -684,6 +806,15 @@ STAGES = [
     ("throne", "throne.jpg", "throne.def", spec_throne, "A cave of bones and green water, and his chair at the end of it."),
     ("endtimes", "endtimes.jpg", "endtimes.def", spec_endtimes, "The holy city after the last war, the fires still burning."),
     ("sheba", "sheba.jpg", "sheba.def", spec_sheba, "The queen's temple above the great dam, incense on every step."),
+    ("bethel", "bethel.jpg", "bethel.def", spec_bethel, "Jeroboam's temple, and the golden calf in front of its doors."),
+    ("den", "den.jpg", "den.def", spec_den, "Two cracked pillars, wheat in sheaves, and a temple on the hill."),
+    ("cush", "cush.jpg", "cush.def", spec_cush, "Temples and steep pyramids on the river, at the end of the day."),
+    ("gath", "gath.jpg", "gath.def", spec_gath, "The fortress of the Philistines, its forges lit under a storm."),
+    ("revolt", "revolt.jpg", "revolt.def", spec_revolt, "The hills of Modiin on fire, and war elephants in the valley below."),
+    ("palace", "palace.jpg", "palace.def", spec_palace, "Six steps, twelve gold lions, and the throne everyone came to see."),
+    ("shaul", "shaul.jpg", "shaul.def", spec_shaul, "The hall at Givah: his spear by the throne, and a harp beside it."),
+    ("agag", "agag.jpg", "agag.def", spec_agag, "The last day of the war with Amalek, and one chariot leaving early."),
+    ("prayer", "prayer.jpg", "prayer.def", spec_prayer, "The house is full. They have stood him between the two pillars."),
 ]
 
 HEAD = """; {title} — QuantumAI Arena stage (tools/hdstageforge.py from art/stages-hd/{src})
@@ -729,8 +860,8 @@ topscale = 1
 botscale = 1.2
 
 [Bound]
-screenleft = 15
-screenright = 15
+screenleft = 30
+screenright = 30
 
 [StageInfo]
 zoffset = {zoff}
@@ -793,11 +924,16 @@ def more_light(sp, living, img, a):
         sp["flashes"].append(("skyflash", overlay(img, sky * np.clip(lum * 1.3 - .1, 0, .75), blur=10), "bolt"))
     elif f: sp["flashes"].append(("streak", lens_streak(W, H, f), "bolt"))
 
+BEHIND_BARS = {"mempool": (85, 365, .42)}     # stage: first row, last row, how much light stays
+
 def build(only=None):
     out_dir = os.path.join(ROOT, "stages")
     for sid, src, defpath, spec_fn, blurb in STAGES:
         if only and sid not in only: continue
         img = Image.open(os.path.join(ROOT, "art", "stages-hd", src)).convert("RGB")
+        if sid in BEHIND_BARS:      # bright lettering right behind the life bars and the clock: turned down, so both can be read
+            y0, y1, keep = BEHIND_BARS[sid]; y = np.arange(img.height, dtype=np.float32); t = np.clip((y - y0) / 30, 0, 1) * np.clip((y1 - y) / 30, 0, 1)
+            img = Image.fromarray((np.asarray(img).astype(np.float32) * (1 - (1 - keep) * t)[:, None, None]).round().clip(0, 255).astype(np.uint8))
         global PX, SC
         PX = img.size[1] / 262      # the painting's height is the view plus a little camera travel
         SC = round(1 / PX, 6)
@@ -948,5 +1084,21 @@ def preview(img, sp, gy):
         view.alpha_composite(fl, (0, int(ZOFF * PX) - top))
     return view.convert("RGB").resize((672, 378), Image.LANCZOS)
 
+def wide(sid, zoom=.8, half=240, spread=(-62, -128, -196)):
+    """stages/<sid>-final.def: the same stage for three against three. The camera stands further back (fighters at `zoom`
+    size, six of them fit), and the painting is drawn larger by as much, so it fills the screen as always. Same .sff."""
+    import re
+    t = open(os.path.join(ROOT, "stages", sid + ".def"), encoding="utf-8").read(); k = 1 / zoom; f = lambda s: [float(v) for v in s.split(",")]
+    t = re.sub(r"(?m)^(scalestart = )(.+)$", lambda m: m.group(1) + ", ".join(f"{v * k:.6f}" for v in f(m.group(2))), t)
+    t = re.sub(r"(?m)^(start = )(.+)$", lambda m: m.group(1) + f"{f(m.group(2))[0] * k:.3f}, {ZOFF + (f(m.group(2))[1] - ZOFF) * k:.3f}", t)
+    t = re.sub(r"(?m)^zoomout = .*$", f"zoomout = {zoom}", t); t = re.sub(r"(?m)^zoomin = .*$", f"zoomin = {zoom}\nzoomanchor = 1", t)
+    b = int(half - 427 / 2 * 1); t = re.sub(r"(?m)^boundleft = .*$", f"boundleft = {-abs(b) - 30}", t); t = re.sub(r"(?m)^boundright = .*$", f"boundright = {abs(b) + 30}", t)
+    pos = "".join(f"p{2 * i + s + 1}startx = {x if s == 0 else -x}\np{2 * i + s + 1}starty = 0\np{2 * i + s + 1}facing = {1 if s == 0 else -1}\n" for i, x in enumerate(spread) for s in (0, 1))
+    t = re.sub(r"(?s)p1startx = .*?p2facing = -1\n", pos, t)
+    t = t.replace("screenleft = 30\nscreenright = 30", "screenleft = 40\nscreenright = 40")      # nobody is pushed half off the screen
+    t = t.replace("The painting is shown at its own resolution;", "The same stage with the camera further back, for three against three (wide() in the tool);", 1)
+    open(os.path.join(ROOT, "stages", sid + "-final.def"), "w", encoding="utf-8").write(t); print(f"stages/{sid}-final.def")
+
 if __name__ == "__main__":
-    build(set(sys.argv[1:]) or None)
+    if "--wide" in sys.argv: wide("ayinsoph")
+    else: build(set(sys.argv[1:]) or None)

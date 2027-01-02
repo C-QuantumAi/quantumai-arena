@@ -1,416 +1,357 @@
--- QuantumAI Arena — Story Tower ("The Tower").
--- Run by the engine's story-mode flow (data/select.def [StoryMode] → path).
--- Twenty-nine chapters; each one hands you a fighter, like a story-mode
--- climb. Lose and you can continue; press Esc on a chapter card to leave.
--- First-time chapter clears and conquering the Tower award QAI Credits
--- (data/arena/vault.lua).
+-- QuantumAI Arena — the story.
+-- Run by the engine's story-mode flow (data/select.def [StoryMode] → path). What happens, and where it is written,
+-- is in data/arena/story.lua; this file shows it and plays it.
+-- Every chapter is one against one, and hands you a fighter. The last one is three against three, all at once:
+-- you choose which of the three you lead. Lose and you can continue; Esc on a card leaves.
+-- The list of chapters remembers how far you are (save/arena_vault.lua). First-time clears earn QAI Credits.
 
 local V = arenaVault
+local N = arenaNeon            -- the interface kit: data/arena/neon.lua
+local W = 427
+local S
+do
+	local f = loadfile and loadfile('data/arena/story.lua')
+	local ok, t = pcall(f or function() end)
+	if ok and type(t) == 'table' then S = t end
+end
+if not S then setMatchNo(-1) return end
+local CH = S.chapters
+local ROMAN = { 'I', 'II', 'III', 'IV', 'V', 'VI' }
 
-local function panel(title, lines)
-	if V and V.storyPanel then return V.storyPanel(title, lines) end
-	return true
+-- ── stages and fighters ──
+local STAGES = {}
+do
+	local f = loadfile and loadfile('data/arena/arcade_stages.lua')
+	local ok, t = pcall(f or function() end)
+	if ok and type(t) == 'table' then for _, st in ipairs(t) do STAGES[st.id] = st end end
+end
+local function stageOf(c)
+	local st = STAGES[c.stage]
+	if st and main.f_fileExists(st.def) then return st end
+	return STAGES[c.fallback or 'ledger'] or { def = 'stages/ledger.def', name = '' }
+end
+local function dataOf(id)
+	local ok, ref = pcall(start.f_getCharRef, id)
+	if not ok or not ref then return nil end
+	local ok2, d = pcall(start.f_getCharData, ref)
+	return ok2 and d or nil
+end
+local function nameOf(id)
+	local d = dataOf(id)
+	return d and (d.displayname or d.name) or id
 end
 
-local CHAPTERS = {
-	{
-		title = 'CHAPTER 1 · GENESIS BLOCK', p1 = 'axis', p2 = 'volt', stage = 'stages/genesis.def',
-		story = {
-			'A forked signal tears through the QuantumAI network.',
-			'Every fighter it touches turns on the others.',
-			'',
-			'AXIS, the first validator, reaches the Genesis Block',
-			'and finds Volt already there, crackling with corrupted',
-			'current. Break the signal\'s hold on him.',
-		},
-		you = 'You play AXIS',
-	},
-	{
-		title = 'CHAPTER 2 · MEMPOOL SURGE', p1 = 'volt', p2 = 'cipher', stage = 'stages/mempool.def',
-		story = {
-			'Freed, Volt remembers where the signal came from:',
-			'a flood of forged transactions in the Mempool.',
-			'',
-			'Cipher guards the queue, rewriting every block that',
-			'passes. Volt has speed. Cipher has secrets.',
-		},
-		you = 'You play Volt',
-	},
-	{
-		title = 'CHAPTER 3 · THE LEDGER', p1 = 'cipher', p2 = 'bulwark', stage = 'stages/ledger.def',
-		story = {
-			'Cipher traces the forgeries to the Ledger Hall,',
-			'where Bulwark stands sworn to protect the record.',
-			'',
-			'But the signal has reached him too. He will not let',
-			'anyone through, not even to save the chain.',
-		},
-		you = 'You play Cipher',
-	},
-	{
-		title = 'CHAPTER 4 · ROOFTOP OATH', p1 = 'bulwark', p2 = 'yosef', stage = 'stages/rooftop.def',
-		story = {
-			'High above the city, Yosef ben Ephraim keeps watch',
-			'with his blade, waiting for whoever comes next.',
-			'',
-			'Bulwark comes to warn him. Yosef sees only another',
-			'fighter the signal has turned. Steel answers first.',
-		},
-		you = 'You play Bulwark',
-	},
-	{
-		title = 'CHAPTER 5 · THIRD HEIGHTS', p1 = 'yosef', p2 = 'lior', stage = 'stages/third-heights/third-heights.def',
-		story = {
-			'Yosef climbs to the Third Heights, where the light',
-			'is too bright to look at.',
-			'',
-			'Lior ben Iftah, the winged guardian, bars the way.',
-			'"Prove your heart is your own," he says,',
-			'"and I will walk beside you."',
-		},
-		you = 'You play Yosef ben Ephraim',
-	},
-	{
-		title = 'CHAPTER 6 · MOUNT SINAI', p1 = 'lior', p2 = 'nephilim', stage = 'stages/sinai.def',
-		story = {
-			'The signal\'s echo leads Lior to the foot of Mount Sinai,',
-			'where the tablets of the Law still blaze on the summit.',
-			'',
-			'The Nephilim, a giant of the old world, has claimed',
-			'the mountain, the signal roaring in his blood.',
-			'The Law will not be taken. Stand your ground.',
-		},
-		you = 'You play Lior ben Iftah',
-	},
-	{
-		title = 'CHAPTER 7 · TOWER OF BABYLON', p1 = 'nephilim', p2 = 'satan', stage = 'stages/babylon.def',
-		story = {
-			'Freed, the giant remembers who woke him: a tower is',
-			'rising over Babylon, built from forged blocks to reach',
-			'the top of the network.',
-			'',
-			'Satan oversees the work, whispering the signal into',
-			'every brick. The Nephilim goes to tear it down.',
-		},
-		you = 'You play the Nephilim',
-	},
-	{
-		title = 'CHAPTER 8 · SANDS OF EGYPT', p1 = 'theodore', p2 = 'angel', stage = 'stages/egypt.def',
-		story = {
-			'The forged blocks were quarried in Egypt. General',
-			'Theodore marches into an arena between the pyramids',
-			'with orders to end the corruption at its source.',
-			'',
-			'The Angel of Death waits in the sand, his sword burning.',
-			'He does not take sides. He takes the fallen.',
-		},
-		you = 'You play General Theodore',
-	},
-	{
-		title = 'CHAPTER 9 · ROMAN COLISEUM', p1 = 'israel', p2 = 'stuntz', stage = 'stages/coliseum.def',
-		story = {
-			'In Rome the crowd is already on its feet. The signal',
-			'has made the Coliseum its stage, and Super Stuntz',
-			'its champion.',
-			'',
-			'Israel steps onto the sand to win back his friend,',
-			'not the crowd.',
-		},
-		you = 'You play Israel',
-	},
-	{
-		title = 'CHAPTER 10 · SODOM & GOMORRAH', p1 = 'gabriel', p2 = 'sitra', stage = 'stages/sodom.def',
-		story = {
-			'Fire falls on the cities of the plain. Archangel Gabriel',
-			'was sent to lead the last of the righteous out before',
-			'the end, and they are already on the mountain road.',
-			'',
-			'The Sitra Achra feeds on the burning and the signal both,',
-			'and it stands in the road. Hold it there. Do not look back.',
-		},
-		you = 'You play Archangel Gabriel',
-	},
-	{
-		title = 'CHAPTER 11 · THE WALLS OF JERICHO', p1 = 'michael', p2 = 'rossella', stage = 'stages/jericho.def',
-		story = {
-			'Seven days of trumpets, and on the seventh the walls',
-			'of Jericho begin to fall.',
-			'',
-			'Archangel Michael, captain of the host, walks through the',
-			'dust. Rossella holds the breach with the signal in her',
-			'knives. Win her back before the walls come down.',
-		},
-		you = 'You play Archangel Michael',
-	},
-	{
-		title = 'CHAPTER 12 · SPLITTING THE RED SEA', p1 = 'uriel', p2 = 'theodore', stage = 'stages/redsea.def',
-		story = {
-			'The sea stands up in two walls and the people cross on',
-			'dry ground. Archangel Uriel, the fire of God, burns as',
-			'the pillar between them and the chariots behind.',
-			'',
-			'The signal has General Theodore leading the pursuit.',
-			'Stop him on the sea floor before the waters close.',
-		},
-		you = 'You play Archangel Uriel',
-	},
-	{
-		title = 'CHAPTER 13 · AYIN SOPH', p1 = 'metatron', p2 = 'satan', stage = 'stages/ayinsoph.def',
-		story = {
-			'Beyond every gate is Ayin Soph, the endless light, and',
-			'the corrupted signal has followed the fighters there.',
-			'',
-			'Metatron, the scribe beside the Throne, keeps the record',
-			'of everything that was ever written. The Satan has come',
-			'to rewrite it. Close the book on him.',
-		},
-		you = 'You play Metatron',
-	},
-	{
-		title = 'CHAPTER 14 · LILITH\'S LAIR', p1 = 'raphael', p2 = 'lilith', stage = 'stages/lilith.def',
-		story = {
-			'One road into the Vault runs under the earth, through',
-			'a hall of chains and burning letters. Lilith keeps it.',
-			'She was old when the first wall was built, and the',
-			'signal has offered her everyone who passes.',
-			'',
-			'Archangel Raphael heals. Lilith drinks what he mends.',
-			'He once bound a demon in Egypt. Bind this one.',
-		},
-		you = 'You play Archangel Raphael',
-	},
-	{
-		title = 'CHAPTER 15 · THE LAND OF CAIN', p1 = 'yosef', p2 = 'cain', stage = 'stages/cain.def',
-		story = {
-			'There is a field on the road that belongs to no one.',
-			'Two altars smoke in it, and only one of them was',
-			'ever answered. The signal has told Cain that Yosef',
-			'is a brother too.',
-			'',
-			'Whoever strikes him down is paid back sevenfold.',
-			'So Yosef ben Ephraim must pass him, not judge him.',
-		},
-		you = 'You play Yosef ben Ephraim',
-	},
-	{
-		title = 'CHAPTER 16 · NOAH\'S ARK', p1 = 'noah', p2 = 'nephilim', stage = 'stages/ark.def',
-		story = {
-			'The rain has started and it will not stop. On the deck',
-			'of the Ark, Noah counts the animals one last time.',
-			'',
-			'Something comes up out of the sea and takes hold of the',
-			'rail. The signal has told Nephilim there is still room.',
-			'There is not. Hold the deck until the water carries you.',
-		},
-		you = 'You play Noah',
-	},
-	{
-		title = 'CHAPTER 17 · THE THRONE OF EGYPT', p1 = 'israel', p2 = 'ramses', stage = 'stages/egypt.def',
-		story = {
-			'Pharaoh Ramses has held Egypt longer than anyone can',
-			'remember, and now he holds the signal too. He has it',
-			'carved on every wall between here and the river.',
-			'',
-			'Israel comes to him with one sentence, and it is short:',
-			'let them go. Ramses hardens his heart and draws both',
-			'blades.',
-		},
-		you = 'You play Israel',
-	},
-	{
-		title = 'CHAPTER 18 · THE TRIUMPH OF ROME', p1 = 'lior', p2 = 'titus', stage = 'stages/coliseum.def',
-		story = {
-			'General Titus has come home to a full Coliseum. He has',
-			'taken a city, and the signal has promised him the rest.',
-			'',
-			'Lior ben Iftah watched that city burn. He does not want',
-			'an arch and he does not want revenge. He wants what was',
-			'carried off, and Titus is standing in front of it.',
-		},
-		you = 'You play Lior ben Iftah',
-	},
-	{
-		title = 'CHAPTER 19 · THE HUNTER KING', p1 = 'noah', p2 = 'nimrod', stage = 'stages/babylon.def',
-		story = {
-			'Noah saved what was left of the world so that it could',
-			'begin again. It has begun with a tower.',
-			'',
-			'King Nimrod built it, and he is Noah\'s own blood: the',
-			'son of his son\'s son. The signal has told him that no',
-			'flood can reach the top. The old man has come to tell',
-			'him otherwise.',
-		},
-		you = 'You play Noah',
-	},
-	{
-		title = 'CHAPTER 20 · LET MY PEOPLE GO', p1 = 'moses', p2 = 'ramses', stage = 'stages/redsea.def',
-		story = {
-			'Ramses let them go. Then he changed his mind.',
-			'',
-			'The sea stands open behind Moses, and his people are',
-			'still crossing. Six hundred chariots stop at the shore,',
-			'and one man steps down with a blade in each hand.',
-			'The signal rides with him. Hold him here until the last',
-			'of them is over.',
-		},
-		you = 'You play Moses',
-	},
-	{
-		title = 'CHAPTER 21 · DAVID AND GOLIATH', p1 = 'david', p2 = 'goliath', stage = 'stages/jericho.def',
-		story = {
-			'For forty days a man in bronze has walked down between',
-			'two armies and asked for someone to fight him. The',
-			'signal has made him louder.',
-			'',
-			'Nobody would go. So they sent for the shepherd who is',
-			'king now, and he has come the way he came the first',
-			'time: across the open ground, running.',
-		},
-		you = 'You play King David',
-	},
-	{
-		title = 'CHAPTER 22 · THE QUEEN OF THE SOUTH', p1 = 'makeda', p2 = 'titus', stage = 'stages/sheba.def',
-		story = {
-			'Rome sent an army to Sheba once, for the incense. It',
-			'ran out of water six days from the walls.',
-			'',
-			'General Titus has brought more water. The signal told',
-			'him what is behind the great dam, and what it would',
-			'cost her to lose it. Queen Makeda comes down the',
-			'temple steps to ask him one hard question.',
-		},
-		you = 'You play Queen Makeda',
-	},
-	{
-		title = 'CHAPTER 23 · THE OATH OF HERMON', p1 = 'michael', p2 = 'shemyaza', stage = 'stages/frozen.def',
-		story = {
-			'Two hundred of them swore an oath on a mountain once,',
-			'so that no one could go back alone. Their captain has',
-			'slipped his chains.',
-			'',
-			'Where he came down, the war stopped in the middle of',
-			'a morning and froze. Nothing moves in that city but',
-			'him. Michael lands in the snow to finish it.',
-		},
-		you = 'You play Archangel Michael',
-	},
-	{
-		title = 'CHAPTER 24 · BURIED IN DUDAEL', p1 = 'raphael', p2 = 'azazel', stage = 'stages/sands.def',
-		story = {
-			'Raphael has done this before. He tied Azazel hand and',
-			'foot and left him in the desert, under sharp stones.',
-			'',
-			'Someone has moved the stones. Egypt is down there, and',
-			'Rome, and the swords of both, and now they hum with',
-			'the signal. The healer goes back to close the place',
-			'a second time.',
-		},
-		you = 'You play Archangel Raphael',
-	},
-	{
-		title = 'CHAPTER 25 · THE STAR READER', p1 = 'uriel', p2 = 'kokabiel', stage = 'stages/ledger.def',
-		story = {
-			'The stars over the Sky Ledger are in the wrong order.',
-			'Someone has moved them to spell the signal out, and',
-			'every node on the network is reading it.',
-			'',
-			'Only one angel ever taught that alphabet. Uriel keeps',
-			'the lights of heaven, and wants them put back.',
-		},
-		you = 'You play Archangel Uriel',
-	},
-	{
-		title = 'CHAPTER 26 · SAMAEL\'S THRONE', p1 = 'moses', p2 = 'samael', stage = 'stages/throne.def',
-		story = {
-			'They say the angel with the sword came for Moses once,',
-			'and went home without him. This is the home.',
-			'',
-			'Bones to the ceiling, green water, and a chair at the',
-			'end. The signal only had to ask Samael one question.',
-			'Moses comes down the steps with the staff he had the',
-			'last time.',
-		},
-		you = 'You play Moses',
-	},
-	{
-		title = 'CHAPTER 27 · APOCALYPSE NOW', p1 = 'rossella', p2 = 'satan', stage = 'stages/apocalypse.def',
-		story = {
-			'The fork reaches the streets. The last train has stopped',
-			'on its bridge, and there is lava where the avenue was.',
-			'',
-			'Rossella fought for the signal once, at Jericho. She',
-			'remembers all of it. The one who gave the orders is',
-			'standing at the crossing, waiting for the light to',
-			'change.',
-		},
-		you = 'You play Rossella',
-	},
-	{
-		title = 'CHAPTER 28 · END OF TIMES', p1 = 'yosef', p2 = 'armilus', stage = 'stages/endtimes.def',
-		story = {
-			'Every old book gets to this page. A king comes out of a',
-			'stone, asks the whole world for its crowns, and the',
-			'world hands them over.',
-			'',
-			'One city is left, and one man from the house of Joseph',
-			'walks out to meet him. The books do not agree on how it',
-			'ends. Yosef has read them all.',
-		},
-		you = 'You play Yosef ben Ephraim',
-	},
-	{
-		title = 'CHAPTER 29 · THE VAULT', p1 = 'yosef', p2 = 'axis', stage = 'stages/vault.def', final = true,
-		story = {
-			'The source lies in the Vault, where the quantum keys',
-			'of the whole network are kept.',
-			'',
-			'Waiting there is AXIS, who freed the others first,',
-			'and who stood too long in the fork\'s light.',
-			'Yosef descends to bring the first validator home.',
-		},
-		you = 'You play Yosef ben Ephraim',
-	},
-}
+-- ── progress ──
+local function cleared(n) return V and V.state and V.state.tower and CH[n] and V.state.tower['s_' .. CH[n].id] == true end
+local function nextChapter()
+	for n = #CH, 1, -1 do if cleared(n) then return math.min(n + 1, #CH) end end      -- one past the furthest; chapters added in between are open
+	return 1
+end
 
-local function run()
-	if panel('THE TOWER', {
-		'Twenty-nine chapters. One corrupted signal.',
-		'',
-		'Each chapter puts you in a fighter\'s place.',
-		'Lose and you can continue. Clearing a chapter for the',
-		'first time earns QAI Credits for the Vault.',
-		'',
-		'Press any button to begin  ·  Esc to leave',
-	}) == false then
-		return
+-- ── drawing ──
+local D = {}
+local function init()
+	if D.ready ~= nil then return D.ready end
+	if not N then D.ready = false return false end
+	D.pics, D.ports = {}, {}
+	local oks, sff = pcall(sffNew, 'data/arena/arcade.sff')
+	D.sff = oks and sff or nil
+	D.ready = true
+	return true
+end
+-- Lua anims are placed in a 320x240 frame centred on the 427-wide screen
+local function anim(a, x, y, sx, facing)
+	animSetScale(a, sx, sx)
+	animSetFacing(a, facing or 1)
+	animSetPos(a, x - (W - 320) / 2, y)
+	animUpdate(a)
+	animDraw(a)
+end
+local function picture(c)
+	if c.scene then       -- a picture of its own (tools/storyart.py): 1708 pixels wide
+		if D.scene == nil then local ok, f = pcall(sffNew, 'data/arena/story.sff') D.scene = ok and f or false end
+		if D.scene then
+			local k = 'scene' .. c.scene
+			if D.pics[k] == nil then D.pics[k] = animNew(D.scene, c.scene .. ',0, 0,0, -1') or false end
+			if D.pics[k] then return D.pics[k], W / 1708 end
+		end
 	end
-	for n, ch in ipairs(CHAPTERS) do
-		local lines = {}
-		for _, l in ipairs(ch.story) do lines[#lines + 1] = l end
-		lines[#lines + 1] = ''
-		lines[#lines + 1] = ch.you .. '  ·  any button to fight'
-		if panel(ch.title, lines) == false then return end
-		local ok = launchFight{
-			p1char = { ch.p1 },
-			p2char = { ch.p2 },
-			p1numchars = 1,
-			p2numchars = 1,
-			stage = ch.stage,
-		}
-		if not ok then return end   -- left the match, or chose not to continue
-		if V and V.chapterCleared then V.chapterCleared(n, (ch.title:gsub('^CHAPTER %d+ · ', ''))) end
+	local st = stageOf(c)
+	if not D.sff or not st.preview then return nil end
+	if D.pics[st.preview] == nil then D.pics[st.preview] = animNew(D.sff, '2,' .. st.preview .. ', 0,0, -1') or false end
+	return D.pics[st.preview] or nil
+end
+local function backdrop(c, dark)
+	clearColor(6, 8, 16)
+	local p, k = picture(c)
+	if p then anim(p, 0, 0, k or W / 672) end
+	N.veil(0, 0, W, 240, dark / 256)
+end
+local function portrait(id, x, y, k, facing)
+	local d = dataOf(id)
+	if not d or d.char_ref == nil then return end
+	local key = id .. facing
+	if D.ports[key] == nil then
+		local ok, a = pcall(animGetPreloadedCharData, d.char_ref, 9000, 1)
+		D.ports[key] = ok and a or false
+	end
+	if D.ports[key] then anim(D.ports[key], x, y, k * (d.portraitscale or 1) * 320 / (d.localcoord or 320), facing) end
+end
+local function snd(s) if s then sndPlay(motif.Snd, s[1], s[2]) end end
+local function done() return getInput(-1, motif.option_info.menu.done.key) end
+local function left() return esc() or getInput(-1, motif.option_info.menu.cancel.key) end
+local function calm() pcall(playBgm, { bgm = 'sound/arcadia.ogg', loop = 1, volume = 100 }) end
+
+-- the words, in a dark panel at the foot of the screen; they come as if someone were telling it
+local GOLD, LIGHT = { 232, 200, 128 }, { 236, 242, 247 }
+local SIZE, STEP, WIDE = 9.4, 11.6, W - 46
+local function layout(text)
+	local L = {}
+	for i, p in ipairs(text) do
+		if i > 1 then L[#L + 1] = false end
+		for _, l in ipairs(N.wrap(p, WIDE, SIZE)) do L[#L + 1] = l end
+	end
+	local h, n = 0, 0
+	for _, l in ipairs(L) do h = h + (l and STEP or STEP * .45) n = n + (l and #l or 12) end
+	return L, h, n
+end
+local function words(L, h, shown, src)
+	local top = 221 - h
+	N.veil(0, top - 12, W, 240 - top + 12, .80)
+	N.tex('foot', 0, top - 14, W, 4)
+	local y, left_ = top + 2, shown
+	for _, l in ipairs(L) do
+		if l then
+			if left_ > 0 then N.say(left_ >= #l and l or l:sub(1, left_), 23, y, SIZE, { c = LIGHT }) end
+			left_ = left_ - #l
+			y = y + STEP
+		else
+			left_ = left_ - 12
+			y = y + STEP * .45
+		end
+	end
+	if src then N.say(src, 23, 234.5, 6.8, { c = GOLD, max = 300 }) end
+	return top - 12
+end
+-- the head of a card: part and number, and the title on its lines
+local function heading(head)
+	N.veil(0, 0, W, 40, .46)
+	N.tex('headline_plain', 0, 9.5, W, 36)
+	if head.over then N.say(head.over, W / 2, 9.4, 6.6, { align = 0, font = 'bold', c = GOLD, max = 300 }) end
+	N.metal(head.title, W / 2, 21, .80, 224)
+end
+
+-- shows one card; false = the player wants to leave
+local function card(c, head, text, go, faces)
+	local L, h, total = layout(text)
+	local t = 0
+	resetKey(); esc(false)
+	while true do
+		t = t + 1
+		N.tick()
+		backdrop(c, faces and 112 or (c.scene and 0 or 60))
+		local top = 209 - h
+		if faces then
+			local k = math.min(1.12, math.max(.8, (top - 12) / 112))
+			local y = math.max(40, top - 140 * k + 24)         -- never up into the title's band: that greys the faces
+			local slide = math.max(0, 1 - t / 16) ^ 2 * 60
+			if faces[1] then portrait(faces[1], 10 - slide, y, k, 1) end
+			if faces[2] then portrait(faces[2], W - 10 + slide, y, k, -1) end
+		end
+		local shown = math.floor(t * 1.7)
+		words(L, h, shown, c.src)
+		heading(head)
+		if faces and faces[2] then
+			N.center('vs', W / 2, 68, .62)
+			N.say('You play ' .. nameOf(faces[1]), W / 2, 97, 8.4, { align = 0, font = 'bold', c = { 170, 226, 248 }, max = 150 })
+			N.say('against ' .. nameOf(faces[2]), W / 2, 107.5, 7.6, { align = 0, c = { 250, 206, 172 }, max = 150 })
+		end
+		if shown >= total then
+			local w = N.size('key_enter')
+			local x = W - 20 - N.width(go, 7.4)
+			N.say(go, x, 234.8, 7.4, { c = { 214, 228, 238 }, a = .7 + .3 * math.sin(t / 8) })
+			N.tex('key_enter', x - w - 2, 227)
+		end
+		refresh()
+		if left() then esc(false) snd(motif.option_info.cancel.snd) return false end
+		if done() then
+			if shown < total then t = math.ceil(total / 1.7) + 1
+			else snd(motif.option_info.cursor.done.snd) return true end
+		end
+	end
+end
+
+-- the last picture, for as long as the player likes
+local function still(c)
+	local t = 0
+	resetKey(); esc(false)
+	while true do
+		t = t + 1
+		N.tick()
+		backdrop(c, 0)
+		if t > 90 then N.metal('THE END', W / 2, 224, .9, 240) end
+		refresh()
+		if left() or (t > 30 and done()) then esc(false) return end
+	end
+end
+
+-- the last battle: whose hands are yours
+local function lead(c)
+	local i, t = 1, 0
+	resetKey(); esc(false)
+	while true do
+		t = t + 1
+		N.tick()
+		backdrop(c, 110)
+		N.headline('WHO DO YOU LEAD?', 'Three on three')
+		for k, id in ipairs(c.p1) do
+			local w, h = 116, 158
+			local x, y = W / 2 + (k - 2) * 126 - w / 2, 42
+			local on = k == i
+			N.tex(on and 'bg_p1' or 'bg_off', x, y, w, h)
+			portrait(id, x + 2, y + 18, .93, 1)
+			N.tex(on and 'name_p1' or 'name_off', x, y + h - 17, w, 17)
+			N.say(nameOf(id):upper(), x + w / 2, y + h - 5.2, 9.4, { font = 'title', align = 0, c = on and LIGHT or { 168, 180, 192 }, max = w - 10 })
+			N.frame(x, y, w, h, on and 'p1' or 'off')
+			if on then N.frame(x - 1.4, y - 1.4, w + 2.8, h + 2.8, 'pick', { a = .75 + .25 * math.sin(t / 9) }) end
+		end
+		N.say('The other two fight beside you. ' .. nameOf(c.p2[1]) .. ', ' .. nameOf(c.p2[2]) .. ' and ' .. nameOf(c.p2[3]) .. ' are waiting.', W / 2, 215, 8, { align = 0, max = W - 30 })
+		N.hints({ { 'lr', 'choose' }, { 'ok', 'fight' }, { 'back', 'back' } })
+		refresh()
+		if left() then esc(false) snd(motif.option_info.cancel.snd) return nil end
+		if done() then snd(motif.option_info.cursor.done.snd) return i end
+		local d = getInput(-1, { 'L' }) and -1 or (getInput(-1, { 'R' }) and 1 or 0)
+		if d ~= 0 then i = (i - 1 + d) % #c.p1 + 1 snd(motif.option_info.cursor.move.snd) end
+	end
+end
+
+-- the list of chapters: 0 = the beginning. Returns where to start, or nil to leave
+local function chapters(at)
+	local ROWS, H = 12, 13.6
+	local last = nextChapter()
+	local i, top = at or last, 0
+	if i == 1 and not cleared(1) then i = 0 end
+	resetKey(); esc(false)
+	while true do
+		N.tick()
+		local c = i == 0 and S.prologue[1] or CH[i]
+		backdrop(c, 168)
+		local part = i == 0 and 1 or c.part
+		N.headline('THE STORY', 'Part ' .. ROMAN[part] .. '  ·  ' .. S.parts[part])
+		if i < top then top = i end
+		if i > top + ROWS - 1 then top = i - ROWS + 1 end
+		local px, py, pw, ph = 12, 42, 196, ROWS * H + 13
+		N.panel(px, py, pw, ph, 'cyan', .56)
+		for r = 0, ROWS - 1 do
+			local n = top + r
+			if n <= #CH then
+				local y = py + 6.5 + r * H
+				local open = n <= last
+				local on = n == i
+				if on then N.tex('row', px + 5.5, y + .2, pw - 11, H - .4) end
+				local name = n == 0 and 'From the beginning' or (open and CH[n].title or '. . .')
+				local col = on and N.WHITE or (open and { 220, 230, 238 } or { 112, 128, 142 })
+				if n > 0 then N.say(tostring(n), px + 22, y + H / 2 + 2.6, 7.8, { align = -1, font = 'bold', c = open and (on and N.ICE or { 110, 186, 210 }) or { 90, 104, 118 } }) end
+				N.say(name, px + 28, y + H / 2 + 2.7, 8.4, { c = col, max = pw - 66 })
+				if n > 0 and cleared(n) then N.say('done', px + pw - 12, y + H / 2 + 2.5, 6.8, { align = -1, c = { 130, 220, 156 } }) end
+				if r < ROWS - 1 and not on and n + 1 ~= i then N.tex('rule', px + 9, y + H - 1.5, pw - 18, 3, { a = .5 }) end
+			end
+		end
+		N.veil(px + pw - 4.6, py + 12, 1.1, ph - 24, .6, 40, 70, 90)
+		N.box(px + pw - 4.6, py + 12 + (ph - 24) * top / (#CH + 1), 1.1, (ph - 24) * ROWS / (#CH + 1), N.CYAN[1], N.CYAN[2], N.CYAN[3])
+		local open = i <= last
+		local p = picture(c)
+		local x, y, w, h = 220, 44, 194, 109
+		if p then anim(p, x, y, w / 672) end
+		if not open then N.veil(x, y, w, h, .78) end
+		N.frame(x, y, w, h, 'p1')
+		local m = x + w / 2
+		if i == 0 then
+			N.say('THE INCURSION', m, 172, 11.5, { font = 'title', align = 0, c = { 226, 236, 244 } })
+			N.say('Two ages of the world run into each other.', m, 184, 8, { align = 0, max = w })
+		elseif open then
+			N.say(c.title:upper(), m, 172, 11.5, { font = 'title', align = 0, c = { 226, 236, 244 }, max = w })
+			N.say(c.final and 'Three against three' or (nameOf(c.p1) .. '  against  ' .. nameOf(c.p2)), m, 184, 8.2, { align = 0, max = w })
+			for k, l in ipairs(N.wrap(c.src, w, 7.2)) do N.say(l, m, 196 + (k - 1) * 9, 7.2, { align = 0, c = GOLD }) end
+		else
+			N.say('Not told yet', m, 176, 9, { align = 0, c = N.SOFT })
+		end
+		N.hints({ { 'ud', 'choose' }, { 'ok', 'play from here' }, { 'back', 'leave' } })
+		refresh()
+		if left() then esc(false) snd(motif.option_info.cancel.snd) return nil end
+		if done() then
+			if open then snd(motif.option_info.cursor.done.snd) return i end
+			snd(motif.option_info.cancel.snd)
+		end
+		local d = getInput(-1, { 'U' }) and -1 or (getInput(-1, { 'D' }) and 1 or (getInput(-1, { 'L' }) and -5 or (getInput(-1, { 'R' }) and 5 or 0)))
+		if d ~= 0 then
+			local n = math.max(0, math.min(#CH, i + d))
+			if n == i and math.abs(d) == 1 then n = d < 0 and math.min(last, #CH) or 0 end
+			i = n
+			snd(motif.option_info.cursor.move.snd)
+		end
+	end
+end
+
+-- six on the screen: the same stage with the camera further back, if there is one
+local function wide(def)
+	local w = def:gsub('%.def$', '-final.def')
+	return main.f_fileExists(w) and w or def
+end
+
+local function fight(c, n)
+	local st = stageOf(c)
+	if not c.final then
+		return launchFight{ p1char = { c.p1 }, p2char = { c.p2 }, p1numchars = 1, p2numchars = 1,
+			p1teammode = 'single', p2teammode = 'single', stage = st.def, music = c.music }
+	end
+	local i = lead(c)
+	if not i then return false end
+	local team = { c.p1[i] }
+	for k, id in ipairs(c.p1) do if k ~= i then team[#team + 1] = id end end
+	return launchFight{ p1char = team, p2char = c.p2, p1numchars = 3, p2numchars = 3,
+		p1teammode = 'simul', p2teammode = 'simul', p1rounds = 1, p2rounds = 1, time = -1, stage = wide(st.def), music = c.music }
+end
+
+local function play(from)
+	if from == 0 then
+		for _, c in ipairs(S.prologue) do
+			if card(c, { title = c.title }, c.text, 'Continue') == false then return 1 end
+		end
+		from = 1
+	end
+	for n = from, #CH do
+		local c = CH[n]
+		calm()
+		local head = { title = c.title, over = 'PART ' .. ROMAN[c.part] .. '  ·  ' .. S.parts[c.part]:upper() .. '  ·  ' .. n .. ' / ' .. #CH }
+		if card(c, head, c.text, 'Fight', c.final and {} or { c.p1, c.p2 }) == false then return n end
+		if not fight(c, n) then return n end         -- left the match, or chose not to continue
+		calm()
+		if V and V.chapterCleared then V.chapterCleared(n, c.title, c.id) end
+		if c.after and card(c, head, c.after, 'Continue', { c.p1 }) == false then return math.min(n + 1, #CH) end
+	end
+	for _, c in ipairs(S.epilogue) do
+		if card(c, { title = c.title }, c.text, 'Continue') == false then break end
+		if c.quiet then still(c) end
 	end
 	if V and V.towerConquered then V.towerConquered() end
-	panel('THE TOWER IS YOURS', {
-		'AXIS kneels, and the forked signal goes quiet.',
-		'Every fighter stands in the Vault, their mind their own.',
-		'',
-		'The network will remember who climbed the Tower.',
-		'',
-		'Title earned: TOWER CHAMPION',
-	})
+	return #CH
+end
+
+local function run()
+	if not init() then return end
+	if V and V.load then V.load() end
+	calm()
+	local at = nil
+	while true do
+		local from = chapters(at)
+		if not from then return end
+		at = play(from)
+		calm()
+	end
 end
 
 local ok, err = pcall(run)
-if not ok then print('tower.lua: ' .. tostring(err)) end
-setMatchNo(-1)   -- the story is over (cleared, lost or left): back to the title menu
+if not ok then print('story: ' .. tostring(err)) end
+pcall(playBgm, { source = 'motif.title', interrupt = true })
+setMatchNo(-1)   -- back to the title menu

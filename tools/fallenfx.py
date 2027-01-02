@@ -40,6 +40,9 @@ def _lay(out, im, k=1.0):
     im = im * (k[..., None] if isinstance(k, np.ndarray) else k); out[:] = im + out * (1 - im[..., 3:] / 255)
 
 def _edge(x, y, x0, x1, y0, y1, w): return np.clip(np.minimum(np.minimum(x - x0, x1 - x), np.minimum(y - y0, y1 - y)) / w, 0, 1)
+def _soft(x, y, x0, x1, y0, y1, k=.62, low=.0):
+    """1 in the middle, 0 well before the edge of the picture, round: for wide light and smoke, which would otherwise end in a straight line on the screen."""
+    cy, ry = (y0 + y1) / 2 + low, (y1 - y0) / 2 + abs(low) * .6; return _S((1 - np.hypot((x - (x0 + x1) / 2) / ((x1 - x0) / 2), (y - cy) / ry)) / k)
 def _blur(m, s): return cv2.GaussianBlur(m, (0, 0), s)
 
 def _cracks(H, W, x0, y0, res, cx, cy, count, length, squash, seed, grown):
@@ -253,9 +256,9 @@ def abyss(f, tint=None):
     n = FRAMES["abyss"]; res = 2.4; x0, x1, y0, y1 = -112, 112, -190, 20; cy = -62; x, y, H, W = _grid(x0, x1, y0, y1, res); r = _r(CROWN, tint); out = np.zeros((H, W, 4), np.float32); edge = _edge(x, y, x0, x1, y0, y1 + 6, 9); rad, th = np.hypot(x, y - cy), np.arctan2(y - cy, x); shut = 14.; j = f - shut; rng = np.random.default_rng(501); n1 = _noise(H, W, 14 * res, 502)
     grow = _S((f + 1.2) / 5.) * (1 - _S((f - 10.8) / 3.0)); size = 50 * grow; g = np.hypot(x, (y - 5) * 4.4)
     if j < 0:
-        _over(out, r[0], np.clip(1.15 - g / (30 + 62 * _S(f / 6)), 0, 1) * .85 * edge); _over(out, r[1], np.exp(-(rad / (size * 1.5 + 6)) ** 2) * .9 * edge); _over(out, r[2], np.exp(-(rad / (size * 1.15 + 4)) ** 2) * .75 * edge)
+        _over(out, r[0], np.clip(1.15 - g / (30 + 62 * _S(f / 6)), 0, 1) * .85 * edge); V = _S((1 - rad / 112) / .5); _over(out, r[1], np.exp(-(rad / (size * 1.35 + 6)) ** 2) * .85 * V * edge); _over(out, r[2], np.exp(-(rad / (size * 1.10 + 4)) ** 2) * .75 * V * edge)
         for s in range(5):  # long arms of light and dust, wound tighter towards the middle
-            p = ((th + s * 2 * np.pi / 5 - np.log(np.maximum(rad, 4)) * 2.1 - f * .55 + np.pi) % (2 * np.pi)) - np.pi; arm = np.exp(-((p + .12 * n1) / .30) ** 2) * np.clip((size * 2.1 - rad) / 26, 0, 1) * np.clip((rad - size * .55) / 10, 0, 1); _over(out, r[0], arm * .8 * edge); _over(out, r[4], np.clip(arm * 1.9 - 1.25, 0, 1) * .75 * edge)
+            p = ((th + s * 2 * np.pi / 5 - np.log(np.maximum(rad, 4)) * 2.1 - f * .55 + np.pi) % (2 * np.pi)) - np.pi; arm = np.exp(-((p + .12 * n1) / .30) ** 2) * np.clip((size * 2.1 - rad) / 26, 0, 1) * np.clip((rad - size * .55) / 10, 0, 1); _over(out, r[0], arm * .8 * np.sqrt(V) * edge); _over(out, r[4], np.clip(arm * 1.9 - 1.25, 0, 1) * .75 * edge)
         k = size / 74.
         if k > .03:
             _lay(out, _swirl(H, W, x0, y0, res, (0, cy), k, f / 7.), edge); _over(out, (3, 0, 4), np.clip((size * .42 - rad) / (size * .12 + .5), 0, 1) * edge); _over(out, r[5], np.exp(-((rad - size * .455) / (.8 + size * .018)) ** 2) * (.6 + .3 * np.sin(th * 2 - f)) * edge); _over(out, r[3], np.exp(-((rad - size * 1.12) / (2.2 + size * .05)) ** 2) * .55 * edge)

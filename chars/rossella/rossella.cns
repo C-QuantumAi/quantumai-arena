@@ -1,8 +1,8 @@
 ; Rossella — constants and states (charforge, QuantumAI Arena)
 [Data]
-life = 940
-attack = 102
-defence = 94
+life = 1020
+attack = 108
+defence = 101
 fall.defence_up = 50
 liedown.time = 60
 airjuggle = 15
@@ -16,22 +16,22 @@ FloatPersistIndex = 40
 [Size]
 xscale = 0.222222
 yscale = 0.222222
-ground.back = 10
-ground.front = 12
+ground.back = 12
+ground.front = 14
 air.back = 12
 air.front = 12
-height = 100
+height = 104
 attack.dist = 160
 proj.attack.dist = 90
 proj.doscale = 0
-head.pos = -5, -106
-mid.pos = -5, -50
+head.pos = -5, -110
+mid.pos = -5, -52
 shadowoffset = 0
 draw.offset = 0,0
 
 [Velocity]
-walk.fwd = 3.15
-walk.back = -2.68
+walk.fwd = 3.2
+walk.back = -2.72
 run.fwd = 6.7, 0
 run.back = -6.03, -3.8
 jump.neu = 0, -9.0
@@ -70,11 +70,11 @@ down.bounce.groundlevel = 12
 down.friction.threshold = .05
 
 [Quotes]
-victory1 = "Two knives. One of me. Not enough of you."
-victory2 = "Too slow."
-victory3 = "The ruins taught me better."
-victory4 = "I found this light in the rubble. Finders keepers."
-victory5 = "By the time you saw me, I was a rumor."
+victory1 = "That was the slow song. Do you want to hear the fast one?"
+victory2 = "I did say no weapons on the dance floor. I meant yours."
+victory3 = "Keep the change. I kept the wallet."
+victory4 = "The light is very flattering. Keep it on me."
+victory5 = "I counted cards once. This is easier. You only have two hands."
 
 ;----------------------------------------------------------------------------
 ; Normals — the four-frame rhythm: wind-up, hit frame (Clsn1 from the AIR), recovery
@@ -94,14 +94,14 @@ sprpriority = 2
 type = HitDef
 trigger1 = AnimElem = 3
 attr = S, NA
-damage = 23, 0
+damage = 25, 0
 animtype = Light
 guardflag = MA
 hitflag = MAF
 priority = 3, Hit
 pausetime = 8, 8
 sparkno = 0
-sparkxy = -6, -50
+sparkxy = -6, -52
 hitsound = S5, 0
 guardsound = S6, 0
 ground.type = High
@@ -139,14 +139,14 @@ sprpriority = 2
 type = HitDef
 trigger1 = AnimElem = 3
 attr = S, NA
-damage = 39, 0
+damage = 41, 0
 animtype = Medium
 guardflag = MA
 hitflag = MAF
 priority = 3, Hit
 pausetime = 10, 10
 sparkno = 0
-sparkxy = -6, -50
+sparkxy = -6, -52
 hitsound = S5, 1
 guardsound = S6, 0
 ground.type = High
@@ -184,14 +184,14 @@ sprpriority = 2
 type = HitDef
 trigger1 = AnimElem = 3
 attr = S, NA
-damage = 63, 0
+damage = 67, 0
 animtype = Hard
 guardflag = MA
 hitflag = MAF
 priority = 4, Hit
 pausetime = 15, 14
 sparkno = S3194
-sparkxy = -6, -50
+sparkxy = -6, -52
 hitsound = S5, 2
 guardsound = S6, 0
 ground.type = High
@@ -229,14 +229,14 @@ sprpriority = 2
 type = HitDef
 trigger1 = AnimElem = 3
 attr = S, NA
-damage = 26, 0
+damage = 27, 0
 animtype = Light
 guardflag = MA
 hitflag = MAF
 priority = 3, Hit
 pausetime = 8, 8
 sparkno = 0
-sparkxy = -6, -50
+sparkxy = -6, -52
 hitsound = S5, 0
 guardsound = S6, 0
 ground.type = High
@@ -274,14 +274,14 @@ sprpriority = 2
 type = HitDef
 trigger1 = AnimElem = 3
 attr = S, NA
-damage = 41, 0
+damage = 43, 0
 animtype = Medium
 guardflag = MA
 hitflag = MAF
 priority = 3, Hit
 pausetime = 10, 10
 sparkno = 0
-sparkxy = -6, -50
+sparkxy = -6, -52
 hitsound = S5, 1
 guardsound = S6, 0
 ground.type = High
@@ -319,14 +319,14 @@ sprpriority = 2
 type = HitDef
 trigger1 = AnimElem = 3
 attr = S, NA
-damage = 67, 0
+damage = 71, 0
 animtype = Hard
 guardflag = MA
 hitflag = MAF
 priority = 4, Hit
 pausetime = 15, 14
 sparkno = S3194
-sparkxy = -6, -50
+sparkxy = -6, -52
 hitsound = S5, 2
 guardsound = S6, 0
 ground.type = High
@@ -335,8 +335,7 @@ ground.hittime = 17
 ground.velocity = -4
 air.velocity = -3,-6
 air.hittime = 15
-fall = 1
-fall.recover = 1
+
 
 [State 250, snd]
 type = PlaySnd
@@ -365,14 +364,14 @@ sprpriority = 2
 type = HitDef
 trigger1 = AnimElem = 2
 attr = C, NA
-damage = 20, 0
+damage = 22, 0
 animtype = Light
 guardflag = MA
 hitflag = MAF
 priority = 3, Hit
 pausetime = 8, 8
 sparkno = 0
-sparkxy = -6, -50
+sparkxy = -6, -52
 hitsound = S5, 0
 guardsound = S6, 0
 ground.type = High
@@ -410,14 +409,14 @@ sprpriority = 2
 type = HitDef
 trigger1 = AnimElem = 2
 attr = C, NA
-damage = 35, 0
+damage = 37, 0
 animtype = Medium
 guardflag = MA
 hitflag = MAF
 priority = 3, Hit
 pausetime = 8, 8
 sparkno = 0
-sparkxy = -6, -50
+sparkxy = -6, -52
 hitsound = S5, 1
 guardsound = S6, 0
 ground.type = High
@@ -455,14 +454,14 @@ sprpriority = 2
 type = HitDef
 trigger1 = AnimElem = 2
 attr = C, NA
-damage = 59, 0
+damage = 63, 0
 animtype = Hard
 guardflag = MA
 hitflag = MAF
 priority = 4, Hit
 pausetime = 14, 13
 sparkno = S3194
-sparkxy = -6, -50
+sparkxy = -6, -52
 hitsound = S5, 2
 guardsound = S6, 0
 ground.type = High
@@ -502,14 +501,14 @@ sprpriority = 2
 type = HitDef
 trigger1 = AnimElem = 2
 attr = C, NA
-damage = 18, 0
+damage = 19, 0
 animtype = Light
 guardflag = L
 hitflag = MAF
 priority = 3, Hit
 pausetime = 8, 8
 sparkno = 0
-sparkxy = -6, -50
+sparkxy = -6, -52
 hitsound = S5, 0
 guardsound = S6, 0
 ground.type = Low
@@ -547,14 +546,14 @@ sprpriority = 2
 type = HitDef
 trigger1 = AnimElem = 2
 attr = C, NA
-damage = 35, 0
+damage = 37, 0
 animtype = Medium
 guardflag = L
 hitflag = MAF
 priority = 3, Hit
 pausetime = 8, 8
 sparkno = 0
-sparkxy = -6, -50
+sparkxy = -6, -52
 hitsound = S5, 1
 guardsound = S6, 0
 ground.type = Low
@@ -592,14 +591,14 @@ sprpriority = 2
 type = HitDef
 trigger1 = AnimElem = 2
 attr = C, NA
-damage = 57, 0
+damage = 60, 0
 animtype = Hard
 guardflag = L
 hitflag = MAF
 priority = 4, Hit
 pausetime = 11, 10
 sparkno = S3194
-sparkxy = -6, -50
+sparkxy = -6, -52
 hitsound = S5, 2
 guardsound = S6, 0
 ground.type = Trip
@@ -638,14 +637,14 @@ sprpriority = 2
 type = HitDef
 trigger1 = AnimElem = 2
 attr = A, NA
-damage = 27, 0
+damage = 28, 0
 animtype = Light
 guardflag = HA
 hitflag = MAF
 priority = 3, Hit
 pausetime = 8, 8
 sparkno = 0
-sparkxy = -6, -50
+sparkxy = -6, -52
 hitsound = S5, 0
 guardsound = S6, 0
 ground.type = High
@@ -683,14 +682,14 @@ sprpriority = 2
 type = HitDef
 trigger1 = AnimElem = 2
 attr = A, NA
-damage = 47, 0
+damage = 50, 0
 animtype = Hard
 guardflag = HA
 hitflag = MAF
 priority = 3, Hit
 pausetime = 11, 10
 sparkno = S3194
-sparkxy = -6, -50
+sparkxy = -6, -52
 hitsound = S5, 2
 guardsound = S6, 0
 ground.type = High
@@ -729,14 +728,14 @@ sprpriority = 2
 type = HitDef
 trigger1 = AnimElem = 2
 attr = A, NA
-damage = 35, 0
+damage = 37, 0
 animtype = Medium
 guardflag = HA
 hitflag = MAF
 priority = 3, Hit
 pausetime = 8, 8
 sparkno = 0
-sparkxy = -6, -50
+sparkxy = -6, -52
 hitsound = S5, 1
 guardsound = S6, 0
 ground.type = High
@@ -774,14 +773,14 @@ sprpriority = 2
 type = HitDef
 trigger1 = AnimElem = 2
 attr = A, NA
-damage = 49, 0
+damage = 52, 0
 animtype = Hard
 guardflag = HA
 hitflag = MAF
 priority = 3, Hit
 pausetime = 11, 10
 sparkno = S3194
-sparkxy = -6, -50
+sparkxy = -6, -52
 hitsound = S5, 2
 guardsound = S6, 0
 ground.type = High
@@ -820,14 +819,14 @@ sprpriority = 2
 type = HitDef
 trigger1 = AnimElem = 3
 attr = S, NA
-damage = 45, 0
+damage = 48, 0
 animtype = Medium
 guardflag = HA
 hitflag = MAF
 priority = 4, Hit
 pausetime = 11, 11
 sparkno = 0
-sparkxy = -6, -50
+sparkxy = -6, -52
 hitsound = S5, 1
 guardsound = S6, 0
 ground.type = High
@@ -865,14 +864,14 @@ sprpriority = 2
 type = HitDef
 trigger1 = AnimElem = 3
 attr = S, NA
-damage = 65, 0
+damage = 69, 0
 animtype = Hard
 guardflag = MA
 hitflag = MAF
 priority = 5, Hit
 pausetime = 15, 14
 sparkno = S3194
-sparkxy = -6, -50
+sparkxy = -6, -52
 hitsound = S5, 2
 guardsound = S6, 0
 ground.type = High
@@ -978,7 +977,7 @@ value = 5030
 [State 821, dmg]
 type = LifeAdd
 trigger1 = Time = 0
-value = -92
+value = -97
 kill = 1
 
 [State 821, fly]
@@ -993,7 +992,7 @@ trigger1 = Time = 1
 value = 5050
 
 
-; ── Special 1: Rising Edge (rising attack) ────────────────────────────
+; ── Special 1: Curtain Up (rising attack) ────────────────────────────
 [Statedef 1000]
 type = S
 movetype = A
@@ -1031,8 +1030,8 @@ unhittable = 0
 type = PalFX
 trigger1 = Time = 0 && var(24) = 1
 time = 18
-add = 60, 100, 127
-sinadd = 40, 66, 85, 6
+add = 46, 70, 127
+sinadd = 30, 46, 85, 6
 trans = none
 
 [State 1000, EX burst]
@@ -1040,7 +1039,7 @@ type = Explod
 trigger1 = Time = 0 && var(24) = 1
 anim = 3192
 postype = p1
-pos = 0, -50
+pos = 0, -52
 sprpriority = 6
 ownpal = 1
 scale = 1.4, 1.4
@@ -1073,7 +1072,7 @@ x = 6
 type = VelSet
 trigger1 = AnimElem = 2
 x = 2.2
-y = -6.5
+y = -5.5
 
 [State 1000, grav]
 type = VelAdd
@@ -1084,14 +1083,14 @@ y = .4
 type = HitDef
 trigger1 = AnimElem = 2
 attr = S, SA
-damage = 71, 8
+damage = 76, 8
 animtype = Hard
 guardflag = MA
 hitflag = MAF
 priority = 5, Hit
 pausetime = 13, 12
 sparkno = S3194
-sparkxy = -6, -90
+sparkxy = -6, -94
 hitsound = S5, 2
 guardsound = S6, 0
 ground.type = High
@@ -1109,7 +1108,7 @@ trigger1 = Pos y >= 0 && Vel y > 0
 value = 1005
 
 
-; ── Special 2: Ruin Step ────────────────────────────────────────────
+; ── Special 2: Three Steps Closer ────────────────────────────────────────────
 [Statedef 1100]
 type = S
 movetype = A
@@ -1147,8 +1146,8 @@ unhittable = 0
 type = PalFX
 trigger1 = Time = 0 && var(24) = 1
 time = 18
-add = 60, 100, 127
-sinadd = 40, 66, 85, 6
+add = 46, 70, 127
+sinadd = 30, 46, 85, 6
 trans = none
 
 [State 1100, EX burst]
@@ -1156,7 +1155,7 @@ type = Explod
 trigger1 = Time = 0 && var(24) = 1
 anim = 3192
 postype = p1
-pos = 0, -50
+pos = 0, -52
 sprpriority = 6
 ownpal = 1
 scale = 1.4, 1.4
@@ -1187,7 +1186,7 @@ time = 22
 length = 8
 timegap = 2
 framegap = 2
-paladd = 40, 66, 85
+paladd = 30, 46, 85
 palmul = .55, .55, .7
 trans = add
 
@@ -1205,14 +1204,14 @@ x = 0
 type = HitDef
 trigger1 = AnimElem = 2
 attr = S, SA
-damage = 49, 0
+damage = 52, 0
 animtype = Medium
 guardflag = MA
 hitflag = MAF
 priority = 5, Hit
 pausetime = 9, 9
 sparkno = 1
-sparkxy = -6, -50
+sparkxy = -6, -52
 hitsound = S5, 2
 guardsound = S6, 0
 ground.type = High
@@ -1228,14 +1227,14 @@ air.hittime = 18
 type = HitDef
 trigger1 = AnimElem = 3
 attr = S, SA
-damage = 29, 0
+damage = 30, 0
 animtype = Light
 guardflag = MA
 hitflag = MAF
 priority = 5, Hit
 pausetime = 7, 7
 sparkno = 1
-sparkxy = -6, -50
+sparkxy = -6, -52
 hitsound = S5, 1
 guardsound = S6, 0
 ground.type = High
@@ -1250,14 +1249,14 @@ air.hittime = 15
 type = HitDef
 trigger1 = AnimElem = 4
 attr = S, SA
-damage = 53, 0
+damage = 56, 0
 animtype = Hard
 guardflag = MA
 hitflag = MAF
 priority = 5, Hit
 pausetime = 13, 12
 sparkno = S3194
-sparkxy = -6, -50
+sparkxy = -6, -52
 hitsound = S5, 2
 guardsound = S6, 0
 ground.type = High
@@ -1301,7 +1300,7 @@ value = 0
 ctrl = 1
 
 
-; ── Special 4: Sidearm (rifle: a 3-round burst) ─────────────────────
+; ── Special 4: One for Each of You (pistol: two aimed shots) ─────────────────────
 [Statedef 1300]
 type = S
 movetype = A
@@ -1339,8 +1338,8 @@ unhittable = 0
 type = PalFX
 trigger1 = Time = 0 && var(24) = 1
 time = 18
-add = 60, 100, 127
-sinadd = 40, 66, 85, 6
+add = 46, 70, 127
+sinadd = 30, 46, 85, 6
 trans = none
 
 [State 1300, EX burst]
@@ -1348,7 +1347,7 @@ type = Explod
 trigger1 = Time = 0 && var(24) = 1
 anim = 3192
 postype = p1
-pos = 0, -50
+pos = 0, -52
 sprpriority = 6
 ownpal = 1
 scale = 1.4, 1.4
@@ -1374,135 +1373,107 @@ endlag = .2
 
 [State 1300, shot 1]
 type = Projectile
-trigger1 = AnimElemTime(3) = 0
+trigger1 = AnimElem = 3
 projid = 1300
 projanim = 1360
 projhitanim = ifelse(map(arena_skin) = 2, 3301, ifelse(map(arena_skin) = 1, 3321, 3192))
 projremanim = ifelse(map(arena_skin) = 2, 3301, ifelse(map(arena_skin) = 1, 3321, 3192))
 projpriority = 1
-offset = ifelse(NumEnemy > 0 && P2Dist X > 0 && P2Dist X < 47, P2Dist X, 47), -88
-velocity = 16, 0
+projangle = 0
+offset = ifelse(NumEnemy > 0 && P2Dist X > 0 && P2Dist X < 39, P2Dist X, 39), -93
+velocity = 15, 0
 projremovetime = 60
 attr = S, SP
-damage = 27, 3
-animtype = Light
+damage = 39, 3
+animtype = Medium
 guardflag = MA
 hitflag = MAF
 priority = 4, Hit
-pausetime = 0, 5
+pausetime = 0, 9
 sparkno = S3194
 sparkxy = 0, 0
 hitsound = S5, 1
 guardsound = S6, 0
 ground.type = High
-ground.hittime = 10
-ground.velocity = -2
-air.velocity = -2, -3
-air.fall = 0
+ground.hittime = 15
+ground.velocity = -4
+air.velocity = -3, -3.5
+air.fall = 1
 projshadow = 0
 
 [State 1300, flash 1]
 type = Explod
-trigger1 = AnimElemTime(3) = 0
+trigger1 = AnimElem = 3
 anim = 1361
 postype = p1
-pos = 47, -88
+pos = 39, -93
+angle = 0
 sprpriority = 6
 ontop = 1
+ownpal = 1
 removetime = 6
+
+[State 1300, report 1]
+type = PlaySnd
+trigger1 = AnimElem = 3
+value = S5, 1
 
 [State 1300, kick 1]
 type = PosAdd
-trigger1 = AnimElemTime(3) = 0
-x = -1
+trigger1 = AnimElem = 3
+x = -1.5
 
 [State 1300, shot 2]
 type = Projectile
-trigger1 = AnimElemTime(3) = 5
+trigger1 = AnimElem = 5
 projid = 1300
 projanim = 1360
 projhitanim = ifelse(map(arena_skin) = 2, 3301, ifelse(map(arena_skin) = 1, 3321, 3192))
 projremanim = ifelse(map(arena_skin) = 2, 3301, ifelse(map(arena_skin) = 1, 3321, 3192))
 projpriority = 1
-offset = ifelse(NumEnemy > 0 && P2Dist X > 0 && P2Dist X < 47, P2Dist X, 47), -88
-velocity = 16, 0
+projangle = 0
+offset = ifelse(NumEnemy > 0 && P2Dist X > 0 && P2Dist X < 43, P2Dist X, 43), -94
+velocity = 15, 0
 projremovetime = 60
 attr = S, SP
-damage = 27, 3
-animtype = Light
+damage = 45, 3
+animtype = Medium
 guardflag = MA
 hitflag = MAF
 priority = 4, Hit
-pausetime = 0, 5
+pausetime = 0, 9
 sparkno = S3194
 sparkxy = 0, 0
 hitsound = S5, 1
 guardsound = S6, 0
 ground.type = High
-ground.hittime = 10
-ground.velocity = -2
-air.velocity = -2, -3
-air.fall = 0
+ground.hittime = 15
+ground.velocity = -4
+air.velocity = -3, -3.5
+air.fall = 1
 projshadow = 0
 
 [State 1300, flash 2]
 type = Explod
-trigger1 = AnimElemTime(3) = 5
+trigger1 = AnimElem = 5
 anim = 1361
 postype = p1
-pos = 47, -88
+pos = 43, -94
+angle = 0
 sprpriority = 6
 ontop = 1
+ownpal = 1
 removetime = 6
+
+[State 1300, report 2]
+type = PlaySnd
+trigger1 = AnimElem = 5
+value = S5, 1
 
 [State 1300, kick 2]
 type = PosAdd
-trigger1 = AnimElemTime(3) = 5
-x = -1
-
-[State 1300, shot 3]
-type = Projectile
-trigger1 = AnimElemTime(3) = 10
-projid = 1300
-projanim = 1360
-projhitanim = ifelse(map(arena_skin) = 2, 3301, ifelse(map(arena_skin) = 1, 3321, 3192))
-projremanim = ifelse(map(arena_skin) = 2, 3301, ifelse(map(arena_skin) = 1, 3321, 3192))
-projpriority = 1
-offset = ifelse(NumEnemy > 0 && P2Dist X > 0 && P2Dist X < 47, P2Dist X, 47), -88
-velocity = 16, 0
-projremovetime = 60
-attr = S, SP
-damage = 27, 3
-animtype = Light
-guardflag = MA
-hitflag = MAF
-priority = 4, Hit
-pausetime = 0, 5
-sparkno = S3194
-sparkxy = 0, 0
-hitsound = S5, 1
-guardsound = S6, 0
-ground.type = High
-ground.hittime = 10
-ground.velocity = -2
-air.velocity = -2, -3
-air.fall = 1
-projshadow = 0
-
-[State 1300, flash 3]
-type = Explod
-trigger1 = AnimElemTime(3) = 10
-anim = 1361
-postype = p1
-pos = 47, -88
-sprpriority = 6
-ontop = 1
-removetime = 6
-
-[State 1300, kick 3]
-type = PosAdd
-trigger1 = AnimElemTime(3) = 10
-x = -1
+trigger1 = AnimElem = 5
+x = -1.5
 
 [State 1300, end]
 type = ChangeState
@@ -1511,11 +1482,173 @@ value = 0
 ctrl = 1
 
 
-; ── Special 3: Spark Slide (low slide, goes under projectiles) ─────────
+; ── Special 4 in the air: straight ahead ─────────────────────
+[Statedef 1370]
+type = A
+movetype = A
+physics = A
+juggle = 3
+ctrl = 0
+anim = 1370
+poweradd = 30
+sprpriority = 2
+
+[State 1370, once a jump]
+type = VarSet
+trigger1 = Time = 0
+var(33) = 1
+
+[State 1370, hangs]
+type = VelSet
+trigger1 = Time = 0
+x = Vel X * .55
+y = -1.7
+
+[State 1370, shot 1]
+type = Projectile
+trigger1 = AnimElem = 2
+projid = 1370
+projanim = 1360
+projhitanim = ifelse(map(arena_skin) = 2, 3301, ifelse(map(arena_skin) = 1, 3321, 3192))
+projremanim = ifelse(map(arena_skin) = 2, 3301, ifelse(map(arena_skin) = 1, 3321, 3192))
+projpriority = 1
+projangle = 0
+offset = ifelse(NumEnemy > 0 && P2Dist X > 0 && P2Dist X < 51, P2Dist X, 51), -91
+velocity = 14, 0
+projremovetime = 60
+attr = A, SP
+damage = 48, 3
+animtype = Medium
+guardflag = MA
+hitflag = MAF
+priority = 4, Hit
+pausetime = 0, 9
+sparkno = S3194
+sparkxy = 0, 0
+hitsound = S5, 1
+guardsound = S6, 0
+ground.type = High
+ground.hittime = 15
+ground.velocity = -4
+air.velocity = -3, -3.5
+air.fall = 1
+projshadow = 0
+
+[State 1370, flash 1]
+type = Explod
+trigger1 = AnimElem = 2
+anim = 1361
+postype = p1
+pos = 51, -91
+angle = 0
+sprpriority = 6
+ontop = 1
+ownpal = 1
+removetime = 6
+
+[State 1370, report 1]
+type = PlaySnd
+trigger1 = AnimElem = 2
+value = S5, 1
+
+[State 1370, kick 1]
+type = VelAdd
+trigger1 = AnimElem = 2
+x = -1.1
+
+[State 1370, end]
+type = ChangeState
+trigger1 = AnimElem = 4
+value = 50
+ctrl = 1
+
+
+; ── Special 4 in the air: down at an angle ─────────────────────
+[Statedef 1375]
+type = A
+movetype = A
+physics = A
+juggle = 3
+ctrl = 0
+anim = 1375
+poweradd = 30
+sprpriority = 2
+
+[State 1375, once a jump]
+type = VarSet
+trigger1 = Time = 0
+var(33) = 1
+
+[State 1375, hangs]
+type = VelSet
+trigger1 = Time = 0
+x = Vel X * .55
+y = -1.7
+
+[State 1375, shot 1]
+type = Projectile
+trigger1 = AnimElem = 2
+projid = 1375
+projanim = 1360
+projhitanim = ifelse(map(arena_skin) = 2, 3301, ifelse(map(arena_skin) = 1, 3321, 3192))
+projremanim = ifelse(map(arena_skin) = 2, 3301, ifelse(map(arena_skin) = 1, 3321, 3192))
+projpriority = 1
+projangle = -27
+offset = ifelse(NumEnemy > 0 && P2Dist X > 0 && P2Dist X < 53, P2Dist X, 53), -62
+velocity = 10.5, 5.4
+projremovetime = 60
+attr = A, SP
+damage = 48, 3
+animtype = Medium
+guardflag = MA
+hitflag = MAF
+priority = 4, Hit
+pausetime = 0, 9
+sparkno = S3194
+sparkxy = 0, 0
+hitsound = S5, 1
+guardsound = S6, 0
+ground.type = High
+ground.hittime = 15
+ground.velocity = -4
+air.velocity = -3, -3.5
+air.fall = 1
+projshadow = 0
+
+[State 1375, flash 1]
+type = Explod
+trigger1 = AnimElem = 2
+anim = 1361
+postype = p1
+pos = 53, -62
+angle = -27
+sprpriority = 6
+ontop = 1
+ownpal = 1
+removetime = 6
+
+[State 1375, report 1]
+type = PlaySnd
+trigger1 = AnimElem = 2
+value = S5, 1
+
+[State 1375, kick 1]
+type = VelAdd
+trigger1 = AnimElem = 2
+x = -1.1
+
+[State 1375, end]
+type = ChangeState
+trigger1 = AnimElem = 4
+value = 50
+ctrl = 1
+
+
+; ── Special 3: Under the Table (one shot from one knee: has to be blocked low) ─────────────────────────
 [Statedef 1200]
 type = C
 movetype = A
-physics = N
+physics = C
 juggle = 3
 velset = 0,0
 ctrl = 0
@@ -1549,8 +1682,8 @@ unhittable = 0
 type = PalFX
 trigger1 = Time = 0 && var(24) = 1
 time = 18
-add = 60, 100, 127
-sinadd = 40, 66, 85, 6
+add = 46, 70, 127
+sinadd = 30, 46, 85, 6
 trans = none
 
 [State 1200, EX burst]
@@ -1558,7 +1691,7 @@ type = Explod
 trigger1 = Time = 0 && var(24) = 1
 anim = 3192
 postype = p1
-pos = 0, -50
+pos = 0, -52
 sprpriority = 6
 ownpal = 1
 scale = 1.4, 1.4
@@ -1582,60 +1715,57 @@ time = 14
 lag = .3
 endlag = .2
 
-[State 1200, afterimage]
-type = AfterImage
-trigger1 = Time = 0
-time = 24
-length = 8
-timegap = 2
-framegap = 2
-paladd = 40, 66, 85
-palmul = .55, .55, .7
-trans = add
-
-[State 1200, under]
-type = NotHitBy
-trigger1 = AnimElemTime(3) < 0
-value = , AP
-time = 1
-
-[State 1200, go]
-type = VelSet
-trigger1 = AnimElem = 2
-x = 6.5
-
-[State 1200, slow]
-type = VelMul
-trigger1 = AnimElemTime(2) > 0
-x = .92
-
-[State 1200, stop]
-type = VelSet
+[State 1200, shot 1]
+type = Projectile
 trigger1 = AnimElem = 3
-x = 0
-
-[State 1200, hit]
-type = HitDef
-trigger1 = AnimElem = 2
-attr = C, SA
-damage = 59, 0
+projid = 1200
+projanim = 1360
+projhitanim = ifelse(map(arena_skin) = 2, 3301, ifelse(map(arena_skin) = 1, 3321, 3192))
+projremanim = ifelse(map(arena_skin) = 2, 3301, ifelse(map(arena_skin) = 1, 3321, 3192))
+projpriority = 1
+projangle = 0
+offset = ifelse(NumEnemy > 0 && P2Dist X > 0 && P2Dist X < 46, P2Dist X, 46), -66
+velocity = 13, 0
+projremovetime = 60
+attr = C, SP
+damage = 50, 3
 animtype = Medium
 guardflag = L
 hitflag = MAF
-priority = 5, Hit
-pausetime = 9, 9
-sparkno = 1
-sparkxy = -6, -12
+priority = 4, Hit
+pausetime = 0, 9
+sparkno = S3194
+sparkxy = 0, 0
 hitsound = S5, 1
 guardsound = S6, 0
-ground.type = Trip
-ground.slidetime = 10
-ground.hittime = 16
-ground.velocity = -2,-3
-air.velocity = -2,-4
-air.hittime = 20
-fall = 1
-fall.recover = 0
+ground.type = Low
+ground.hittime = 15
+ground.velocity = -4
+air.velocity = -3, -3.5
+air.fall = 1
+projshadow = 0
+
+[State 1200, flash 1]
+type = Explod
+trigger1 = AnimElem = 3
+anim = 1361
+postype = p1
+pos = 46, -66
+angle = 0
+sprpriority = 6
+ontop = 1
+ownpal = 1
+removetime = 6
+
+[State 1200, report 1]
+type = PlaySnd
+trigger1 = AnimElem = 3
+value = S5, 1
+
+[State 1200, kick 1]
+type = PosAdd
+trigger1 = AnimElem = 3
+x = -2
 
 [State 1200, end]
 type = ChangeState
@@ -1644,7 +1774,7 @@ value = 11
 ctrl = 1
 
 
-; ── Finisher: Last Light (3000 power) ────────────────────────────────
+; ── Finisher: The Last Dance (3000 power) ────────────────────────────────
 [Statedef 3100]
 type = S
 movetype = A
@@ -1677,7 +1807,7 @@ time = 60
 anim = -1
 sound = S20, 0
 movetime = 12
-pos = 20, -90
+pos = 20, -94
 darken = 1
 p2defmul = 1
 poweradd = 0
@@ -1686,7 +1816,7 @@ unhittable = 1
 [State 3100, banner]
 type = Explod
 trigger1 = Time = 0
-anim = ifelse(map(arena_skin) = [1, 2], 3219, 3189)
+anim = 3189
 postype = left
 pos = 160, 96
 bindtime = -1
@@ -1707,7 +1837,7 @@ add = 96, 96, 96
 type = Explod
 trigger1 = Time = 0
 anim = 3192
-pos = 0, -50
+pos = 0, -52
 postype = p1
 supermovetime = 60
 sprpriority = 4
@@ -1727,14 +1857,14 @@ x = 0
 type = HitDef
 trigger1 = AnimElem = 3
 attr = S, HA
-damage = 31, 10
+damage = 32, 10
 animtype = Hard
 guardflag = MA
 hitflag = MAF
 priority = 7, Hit
 pausetime = 13, 12
 sparkno = S3194
-sparkxy = -6, -50
+sparkxy = -6, -52
 hitsound = S5, 2
 guardsound = S6, 0
 ground.type = High
@@ -1773,7 +1903,7 @@ time = 140
 length = 8
 timegap = 2
 framegap = 2
-paladd = 40, 66, 85
+paladd = 30, 46, 85
 palmul = .55, .55, .7
 trans = add
 
@@ -1793,14 +1923,14 @@ pos = 28, 0
 type = HitDef
 trigger1 = AnimElem = 1
 attr = S, HA
-damage = 20, 0
+damage = 22, 0
 animtype = Medium
 guardflag =
 hitflag = MAF
 priority = 7, Hit
 pausetime = 3, 3
 sparkno = 2
-sparkxy = -4, -58
+sparkxy = -4, -60
 hitsound = S5, 1
 p2stateno = 3150
 ground.type = High
@@ -1817,14 +1947,14 @@ ampl = 2
 type = HitDef
 trigger1 = AnimElem = 2
 attr = S, HA
-damage = 20, 0
+damage = 22, 0
 animtype = Hard
 guardflag =
 hitflag = MAF
 priority = 7, Hit
 pausetime = 6, 5
 sparkno = S3194
-sparkxy = -4, -66
+sparkxy = -4, -68
 hitsound = S5, 2
 p2stateno = 3150
 ground.type = High
@@ -1841,14 +1971,14 @@ ampl = 2
 type = HitDef
 trigger1 = AnimElem = 3
 attr = S, HA
-damage = 20, 0
+damage = 22, 0
 animtype = Medium
 guardflag =
 hitflag = MAF
 priority = 7, Hit
 pausetime = 3, 3
 sparkno = 2
-sparkxy = -4, -74
+sparkxy = -4, -76
 hitsound = S5, 0
 p2stateno = 3150
 ground.type = High
@@ -1865,14 +1995,14 @@ ampl = 2
 type = HitDef
 trigger1 = AnimElem = 4
 attr = S, HA
-damage = 20, 0
+damage = 22, 0
 animtype = Hard
 guardflag =
 hitflag = MAF
 priority = 7, Hit
 pausetime = 6, 5
 sparkno = S3194
-sparkxy = -4, -50
+sparkxy = -4, -52
 hitsound = S5, 1
 p2stateno = 3150
 ground.type = High
@@ -1889,14 +2019,14 @@ ampl = 2
 type = HitDef
 trigger1 = AnimElem = 5
 attr = S, HA
-damage = 20, 0
+damage = 22, 0
 animtype = Medium
 guardflag =
 hitflag = MAF
 priority = 7, Hit
 pausetime = 3, 3
 sparkno = 2
-sparkxy = -4, -58
+sparkxy = -4, -60
 hitsound = S5, 2
 p2stateno = 3150
 ground.type = High
@@ -1913,14 +2043,14 @@ ampl = 2
 type = HitDef
 trigger1 = AnimElem = 6
 attr = S, HA
-damage = 20, 0
+damage = 22, 0
 animtype = Hard
 guardflag =
 hitflag = MAF
 priority = 7, Hit
 pausetime = 6, 5
 sparkno = S3194
-sparkxy = -4, -66
+sparkxy = -4, -68
 hitsound = S5, 0
 p2stateno = 3150
 ground.type = High
@@ -1937,14 +2067,14 @@ ampl = 2
 type = HitDef
 trigger1 = AnimElem = 7
 attr = S, HA
-damage = 20, 0
+damage = 22, 0
 animtype = Medium
 guardflag =
 hitflag = MAF
 priority = 7, Hit
 pausetime = 3, 3
 sparkno = 2
-sparkxy = -4, -74
+sparkxy = -4, -76
 hitsound = S5, 1
 p2stateno = 3150
 ground.type = High
@@ -1961,14 +2091,14 @@ ampl = 2
 type = HitDef
 trigger1 = AnimElem = 8
 attr = S, HA
-damage = 20, 0
+damage = 22, 0
 animtype = Hard
 guardflag =
 hitflag = MAF
 priority = 7, Hit
 pausetime = 6, 5
 sparkno = S3194
-sparkxy = -4, -50
+sparkxy = -4, -52
 hitsound = S5, 2
 p2stateno = 3150
 ground.type = High
@@ -1990,7 +2120,7 @@ value = 3160
 [State 3110, launch dmg]
 type = TargetLifeAdd
 trigger1 = AnimElem = 10
-value = -41
+value = -43
 kill = 0
 
 [State 3110, rise]
@@ -2013,7 +2143,7 @@ y = 7
 [State 3110, final]
 type = TargetLifeAdd
 trigger1 = AnimElem = 12
-value = -153
+value = -162
 kill = 1
 
 [State 3110, spike]
@@ -2094,98 +2224,166 @@ value = 3120
 [State 3110, cut 1]
 type = Explod
 trigger1 = AnimElem = 1
-anim = 3194
+anim = 3200
 postype = p2
-pos = 10, -58
+pos = 0, -61
 sprpriority = 6
 ownpal = 1
-scale = 1.3, .5
-[State 3110, cut 2]
+facing = 1
+scale = 0.92, 0.92
+[State 3110, cut 3]
+type = Explod
+trigger1 = AnimElem = 3
+anim = 3200
+postype = p2
+pos = 0, -52
+sprpriority = 6
+ownpal = 1
+facing = 1
+scale = 0.80, 0.80
+[State 3110, cut 4]
+type = Explod
+trigger1 = AnimElem = 4
+anim = 3200
+postype = p2
+pos = 0, -61
+sprpriority = 6
+ownpal = 1
+facing = -1
+scale = 0.92, 0.92
+[State 3110, cut 6]
+type = Explod
+trigger1 = AnimElem = 6
+anim = 3200
+postype = p2
+pos = 0, -52
+sprpriority = 6
+ownpal = 1
+facing = -1
+scale = 0.80, 0.80
+[State 3110, cut 7]
+type = Explod
+trigger1 = AnimElem = 7
+anim = 3200
+postype = p2
+pos = 0, -61
+sprpriority = 6
+ownpal = 1
+facing = 1
+scale = 0.92, 0.92
+[State 3110, flash 2]
+type = Explod
+trigger1 = AnimElem = 2
+anim = 1361
+postype = p1
+pos = 43, -94
+sprpriority = 6
+ownpal = 1
+removetime = 6
+ontop = 1
+[State 3110, burst 2]
 type = Explod
 trigger1 = AnimElem = 2
 anim = 3194
 postype = p2
-pos = -10, -66
+pos = 0, -66
 sprpriority = 6
 ownpal = 1
-scale = 1.3, .5
-[State 3110, cut 3]
+scale = 1.3, 1.3
+[State 3110, shot sound 2]
+type = PlaySnd
+trigger1 = AnimElem = 2
+value = S5, 1
+[State 3110, flash 5]
 type = Explod
-trigger1 = AnimElem = 3
-anim = 3194
-postype = p2
-pos = 10, -74
+trigger1 = AnimElem = 5
+anim = 1361
+postype = p1
+pos = 39, -93
 sprpriority = 6
 ownpal = 1
-scale = 1.3, .5
-[State 3110, cut 4]
-type = Explod
-trigger1 = AnimElem = 4
-anim = 3194
-postype = p2
-pos = -10, -50
-sprpriority = 6
-ownpal = 1
-scale = 1.3, .5
-[State 3110, cut 5]
+removetime = 6
+ontop = 1
+[State 3110, burst 5]
 type = Explod
 trigger1 = AnimElem = 5
 anim = 3194
 postype = p2
-pos = 10, -58
+pos = 0, -66
 sprpriority = 6
 ownpal = 1
-scale = 1.3, .5
-[State 3110, cut 6]
+scale = 1.3, 1.3
+[State 3110, shot sound 5]
+type = PlaySnd
+trigger1 = AnimElem = 5
+value = S5, 1
+[State 3110, flash 8]
 type = Explod
-trigger1 = AnimElem = 6
-anim = 3194
-postype = p2
-pos = -10, -66
+trigger1 = AnimElem = 8
+anim = 1361
+postype = p1
+pos = 64, -80
 sprpriority = 6
 ownpal = 1
-scale = 1.3, .5
-[State 3110, cut 7]
-type = Explod
-trigger1 = AnimElem = 7
-anim = 3194
-postype = p2
-pos = 10, -74
-sprpriority = 6
-ownpal = 1
-scale = 1.3, .5
-[State 3110, cut 8]
+removetime = 6
+ontop = 1
+[State 3110, burst 8]
 type = Explod
 trigger1 = AnimElem = 8
 anim = 3194
 postype = p2
-pos = -10, -50
+pos = 0, -66
 sprpriority = 6
 ownpal = 1
-scale = 1.3, .5
-[State 3110, cross]
+scale = 1.3, 1.3
+[State 3110, shot sound 8]
+type = PlaySnd
+trigger1 = AnimElem = 8
+value = S5, 1
+[State 3110, the volley]
+type = Explod
+trigger1 = AnimElem = 9
+anim = 3440
+postype = p2
+pos = 0, 0 - ifelse(NumTarget > 0, (Target, Pos Y), 0) * .8
+sprpriority = 6
+ownpal = 1
+scale = 1.1, 1.1
+removetime = -2
+ignorehitpause = 0
+[State 3110, ground]
 type = Explod
 trigger1 = AnimElem = 12
-anim = 3200
-postype = p2
-pos = 0, -50
+anim = 3230
+postype = p1
+pos = 30, 0 - Pos Y
 sprpriority = 6
 ownpal = 1
-scale = 3.4, 3.4
-[State 3110, cross spark]
-type = Explod
-trigger1 = AnimElem = 12
-anim = 3194
-postype = p2
-pos = 0, -50
-sprpriority = 6
-ownpal = 1
-scale = 2.4, 2.4
-[State 3110, last light]
+scale = 1.8, 1.35
+[State 3110, powder light]
 type = AllPalFX
-trigger1 = AnimElem = 12
-time = 5
-add = 130, 142, 150
+trigger1 = AnimElem = 9
+time = 26
+add = -8, -2, 18
+mul = 216, 222, 256
+[State 3110, the last two]
+type = AllPalFX
+trigger1 = AnimElemTime(9) = 30
+time = 7
+add = 120, 112, 96
+[State 3110, the blast]
+type = EnvShake
+trigger1 = AnimElemTime(9) = 30
+time = 40
+ampl = 10
+[State 3110, volley sound]
+type = PlaySnd
+trigger1 = AnimElemTime(9) >= 0 && AnimElemTime(9) <= 26 && (AnimElemTime(9) % 4) = 0
+value = S5, 1
+[State 3110, blast sound]
+type = PlaySnd
+trigger1 = AnimElemTime(9) = 30
+value = S5, 2
 [Statedef 3120]
 type = S
 movetype = I
@@ -2193,6 +2391,12 @@ physics = S
 anim = 47
 ctrl = 0
 velset = 0,0
+
+[State 3120, holds the last pose]
+type = ChangeAnim
+trigger1 = Time = 0
+value = 3110
+elem = 13
 
 [State 3120, pos]
 type = PosSet
@@ -2284,7 +2488,7 @@ trigger1 = Time = 1
 value = 5050
 
 
-; ── Super: Storm Knives (1000 power) ─────────────────────────────────────
+; ── Super: Blue Sapphire (1000 power) ─────────────────────────────────────
 [Statedef 3000]
 type = S
 movetype = A
@@ -2312,7 +2516,7 @@ time = 70
 length = 8
 timegap = 2
 framegap = 2
-paladd = 40, 66, 85
+paladd = 30, 46, 85
 palmul = .55, .55, .7
 trans = add
 
@@ -2323,7 +2527,7 @@ time = 40
 anim = -1
 sound = S20, 0
 movetime = 8
-pos = 20, -90
+pos = 20, -94
 darken = 1
 p2defmul = 1
 poweradd = 0
@@ -2332,7 +2536,7 @@ unhittable = 1
 [State 3000, cut-in]
 type = Explod
 trigger1 = Time = 0
-anim = ifelse(map(arena_skin) = [1, 2], 3218, 3188)
+anim = 3188
 postype = left
 pos = 160, 96
 bindtime = -1
@@ -2363,14 +2567,14 @@ x = 0
 type = HitDef
 trigger1 = AnimElem = 2
 attr = S, HA
-damage = 31, 0
+damage = 32, 0
 animtype = Medium
 guardflag = MA
 hitflag = MAF
 priority = 7, Hit
 pausetime = 8, 8
 sparkno = 2
-sparkxy = -6, -50
+sparkxy = -6, -52
 hitsound = S5, 2
 guardsound = S6, 0
 ground.type = High
@@ -2385,14 +2589,14 @@ air.hittime = 20
 type = HitDef
 trigger1 = AnimElem = 3
 attr = S, HA
-damage = 31, 0
+damage = 32, 0
 animtype = Medium
 guardflag = MA
 hitflag = MAF
 priority = 7, Hit
 pausetime = 8, 8
 sparkno = 2
-sparkxy = -6, -50
+sparkxy = -6, -52
 hitsound = S5, 2
 guardsound = S6, 0
 ground.type = High
@@ -2407,14 +2611,14 @@ air.hittime = 20
 type = HitDef
 trigger1 = AnimElem = 4
 attr = S, HA
-damage = 36, 0
+damage = 38, 0
 animtype = Medium
 guardflag = MA
 hitflag = MAF
 priority = 7, Hit
 pausetime = 8, 8
 sparkno = 2
-sparkxy = -6, -50
+sparkxy = -6, -52
 hitsound = S5, 2
 guardsound = S6, 0
 ground.type = High
@@ -2429,14 +2633,14 @@ air.hittime = 20
 type = HitDef
 trigger1 = AnimElem = 5
 attr = S, HA
-damage = 51, 0
+damage = 54, 0
 animtype = Hard
 guardflag = MA
 hitflag = MAF
 priority = 7, Hit
 pausetime = 11, 10
 sparkno = S3194
-sparkxy = -6, -50
+sparkxy = -6, -52
 hitsound = S5, 2
 guardsound = S6, 0
 ground.type = High
@@ -2451,14 +2655,14 @@ air.hittime = 20
 type = HitDef
 trigger1 = AnimElem = 6
 attr = S, HA
-damage = 97, 0
+damage = 103, 0
 animtype = Hard
 guardflag = MA
 hitflag = MAF
 priority = 7, Hit
 pausetime = 11, 10
 sparkno = S3194
-sparkxy = -6, -50
+sparkxy = -6, -52
 hitsound = S5, 2
 guardsound = S6, 0
 ground.type = High
@@ -2519,7 +2723,7 @@ projhitanim = 7320
 projremanim = -1
 projscale = 0.222222, 0.222222
 projpriority = 3
-offset = 18, -57
+offset = 18, -59
 velocity = 4.6, -2.6
 accel = 0, .2
 projremovetime = 120
@@ -2555,7 +2759,7 @@ projhitanim = 7320
 projremanim = -1
 projscale = 0.222222, 0.222222
 projpriority = 3
-offset = 18, -57
+offset = 18, -59
 velocity = 1.2, -7.5
 accel = 0, .2
 projremovetime = 120
@@ -2591,7 +2795,7 @@ projhitanim = 7320
 projremanim = -1
 projscale = 0.222222, 0.222222
 projpriority = 3
-offset = 18, -57
+offset = 18, -59
 velocity = 1, 6
 accel = 0, .1
 projremovetime = 120
@@ -2627,7 +2831,7 @@ projhitanim = 7320
 projremanim = 7320
 projscale = 0.222222, 0.222222
 projpriority = 3
-offset = 18, -57
+offset = 18, -59
 velocity = 4.2, -4.2
 accel = 0, .24
 projremovetime = 80
@@ -2663,7 +2867,7 @@ projhitanim = 7320
 projremanim = 7320
 projscale = 0.222222, 0.222222
 projpriority = 3
-offset = 18, -57
+offset = 18, -59
 velocity = 1.2, -7.5
 accel = 0, .24
 projremovetime = 80
@@ -2699,7 +2903,7 @@ projhitanim = 7320
 projremanim = 7320
 projscale = 0.222222, 0.222222
 projpriority = 3
-offset = 18, -57
+offset = 18, -59
 velocity = 1, 6
 accel = 0, .1
 projremovetime = 80
@@ -2735,7 +2939,7 @@ projhitanim = 7320
 projremanim = -1
 projscale = 0.222222, 0.222222
 projpriority = 3
-offset = 18, -57
+offset = 18, -59
 velocity = 8, 0
 accel = 0, 0
 projremovetime = 90
@@ -2771,7 +2975,7 @@ projhitanim = 7320
 projremanim = -1
 projscale = 0.222222, 0.222222
 projpriority = 3
-offset = 18, -57
+offset = 18, -59
 velocity = 1.2, -7.5
 accel = 0, 0
 projremovetime = 90
@@ -2807,7 +3011,7 @@ projhitanim = 7320
 projremanim = -1
 projscale = 0.222222, 0.222222
 projpriority = 3
-offset = 18, -57
+offset = 18, -59
 velocity = 1, 6
 accel = 0, .1
 projremovetime = 90
@@ -2874,7 +3078,7 @@ projhitanim = 7320
 projremanim = -1
 projscale = 0.222222, 0.222222
 projpriority = 3
-offset = 18, -57
+offset = 18, -59
 velocity = 4.6, -2.6
 accel = 0, .2
 projremovetime = 120
@@ -2910,7 +3114,7 @@ projhitanim = 7320
 projremanim = -1
 projscale = 0.222222, 0.222222
 projpriority = 3
-offset = 18, -57
+offset = 18, -59
 velocity = 1.2, -7.5
 accel = 0, .2
 projremovetime = 120
@@ -2946,7 +3150,7 @@ projhitanim = 7320
 projremanim = -1
 projscale = 0.222222, 0.222222
 projpriority = 3
-offset = 18, -57
+offset = 18, -59
 velocity = 1, 6
 accel = 0, .1
 projremovetime = 120
@@ -2982,7 +3186,7 @@ projhitanim = 7320
 projremanim = 7320
 projscale = 0.222222, 0.222222
 projpriority = 3
-offset = 18, -57
+offset = 18, -59
 velocity = 4.2, -4.2
 accel = 0, .24
 projremovetime = 80
@@ -3018,7 +3222,7 @@ projhitanim = 7320
 projremanim = 7320
 projscale = 0.222222, 0.222222
 projpriority = 3
-offset = 18, -57
+offset = 18, -59
 velocity = 1.2, -7.5
 accel = 0, .24
 projremovetime = 80
@@ -3054,7 +3258,7 @@ projhitanim = 7320
 projremanim = 7320
 projscale = 0.222222, 0.222222
 projpriority = 3
-offset = 18, -57
+offset = 18, -59
 velocity = 1, 6
 accel = 0, .1
 projremovetime = 80
@@ -3090,7 +3294,7 @@ projhitanim = 7320
 projremanim = -1
 projscale = 0.222222, 0.222222
 projpriority = 3
-offset = 18, -57
+offset = 18, -59
 velocity = 8, 0
 accel = 0, 0
 projremovetime = 90
@@ -3126,7 +3330,7 @@ projhitanim = 7320
 projremanim = -1
 projscale = 0.222222, 0.222222
 projpriority = 3
-offset = 18, -57
+offset = 18, -59
 velocity = 1.2, -7.5
 accel = 0, 0
 projremovetime = 90
@@ -3162,7 +3366,7 @@ projhitanim = 7320
 projremanim = -1
 projscale = 0.222222, 0.222222
 projpriority = 3
-offset = 18, -57
+offset = 18, -59
 velocity = 1, 6
 accel = 0, .1
 projremovetime = 90
@@ -3230,9 +3434,14 @@ type = ChangeState
 trigger1 = map(arena_skin) = 1 && Random % 2 = 0
 value = 1906
 
-[State 190, rival The Satan]
+[State 190, rival Shoshana]
 type = ChangeState
-trigger1 = P2Name = "The Satan" && Random % 2 = 0
+trigger1 = P2Name = "Shoshana" && Random % 2 = 0
+value = 1904
+
+[State 190, rival Super Stuntz]
+type = ChangeState
+trigger1 = P2Name = "Super Stuntz" && Random % 2 = 0
 value = 1904
 
 [State 190, pick 0]
@@ -3286,7 +3495,7 @@ time = 18
 length = 7
 timegap = 1
 framegap = 1
-paladd = 24, 40, 51
+paladd = 18, 28, 51
 palmul = .5, .5, .7
 trans = add
 
@@ -3306,7 +3515,7 @@ type = Explod
 trigger1 = Time = 12
 anim = 3200
 postype = p1
-pos = 24, -47
+pos = 24, -49
 sprpriority = 4
 ownpal = 1
 removetime = -2
@@ -3316,7 +3525,7 @@ type = Explod
 trigger1 = Time = 13
 anim = 3194
 postype = p1
-pos = 24, -47
+pos = 24, -49
 sprpriority = 4
 ownpal = 1
 removetime = -2
@@ -3336,13 +3545,13 @@ type = ChangeState
 trigger1 = AnimTime = 0 && (Anim = 190 || Anim = 186 || Anim = 188 || Anim = 193)
 value = 0
 
-; ── Entrance (lightning): a lightning bolt strikes and he crackles to life ──
+; ── Entrance (stunt): leaps out of a pyrotechnic explosion ──
 [Statedef 1902]
 type = S
 movetype = I
-physics = S
+physics = N
 ctrl = 0
-anim = 190
+anim = 187
 velset = 0, 0
 
 [State 1902, intro]
@@ -3350,77 +3559,82 @@ type = AssertSpecial
 trigger1 = 1
 flag = Intro
 
-[State 190, hidden]
-type = AssertSpecial
-trigger1 = Time < 9
-flag = Invisible
+[State 190, back]
+type = PosAdd
+trigger1 = Time = 0
+x = -100
 
-[State 1902, bolt]
+[State 1902, blast]
 type = Explod
 trigger1 = Time = 0
-anim = 3220
+anim = 3184
 postype = p1
 pos = 0, 0
-sprpriority = 4
+sprpriority = -1
 ownpal = 1
 removetime = -2
 
-[State 190, flash]
-type = PalFX
-trigger1 = Time = 8
-time = 12
-add = 200, 200, 90
-mul = 256, 256, 256
+[State 190, leap]
+type = VelSet
+trigger1 = Time = 0
+x = 4.2
+y = -7
 
-[State 190, shake 8]
+[State 190, gravity]
+type = VelAdd
+trigger1 = Time > 0 && Anim = 187
+y = 0.55
+
+[State 190, shake 0]
 type = EnvShake
-trigger1 = Time = 8
-time = 14
-ampl = 5
+trigger1 = Time = 0
+time = 20
+ampl = 6
 freq = 60
 
-[State 1902, crackle]
-type = Explod
-trigger1 = Time = 9 || Time = 22 || Time = 36 || Time = 50
-anim = 3194
-postype = p1
-pos = 0, -47
-sprpriority = 4
-ownpal = 1
-removetime = -2
-
-[State 1902, crackle 2]
-type = Explod
-trigger1 = Time = 15 || Time = 30 || Time = 44
-anim = 3194
-postype = p1
-pos = -10, -31
-sprpriority = 4
-ownpal = 1
-removetime = -2
-scale = .7, .7
 [State 190, sound 0]
 type = PlaySnd
 trigger1 = Time = 0
 value = S5, 2
 
-[State 190, sound 9]
-type = PlaySnd
-trigger1 = Time = 9
-value = S5, 1
+[State 190, land pos]
+type = PosSet
+trigger1 = Anim = 187 && Time > 4 && Pos Y >= 0
+y = 0
+
+[State 190, land vel]
+type = VelSet
+trigger1 = Anim = 187 && Time > 4 && Pos Y >= 0
+x = 0
+y = 0
+
+[State 1902, dust]
+type = Explod
+trigger1 = Anim = 187 && Time > 4 && Pos Y >= 0
+anim = 3193
+postype = p1
+pos = 0, 0
+sprpriority = 4
+ownpal = 1
+removetime = -2
+scale = 1.8, 1.4
+[State 190, land]
+type = ChangeAnim
+trigger1 = Anim = 187 && Time > 4 && Pos Y >= 0
+value = 190
 
 [State 190, done]
 type = ChangeState
 trigger1 = AnimTime = 0 && (Anim = 190 || Anim = 186 || Anim = 188 || Anim = 193)
 value = 0
 
-; ── Entrance (shadow): rises out of a pool of black smoke ──
+; ── Entrance (aura): powers up in a rising aura with shaking ground and flying rubble ──
 [Statedef 1903]
 type = S
 movetype = I
 physics = S
 ctrl = 0
-anim = 188
+anim = 191
 velset = 0, 0
 
 [State 1903, intro]
@@ -3428,59 +3642,145 @@ type = AssertSpecial
 trigger1 = 1
 flag = Intro
 
-[State 190, fade in]
-type = Trans
-trigger1 = Time < 50
-trans = addalpha
-alpha = floor(256 * (Time - 8) / 42) * (Time >= 8), 256 - floor(256 * (Time - 8) / 42) * (Time >= 8)
-
-[State 1903, smoke]
+[State 1903, rubble]
 type = Explod
-trigger1 = Time = 0
-anim = 3183
-postype = p1
-pos = 0, 0
-sprpriority = -1
-ownpal = 1
-
-removetime = 64
-[State 1903, smoke front]
-type = Explod
-trigger1 = Time = 0
-anim = 3183
+trigger1 = Time = 4 || Time = 24 || Time = 44
+anim = 3272
 postype = p1
 pos = 0, 0
 sprpriority = 4
 ownpal = 1
 
 removetime = 40
-trans = addalpha
-alpha = 140, 256
-[State 190, dark]
-type = PalFX
-trigger1 = Time = 0
-time = 54
-mul = 70, 50, 70
-add = 0, 0, 0
-
-[State 1903, black fire]
+[State 1903, crack]
 type = Explod
-trigger1 = Time = 24 || Time = 44
-anim = 3292
+trigger1 = Time = 6 || Time = 30 || Time = 54
+anim = 3230
 postype = p1
-pos = 0, -47
+pos = 0, 0
+sprpriority = -1
+ownpal = 1
+removetime = -2
+scale = 1.2, 1
+[State 1903, aura back]
+type = Explod
+trigger1 = Time = 10
+anim = 3196
+postype = p1
+pos = 0, 0
+sprpriority = -1
+ownpal = 1
+
+trans = add
+bindtime = 100
+removetime = 100
+[State 1903, aura front]
+type = Explod
+trigger1 = Time = 10
+anim = 3196
+postype = p1
+pos = 0, 0
+sprpriority = 4
+ownpal = 1
+
+trans = addalpha
+alpha = 90, 256
+bindtime = 100
+removetime = 100
+[State 1903, ring]
+type = Explod
+trigger1 = Time = 10 || Time = 34 || Time = 58
+anim = 3198
+postype = p1
+pos = 0, 0
+sprpriority = -1
+ownpal = 1
+removetime = -2
+trans = add
+scale = 1.2, 1.2
+[State 190, glow]
+type = PalFX
+trigger1 = Time = 10
+time = 90
+add = 18, 28, 51
+sinadd = 18, 28, 51, 10
+
+[State 190, shake 0]
+type = EnvShake
+trigger1 = Time = 0
+time = 20
+ampl = 1
+freq = 60
+
+[State 190, shake 20]
+type = EnvShake
+trigger1 = Time = 20
+time = 28
+ampl = 2
+freq = 60
+
+[State 190, shake 48]
+type = EnvShake
+trigger1 = Time = 48
+time = 40
+ampl = 4
+freq = 70
+
+[State 190, pose]
+type = ChangeAnim
+trigger1 = Time = 60
+value = 190
+elem = 3
+
+[State 190, flash]
+type = PalFX
+trigger1 = Time = 62
+time = 14
+add = 230, 230, 230
+mul = 256, 256, 256
+
+[State 1903, burst]
+type = Explod
+trigger1 = Time = 62
+anim = 3192
+postype = p1
+pos = 0, -59
 sprpriority = 4
 ownpal = 1
 removetime = -2
+trans = add
 scale = 1.5, 1.5
+[State 1903, ring big]
+type = Explod
+trigger1 = Time = 62
+anim = 3198
+postype = p1
+pos = 0, 0
+sprpriority = -1
+ownpal = 1
+removetime = -2
+trans = add
+scale = 2, 2
+[State 190, shake 62]
+type = EnvShake
+trigger1 = Time = 62
+time = 20
+ampl = 8
+freq = 60
+
 [State 190, sound 0]
 type = PlaySnd
 trigger1 = Time = 0
 value = S20, 0
 
+[State 190, sound 62]
+type = PlaySnd
+trigger1 = Time = 62
+value = S5, 2
+
 [State 190, done]
 type = ChangeState
-trigger1 = AnimTime = 0 && (Anim = 190 || Anim = 186 || Anim = 188 || Anim = 193)
+trigger1 = Time >= 96
 value = 0
 
 ; ── Entrance (Divine Edition: gold power-up): powers up in a rising aura with shaking ground and flying rubble ──
@@ -3567,7 +3867,7 @@ type = Explod
 trigger1 = Time = 62
 anim = 3301
 postype = p1
-pos = 0, -57
+pos = 0, -59
 sprpriority = 4
 ownpal = 1
 removetime = -2
@@ -3690,7 +3990,7 @@ type = Explod
 trigger1 = Time = 62
 anim = 3321
 postype = p1
-pos = 0, -57
+pos = 0, -59
 sprpriority = 4
 ownpal = 1
 removetime = -2
@@ -3808,7 +4108,7 @@ type = Explod
 trigger1 = Anim = 181 && Time = 16
 anim = 3192
 postype = p1
-pos = 0, -57
+pos = 0, -59
 sprpriority = 4
 ownpal = 1
 removetime = -2
@@ -3856,8 +4156,8 @@ trans = add
 type = PalFX
 trigger1 = Anim = 182 && Time = 6
 time = -1
-add = 20, 33, 42
-sinadd = 17, 28, 36, 14
+add = 15, 23, 42
+sinadd = 13, 20, 36, 14
 
 [State 180, shout]
 type = PlaySnd
@@ -3884,7 +4184,7 @@ type = Explod
 trigger1 = map(arena_skin) = 2 && Time = 12
 anim = 3301
 postype = p1
-pos = 0, -57
+pos = 0, -59
 sprpriority = 5
 ownpal = 1
 removetime = -2
@@ -3911,7 +4211,7 @@ ownpal = 1
 
 bindtime = -1
 removetime = -1
-scale = 0.93, 0.93
+scale = 0.97, 0.97
 [State 190, edition 2 quote]
 type = VictoryQuote
 trigger1 = map(arena_skin) = 2 && Time = 0 && Random < 400
@@ -3932,7 +4232,7 @@ type = Explod
 trigger1 = map(arena_skin) = 1 && Time = 12
 anim = 3321
 postype = p1
-pos = 0, -57
+pos = 0, -59
 sprpriority = 5
 ownpal = 1
 removetime = -2
@@ -3959,7 +4259,7 @@ ownpal = 1
 
 bindtime = -1
 removetime = -1
-scale = 0.93, 0.93
+scale = 0.97, 0.97
 [State 190, edition 1 quote]
 type = VictoryQuote
 trigger1 = map(arena_skin) = 1 && Time = 0 && Random < 400
@@ -4033,8 +4333,8 @@ trans = add
 type = PalFX
 trigger1 = Time % 20 = 0
 time = 20
-add = 20, 33, 42
-sinadd = 17, 28, 36, 10
+add = 15, 23, 42
+sinadd = 13, 20, 36, 10
 
 [State 195, rumble]
 type = EnvShake
@@ -4088,7 +4388,7 @@ time = 12
 length = 6
 timegap = 1
 framegap = 1
-paladd = 20, 33, 42
+paladd = 15, 23, 42
 palmul = .5, .5, .7
 trans = add
 
@@ -4097,7 +4397,7 @@ type = Explod
 trigger1 = Time = 1
 anim = 3192
 postype = p1
-pos = 0, -48
+pos = 0, -50
 sprpriority = 4
 ownpal = 1
 removetime = -2
@@ -4108,7 +4408,7 @@ type = Explod
 trigger1 = Time = 10
 anim = 3192
 postype = p1
-pos = 0, -48
+pos = 0, -50
 sprpriority = 4
 ownpal = 1
 removetime = -2
@@ -4157,7 +4457,7 @@ time = 12
 length = 6
 timegap = 1
 framegap = 1
-paladd = 20, 33, 42
+paladd = 15, 23, 42
 palmul = .5, .5, .7
 trans = add
 
@@ -4166,7 +4466,7 @@ type = Explod
 trigger1 = Time = 1
 anim = 3192
 postype = p1
-pos = 0, -48
+pos = 0, -50
 sprpriority = 4
 ownpal = 1
 removetime = -2
@@ -4177,7 +4477,7 @@ type = Explod
 trigger1 = Time = 10
 anim = 3192
 postype = p1
-pos = 0, -48
+pos = 0, -50
 sprpriority = 4
 ownpal = 1
 removetime = -2
@@ -4241,7 +4541,7 @@ type = Explod
 trigger1 = Time = 0
 anim = 3295
 postype = p1
-pos = 18, -52
+pos = 18, -54
 sprpriority = 6
 ownpal = 1
 pausemovetime = 20
@@ -4407,10 +4707,15 @@ y = 0
 [State 7010, move]
 type = ChangeState
 trigger1 = Time >= 3
-value = 1100
+value = 1200
 
 ; ── Effects (charforge): dust on dash, backdash, landing and knockdown ──
 [Statedef -3]
+
+[State -3, pistol ready again]
+type = VarSet
+trigger1 = StateType != A
+var(33) = 0
 
 [State -3, charge aura off]
 type = RemoveExplod
@@ -4472,7 +4777,7 @@ trigger1 = RoundState = 2 && var(20) = 0 && Alive && Life <= LifeMax / 4
 anim = 3290
 postype = p1
 facing = Facing
-pos = 0, -121
+pos = 0, -125
 bindtime = -1
 removetime = 90
 sprpriority = 9
@@ -4541,7 +4846,7 @@ type = Explod
 trigger1 = var(20) = 1 && RoundState = 2 && GameTime % 18 = 0
 anim = 3292
 postype = p1
-pos = 0, -48
+pos = 0, -50
 sprpriority = -1
 ownpal = 1
 removetime = -2
@@ -4589,7 +4894,7 @@ palfx.time = ifelse(map(arena_skin) = 7, -1, 0)
 palfx.color = 0
 palfx.mul = map(arena_xr), map(arena_xg), map(arena_xb)
 postype = p1
-pos = 0, -52
+pos = 0, -54
 bindtime = 1
 removetime = -2
 sprpriority = 4
@@ -4629,7 +4934,7 @@ removetime = -1
 removeongethit = 0
 sprpriority = -1
 ownpal = 1
-scale = 0.93, 0.93
+scale = 0.97, 0.97
 ignorehitpause = 1
 
 [State -3, edition aura off]
@@ -4647,7 +4952,7 @@ palfx.time = ifelse(map(arena_skin) = 7, -1, 0)
 palfx.color = 0
 palfx.mul = map(arena_xr), map(arena_xg), map(arena_xb)
 postype = p1
-pos = 0, -14
+pos = 0, -15
 bindtime = 1
 removetime = -2
 sprpriority = -1
@@ -4686,7 +4991,7 @@ trigger1 = map(arena_hold) > 0 && NumExplod(7300) = 0 && !(stateno = [7400, 7410
 anim = 7300 + map(arena_hold)
 id = 7300
 postype = p1
-pos = 16, -59
+pos = 16, -61
 scale = 0.222222, 0.222222
 bindtime = -1
 removetime = -1
@@ -4698,139 +5003,3 @@ ignorehitpause = 1
 type = RemoveExplod
 trigger1 = map(arena_hold) = 0 && NumExplod(7300) > 0
 id = 7300
-
-[State -3, edition look]
-type = RemapSprite
-trigger1 = map(arena_skin) = [1, 2]
-trigger1 = RoundState < 2 || GameTime % 30 = 0
-preset = "edition"
-ignorehitpause = 1
-
-[State -3, plain look]
-type = RemapSprite
-trigger1 = map(arena_skin) = 0 || map(arena_skin) = 7
-trigger1 = RoundState < 2
-reset = 1
-ignorehitpause = 1
-
-; ── the sprites of the edition look ──
-[RemapPreset edition]
-0,0 = 20000,0
-0,1 = 20000,1
-0,2 = 20000,2
-0,3 = 20000,3
-5,0 = 20005,0
-6,0 = 20006,0
-11,1 = 20011,1
-11,2 = 20011,2
-11,3 = 20011,3
-20,0 = 20020,0
-20,1 = 20020,1
-20,3 = 20020,3
-21,3 = 20021,3
-40,1 = 20040,1
-41,1 = 20041,1
-44,1 = 20044,1
-100,0 = 20100,0
-100,1 = 20100,1
-100,2 = 20100,2
-100,3 = 20100,3
-105,0 = 20105,0
-120,0 = 20120,0
-140,0 = 20140,0
-150,0 = 20150,0
-151,0 = 20151,0
-152,0 = 20152,0
-153,0 = 20153,0
-154,0 = 20154,0
-170,0 = 20170,0
-180,0 = 20180,0
-180,1 = 20180,1
-180,2 = 20180,2
-180,3 = 20180,3
-181,0 = 20181,0
-181,1 = 20181,1
-181,2 = 20181,2
-181,3 = 20181,3
-182,1 = 20182,1
-182,2 = 20182,2
-182,11 = 20182,11
-182,12 = 20182,12
-186,0 = 20186,0
-190,0 = 20190,0
-193,3 = 20193,3
-193,12 = 20193,12
-193,13 = 20193,13
-194,0 = 20194,0
-197,2 = 20197,2
-200,0 = 20200,0
-200,2 = 20200,2
-210,0 = 20210,0
-210,2 = 20210,2
-220,0 = 20220,0
-220,2 = 20220,2
-230,0 = 20230,0
-230,2 = 20230,2
-240,0 = 20240,0
-240,2 = 20240,2
-250,0 = 20250,0
-250,2 = 20250,2
-250,3 = 20250,3
-260,1 = 20260,1
-260,2 = 20260,2
-400,1 = 20400,1
-410,1 = 20410,1
-420,0 = 20420,0
-420,1 = 20420,1
-430,1 = 20430,1
-450,0 = 20450,0
-600,1 = 20600,1
-610,1 = 20610,1
-630,1 = 20630,1
-700,0 = 20700,0
-800,0 = 20800,0
-810,1 = 20810,1
-1000,0 = 21000,0
-1300,1 = 21300,1
-1300,2 = 21300,2
-5000,0 = 25000,0
-5000,1 = 25000,1
-5001,0 = 25001,0
-5001,1 = 25001,1
-5002,0 = 25002,0
-5005,1 = 25005,1
-5010,0 = 25010,0
-5010,1 = 25010,1
-5011,0 = 25011,0
-5011,1 = 25011,1
-5012,0 = 25012,0
-5015,0 = 25015,0
-5015,1 = 25015,1
-5020,0 = 25020,0
-5020,1 = 25020,1
-5030,0 = 25030,0
-5030,1 = 25030,1
-5035,0 = 25035,0
-5035,1 = 25035,1
-5035,2 = 25035,2
-5050,0 = 25050,0
-5050,1 = 25050,1
-5050,2 = 25050,2
-5050,3 = 25050,3
-5051,0 = 25051,0
-5051,1 = 25051,1
-5070,0 = 25070,0
-5070,1 = 25070,1
-5070,2 = 25070,2
-5080,0 = 25080,0
-5090,0 = 25090,0
-5100,0 = 25100,0
-5101,0 = 25101,0
-5101,1 = 25101,1
-5120,1 = 25120,1
-5160,0 = 25160,0
-5300,0 = 25300,0
-5300,1 = 25300,1
-5300,2 = 25300,2
-9000,0 = 9010,0
-9000,1 = 9010,1

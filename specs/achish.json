@@ -1,0 +1,1515 @@
+{
+  "id": "achish",
+  "name": "King Achish",
+  "displayname": "KING ACHISH",
+  "author": "QuantumAI",
+  "archetype": "balanced",
+  "bio": "King of Gath, first of the five lords of the Philistines, and the man Goliath answered to. One day the boy who killed his champion came to his gate and asked for somewhere to sleep. Achish gave him a whole town. He still has to explain that to the other four.",
+  "style": {
+    "body": [
+      150,
+      112,
+      60,
+      255
+    ],
+    "trim": [
+      130,
+      32,
+      48,
+      255
+    ],
+    "skin": [
+      200,
+      140,
+      106,
+      255
+    ],
+    "accent": [
+      236,
+      172,
+      84,
+      255
+    ],
+    "build": "heavy"
+  },
+  "rig": "art/israel/rig-v2.json",
+  "stats": {
+    "back": 14,
+    "front": 16,
+    "height": 106,
+    "airjumps": 1,
+    "life": 1160,
+    "attack": 118,
+    "defence": 116,
+    "walk": 2.7,
+    "run": 5.7,
+    "jump": 8.4
+  },
+  "moves": {
+    "special1": {
+      "name": "Crest of Gath"
+    },
+    "special2": {
+      "name": "Border Raid",
+      "multi": true,
+      "desc": "three blows, moving forward"
+    },
+    "super": {
+      "name": "From Ekron to Ashdod"
+    },
+    "special3": {
+      "name": "The Great Shield",
+      "hand": [
+        66,
+        41
+      ],
+      "desc": "his shield rolls along the ground"
+    },
+    "combo": {
+      "name": "Ziklag"
+    },
+    "finisher": {
+      "name": "The Five Lords"
+    },
+    "special4": {
+      "name": "The Bronze Bird",
+      "hand": [
+        96,
+        94
+      ],
+      "desc": "the bird leaves his staff"
+    }
+  },
+  "quotes": [
+    "Am I short of madmen, that you came too?",
+    "I let one shepherd in. I check at the gate now.",
+    "Five lords voted on you. It was not close."
+  ],
+  "edition_quotes": {
+    "divine": "I gave away a whole town once. You may have the floor.",
+    "quantum": "Every spear in Gath, from every side at once."
+  },
+  "finisher_style": "fivelords",
+  "theme": "blades",
+  "themes": [
+    "blades",
+    "vault",
+    "lion"
+  ],
+  "paint": {
+    "orb": "bronzebird",
+    "orb_box": [
+      -20,
+      -22,
+      22,
+      24
+    ],
+    "orb2": "rollshield",
+    "orb2_box": [
+      -26,
+      -17,
+      31,
+      41
+    ],
+    "mark": "fivelords"
+  },
+  "finisher_end": true,
+  "art": {
+    "portrait": "art/achish/portrait.png",
+    "face": "art/achish/face.png",
+    "source": "art/achish/source.jpg",
+    "sprites": "in-fight sprites drawn frame by frame from the pose sheets in art/achish/v3/"
+  },
+  "rig_boxes": true,
+  "rig_out": 4.5,
+  "drawn": {
+    "5-0,188-0,191-13": {
+      "image": "art/achish/v3/stand1.webp",
+      "ppu": 4.9,
+      "ground": 660.5,
+      "axis_x": 272.0
+    },
+    "5-1,12-1,47-1,188-1,186-3,190-4,193-15,191-14,5005-2,5015-2,5200-3,5900": {
+      "image": "art/achish/v3/stand2.webp",
+      "ppu": 4.9,
+      "ground": 658.5,
+      "axis_x": 275.0
+    },
+    "6,10,12-0,40-0,47-0,193-14,197-2,400-0,400-2,410-0,410-2,420-2,430-0,430-2,440-0,440-2,1000-5,3000-7,5120-3,5200-2": {
+      "image": "art/achish/v3/crouch.webp",
+      "ppu": 4.9,
+      "ground": 561.5,
+      "axis_x": 290.0
+    },
+    "40-1,154,155,187,610-0,3110-10": {
+      "image": "art/achish/v3/frames/jump1-hd.webp",
+      "ppu": 4.5,
+      "ground": 680.5,
+      "axis_x": 307.7
+    },
+    "105": {
+      "image": "art/achish/v3/frames/jump3-hd.webp",
+      "ppu": 4.5,
+      "ground": 658.5,
+      "axis_x": 298.5,
+      "tilt": 6.0
+    },
+    "120,130,131,710": {
+      "image": "art/achish/v3/guard.webp",
+      "ppu": 4.9,
+      "ground": 639.5,
+      "axis_x": 258.0
+    },
+    "140,190-0": {
+      "image": "art/achish/v3/frames/guardlow-hd.webp",
+      "ppu": 4.5,
+      "ground": 495.9,
+      "axis_x": 280.1
+    },
+    "150": {
+      "image": "art/achish/v3/guard.webp",
+      "ppu": 4.9,
+      "ground": 639.5,
+      "axis_x": 258.0,
+      "tilt": 5.0
+    },
+    "151": {
+      "image": "art/achish/v3/guard.webp",
+      "ppu": 4.9,
+      "ground": 639.5,
+      "axis_x": 258.0,
+      "tilt": 2.0
+    },
+    "152": {
+      "image": "art/achish/v3/frames/guardlow-hd.webp",
+      "ppu": 4.5,
+      "ground": 495.9,
+      "axis_x": 280.1,
+      "tilt": 5.0
+    },
+    "153": {
+      "image": "art/achish/v3/frames/guardlow-hd.webp",
+      "ppu": 4.5,
+      "ground": 495.9,
+      "axis_x": 280.1,
+      "tilt": 2.0
+    },
+    "170,175": {
+      "image": "art/achish/v3/timeover.webp",
+      "ppu": 4.557,
+      "ground": 626.5,
+      "axis_x": 239.9
+    },
+    "186-0,186-2,190-3,700,1300-4": {
+      "image": "art/achish/v3/enter2.webp",
+      "ppu": 4.5472,
+      "ground": 613.5,
+      "axis_x": 278.4,
+      "reach": [
+        16,
+        -124.7,
+        63.7,
+        -88.0
+      ]
+    },
+    "186-1": {
+      "image": "art/achish/v3/win1.webp",
+      "ppu": 4.6305,
+      "ground": 665.5,
+      "axis_x": 155.9
+    },
+    "190-1,3110-12,5120-2,5200-1": {
+      "image": "art/achish/v3/getup.webp",
+      "ppu": 4.8118,
+      "ground": 532.2,
+      "axis_x": 314.2
+    },
+    "190-2": {
+      "image": "art/achish/v3/win2.webp",
+      "ppu": 4.5178,
+      "ground": 688.5,
+      "axis_x": 322.7
+    },
+    "192,610-1,3110-11": {
+      "image": "art/achish/v3/frames/airh-hd.webp",
+      "ppu": 4.5,
+      "ground": 587.8,
+      "axis_x": 252.6,
+      "reach": [
+        16,
+        -69.4,
+        80.6,
+        -22.4
+      ]
+    },
+    "193-0,193-8,193-4": {
+      "image": "art/achish/v3/walk1.webp",
+      "ppu": 4.9,
+      "ground": 668.5,
+      "axis_x": 288.0
+    },
+    "193-3,193-7,193-11": {
+      "image": "art/achish/v3/walk4.webp",
+      "ppu": 4.9,
+      "ground": 680.5,
+      "axis_x": 284.0
+    },
+    "193-6,193-2,193-10": {
+      "image": "art/achish/v3/walk3.webp",
+      "ppu": 4.9,
+      "ground": 666.5,
+      "axis_x": 289.0
+    },
+    "193-9,193-1,193-5": {
+      "image": "art/achish/v3/walk2.webp",
+      "ppu": 4.9,
+      "ground": 680.5,
+      "axis_x": 277.0
+    },
+    "193-12,220-0,220-1,260-0,1100-0": {
+      "image": "art/achish/v3/hp1.webp",
+      "ppu": 4.7236,
+      "ground": 677.5,
+      "axis_x": 327.8
+    },
+    "193-13,220-2,1100-1,3000-3,3110-3,3110-7": {
+      "image": "art/achish/v3/hp2.webp",
+      "ppu": 4.6746,
+      "ground": 595.5,
+      "axis_x": 286.2,
+      "reach": [
+        16,
+        -113.1,
+        88.8,
+        -70.2
+      ]
+    },
+    "194,3100-2": {
+      "image": "art/achish/v3/frames/rush-hd.webp",
+      "ppu": 4.5,
+      "ground": 512.2,
+      "axis_x": 293.9,
+      "reach": [
+        16,
+        -85.3,
+        78.6,
+        -48.5
+      ]
+    },
+    "197-0,197-1,3100-1": {
+      "image": "art/achish/v3/frames/dash-hd.webp",
+      "ppu": 4.5,
+      "ground": 577.5,
+      "axis_x": 312.2
+    },
+    "200-0,200-1,200-3,1300-0": {
+      "image": "art/achish/v3/lp1.webp",
+      "ppu": 4.7187,
+      "ground": 641.5,
+      "axis_x": 235.9
+    },
+    "200-2,3000-1,3110-0,1100-3,1300-2,1300-3": {
+      "image": "art/achish/v3/lp2.webp",
+      "ppu": 4.7187,
+      "ground": 637.5,
+      "axis_x": 245.6,
+      "reach": [
+        16,
+        -112.7,
+        98.0,
+        -90.2
+      ]
+    },
+    "210-0,210-1,210-3": {
+      "image": "art/achish/v3/mp1.webp",
+      "ppu": 4.704,
+      "ground": 627.5,
+      "axis_x": 299.5
+    },
+    "210-2,3000-2,3110-1": {
+      "image": "art/achish/v3/mp2.webp",
+      "ppu": 4.6648,
+      "ground": 624.5,
+      "axis_x": 261.8,
+      "reach": [
+        16,
+        -109.4,
+        91.8,
+        -82.9
+      ]
+    },
+    "220-3,260-2,1100-4": {
+      "image": "art/achish/v3/hp3.webp",
+      "ppu": 4.6501,
+      "ground": 570.5,
+      "axis_x": 265.7,
+      "reach": [
+        16,
+        -63.5,
+        86.7,
+        -24.7
+      ]
+    },
+    "230-0,230-1,230-3": {
+      "image": "art/achish/v3/lk1.webp",
+      "ppu": 4.6158,
+      "ground": 669.5,
+      "axis_x": 230.8
+    },
+    "230-2,3110-5": {
+      "image": "art/achish/v3/lk2.webp",
+      "ppu": 4.606,
+      "ground": 655.5,
+      "axis_x": 286.7,
+      "reach": [
+        16,
+        -56.6,
+        59.2,
+        -23.9
+      ]
+    },
+    "240-0,240-1,240-3,270-0": {
+      "image": "art/achish/v3/mk1.webp",
+      "ppu": 4.606,
+      "ground": 666.5,
+      "axis_x": 270.7
+    },
+    "240-2": {
+      "image": "art/achish/v3/mk2.webp",
+      "ppu": 4.5766,
+      "ground": 652.5,
+      "axis_x": 252.2,
+      "reach": [
+        16,
+        -89.5,
+        74.5,
+        -65.0
+      ]
+    },
+    "250-0,250-1,270-1": {
+      "image": "art/achish/v3/hk1.webp",
+      "ppu": 4.5815,
+      "ground": 661.5,
+      "axis_x": 303.9
+    },
+    "250-2,270-2,3000-4,3110-2": {
+      "image": "art/achish/v3/hk2.webp",
+      "ppu": 4.5668,
+      "ground": 653.5,
+      "axis_x": 305.7,
+      "reach": [
+        16,
+        -128.8,
+        65.7,
+        -83.9
+      ]
+    },
+    "250-3,270-3,3100-4": {
+      "image": "art/achish/v3/hk3.webp",
+      "ppu": 4.606,
+      "ground": 659.5,
+      "axis_x": 291.4
+    },
+    "260-1": {
+      "image": "art/achish/v3/hp1.webp",
+      "ppu": 4.7236,
+      "ground": 677.5,
+      "axis_x": 327.8,
+      "tilt": -6.0
+    },
+    "260-3,1100-2,3100-3,3110-4": {
+      "image": "art/achish/v3/frames/heave-hd.webp",
+      "ppu": 4.5,
+      "ground": 509.2,
+      "axis_x": 266.3,
+      "reach": [
+        16,
+        -56.0,
+        95.9,
+        -15.2
+      ]
+    },
+    "400-1,3110-6": {
+      "image": "art/achish/v3/frames/clp-hd.webp",
+      "ppu": 4.5,
+      "ground": 456.5,
+      "axis_x": 238.8,
+      "reach": [
+        16,
+        -52.5,
+        91.8,
+        -32.0
+      ]
+    },
+    "410-1": {
+      "image": "art/achish/v3/frames/clp-hd.webp",
+      "ppu": 4.5,
+      "ground": 456.5,
+      "axis_x": 238.8,
+      "tilt": -4.0,
+      "reach": [
+        16,
+        -52.5,
+        91.8,
+        -32.0
+      ]
+    },
+    "420-0": {
+      "image": "art/achish/v3/frames/upper1-hd.webp",
+      "ppu": 4.5,
+      "ground": 449.1,
+      "axis_x": 248.0
+    },
+    "420-1,1000-3": {
+      "image": "art/achish/v3/frames/upper2-hd.webp",
+      "ppu": 4.5,
+      "ground": 659.4,
+      "axis_x": 249.8,
+      "reach": [
+        11.8,
+        -146.5,
+        36.3,
+        -58
+      ]
+    },
+    "430-1,440-1,450-1": {
+      "image": "art/achish/v3/frames/sweep2-hd.webp",
+      "ppu": 4.5,
+      "ground": 445.4,
+      "axis_x": 303.1,
+      "reach": [
+        16,
+        -25.5,
+        72.4,
+        1.0
+      ]
+    },
+    "450-0,450-2": {
+      "image": "art/achish/v3/frames/sweep1-hd.webp",
+      "ppu": 4.5,
+      "ground": 454.4,
+      "axis_x": 427.0
+    },
+    "600-0,600-2,610-2,630-0,630-2,640-2,1000-4,3000-6,5040-6,5040-7,5210-6,5210-7": {
+      "image": "art/achish/v3/frames/jump3-hd.webp",
+      "ppu": 4.5,
+      "ground": 658.5,
+      "axis_x": 298.5
+    },
+    "600-1": {
+      "image": "art/achish/v3/frames/airp-hd.webp",
+      "ppu": 4.5,
+      "ground": 613.4,
+      "axis_x": 261.7,
+      "reach": [
+        16,
+        -109.8,
+        96.9,
+        -87.3
+      ]
+    },
+    "630-1,640-1": {
+      "image": "art/achish/v3/frames/airk-hd.webp",
+      "ppu": 4.5,
+      "ground": 601.5,
+      "axis_x": 417.9,
+      "reach": [
+        9.2,
+        -70.4,
+        73.5,
+        -41.8
+      ]
+    },
+    "640-0,5040-4,5040-5,5210-4,5210-5": {
+      "image": "art/achish/v3/frames/jump2-hd.webp",
+      "ppu": 4.5,
+      "ground": 646.5,
+      "axis_x": 284.7
+    },
+    "800,810-0": {
+      "image": "art/achish/v3/frames/grab-hd.webp",
+      "ppu": 4.5,
+      "ground": 566.2,
+      "axis_x": 289.3,
+      "reach": [
+        16,
+        -97.3,
+        67.3,
+        -76.8
+      ]
+    },
+    "810-1,810-2": {
+      "image": "art/achish/v3/frames/toss-hd.webp",
+      "ppu": 4.5,
+      "ground": 578.2,
+      "axis_x": 316.8,
+      "reach": [
+        16,
+        -122.4,
+        52.0,
+        -91.8
+      ]
+    },
+    "1000-0,3110-8": {
+      "image": "art/achish/v3/frames/rise1-hd.webp",
+      "ppu": 4.5,
+      "ground": 508.2,
+      "axis_x": 275.5
+    },
+    "1000-1,1000-2,3000-5,3110-9": {
+      "image": "art/achish/v3/frames/rise2-hd.webp",
+      "ppu": 4.5,
+      "ground": 701.2,
+      "axis_x": 280.1,
+      "reach": [
+        15.3,
+        -155.8,
+        43.9,
+        -58
+      ]
+    },
+    "1200-0,1200-3": {
+      "image": "art/achish/v3/frames/proj1-hd.webp",
+      "ppu": 4.5,
+      "ground": 588.2,
+      "axis_x": 295.7
+    },
+    "1200-1": {
+      "image": "art/achish/v3/frames/proj1-hd.webp",
+      "ppu": 4.5,
+      "ground": 588.2,
+      "axis_x": 295.7,
+      "tilt": -4.0
+    },
+    "1200-2": {
+      "image": "art/achish/v3/frames/proj2-hd.webp",
+      "ppu": 4.5,
+      "ground": 584.2,
+      "axis_x": 303.1,
+      "reach": [
+        16,
+        -105.3,
+        57.6,
+        -80.9
+      ]
+    },
+    "3000-0,3100-0,191-1,191-3,191-5,191-7,191-9,191-11": {
+      "image": "art/achish/v3/frames/power-hd.webp",
+      "ppu": 4.5,
+      "ground": 611.2,
+      "axis_x": 289.3,
+      "reach": [
+        16,
+        -97.1,
+        36.7,
+        -68.5
+      ]
+    },
+    "5000-0,5002-1": {
+      "image": "art/achish/v3/hithigh.webp",
+      "ppu": 4.8265,
+      "ground": 649.5,
+      "axis_x": 295.5,
+      "tilt": 4.0
+    },
+    "5000-1,5000-2,5005-0": {
+      "image": "art/achish/v3/hithigh.webp",
+      "ppu": 4.8265,
+      "ground": 649.5,
+      "axis_x": 295.5,
+      "tilt": 2.0
+    },
+    "5001-0": {
+      "image": "art/achish/v3/hithigh.webp",
+      "ppu": 4.8265,
+      "ground": 649.5,
+      "axis_x": 295.5,
+      "tilt": 6.0
+    },
+    "5001-1": {
+      "image": "art/achish/v3/hithigh.webp",
+      "ppu": 4.8265,
+      "ground": 649.5,
+      "axis_x": 295.5,
+      "tilt": 3.0
+    },
+    "5002-0": {
+      "image": "art/achish/v3/hithigh.webp",
+      "ppu": 4.8265,
+      "ground": 649.5,
+      "axis_x": 295.5,
+      "tilt": 8.0
+    },
+    "5005-1": {
+      "image": "art/achish/v3/hithigh.webp",
+      "ppu": 4.8265,
+      "ground": 649.5,
+      "axis_x": 295.5,
+      "tilt": -3.0
+    },
+    "5010-0,5012-1": {
+      "image": "art/achish/v3/hitlow.webp",
+      "ppu": 4.6648,
+      "ground": 577.5,
+      "axis_x": 233.2,
+      "tilt": -4.0
+    },
+    "5010-1,5010-2": {
+      "image": "art/achish/v3/hitlow.webp",
+      "ppu": 4.6648,
+      "ground": 577.5,
+      "axis_x": 233.2,
+      "tilt": -2.0
+    },
+    "5011-0": {
+      "image": "art/achish/v3/hitlow.webp",
+      "ppu": 4.6648,
+      "ground": 577.5,
+      "axis_x": 233.2,
+      "tilt": -6.0
+    },
+    "5011-1": {
+      "image": "art/achish/v3/hitlow.webp",
+      "ppu": 4.6648,
+      "ground": 577.5,
+      "axis_x": 233.2,
+      "tilt": -3.0
+    },
+    "5012-0": {
+      "image": "art/achish/v3/hitlow.webp",
+      "ppu": 4.6648,
+      "ground": 577.5,
+      "axis_x": 233.2,
+      "tilt": -8.0
+    },
+    "5015-0": {
+      "image": "art/achish/v3/hitlow.webp",
+      "ppu": 4.6648,
+      "ground": 577.5,
+      "axis_x": 233.2,
+      "tilt": -1.0
+    },
+    "5015-1": {
+      "image": "art/achish/v3/hitlow.webp",
+      "ppu": 4.6648,
+      "ground": 577.5,
+      "axis_x": 233.2,
+      "tilt": 2.0
+    },
+    "5020-0,5025-0": {
+      "image": "art/achish/v3/getup.webp",
+      "ppu": 4.8118,
+      "ground": 532.2,
+      "axis_x": 314.2,
+      "tilt": 7.0
+    },
+    "5020-1,5021,5022,5025-1": {
+      "image": "art/achish/v3/getup.webp",
+      "ppu": 4.8118,
+      "ground": 532.2,
+      "axis_x": 314.2,
+      "tilt": 3.0
+    },
+    "5030-0": {
+      "image": "art/achish/v3/launched.webp",
+      "ppu": 4.802,
+      "ground": 596.5,
+      "axis_x": 333.2
+    },
+    "5030-1,5040-2,5040-3,5210-2,5210-3": {
+      "image": "art/achish/v3/launched.webp",
+      "ppu": 4.802,
+      "ground": 596.5,
+      "axis_x": 333.2,
+      "tilt": 8.0,
+      "pivot": 62
+    },
+    "5035-0": {
+      "image": "art/achish/v3/launched.webp",
+      "ppu": 4.802,
+      "ground": 596.5,
+      "axis_x": 333.2,
+      "tilt": 14.0,
+      "pivot": 62
+    },
+    "5035-1,5040-0,5040-1,5210-0,5210-1": {
+      "image": "art/achish/v3/launched.webp",
+      "ppu": 4.802,
+      "ground": 596.5,
+      "axis_x": 333.2,
+      "tilt": 20.0,
+      "pivot": 62
+    },
+    "5035-2": {
+      "image": "art/achish/v3/launched.webp",
+      "ppu": 4.802,
+      "ground": 596.5,
+      "axis_x": 333.2,
+      "tilt": 26.0,
+      "pivot": 62
+    },
+    "5050-0": {
+      "image": "art/achish/v3/launched.webp",
+      "ppu": 4.802,
+      "ground": 596.5,
+      "axis_x": 333.2,
+      "tilt": 32.0,
+      "pivot": 62
+    },
+    "5050-1": {
+      "image": "art/achish/v3/launched.webp",
+      "ppu": 4.802,
+      "ground": 596.5,
+      "axis_x": 333.2,
+      "tilt": 38.0,
+      "pivot": 62
+    },
+    "5050-2": {
+      "image": "art/achish/v3/launched.webp",
+      "ppu": 4.802,
+      "ground": 596.5,
+      "axis_x": 333.2,
+      "tilt": 44.0,
+      "pivot": 62
+    },
+    "5050-3": {
+      "image": "art/achish/v3/launched.webp",
+      "ppu": 4.802,
+      "ground": 596.5,
+      "axis_x": 333.2,
+      "tilt": 40.0,
+      "pivot": 62
+    },
+    "5051-0": {
+      "image": "art/achish/v3/launched.webp",
+      "ppu": 4.802,
+      "ground": 596.5,
+      "axis_x": 333.2,
+      "tilt": 48.0,
+      "pivot": 62
+    },
+    "5051-1": {
+      "image": "art/achish/v3/launched.webp",
+      "ppu": 4.802,
+      "ground": 596.5,
+      "axis_x": 333.2,
+      "tilt": 54.0,
+      "pivot": 62
+    },
+    "5070-0": {
+      "image": "art/achish/v3/hitlow.webp",
+      "ppu": 4.6648,
+      "ground": 577.5,
+      "axis_x": 233.2,
+      "tilt": 8.0
+    },
+    "5070-1,5080-1": {
+      "image": "art/achish/v3/launched.webp",
+      "ppu": 4.802,
+      "ground": 596.5,
+      "axis_x": 333.2,
+      "tilt": 30.0,
+      "pivot": 62
+    },
+    "5070-2,5080-2": {
+      "image": "art/achish/v3/launched.webp",
+      "ppu": 4.802,
+      "ground": 596.5,
+      "axis_x": 333.2,
+      "tilt": 50.0,
+      "pivot": 62
+    },
+    "5080-0": {
+      "image": "art/achish/v3/launched.webp",
+      "ppu": 4.802,
+      "ground": 596.5,
+      "axis_x": 333.2,
+      "tilt": 10.0,
+      "pivot": 62
+    },
+    "5090": {
+      "image": "art/achish/v3/launched.webp",
+      "ppu": 4.802,
+      "ground": 596.5,
+      "axis_x": 333.2,
+      "tilt": 24.0,
+      "pivot": 62
+    },
+    "5160": {
+      "image": "art/achish/v3/launched.webp",
+      "ppu": 4.802,
+      "ground": 596.5,
+      "axis_x": 333.2,
+      "tilt": 62.0,
+      "pivot": 62
+    },
+    "5100,5170": {
+      "image": "art/achish/v3/lying.webp",
+      "ppu": 4.6207,
+      "ground": 215.7,
+      "axis_x": 292.3
+    },
+    "5101-0": {
+      "image": "art/achish/v3/lying.webp",
+      "ppu": 4.6207,
+      "ground": 211.0,
+      "axis_x": 292.3
+    },
+    "5101-1,5110,5150,5120-0": {
+      "image": "art/achish/v3/lying.webp",
+      "ppu": 4.6207,
+      "ground": 201.8,
+      "axis_x": 292.3
+    },
+    "5120-1,5200-0": {
+      "image": "art/achish/v3/defeated.webp",
+      "ppu": 4.6697,
+      "ground": 594.7,
+      "axis_x": 295.4
+    },
+    "191-0,191-2,191-4,191-6,191-8,191-10,191-12": {
+      "image": "art/achish/v3/frames/power-hd.webp",
+      "ppu": 4.5,
+      "ground": 615.7,
+      "axis_x": 289.3,
+      "reach": [
+        16,
+        -97.1,
+        36.7,
+        -68.5
+      ]
+    },
+    "1300-1": {
+      "image": "art/achish/v3/lp1.webp",
+      "ppu": 4.7187,
+      "ground": 641.5,
+      "axis_x": 235.9,
+      "tilt": -5.0
+    }
+  },
+  "loops": {
+    "0": [
+      {
+        "image": "art/achish/v3/stand2.webp",
+        "ppu": 4.9,
+        "ground": 658.5,
+        "axis_x": 275.0,
+        "ticks": 8
+      },
+      {
+        "image": "art/achish/v3/frames/stand2-b1.webp",
+        "ppu": 4.9,
+        "ground": 660.5,
+        "axis_x": 275.0,
+        "ticks": 8
+      },
+      {
+        "image": "art/achish/v3/frames/stand2-b2.webp",
+        "ppu": 4.9,
+        "ground": 662.5,
+        "axis_x": 275.0,
+        "ticks": 8
+      },
+      {
+        "image": "art/achish/v3/frames/stand2-b3.webp",
+        "ppu": 4.9,
+        "ground": 663.5,
+        "axis_x": 275.0,
+        "ticks": 10
+      },
+      {
+        "image": "art/achish/v3/frames/stand2-b2.webp",
+        "ppu": 4.9,
+        "ground": 662.5,
+        "axis_x": 275.0,
+        "ticks": 8
+      },
+      {
+        "image": "art/achish/v3/frames/stand2-b1.webp",
+        "ppu": 4.9,
+        "ground": 660.5,
+        "axis_x": 275.0,
+        "ticks": 8
+      }
+    ],
+    "11": [
+      {
+        "image": "art/achish/v3/crouch.webp",
+        "ppu": 4.9,
+        "ground": 561.5,
+        "axis_x": 290.0,
+        "ticks": 9
+      },
+      {
+        "image": "art/achish/v3/frames/crouch-b1.webp",
+        "ppu": 4.9,
+        "ground": 569.5,
+        "axis_x": 298.0,
+        "ticks": 9
+      },
+      {
+        "image": "art/achish/v3/frames/crouch-b2.webp",
+        "ppu": 4.9,
+        "ground": 569.5,
+        "axis_x": 298.0,
+        "ticks": 9
+      },
+      {
+        "image": "art/achish/v3/frames/crouch-b3.webp",
+        "ppu": 4.9,
+        "ground": 569.5,
+        "axis_x": 298.0,
+        "ticks": 11
+      },
+      {
+        "image": "art/achish/v3/frames/crouch-b2.webp",
+        "ppu": 4.9,
+        "ground": 569.5,
+        "axis_x": 298.0,
+        "ticks": 9
+      },
+      {
+        "image": "art/achish/v3/frames/crouch-b1.webp",
+        "ppu": 4.9,
+        "ground": 569.5,
+        "axis_x": 298.0,
+        "ticks": 9
+      }
+    ],
+    "20": [
+      {
+        "image": "art/achish/v3/walk1.webp",
+        "ppu": 4.9,
+        "ground": 668.5,
+        "axis_x": 288.0,
+        "ticks": 5
+      },
+      {
+        "image": "art/achish/v3/walk2.webp",
+        "ppu": 4.9,
+        "ground": 680.5,
+        "axis_x": 277.0,
+        "ticks": 5
+      },
+      {
+        "image": "art/achish/v3/walk3.webp",
+        "ppu": 4.9,
+        "ground": 666.5,
+        "axis_x": 289.0,
+        "ticks": 5
+      },
+      {
+        "image": "art/achish/v3/walk4.webp",
+        "ppu": 4.9,
+        "ground": 680.5,
+        "axis_x": 284.0,
+        "ticks": 5
+      }
+    ],
+    "21": [
+      {
+        "image": "art/achish/v3/walk4.webp",
+        "ppu": 4.9,
+        "ground": 680.5,
+        "axis_x": 284.0,
+        "ticks": 6
+      },
+      {
+        "image": "art/achish/v3/walk3.webp",
+        "ppu": 4.9,
+        "ground": 666.5,
+        "axis_x": 289.0,
+        "ticks": 6
+      },
+      {
+        "image": "art/achish/v3/walk2.webp",
+        "ppu": 4.9,
+        "ground": 680.5,
+        "axis_x": 277.0,
+        "ticks": 6
+      },
+      {
+        "image": "art/achish/v3/walk1.webp",
+        "ppu": 4.9,
+        "ground": 668.5,
+        "axis_x": 288.0,
+        "ticks": 6
+      }
+    ],
+    "41": [
+      {
+        "image": "art/achish/v3/frames/jump1-hd.webp",
+        "ppu": 4.5,
+        "ground": 680.5,
+        "axis_x": 307.7,
+        "ticks": 10
+      },
+      {
+        "image": "art/achish/v3/frames/jump2-hd.webp",
+        "ppu": 4.5,
+        "ground": 646.5,
+        "axis_x": 284.7,
+        "ticks": -1
+      }
+    ],
+    "42": [
+      {
+        "image": "art/achish/v3/frames/jump1-hd.webp",
+        "ppu": 4.5,
+        "ground": 680.5,
+        "axis_x": 307.7,
+        "ticks": 10
+      },
+      {
+        "image": "art/achish/v3/frames/jump2-hd.webp",
+        "ppu": 4.5,
+        "ground": 646.5,
+        "axis_x": 284.7,
+        "ticks": -1
+      }
+    ],
+    "43": [
+      {
+        "image": "art/achish/v3/frames/jump1-hd.webp",
+        "ppu": 4.5,
+        "ground": 680.5,
+        "axis_x": 307.7,
+        "ticks": 10
+      },
+      {
+        "image": "art/achish/v3/frames/jump2-hd.webp",
+        "ppu": 4.5,
+        "ground": 646.5,
+        "axis_x": 284.7,
+        "ticks": -1
+      }
+    ],
+    "44": [
+      {
+        "image": "art/achish/v3/frames/jump2-hd.webp",
+        "ppu": 4.5,
+        "ground": 646.5,
+        "axis_x": 284.7,
+        "ticks": 6
+      },
+      {
+        "image": "art/achish/v3/frames/jump3-hd.webp",
+        "ppu": 4.5,
+        "ground": 658.5,
+        "axis_x": 298.5,
+        "ticks": -1
+      }
+    ],
+    "45": [
+      {
+        "image": "art/achish/v3/frames/jump2-hd.webp",
+        "ppu": 4.5,
+        "ground": 646.5,
+        "axis_x": 284.7,
+        "ticks": 6
+      },
+      {
+        "image": "art/achish/v3/frames/jump3-hd.webp",
+        "ppu": 4.5,
+        "ground": 658.5,
+        "axis_x": 298.5,
+        "ticks": -1
+      }
+    ],
+    "46": [
+      {
+        "image": "art/achish/v3/frames/jump3-hd.webp",
+        "ppu": 4.5,
+        "ground": 658.5,
+        "axis_x": 298.5,
+        "ticks": -1
+      }
+    ],
+    "100": [
+      {
+        "image": "art/achish/v3/frames/dash-hd.webp",
+        "ppu": 4.5,
+        "ground": 577.5,
+        "axis_x": 312.2,
+        "ticks": 3
+      },
+      {
+        "image": "art/achish/v3/frames/dash-b1.webp",
+        "ppu": 4.5,
+        "ground": 589.0,
+        "axis_x": 319.2,
+        "ticks": 3
+      },
+      {
+        "image": "art/achish/v3/frames/dash-b2.webp",
+        "ppu": 4.5,
+        "ground": 593.5,
+        "axis_x": 319.2,
+        "ticks": 3
+      },
+      {
+        "image": "art/achish/v3/frames/dash-b3.webp",
+        "ppu": 4.5,
+        "ground": 593.5,
+        "axis_x": 319.2,
+        "ticks": 4
+      },
+      {
+        "image": "art/achish/v3/frames/dash-b2.webp",
+        "ppu": 4.5,
+        "ground": 589.0,
+        "axis_x": 319.2,
+        "ticks": 3
+      },
+      {
+        "image": "art/achish/v3/frames/dash-b1.webp",
+        "ppu": 4.5,
+        "ground": 584.5,
+        "axis_x": 319.2,
+        "ticks": 3
+      }
+    ],
+    "180": [
+      {
+        "image": "art/achish/v3/win1.webp",
+        "ppu": 4.6305,
+        "ground": 665.5,
+        "axis_x": 155.9,
+        "ticks": 9
+      },
+      {
+        "image": "art/achish/v3/frames/win1-b1.webp",
+        "ppu": 4.6305,
+        "ground": 672.5,
+        "axis_x": 162.9,
+        "ticks": 9
+      },
+      {
+        "image": "art/achish/v3/frames/win1-b2.webp",
+        "ppu": 4.6305,
+        "ground": 672.5,
+        "axis_x": 162.9,
+        "ticks": 9
+      },
+      {
+        "image": "art/achish/v3/frames/win1-b3.webp",
+        "ppu": 4.6305,
+        "ground": 672.5,
+        "axis_x": 162.9,
+        "ticks": 11
+      },
+      {
+        "image": "art/achish/v3/frames/win1-b2.webp",
+        "ppu": 4.6305,
+        "ground": 672.5,
+        "axis_x": 162.9,
+        "ticks": 9
+      },
+      {
+        "image": "art/achish/v3/frames/win1-b1.webp",
+        "ppu": 4.6305,
+        "ground": 672.5,
+        "axis_x": 162.9,
+        "ticks": 9
+      }
+    ],
+    "181": [
+      {
+        "image": "art/achish/v3/win2.webp",
+        "ppu": 4.5178,
+        "ground": 688.5,
+        "axis_x": 322.7,
+        "ticks": 9
+      },
+      {
+        "image": "art/achish/v3/frames/win2-b1.webp",
+        "ppu": 4.5178,
+        "ground": 695.5,
+        "axis_x": 329.7,
+        "ticks": 9
+      },
+      {
+        "image": "art/achish/v3/frames/win2-b2.webp",
+        "ppu": 4.5178,
+        "ground": 695.5,
+        "axis_x": 329.7,
+        "ticks": 9
+      },
+      {
+        "image": "art/achish/v3/frames/win2-b3.webp",
+        "ppu": 4.5178,
+        "ground": 695.5,
+        "axis_x": 329.7,
+        "ticks": 11
+      },
+      {
+        "image": "art/achish/v3/frames/win2-b2.webp",
+        "ppu": 4.5178,
+        "ground": 695.5,
+        "axis_x": 329.7,
+        "ticks": 9
+      },
+      {
+        "image": "art/achish/v3/frames/win2-b1.webp",
+        "ppu": 4.5178,
+        "ground": 695.5,
+        "axis_x": 329.7,
+        "ticks": 9
+      }
+    ],
+    "182": [
+      {
+        "image": "art/achish/v3/stand2.webp",
+        "ppu": 4.9,
+        "ground": 658.5,
+        "axis_x": 275.0,
+        "ticks": 6
+      },
+      {
+        "image": "art/achish/v3/frames/power-hd.webp",
+        "ppu": 4.5,
+        "ground": 615.7,
+        "axis_x": 289.3,
+        "reach": [
+          16,
+          -97.1,
+          36.7,
+          -68.5
+        ],
+        "ticks": 4
+      },
+      {
+        "image": "art/achish/v3/frames/power-hd.webp",
+        "ppu": 4.5,
+        "ground": 611.2,
+        "axis_x": 289.3,
+        "reach": [
+          16,
+          -97.1,
+          36.7,
+          -68.5
+        ],
+        "ticks": 4
+      },
+      {
+        "image": "art/achish/v3/frames/power-hd.webp",
+        "ppu": 4.5,
+        "ground": 615.7,
+        "axis_x": 289.3,
+        "reach": [
+          16,
+          -97.1,
+          36.7,
+          -68.5
+        ],
+        "ticks": 4
+      },
+      {
+        "image": "art/achish/v3/frames/power-hd.webp",
+        "ppu": 4.5,
+        "ground": 611.2,
+        "axis_x": 289.3,
+        "reach": [
+          16,
+          -97.1,
+          36.7,
+          -68.5
+        ],
+        "ticks": 4
+      },
+      {
+        "image": "art/achish/v3/frames/power-hd.webp",
+        "ppu": 4.5,
+        "ground": 615.7,
+        "axis_x": 289.3,
+        "reach": [
+          16,
+          -97.1,
+          36.7,
+          -68.5
+        ],
+        "ticks": 4
+      },
+      {
+        "image": "art/achish/v3/frames/power-hd.webp",
+        "ppu": 4.5,
+        "ground": 611.2,
+        "axis_x": 289.3,
+        "reach": [
+          16,
+          -97.1,
+          36.7,
+          -68.5
+        ],
+        "ticks": 4
+      },
+      {
+        "image": "art/achish/v3/frames/power-hd.webp",
+        "ppu": 4.5,
+        "ground": 615.7,
+        "axis_x": 289.3,
+        "reach": [
+          16,
+          -97.1,
+          36.7,
+          -68.5
+        ],
+        "ticks": 4
+      },
+      {
+        "image": "art/achish/v3/frames/power-hd.webp",
+        "ppu": 4.5,
+        "ground": 611.2,
+        "axis_x": 289.3,
+        "reach": [
+          16,
+          -97.1,
+          36.7,
+          -68.5
+        ],
+        "ticks": 4
+      },
+      {
+        "image": "art/achish/v3/frames/power-hd.webp",
+        "ppu": 4.5,
+        "ground": 615.7,
+        "axis_x": 289.3,
+        "reach": [
+          16,
+          -97.1,
+          36.7,
+          -68.5
+        ],
+        "ticks": 4
+      },
+      {
+        "image": "art/achish/v3/frames/power-hd.webp",
+        "ppu": 4.5,
+        "ground": 611.2,
+        "axis_x": 289.3,
+        "reach": [
+          16,
+          -97.1,
+          36.7,
+          -68.5
+        ],
+        "ticks": 4
+      },
+      {
+        "image": "art/achish/v3/taunt.webp",
+        "ppu": 4.6501,
+        "ground": 661.5,
+        "axis_x": 301.8,
+        "reach": [
+          16,
+          -113.7,
+          48.4,
+          -89.2
+        ],
+        "ticks": 34
+      },
+      {
+        "image": "art/achish/v3/win3.webp",
+        "ppu": 4.6305,
+        "ground": 667.5,
+        "axis_x": 166.3,
+        "ticks": -1
+      }
+    ],
+    "195": [
+      {
+        "image": "art/achish/v3/guard.webp",
+        "ppu": 4.9,
+        "ground": 639.5,
+        "axis_x": 258.0,
+        "ticks": 3
+      },
+      {
+        "image": "art/achish/v3/frames/power-hd.webp",
+        "ppu": 4.5,
+        "ground": 611.2,
+        "axis_x": 289.3,
+        "reach": [
+          16,
+          -97.1,
+          36.7,
+          -68.5
+        ],
+        "ticks": 3
+      },
+      {
+        "image": "art/achish/v3/frames/power-hd.webp",
+        "ppu": 4.5,
+        "ground": 615.7,
+        "axis_x": 289.3,
+        "reach": [
+          16,
+          -97.1,
+          36.7,
+          -68.5
+        ],
+        "ticks": 3
+      }
+    ],
+    "196": [
+      {
+        "image": "art/achish/v3/frames/power-hd.webp",
+        "ppu": 4.5,
+        "ground": 615.7,
+        "axis_x": 289.3,
+        "reach": [
+          16,
+          -97.1,
+          36.7,
+          -68.5
+        ],
+        "ticks": 3
+      },
+      {
+        "image": "art/achish/v3/frames/power-hd.webp",
+        "ppu": 4.5,
+        "ground": 611.2,
+        "axis_x": 289.3,
+        "reach": [
+          16,
+          -97.1,
+          36.7,
+          -68.5
+        ],
+        "ticks": 3
+      }
+    ],
+    "5300": [
+      {
+        "image": "art/achish/v3/dizzy.webp",
+        "ppu": 4.753,
+        "ground": 657.5,
+        "axis_x": 232.8,
+        "tilt": 2.0,
+        "ticks": 9
+      },
+      {
+        "image": "art/achish/v3/dizzy.webp",
+        "ppu": 4.753,
+        "ground": 657.5,
+        "axis_x": 232.8,
+        "ticks": 7
+      },
+      {
+        "image": "art/achish/v3/dizzy.webp",
+        "ppu": 4.753,
+        "ground": 657.5,
+        "axis_x": 232.8,
+        "tilt": -2.0,
+        "ticks": 9
+      },
+      {
+        "image": "art/achish/v3/dizzy.webp",
+        "ppu": 4.753,
+        "ground": 657.5,
+        "axis_x": 232.8,
+        "ticks": 7
+      }
+    ]
+  }
+}

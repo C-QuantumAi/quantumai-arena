@@ -8,6 +8,7 @@
 
 art/<id>/v3/poses.json says what is on the sheets:
     sheets  [{"file": "sheet-1-movement.jpg", "poses": [names in reading order]}, ...]
+            (a sheet with a clear background, .webp or .png, is used as it is: none of the settings about paper apply)
     unit    pixels per game unit of the first pose
     scale   {pose: drawn size relative to the first pose}   (from "scale", corrected by hand if needed)
     axis    {pose: x of the fighter's centre line}          } in pixels of the cut-out divided by
@@ -79,6 +80,66 @@ def figures(a):
         else:
             rows.append([i])
     return [(i, *map(int, st[i, :4])) for r in rows for i in sorted(r, key=lambda i: st[i, 0])], lab
+
+def figures_clear(a):
+    """The same for a sheet that is already cut out (a picture with a clear background): nothing to guess, the figures are what is there."""
+    solid = (a[..., 3] > 24).astype(np.uint8); n, lab, st, _ = cv2.connectedComponentsWithStats(solid, connectivity=8)
+    big = sorted((i for i in range(1, n) if st[i, 4] > 20000), key=lambda i: st[i, 1] + st[i, 3]); rows = []
+    for i in big:
+        foot = st[i, 1] + st[i, 3]
+        if rows and abs(foot - np.median([st[j, 1] + st[j, 3] for j in rows[-1]])) < 0.1 * a.shape[0]: rows[-1].append(i)
+        else: rows.append([i])
+    own = np.zeros(n, np.int32); own[big] = big
+    near = np.stack([cv2.distanceTransform((lab != i).astype(np.uint8), cv2.DIST_L2, 5) for i in big])
+    for i in range(1, n):       # a strand of hair, a coin or a line of movement drawn apart goes with the figure it is next to
+        if own[i] or st[i, 4] < 12: continue
+        x, y, w, h = st[i, :4]; q = near[:, y:y + h, x:x + w][:, lab[y:y + h, x:x + w] == i].min(1)
+        if q.min() < 60: own[i] = big[int(q.argmin())]
+    mine = own[lab]; out = []
+    for i in (i for r in rows for i in sorted(r, key=lambda i: st[i, 0])):
+        ys, xs = np.nonzero(mine == i); out.append((i, int(xs.min()), int(ys.min()), int(np.ptp(xs)) + 1, int(np.ptp(ys)) + 1))
+    return out, mine
+
+def cut_clear(a, mine, fig, pad=4):
+    """One figure of such a sheet: its own pixels with their own edges, trimmed."""
+    me, x, y, w, h = fig; x0, y0 = max(0, x - pad), max(0, y - pad); s = np.s_[y0:y + h + pad, x0:x + w + pad]; c = a[s].copy(); m = (mine[s] == me).astype(np.uint8); other = (mine[s] > 0) & (m == 0)
+    c[(cv2.dilate(m, np.ones((5, 5), np.uint8)) == 0) | other, 3] = 0; c[c[..., 3] < 4] = 0; ys, xs = np.nonzero(c[..., 3] > 8)
+    return Image.fromarray(c[ys.min():ys.max() + 1, xs.min():xs.max() + 1], "RGBA")
+
+def torn(im, ember=False):
+    """Paper still seen through small tears in a wing or a cloak becomes clear; with `ember` the white rim painted round a burning
+    blade turns to gold light that fades out (poses.json: "torn": true, "ember": true)."""
+    a = np.asarray(im.convert("RGBA")).astype(np.float32); c, al = a[..., :3].copy(), a[..., 3].copy(); lo = c.min(2); ch = c.max(2) - lo; k3 = np.ones((3, 3), np.uint8)
+    n, l, st, _ = cv2.connectedComponentsWithStats(((lo > 200) & (ch < 42) & (al > 200)).astype(np.uint8), connectivity=8)
+    for i in range(1, n):
+        x, y, w, h, ar = st[i]
+        if ar < 3 or ar > 260: continue
+        x0, y0, x1, y1 = max(0, x - 6), max(0, y - 6), x + w + 6, y + h + 6; m = (l[y0:y1, x0:x1] == i).astype(np.uint8); ring = (cv2.dilate(m, k3, iterations=4) > 0) & (cv2.dilate(m, k3, iterations=2) == 0) & (al[y0:y1, x0:x1] > 200); cc = c[y0:y1, x0:x1]
+        if ring.sum() < 8: continue
+        md = np.median(cc[ring], 0); peak = np.sort(cc.min(2)[m > 0])[-max(1, ar // 4):].mean()
+        if not ((peak > (208 if md[0] - md[1] > 30 else 224) and md.max() - md.min() > 13 and md.max() < 222) or (peak > 244 and ar >= 9 and md.max() < 190)): continue
+        near = cv2.dilate(m, k3) > 0; w_ = np.clip((cc.min(2) - md.min()) / max(1., 250 - md.min()), 0, 1) * near; fix = near & (w_ > .12); un = (cc - 255 * w_[..., None]) / np.maximum(1 - w_, .12)[..., None]; cc[fix] = np.where(w_[fix][:, None] > .8, md * .55, un[fix]).clip(0, 255); al[y0:y1, x0:x1] *= 1 - w_
+    if ember:
+        fire = ((c[..., 0] > 190) & (c[..., 0] - c[..., 2] > 95) & (al > 120)).astype(np.uint8); fire = cv2.morphologyEx(fire, cv2.MORPH_OPEN, k3); zone = cv2.dilate(fire, np.ones((19, 19), np.uint8)) > 0; big = cv2.connectedComponentsWithStats(zone.astype(np.uint8)); keep = np.zeros_like(zone)
+        for i in range(1, big[0]):
+            if fire[big[1] == i].sum() > 420: keep |= big[1] == i
+        solid = cv2.morphologyEx((al > 90).astype(np.uint8), cv2.MORPH_OPEN, np.ones((3, 3), np.uint8)); al = np.where(keep & (cv2.dilate(solid, k3) == 0), 0, al); rim = keep & (cv2.erode((al > 60).astype(np.uint8), np.ones((7, 7), np.uint8)) == 0) & (al > 0); pale = np.clip((c.min(2) - 128) / 110., 0, 1) * rim * (c[..., 0] > 200); g = np.float32([255, 196, 92]); c = c * (1 - .85 * pale[..., None]) + g * .85 * pale[..., None]; al = al * (1 - .55 * pale)
+    return Image.fromarray(np.dstack([c, al]).clip(0, 255).round().astype(np.uint8), "RGBA")
+
+def fringe(im):
+    """Paper mixed into tassels and frayed cloth is taken out again, in thin parts only (poses.json: "fringe": true)."""
+    a = np.asarray(im.convert("RGBA")).astype(np.float32); c, al = a[..., :3], a[..., 3]; m = (al > 110).astype(np.uint8); e = cv2.getStructuringElement(cv2.MORPH_ELLIPSE, (13, 13))
+    thin = cv2.dilate(m & (1 - cv2.morphologyEx(m, cv2.MORPH_OPEN, e)), np.ones((5, 5), np.uint8)) > 0
+    # the white shut in between two strands makes the whole tassel look solid: look for strands by their dark lines as well
+    dark = cv2.GaussianBlur((c.max(2) < 150).astype(np.float32) * (al > 110), (0, 0), 4); edge = cv2.dilate((al < 60).astype(np.uint8), cv2.getStructuringElement(cv2.MORPH_ELLIPSE, (35, 35))) > 0; thin |= edge & (dark > .22)
+    lo = c.min(2); ch = c.max(2) - lo; w = np.clip((lo - 158) / 62., 0, 1) * np.clip((46 - ch) / 18., 0, 1) * thin
+    body = ((al > 150) & (w <= .05)).astype(np.float32); cream = body * (lo > 150); g = lambda q: cv2.GaussianBlur(q, (0, 0), 6); w *= g(cream) / np.maximum(g(body), 1e-3) < .16
+    n, l, st, _ = cv2.connectedComponentsWithStats((w > .05).astype(np.uint8), connectivity=8); k3 = np.ones((3, 3), np.uint8)
+    for i in range(1, n):      # light cloth stays: too big for a gap between strands, or light all round
+        x, y, ww, hh, ar = st[i]; x0, y0 = max(0, x - 6), max(0, y - 6); s = np.s_[y0:y + hh + 6, x0:x + ww + 6]; q = (l[s] == i).astype(np.uint8); ring = (cv2.dilate(q, k3, iterations=4) > 0) & (q == 0) & (al[s] > 150)
+        if ar < 4 or ar > 60 or (ring.sum() > 6 and np.median(lo[s][ring]) > 138): w[l == i] = 0
+    c = np.where((w > .05)[..., None], ((c - 250 * w[..., None]) / np.maximum(1 - w, .2)[..., None]).clip(40, 255), c)
+    return Image.fromarray(np.dstack([c, al * (1 - w)]).clip(0, 255).round().astype(np.uint8), "RGBA")
 
 def cut_figure(a, lab, fig, others, gaps=(), pad=6, pale=(), erase=(), specks=False, trail=(), keep=(), light=None, flames=False, corners=False, solid=(), slips=(), dull=(), core=(), void=(), exact=False):
     """One figure as RGBA: only its own pixels, paper made clear, edge pixels unmixed from white."""
@@ -558,19 +619,21 @@ for _i in range(13):
 
 # ── commands ─────────────────────────────────────────────────────────────────
 def load(cid):
-    cid, _, edition = cid.partition(":")      # "rossella:edition" = the look her QuantumAI and Divine editions wear
+    cid, _, edition = cid.partition(":")      # "shoshana:edition" = the look her QuantumAI and Divine editions wear
     d = os.path.join(ROOT, "art", cid, "edition" if edition else "v3")
     return d, json.load(open(os.path.join(d, "poses.json")))
 
 def cmd_cut(cid):
     d, cfg = load(cid)
     for sh in cfg["sheets"]:
-        a = np.asarray(Image.open(os.path.join(d, sh["file"])).convert("RGB"))
-        figs, lab = figures(a)
+        im = Image.open(os.path.join(d, sh["file"])); clear = im.mode == "RGBA"; a = np.asarray(im if clear else im.convert("RGB"))
+        figs, lab = figures_clear(a) if clear else figures(a)
         if len(figs) != len(sh["poses"]):
             sys.exit(f"{sh['file']}: found {len(figs)} figures, poses.json names {len(sh['poses'])}")
         for f, name in zip(figs, sh["poses"]):
-            im = cut_soft(a, lab, f, [g[0] for g in figs if g[0] != f[0]], cfg.get("gaps", {}).get(name, ()), cfg["scale"].get(name, 1), cfg.get("hold", {}).get(name, ())) if cfg.get("soft") else cut_figure(a, lab, f, [g[0] for g in figs if g[0] != f[0]], cfg.get("gaps", {}).get(name, ()), pale=cfg.get("pale", {}).get(name, ()), erase=cfg.get("erase", {}).get(name, ()), specks=cfg.get("specks", False), trail=cfg.get("trail", {}).get(name, ()), keep=cfg.get("keep", {}).get(name, ()), light=cfg["light"].get(name, ()) if "light" in cfg else None, flames=cfg.get("flames_in", {}).get(name, cfg.get("flames", False)), corners=cfg.get("corners", False), exact=cfg.get("exact", False), solid=cfg.get("solid", {}).get(name, ()), slips=cfg.get("slips", {}).get(name, ()), dull=cfg.get("dull", {}).get(name, ()), core=cfg.get("core", {}).get(name, ()), void=cfg.get("void", {}).get(name, ()))
+            im = cut_clear(a, lab, f) if clear else cut_soft(a, lab, f, [g[0] for g in figs if g[0] != f[0]], cfg.get("gaps", {}).get(name, ()), cfg["scale"].get(name, 1), cfg.get("hold", {}).get(name, ())) if cfg.get("soft") else cut_figure(a, lab, f, [g[0] for g in figs if g[0] != f[0]], cfg.get("gaps", {}).get(name, ()), pale=cfg.get("pale", {}).get(name, ()), erase=cfg.get("erase", {}).get(name, ()), specks=cfg.get("specks", False), trail=cfg.get("trail", {}).get(name, ()), keep=cfg.get("keep", {}).get(name, ()), light=cfg["light"].get(name, ()) if "light" in cfg else None, flames=cfg.get("flames_in", {}).get(name, cfg.get("flames", False)), corners=cfg.get("corners", False), exact=cfg.get("exact", False), solid=cfg.get("solid", {}).get(name, ()), slips=cfg.get("slips", {}).get(name, ()), dull=cfg.get("dull", {}).get(name, ()), core=cfg.get("core", {}).get(name, ()), void=cfg.get("void", {}).get(name, ()))
+            if cfg.get("torn"): im = torn(im, cfg.get("ember", False))
+            if cfg.get("fringe"): im = fringe(im)
             if name in cfg.get("claws", {}): im = claws(im, cfg["claws"][name], cfg["scale"].get(name, 1))
             im.save(os.path.join(d, name + ".webp"), quality=96, method=5, alpha_quality=100)
             print(name, im.size)

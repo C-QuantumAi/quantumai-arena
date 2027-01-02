@@ -32,7 +32,7 @@
     ],
     "build": "lean"
   },
-  "rig": "art/rossella/rig-v2.json",
+  "rig": "art/shoshana/rig-v2.json",
   "stats": {
     "back": 12,
     "front": 14,

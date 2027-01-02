@@ -1,0 +1,15 @@
+diff --git a/src/motif.go b/src/motif.go
+--- a/src/motif.go
++++ b/src/motif.go
+@@ -3546,6 +3546,11 @@ func (me *MotifMenu) init(m *Motif) {
+ 	if !openPressed {
+ 		return
+ 	}
++	// QuantumAI Arena (patch 0012): a match that is paused while it is still fading in stays dark, menu and all
++	if sys.fightScreen.round.fadeIn.isActive() {
++		sys.esc = false
++		return
++	}
+ 
+ 	// Freeze the match first, then fade it to black before initializing the menu.
+ 	sys.paused = true

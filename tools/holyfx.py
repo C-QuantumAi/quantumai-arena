@@ -3,7 +3,8 @@ life (Raphael), the fireball and the jet of fire (Uriel); the stone and the burn
 surge of Bulwark; the arrows of light of Cipher; the data packets of AXIS;
 the ball of lightning of Volt; the flood of Noah; the sand and the sun of Ramses; the javelins of Titus; the arrows and the falling
 tower of Nimrod; the serpent, the tablets' lightning and the closing sea of Moses; the sling stone and the star of David; the
-javelin and the rockfall of Goliath. The powers of the fallen angels are in fallenfx.py.
+javelin and the rockfall of Goliath. The powers of the fallen angels are in fallenfx.py, those of Samson and King Jeroboam in tribefx.py, those of the King of Cush and King Achish in kingsfx.py, those of King Shaul in shaulfx.py, those of
+Yehuda Maccabee and King Antiochus IV in revoltfx.py, those of King Solomon, Ashmedai and King Agag in wisdomfx.py.
 render(kind, frame, tint) -> (RGBA image, axis x, axis y, pixels per game unit). frame >= 100: the wide one of a finisher.
 A fighter uses them through "paint" in his spec: {"orb": "fireball", "beam": "firebeam"}."""
 import cv2, numpy as np
@@ -17,6 +18,15 @@ BIG = dict(hornblast=(-10, -34, 300, 80))
 _r = lambda ramp, tint: _tinted(tint) if tint else ramp
 import fallenfx
 from fallenfx import viper, gall, gallsword, axewheel, chains, star, starbeam, meteor, dagger, bladebed, darkstar, eagle, abyss, blacklion, saba, stele      # the fallen angels, Armilus and Queen Makeda
+import tribefx
+from tribefx import pillarstone, pillars, goldcalf, hornsun, bethel      # Samson and King Jeroboam
+import kingsfx, shaulfx, revoltfx, wisdomfx, lotfx, bladesfx
+from kingsfx import sunarrow, sunram, pyramid, bronzebird, rollshield, fivelords      # the King of Cush and King Achish
+from shaulfx import hurledspear, evilspirit, firstcrown      # King Shaul
+from revoltfx import burningshield, oiljar, eightspears, goldeagle, borrowedthunder, anchor      # Yehuda Maccabee and King Antiochus IV
+from wisdomfx import sealring, shamir, sixsteps, burningskull, stolenring, onewing, amalekspear, sandbeast, ambush      # King Solomon, Ashmedai and King Agag
+from lotfx import saltstone, brimstone, saltpillar      # Lot
+from bladesfx import throwknife, locks, silver, leadshot, volley      # Delilah, Rossella
 BOX.update(fallenfx.BOX)
 
 def fireball(f, tint=None):
@@ -75,7 +85,7 @@ DUST = np.float32([[30, 20, 12], [74, 52, 34], [122, 92, 62], [166, 134, 96], [2
 BLOOD = np.float32([[24, 0, 0], [96, 4, 4], [176, 14, 10], [236, 40, 22], [255, 112, 64], [255, 196, 150], [255, 246, 236]])
 FRAMES = dict(mark=16, tidal=18, sunrise=18, pila=16, babel=20, parting=20, magen=18, rockfall=20)      # effects that play once instead of looping
 TICKS = dict(mark=3, tidal=3, sunrise=3, pila=3, babel=3, parting=3, magen=3, rockfall=3)
-FRAMES.update(fallenfx.FRAMES); TICKS.update(fallenfx.TICKS)
+FRAMES.update(fallenfx.FRAMES); TICKS.update(fallenfx.TICKS); FRAMES.update(tribefx.FRAMES); TICKS.update(tribefx.TICKS); FRAMES.update(kingsfx.FRAMES); TICKS.update(kingsfx.TICKS); FRAMES.update(shaulfx.FRAMES); TICKS.update(shaulfx.TICKS); FRAMES.update(revoltfx.FRAMES); TICKS.update(revoltfx.TICKS); FRAMES.update(wisdomfx.FRAMES); TICKS.update(wisdomfx.TICKS); FRAMES.update(lotfx.FRAMES); TICKS.update(lotfx.TICKS); FRAMES.update(bladesfx.FRAMES); TICKS.update(bladesfx.TICKS)
 
 def stone(f, tint=None):
     """A stone from the field (Cain), tumbling, with dust torn off behind it. In an edition the dust glows."""

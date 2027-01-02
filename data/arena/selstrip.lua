@@ -95,12 +95,24 @@ local function drawAnim(a, x, y, sx, sy, facing)
 	animDraw(a)
 end
 
+-- the motif's own pictures (empty cell, random) belong to the select screen: moved from where they are, never given a new
+-- place of their own (animSetPos), or the select screen draws them off the screen afterwards
+local function drawMotif(a, x, y, sx, sy)
+	animSetLocalcoord(a, S.W, S.H)
+	animReset(a, { 'pos' })
+	animSetScale(a, sx, sy or sx)
+	animSetFacing(a, 1)
+	animAddPos(a, x, y)
+	animUpdate(a)
+	animDraw(a)
+end
+
 -- the motif's empty-cell art (same as the select screen), scaled with the cell
 function S.cellBg(L, x, y)
 	local bg = motif and motif.select_info and motif.select_info.cell and motif.select_info.cell.bg
 	if bg and bg.AnimData then
 		local sc = bg.scale or { L.cell / 27 * 0.25, L.cell / 27 * 0.25 }
-		drawAnim(bg.AnimData, x, y, sc[1], sc[2])
+		drawMotif(bg.AnimData, x, y, sc[1], sc[2])
 		return true
 	end
 	return false
@@ -110,7 +122,7 @@ function S.random(L, x, y)
 	local rd = motif and motif.select_info and motif.select_info.cell and motif.select_info.cell.random
 	if rd and rd.AnimData then
 		local sc = rd.scale or { L.cell / 27 * 0.25, L.cell / 27 * 0.25 }
-		drawAnim(rd.AnimData, x + L.poff[1], y + L.poff[2], sc[1], sc[2])
+		drawMotif(rd.AnimData, x + L.poff[1], y + L.poff[2], sc[1], sc[2])
 		return true
 	end
 	return false

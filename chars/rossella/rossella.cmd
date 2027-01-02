@@ -14,92 +14,92 @@ command.time = 15
 command.buffer.time = 1
 
 [Command]
-name = "Last Light"
+name = "The Last Dance"
 command = ~D, DF, F, D, DF, F, a
 time = 30
 
 [Command]
-name = "Last Light"
+name = "The Last Dance"
 command = ~D, DF, F, D, DF, F, b
 time = 30
 
 [Command]
-name = "Last Light"
+name = "The Last Dance"
 command = ~D, DF, F, D, DF, F, c
 time = 30
 
 [Command]
-name = "Storm Knives"
+name = "Blue Sapphire"
 command = ~D, DF, F, D, DF, F, x
 time = 30
 
 [Command]
-name = "Storm Knives"
+name = "Blue Sapphire"
 command = ~D, DF, F, D, DF, F, y
 time = 30
 
 [Command]
-name = "Storm Knives"
+name = "Blue Sapphire"
 command = ~D, DF, F, D, DF, F, z
 time = 30
 
 [Command]
-name = "Rising Edge"
+name = "Curtain Up"
 command = ~D, DF, F, x
 time = 15
 
 [Command]
-name = "Rising Edge"
+name = "Curtain Up"
 command = ~D, DF, F, y
 time = 15
 
 [Command]
-name = "Rising Edge"
+name = "Curtain Up"
 command = ~D, DF, F, z
 time = 15
 
 [Command]
-name = "Ruin Step"
+name = "Three Steps Closer"
 command = ~D, DB, B, a
 time = 15
 
 [Command]
-name = "Ruin Step"
+name = "Three Steps Closer"
 command = ~D, DB, B, b
 time = 15
 
 [Command]
-name = "Ruin Step"
+name = "Three Steps Closer"
 command = ~D, DB, B, c
 time = 15
 
 [Command]
-name = "Spark Slide"
+name = "Under the Table"
 command = ~D, DB, B, x
 time = 15
 
 [Command]
-name = "Spark Slide"
+name = "Under the Table"
 command = ~D, DB, B, y
 time = 15
 
 [Command]
-name = "Spark Slide"
+name = "Under the Table"
 command = ~D, DB, B, z
 time = 15
 
 [Command]
-name = "Sidearm"
+name = "One for Each of You"
 command = ~D, DF, F, a
 time = 15
 
 [Command]
-name = "Sidearm"
+name = "One for Each of You"
 command = ~D, DF, F, b
 time = 15
 
 [Command]
-name = "Sidearm"
+name = "One for Each of You"
 command = ~D, DF, F, c
 time = 15
 
@@ -191,12 +191,12 @@ time = 1
 [Command]
 name = "FF"
 command = F, F
-time = 10
+time = 14
 
 [Command]
 name = "BB"
 command = B, B
-time = 10
+time = 14
 
 [Command]
 name = "holdfwd"
@@ -314,7 +314,7 @@ trigger1 = p2bodydist x > 10 && p2bodydist x < 170 && random < 25 * AILevel
 [State -1, 3100]
 type = ChangeState
 value = 3100
-triggerall = command = "Last Light"
+triggerall = command = "The Last Dance"
 triggerall = roundstate = 2
 triggerall = power >= 3000
 trigger1 = statetype != A && ctrl
@@ -324,7 +324,7 @@ trigger3 = (stateno = 1000 || stateno = 1100 || stateno = 1200) && movehit
 [State -1, 3000]
 type = ChangeState
 value = 3000
-triggerall = command = "Storm Knives"
+triggerall = command = "Blue Sapphire"
 triggerall = roundstate = 2
 triggerall = power >= 1000
 trigger1 = statetype != A && ctrl
@@ -458,15 +458,72 @@ trigger1 = map(arena_assist_cd) <= 0 && partner, map(arena_assist) = 1
 [State -1, 1300]
 type = ChangeState
 value = 1300
-triggerall = command = "Sidearm"
+triggerall = command = "One for Each of You"
 triggerall = roundstate = 2
 trigger1 = statetype != A && ctrl
 trigger2 = (stateno = [200,270] || stateno = [400,450]) && movecontact
 
+[State -1, 1370]
+type = ChangeState
+value = 1370
+triggerall = command = "One for Each of You"
+triggerall = roundstate = 2
+triggerall = command = "a"
+triggerall = NumProjID(1370) = 0 && var(33) = 0
+trigger1 = statetype = A && ctrl
+trigger2 = (stateno = 600 || stateno = 610 || stateno = 630 || stateno = 640) && movecontact
+
+[State -1, 1375]
+type = ChangeState
+value = 1375
+triggerall = command = "One for Each of You"
+triggerall = roundstate = 2
+triggerall = command = "b"
+triggerall = NumProjID(1370) = 0 && var(33) = 0
+trigger1 = statetype = A && ctrl
+trigger2 = (stateno = 600 || stateno = 610 || stateno = 630 || stateno = 640) && movecontact
+
+[State -1, 1375]
+type = ChangeState
+value = 1375
+triggerall = command = "One for Each of You"
+triggerall = roundstate = 2
+triggerall = command = "c"
+triggerall = NumProjID(1370) = 0 && var(33) = 0
+trigger1 = statetype = A && ctrl
+trigger2 = (stateno = 600 || stateno = 610 || stateno = 630 || stateno = 640) && movecontact
+
+[State -1, 1375]
+type = ChangeState
+value = 1375
+triggerall = command = "m_s4"
+triggerall = roundstate = 2
+triggerall = NumProjID(1370) = 0 && var(33) = 0
+trigger1 = statetype = A && ctrl
+trigger2 = (stateno = 600 || stateno = 610 || stateno = 630 || stateno = 640) && movecontact
+
+[State -1, AI 1370]
+type = ChangeState
+value = 1370
+triggerall = AILevel > 0
+triggerall = random < 2 * AILevel
+triggerall = roundstate = 2
+triggerall = NumProjID(1370) = 0 && var(33) = 0
+trigger1 = statetype = A && ctrl && p2bodydist x > 50 && p2statetype = A
+
+[State -1, AI 1375]
+type = ChangeState
+value = 1375
+triggerall = AILevel > 0
+triggerall = random < 2 * AILevel
+triggerall = roundstate = 2
+triggerall = NumProjID(1370) = 0 && var(33) = 0
+trigger1 = statetype = A && ctrl && p2bodydist x > 40 && p2bodydist x < 150 && p2statetype != A && Pos Y < -45
+
 [State -1, 1200]
 type = ChangeState
 value = 1200
-triggerall = command = "Spark Slide"
+triggerall = command = "Under the Table"
 triggerall = roundstate = 2
 trigger1 = statetype != A && ctrl
 trigger2 = (stateno = [200,270] || stateno = [400,450]) && movecontact
@@ -474,7 +531,7 @@ trigger2 = (stateno = [200,270] || stateno = [400,450]) && movecontact
 [State -1, 1100]
 type = ChangeState
 value = 1100
-triggerall = command = "Ruin Step"
+triggerall = command = "Three Steps Closer"
 triggerall = roundstate = 2
 trigger1 = statetype != A && ctrl
 trigger2 = (stateno = [200,270] || stateno = [400,450]) && movecontact
@@ -482,7 +539,7 @@ trigger2 = (stateno = [200,270] || stateno = [400,450]) && movecontact
 [State -1, 1000]
 type = ChangeState
 value = 1000
-triggerall = command = "Rising Edge"
+triggerall = command = "Curtain Up"
 triggerall = roundstate = 2
 trigger1 = statetype != A && ctrl
 trigger2 = (stateno = [200,270] || stateno = [400,450]) && movecontact
@@ -755,7 +812,7 @@ value = 1200
 triggerall = AILevel > 0
 triggerall = random < 1 * AILevel
 triggerall = roundstate = 2
-trigger1 = statetype != A && ctrl && p2bodydist x < 110
+trigger1 = statetype != A && ctrl && p2bodydist x > 100 && NumProjID(1200) = 0
 
 [State -1, AI 800]
 type = ChangeState

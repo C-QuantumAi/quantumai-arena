@@ -1,0 +1,396 @@
+; Land of Gath — QuantumAI Arena stage (tools/hdstageforge.py from art/stages-hd/gath.jpg)
+; The painting is shown at its own resolution; everything that moves is drawn from it.
+[Info]
+name = "Land of Gath"
+displayname = "Land of Gath"
+versiondate = 12,26,2026
+mugenversion = 1.1
+author = "QuantumAI"
+
+[Camera]
+startx = 0
+starty = 0
+boundleft = -115
+boundright = 115
+boundhigh = -25
+boundlow = 0
+tension = 50
+floortension = 0
+verticalfollow = .2
+overdrawhigh = 30
+overdrawlow = 30
+cuthigh = 0
+cutlow = 0
+zoomout = 1
+zoomin = 1
+
+[PlayerInfo]
+p1startx = -95
+p1starty = 0
+p1facing = 1
+p2startx = 95
+p2starty = 0
+p2facing = -1
+leftbound = -1000
+rightbound = 1000
+
+[Scaling]
+topz = 0
+botz = 50
+topscale = 1
+botscale = 1.2
+
+[Bound]
+screenleft = 30
+screenright = 30
+
+[StageInfo]
+zoffset = 205
+zoffsetlink =
+autoturn = 1
+resetBG = 1
+localcoord = 427, 240
+xscale = 1
+yscale = 1
+
+[Shadow]
+intensity = 110
+color = 0,0,0
+yscale = .3
+fade.range = 0, 0
+
+[Reflection]
+intensity = 0
+
+[Music]
+bgmusic = sound/tiberian-national-anthem.ogg
+bgmvolume = 100
+
+[BGdef]
+spr = gath.sff
+debugbg = 0
+
+[BG groundbelow]
+type = normal
+spriteno = 0, 2
+start = 0, 205
+delta = 0.17, 0.3
+scalestart = 0.180814, 0.180814
+mask = 1
+layerno = 0
+
+[BG skyabove]
+type = normal
+spriteno = 0, 1
+start = 0, 205
+delta = 0.17, 0.3
+scalestart = 0.180814, 0.180814
+mask = 1
+layerno = 0
+
+[BG painting]
+type = normal
+spriteno = 0, 0
+start = 0, 205
+delta = 0.17, 0.3
+scalestart = 0.180814, 0.180814
+mask = 1
+layerno = 0
+shader.name = living
+shader.param0 = 0.21739
+shader.param1 = -0.03451
+shader.param2 = 2.0
+shader.param3 = 0.0
+shader.param4 = 2576.0
+shader.param5 = 1449.0
+shader.param6 = 1.0
+shader.param7 = 1.0
+shader.param8 = 1.0
+shader.param9 = 0.95
+shader.param10 = 0.84
+shader.param11 = 2.0
+shader.param12 = 1.7
+shader.param13 = 0.0
+shader.param14 = 0.0
+shader.param15 = 620.0
+shader.tex1.spr = 900, 0
+shader.tex2.spr = 900, 1
+
+[BG fires]
+type = anim
+actionno = 100
+start = 0, 205
+delta = 0.17, 0.3
+scalestart = 0.180814, 0.180814
+mask = 1
+layerno = 0
+
+[BG break]
+type = anim
+actionno = 101
+start = 0, 205
+delta = 0.17, 0.3
+scalestart = 0.361628, 0.361628
+mask = 1
+layerno = 0
+
+[BG flare]
+type = anim
+actionno = 102
+start = 0, 205
+delta = 0.17, 0.3
+scalestart = 0.180814, 0.180814
+mask = 1
+layerno = 0
+
+[BG vapor0]
+type = normal
+spriteno = 901, 0
+start = -232.888, -20.113
+delta = 0.17, 0.3
+scalestart = 5.822211, 5.822211
+mask = 1
+layerno = 0
+shader.name = vapor
+shader.param0 = 1.77778
+shader.param1 = 0.42
+shader.param2 = 0.21739
+shader.param3 = -0.03451
+shader.param4 = 0.02
+shader.param5 = 0.4
+shader.param6 = 0.08
+shader.param7 = 1.0
+shader.param8 = 0.74
+shader.param9 = 0.74
+shader.param10 = 0.72
+shader.param11 = 0.6
+shader.param12 = 0.0
+shader.param13 = 0.0
+shader.tex1.spr = 900, 2
+
+[BG vapor1]
+type = normal
+spriteno = 901, 0
+start = -232.888, -20.113
+delta = 0.17, 0.3
+scalestart = 5.822211, 5.822211
+mask = 1
+layerno = 0
+shader.name = vapor
+shader.param0 = 1.77778
+shader.param1 = 0.58
+shader.param2 = 0.21739
+shader.param3 = -0.03451
+shader.param4 = 0.06
+shader.param5 = 0.66
+shader.param6 = 0.055
+shader.param7 = 1.3
+shader.param8 = 0.76
+shader.param9 = 0.69
+shader.param10 = 0.58
+shader.param11 = 0.55
+shader.param12 = 0.0
+shader.param13 = 0.0
+shader.tex1.spr = 900, 2
+
+[BG vapor2]
+type = normal
+spriteno = 901, 0
+start = -232.888, -20.113
+delta = 0.34, 0.4
+scalestart = 5.822211, 5.822211
+mask = 1
+layerno = 0
+shader.name = vapor
+shader.param0 = 1.77778
+shader.param1 = 0.62
+shader.param2 = 0.21739
+shader.param3 = -0.03451
+shader.param4 = 0.18
+shader.param5 = 0.91
+shader.param6 = 0.06
+shader.param7 = 1.5
+shader.param8 = 0.74
+shader.param9 = 0.64
+shader.param10 = 0.5
+shader.param11 = 0.5
+shader.param12 = 0.0
+shader.param13 = 0.0
+shader.tex1.spr = 900, 2
+
+[BG motes3]
+type = normal
+spriteno = 901, 0
+start = -232.888, -20.113
+delta = 0.17, 0.3
+scalestart = 5.822211, 5.822211
+mask = 1
+layerno = 0
+shader.name = motes
+shader.param0 = 2576.0
+shader.param1 = 1449.0
+shader.param2 = 60.0
+shader.param3 = 40.0
+shader.param4 = 210.0
+shader.param5 = 2.6
+shader.param6 = 0.36
+shader.param7 = 0.0
+shader.param8 = 0.78
+shader.param9 = 0.74
+shader.param10 = 0.68
+shader.param11 = 1.0
+shader.param12 = 0.1
+shader.param13 = 3.0
+shader.param14 = 0.9
+shader.param15 = 0.0
+
+[BG motes4]
+type = normal
+spriteno = 901, 0
+start = -232.888, -20.113
+delta = 0.17, 0.3
+scalestart = 5.822211, 5.822211
+mask = 1
+layerno = 0
+shader.name = motes
+shader.param0 = 2576.0
+shader.param1 = 1449.0
+shader.param2 = 70.0
+shader.param3 = -98.0
+shader.param4 = 170.0
+shader.param5 = 3.5
+shader.param6 = 0.5
+shader.param7 = 0.0
+shader.param8 = 1.0
+shader.param9 = 0.56
+shader.param10 = 0.2
+shader.param11 = 0.9
+shader.param12 = 0.55
+shader.param13 = 4.0
+shader.param14 = 0.0
+shader.param15 = 0.25
+
+[BG motes5]
+type = normal
+spriteno = 901, 0
+start = -232.888, -20.113
+delta = 0.17, 0.3
+scalestart = 5.822211, 5.822211
+mask = 1
+layerno = 0
+shader.name = motes
+shader.param0 = 2576.0
+shader.param1 = 1449.0
+shader.param2 = 28.0
+shader.param3 = -10.0
+shader.param4 = 240.0
+shader.param5 = 2.5
+shader.param6 = 0.35
+shader.param7 = 0.0
+shader.param8 = 1.0
+shader.param9 = 0.92
+shader.param10 = 0.72
+shader.param11 = 1.0
+shader.param12 = 0.5
+shader.param13 = 3.0
+shader.param14 = 0.0
+shader.param15 = 0.0
+
+[BG spray6]
+type = normal
+spriteno = 901, 0
+start = -232.888, -20.113
+delta = 0.17, 0.3
+scalestart = 5.822211, 5.822211
+mask = 1
+layerno = 0
+shader.name = spray
+shader.param0 = 2576.0
+shader.param1 = 1449.0
+shader.param2 = 3.0
+shader.param3 = 0.0
+shader.param4 = 1.0
+shader.param5 = 0.6
+shader.param6 = 0.22
+shader.param7 = 380.0
+shader.tex1.spr = 900, 3
+
+[BG smoke]
+type = normal
+spriteno = 1, 0
+start = 0, 205
+delta = 0.75, 0.5
+scalestart = 0.180814, 0.180814
+mask = 1
+layerno = 0
+tile = 1,1
+velocity = 0.35, 0
+shader.name = rest
+
+[BG ash]
+type = normal
+spriteno = 2, 0
+start = 0, 205
+delta = 0.85, 0.5
+scalestart = 0.180814, 0.180814
+mask = 1
+layerno = 0
+tile = 1,1
+velocity = 0.2, 0.3
+trans = add
+alpha = 180,256
+shader.name = rest
+
+[Begin Action 100]
+100,0, 0,0, 1, , AS0D256
+100,0, 0,0, 1, , AS4D256
+100,0, 0,0, 1, , AS16D256
+100,0, 0,0, 1, , AS33D256
+100,0, 0,0, 1, , AS54D256
+100,0, 0,0, 1, , AS76D256
+100,0, 0,0, 1, , AS93D256
+100,0, 0,0, 1, , AS105D256
+100,0, 0,0, 1, , AS110D256
+100,0, 0,0, 1, , AS105D256
+100,0, 0,0, 1, , AS93D256
+100,0, 0,0, 1, , AS76D256
+100,0, 0,0, 1, , AS55D256
+100,0, 0,0, 1, , AS33D256
+100,0, 0,0, 1, , AS16D256
+100,0, 0,0, 1, , AS4D256
+
+[Begin Action 101]
+101,0, 0,0, 13, , AS0D256
+101,0, 0,0, 13, , AS2D256
+101,0, 0,0, 13, , AS7D256
+101,0, 0,0, 13, , AS16D256
+101,0, 0,0, 13, , AS26D256
+101,0, 0,0, 13, , AS37D256
+101,0, 0,0, 13, , AS46D256
+101,0, 0,0, 13, , AS51D256
+101,0, 0,0, 13, , AS54D256
+101,0, 0,0, 13, , AS51D256
+101,0, 0,0, 13, , AS46D256
+101,0, 0,0, 13, , AS37D256
+101,0, 0,0, 13, , AS27D256
+101,0, 0,0, 13, , AS16D256
+101,0, 0,0, 13, , AS7D256
+101,0, 0,0, 13, , AS2D256
+
+[Begin Action 102]
+102,0, 0,0, 5, , AS70D256
+102,0, 0,0, 5, , AS75D256
+102,0, 0,0, 5, , AS91D256
+102,0, 0,0, 5, , AS114D256
+102,0, 0,0, 5, , AS142D256
+102,0, 0,0, 5, , AS170D256
+102,0, 0,0, 5, , AS193D256
+102,0, 0,0, 5, , AS209D256
+102,0, 0,0, 5, , AS215D256
+102,0, 0,0, 5, , AS209D256
+102,0, 0,0, 5, , AS193D256
+102,0, 0,0, 5, , AS170D256
+102,0, 0,0, 5, , AS142D256
+102,0, 0,0, 5, , AS114D256
+102,0, 0,0, 5, , AS91D256
+102,0, 0,0, 5, , AS75D256

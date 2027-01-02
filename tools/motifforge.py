@@ -111,6 +111,10 @@ def build_system(out_dir):
     new = uiforge.sprites()
     keys = {(g, n) for g, n, *_ in new}
     spr = [x for x in spr if (x[0], x[1]) not in keys] + new
+    # the metal and neon interface (neonforge, 4.5 pixels per unit) replaces those in turn: logo, cells, cursors, Versus screen
+    import neonforge
+    new = neonforge.system_sprites(); keys = {(g, n) for g, n, *_ in new}
+    spr = [x for x in spr if (x[0], x[1]) not in keys] + new
     # HD painted menu backgrounds (art/menus-hd/): 0,0 main menu, 0,1 fighter select, 0,3 every other menu.
     # Kept at their own resolution; system.def shows them with scalestart = 240 / height, so they fill the screen to the bottom row.
     root = os.path.join(os.path.dirname(os.path.abspath(__file__)), "..")
@@ -118,7 +122,7 @@ def build_system(out_dir):
         pth = os.path.join(root, "art", "menus-hd", name)
         if os.path.exists(pth):
             spr = [x for x in spr if (x[0], x[1]) != (0, n)] + [(0, n, Image.open(pth).convert("RGBA"), 0, 0)]
-    write_sffv2(os.path.join(out_dir, "menu.sff"), uiforge.menu_sprites())
+    write_sffv2(os.path.join(out_dir, "menu.sff"), neonforge.menu_sprites())
     write_sffv2(os.path.join(out_dir, "system.sff"), spr)
     icon.resize((256, 256), Image.LANCZOS).save(os.path.join(out_dir, "icon.png"))
     return len(spr)

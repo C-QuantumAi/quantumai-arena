@@ -40,22 +40,26 @@ ENDINGS = {
                "What it said stays secret. The courier is already gone, moving on to the next delivery."),
     "volt": ("The final bell rings like a market close. Volt has never been this far up on a trade.",
              "He cashes out, books a flight, and is back in the Arena by morning. The market never sleeps, and neither does he."),
-    "rossella": ("The ruins are quiet now. Rossella wipes her knives clean and counts the challengers she left behind.",
+    "rossella": ("The last train leaves the platform, and the band packs up. Rossella takes off one boot and shakes a bullet out of it.",
+                 "Somebody asks her where she learned to shoot like that. She smiles, and says that it was mostly the music."),
+    "delilah": ("The lamps are out in the valley of Sorek. There is a heap of silver on the table, five and a half thousand pieces of it, and she has counted it twice.",
+                "It is all there. She listens for somebody breathing in the next room, and there is nobody. The book never mentions her again."),
+    "shoshana": ("The ruins are quiet now. Shoshana wipes her knives clean and counts the challengers she left behind.",
                  "All of them. She does not wait for applause. By the time anyone looks for her, she is gone."),
     "angel": ("Every eye on every feather closes at once. The Angel of Death has gathered what was owed.",
               "It spreads its black wings over the ruins and is gone, leaving only ash and silence."),
     "sitra": ("The three crowned heads turn as one. The Sitra Achra has fed, and the dead branches of the world grow longer.",
               "But somewhere a light is still burning. The Other Side will be waiting for it."),
-    "satan": ("The cathedral burns behind him. The Adversary has taken the Arena.",
-              "Yet the victory tastes of ash. Every fire he lights only shows how far he fell, and somewhere above, the host is already gathering."),
+    "satan": ("The court is in session again. The Accuser lays the charge on the table and steps back, because he is only ever allowed to go so far.",
+              "He has never had to lie about anyone. People forget that part of the work. Somewhere above him, someone is already standing up for the defence."),
     "nephilim": ("The giant lowers his runed greatsword among the broken arches. No challenger is left standing.",
                  "He remembers the world before the flood. He sits down among the stones and waits, as he has always waited."),
     "theodore": ("Mission complete. General Theodore files his report: every hostile neutralised, no losses on his side.",
                  "Then he checks the chamber of his M4 and reports for the next assignment. Retirement can wait."),
     "michael": ("Who is like God? No challenger could answer. Michael lowers his sword over the field.",
-                "He returns to the head of the heavenly host. The dragon was cast down once, and the gates will hold."),
-    "gabriel": ("The last note of the trumpet fades across the field. Gabriel has delivered the word.",
-                "He returns to stand in the Presence and waits for the next message. When it comes, the whole earth will hear it."),
+                "Then he goes back up to the court and takes his place at the right. The Accuser has already started talking. Michael stands up."),
+    "gabriel": ("The last note of the horn fades across the field. Gabriel has delivered the word.",
+                "He goes back to his place at the left of the Throne, and waits to be sent. It is never long."),
     "raphael": ("The battle is over. Raphael kneels beside the fallen, friend and foe alike, and mends their wounds.",
                 "Then he takes up his staff and walks the long road again. Somewhere, a traveller needs a companion."),
     "uriel": ("The judgement has fallen. Uriel stands in the light of his own fire, watching the world turn below.",
@@ -71,7 +75,7 @@ ENDINGS = {
     "ramses": ("The dust settles on the arena, and the scribes are already carving. In stone, he has won before the fight was over.",
              "Ramses crosses the khopeshes on his chest and turns to face the sun. It rises, as it always has, exactly where he told it to."),
     "titus": ("The crowd does not stop for an hour. Titus raises one sword, lowers it, and waits for them to finish.",
-             "Rome will build him an arch, and someone will carve this fight on it. He wonders, briefly, how they will draw the other side."),
+             "Rome will build him an arch. But something very small has been humming behind his eyes since he sailed from Jerusalem, and tonight it is louder than the crowd."),
     "nimrod": ("The bricks go up again before the dust is down. Nimrod counts the courses, and finds one more than yesterday.",
              "He looks up at the tower, then past it. He has hunted everything that walks. He puts an arrow to the string and aims at the sky."),
     "moses": ("The water comes back to where it was. On the far shore, for the first time, no one is giving them orders.",
@@ -92,6 +96,28 @@ ENDINGS = {
              "He stands in the empty city until evening. The crack beside his eye is a little longer than it was this morning."),
     "makeda": ("The caravan is loaded before the heat comes up. Makeda walks along it once and touches every animal on the neck.",
              "She still has one question left, folded in her sleeve. She has decided it is a better question than anyone here deserves."),
+    "samson": ("The gates of the city are on his shoulders again. Samson carries them up the hill that faces Hebron and sets them down at the top.",
+               "He sits between the two posts to rest. There is honey in his hand. He has never told anyone where he got it, not even his parents."),
+    "jeroboam": ("The smoke goes up straight from the altar, and the people have come, all ten tribes of them. Jeroboam counts heads and is pleased.",
+                 "A man from Judah is standing at the back. He says one sentence, and the altar cracks down the middle. Jeroboam puts out a hand to stop him, and cannot draw it back."),
+    "cush": ("The boats come down the river before the news does. The King of Cush unstrings his bow and lets the boys of the court try it. None of them can draw it.",
+             "The old people still tell of a stranger who walked into the camp, with a face like the sun. They made him king for forty years, and then he was gone."),
+    "achish": ("The other four lords have sent letters. All of them say the same thing, and Achish reads every one to the end.",
+               "Then he walks out on the wall and looks toward Ziklag. There is a lamp in one window. He has decided to go on believing that it is a friend's."),
+    "shaul": ("It is quiet in the tent, for once. King Shaul leans the spear beside his head, where he can reach it, and takes off the crown.",
+              "Somebody outside is tuning a harp. He sends word for the boy to come in. The spirit goes out of the room like smoke, and the king sleeps."),
+    "maccabee": ("They clear the weeds out of the courtyard and look for oil. One small jar still has the High Priest's seal on it. It is enough for one night.",
+                 "Yehuda sits by the lamp until morning with his brothers asleep around him. It is still burning. He doesn't wake them. He wants to see what it does tomorrow."),
+    "antiochus": ("The letters reach him on the road. The temple has been taken back, and there is a lamp lit in it. Antiochus tells the driver to go faster.",
+                  "The chariot goes over on a bad turn. Lying in the dust he says, for the first time, that a man should not think he is equal to God. They write it down. Nobody knows who to give it to."),
+    "solomon": ("The ring is back on his hand. Solomon climbs the six steps and sits down in his own chair, and lets everyone see that he has feet.",
+                "Sixty men stand around his bed tonight, because of the fear in the nights. He is awake anyway. He writes that all of it is vapor, and then he stays up to find out what comes after that."),
+    "ashmedai": ("He is gone before anybody can finish saying the Name. The chair is empty, and the cushions are still warm.",
+                 "He flies home to his mountain. The pit is there, the stone is on it, and nobody has touched the seal. He checks it twice, and then he drinks. It is only water."),
+    "agag": ("It is still dark. The guards have been told to let him live until somebody decides what to do with him. One night is a long time.",
+             "In the morning an old man in a torn robe asks for the king, and Agag comes out to him smiling. A long way from here, and a long time from now, somebody is casting lots."),
+    "lot": ("Zoar is a small city. That is why he asked for it. Lot sits by the gate in the evening, out of habit, in case somebody needs a bed for the night.",
+            "Smoke is still going up from the valley, like the smoke of a furnace. He can smell it. He keeps his back to it, and asks the travelers what it looks like."),
 }
 
 def home_stages():
@@ -105,6 +131,11 @@ def home_stages():
 def font(name, size):
     p = {"body": "font/Open_Sans/OpenSans-Regular.ttf", "title": "font/Cinzel/Cinzel-Black.ttf"}[name]
     return ImageFont.truetype(os.path.join(ROOT, p), size)
+
+def title_scale(name):
+    """TITLE_SC, or less for a name that is too long for the text column."""
+    w = font("title", round(27 * TITLE_SC * 4)).getlength(name.upper()) / 4
+    return round(min(TITLE_SC, TITLE_SC * (W - TEXT_X - 14) / w), 3)
 
 def wrap(text, sc, width):
     """Break into lines that fit `width` localcoord units at scale `sc` (font size 27)."""
@@ -189,7 +220,7 @@ def write_ending(cid, name, stage, preview_dir=None, edition=False):
         n = 2
         if k == 0:
             L.append(f"layer{n}.text = {name.upper()}\nlayer{n}.font = 2, 0, 1, 238, 196, 92, 255, -1\n"
-                     f"layer{n}.offset = {TEXT_X}, {s['top'] - 18}\nlayer{n}.scale = {TITLE_SC}, {TITLE_SC}\n"
+                     f"layer{n}.offset = {TEXT_X}, {s['top'] - 18}\nlayer{n}.scale = {title_scale(name)}, {title_scale(name)}\n"
                      f"layer{n}.textdelay = 0\nlayer{n}.textwindow = 0, 0, {W}, {H}\nlayer{n}.layerno = 2")
             n += 1
         text = "\\n".join(s["lines"])
@@ -219,7 +250,7 @@ def mock(cid, name, bg, por, psc, sc, outdir):
         p = por.resize((round(por.width * psc * S), round(por.height * psc * S)), Image.LANCZOS)
         im.alpha_composite(p, (6 * S, H * S - p.height))
         d = ImageDraw.Draw(im)
-        fb, ft = font("body", round(27 * BODY_SC * S)), font("title", round(27 * TITLE_SC * S))
+        fb, ft = font("body", round(27 * BODY_SC * S)), font("title", round(27 * title_scale(name) * S))
         if k == 0:
             d.text((TEXT_X * S, (s["top"] - 18) * S), name.upper(), font=ft, fill=(238, 196, 92), anchor="ls")
         for i, line in enumerate(s["lines"]):

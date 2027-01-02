@@ -211,12 +211,12 @@ time = 1
 [Command]
 name = "FF"
 command = F, F
-time = 10
+time = 14
 
 [Command]
 name = "BB"
 command = B, B
-time = 10
+time = 14
 
 [Command]
 name = "holdfwd"

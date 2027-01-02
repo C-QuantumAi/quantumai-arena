@@ -11,6 +11,7 @@
 
 local arena = ...
 local brawl = {}
+local N = arena.neon      -- the interface kit: data/arena/neon.lua
 arenaBrawlRoom = nil   -- the room's settings for data/arena/brawl_match.lua
 
 local HAS_ENGINE = type(arenaBrawlSet) == 'function'
@@ -167,56 +168,32 @@ local function startMatch()
 	main.selectMenu[2] = false
 	main.luaPath = 'data/arena/brawl_match.lua'
 	setGameMode('brawl')
+	-- everybody human gets a device: controllers first, then the keyboard (seats.lua)
+	if arena.seats then
+		local who, names = {}, {}
+		for k = 1, 4 do for n, a in pairs(pn) do if a.slot == k and a.human then who[#who + 1] = n names[#names + 1] = k end end end
+		if #who > 0 then
+			local ok, err = pcall(arena.seats.begin, who, nil, names)
+			if not ok then print('seats: ' .. tostring(err)) elseif #who > 1 and arena.notify then arena.notify(arena.seats.text()) end
+		end
+	end
 	start.f_selectMode()
+	if arena.seats then pcall(arena.seats.clear) end
 	main.luaPath = main.defaultLuaPath
 	arenaBrawlRoom = nil
 end
 
 -- ── stage select: a grid of stage cards, a big preview and what the stage does ──
 local sel = {}
-local function wrap(text, n)
-	local lines, line = {}, ''
-	for word in tostring(text):gmatch('%S+') do
-		if #line + #word + 1 > n and line ~= '' then
-			lines[#lines + 1] = line
-			line = word
-		else
-			line = (line == '') and word or (line .. ' ' .. word)
-		end
-	end
-	if line ~= '' then lines[#lines + 1] = line end
-	return lines
-end
-
 local function selInit()
 	if sel.ready ~= nil then return sel.ready end
 	local ok, sff = pcall(sffNew, 'data/arena/brawlstages.sff')
 	if not ok or not sff then sel.ready = false return false end
-	sel.prev, sel.frame = {}, {}
+	sel.prev = {}
 	for i, st in ipairs(STAGES) do sel.prev[i] = animNew(sff, '1,' .. (st.preview or (i - 1)) .. ', 0,0, -1') end
 	sel.prev[0] = animNew(sff, '3,0, 0,0, -1')
-	sel.frame[0] = animNew(sff, '2,0, 0,0, -1')
-	sel.frame[1] = animNew(sff, '2,1, 0,0, -1')
-	sel.big = fontNew('Cinzel_Black.def', -1)
-	sel.small = fontNew('Open_Sans.def', -1)
-	local function txt(font, align)
-		local ti = textImgNew()
-		textImgSetFont(ti, font)
-		textImgSetLocalcoord(ti, arena.W, 240)
-		textImgSetAlign(ti, align or 0)
-		return ti
-	end
-	sel.title, sel.name, sel.card, sel.line, sel.hint = txt(sel.big, 0), txt(sel.big, 1), txt(sel.small, 0), txt(sel.small, 1), txt(sel.small, 0)
 	sel.ready = true
 	return true
-end
-
-local function put(ti, text, x, y, sc, r, g, b)
-	textImgSetText(ti, text)
-	textImgSetScale(ti, sc, sc)
-	textImgSetPos(ti, x, y)
-	textImgSetColor(ti, r or 234, g or 240, b or 250, 255)
-	textImgDraw(ti)
 end
 
 -- Lua anims are placed in a 320x240 frame centred on the screen; text uses the full 427 width
@@ -227,87 +204,8 @@ local function anim(a, x, y, sx, sy)
 	animDraw(a)
 end
 
--- ── shared drawing for the new screens: centred text and plain boxes ──
-local FS = {}
-local function fsInit()
-	if FS.ready ~= nil then return FS.ready end
-	local ok, big = pcall(fontNew, 'Cinzel_Black.def', -1)
-	local ok2, small = pcall(fontNew, 'Open_Sans.def', -1)
-	if not ok or not ok2 or not big or not small then FS.ready = false return false end
-	local function txt(font, align)
-		local ti = textImgNew()
-		textImgSetFont(ti, font)
-		textImgSetLocalcoord(ti, arena.W, 240)
-		textImgSetAlign(ti, align)
-		return ti
-	end
-	FS.title, FS.c, FS.l = txt(big, 0), txt(small, 0), txt(small, 1)
-	FS.rect = rectNew()
-	rectSetLocalcoord(FS.rect, arena.W, 240)
-	FS.ready = true
-	return true
-end
-
-local function box(x, y, w, h, r, g, b)
-	rectSetColor(FS.rect, r, g, b)
-	rectSetWindow(FS.rect, x, y, x + w, y + h)
-	rectUpdate(FS.rect)
-	rectDraw(FS.rect, 0)
-end
-
-local function frameBox(x, y, w, h, t, r, g, b)
-	box(x, y, w, t, r, g, b)
-	box(x, y + h - t, w, t, r, g, b)
-	box(x, y, t, h, r, g, b)
-	box(x + w - t, y, t, h, r, g, b)
-end
-
-local function say(ti, text, x, y, sc, r, g, b)
-	textImgSetText(ti, text)
-	textImgSetScale(ti, sc, sc)
-	textImgSetPos(ti, x, y)
-	textImgSetColor(ti, r or 234, g or 240, b or 250, 255)
-	textImgDraw(ti)
-end
-
--- A text screen with the words in the middle: how to play, results, warnings.
--- Any key closes it.
-message = function(title, lines)
-	if not fsInit() then
-		local ti = motif.warning_info.title.TextSpriteData
-		textImgSetText(ti, title)
-		local r = main.f_warning(table.concat(lines, '\\n'), motif.option_info, motif.optionbgdef)
-		textImgSetText(ti, motif.warning_info.title.text or 'WARNING')
-		return r
-	end
-	local bg = motif.optionbgdef
-	local step = 12
-	local h = #lines * step
-	local top = math.max(40, 124 - h / 2)
-	local snd = function(s) sndPlay(motif.Snd, s[1], s[2]) end
-	local frames = 0
-	resetKey(); esc(false)
-	while true do
-		frames = frames + 1
-		clearColor(bg.bgclearcolor[1], bg.bgclearcolor[2], bg.bgclearcolor[3])
-		bgDraw(bg.BGDef, 0)
-		box(arena.W / 2 - 170, top - 30, 340, h + 62, 14, 18, 30)
-		frameBox(arena.W / 2 - 170, top - 30, 340, h + 62, 1, 70, 150, 255)
-		say(FS.title, title, arena.W / 2, top - 12, .42, 255, 220, 160)
-		for i, l in ipairs(lines) do
-			say(FS.c, l, arena.W / 2, top + (i - 1) * step + 4, .3)
-		end
-		say(FS.c, 'Press Confirm, Esc or B/Circle to close', arena.W / 2, top + h + 18, .24, 150, 170, 200)
-		bgDraw(bg.BGDef, 1)
-		refresh()
-		if frames > 10 and (esc() or getInput(-1, motif.option_info.menu.cancel.key) or getInput(-1, motif.option_info.menu.done.key)) then
-			esc(false)
-			snd(motif.option_info.cancel.snd)
-			resetKey()
-			return
-		end
-	end
-end
+-- a text screen with the words in the middle: how to play, results, warnings. Any key closes it
+message = function(title, lines) return N.message(title, lines) end
 
 -- ── players and fighters: the select screen's strip at the bottom, four player
 -- panels (portrait, name, Human/CPU/Off) above it. The strip is the same one the
@@ -321,7 +219,7 @@ end
 
 function brawl.fighterSelect()
 	if not HAS_ENGINE then return nil end
-	if not fsInit() or not SS then return 'next' end   -- no fonts: leave the settings to the menu
+	if not SS then return 'next' end
 	local c = brawl.cfg
 	local r = getRoster()
 	local n = #r
@@ -344,11 +242,12 @@ function brawl.fighterSelect()
 	local gk = toCell(c.slots[1].fighter)
 	SS.keepVisible(L, gk)
 	local W = arena.W
-	local PG, PX0, PY = 6, 8, 26
+	local PG, PX0, PY = 6, 8, 27
 	local PW = (W - 2 * PX0 - 3 * PG) / 4
 	local PH = math.max(60, L.y0 - 28 - PY)        -- leaves a band for the name line above the strip
-	local BW, BH = 112, 14                        -- MATCH SETTINGS button, top right
+	local BW, BH = 112, 15                        -- MATCH SETTINGS button, top right
 	local BX, BY = W - PX0 - BW, 6
+	local frame = 0
 	local function activeCount()
 		local k = 0
 		for i = 1, 4 do if c.slots[i].kind ~= 3 then k = k + 1 end end
@@ -361,102 +260,113 @@ function brawl.fighterSelect()
 	bgReset(bg.BGDef)
 	resetKey(); esc(false)
 	while true do
+		frame = frame + 1
+		N.tick()
 		clearColor(bg.bgclearcolor[1], bg.bgclearcolor[2], bg.bgclearcolor[3])
 		if selBg then anim(selBg, 0, 0, 427 / 2576) else bgDraw(bg.BGDef, 0) end
-		say(FS.title, 'BRAWL  ·  CHOOSE YOUR FIGHTERS', (W - BW) / 2, 17, .38)
+		N.veil(0, 0, W, 26, .30)
+		N.tex('brawl', 20, .5, 61, 25)
+		N.metal('CHOOSE YOUR FIGHTERS', 180, 13.4, .64, 180)
 		-- MATCH SETTINGS
-		box(BX, BY, BW, BH, focus == 'next' and 40 or 22, focus == 'next' and 110 or 34, focus == 'next' and 170 or 54)
-		say(FS.c, 'MATCH SETTINGS  >', BX + BW / 2, BY + BH - 3.5, .25, 255, 255, 255)
-		if focus == 'next' then frameBox(BX - 1, BY - 1, BW + 2, BH + 2, 1.5, 255, 230, 120) end
+		N.tex(focus == 'next' and 'button_on' or 'button', BX - 1.5, BY - 1.5, BW + 3, BH + 3)
+		N.say('MATCH SETTINGS', BX + BW / 2 - 3, BY + BH / 2 + 2.7, 8, { font = 'bold', align = 0, c = focus == 'next' and N.WHITE or { 206, 222, 232 } })
+		N.center(focus == 'next' and 'right' or 'right_dim', BX + BW - 15, BY + BH / 2)
 		-- the four players
 		for k = 1, 4 do
 			local s = c.slots[k]
 			local x, y = PX0 + (k - 1) * (PW + PG), PY
-			local col = COLORS[k]
 			local on = s.kind ~= 3
 			local here = (focus ~= 'next') and k == pl
-			box(x, y, PW, PH, 14, 18, 30)
+			local id = on and ('p' .. k) or 'off'
+			local col = on and N.PLAYER[k] or { 150, 160, 170 }
+			N.tex('bg_' .. id, x, y, PW, PH)
 			if on then
 				if s.fighter == 0 then
-					say(FS.title, '?', x + PW / 2, y + PH / 2 - 10, 1.4, 200, 210, 235)
+					N.say('?', x + PW / 2, y + PH / 2 + 14, 44, { font = 'title', align = 0, c = { 214, 226, 240 } })
 				else
 					local f = r[s.fighter]
 					if arenaVault then arenaVault.viewer = s.kind == 2 and 'cpu' or nil end
-					if not (f and f.row and SS.portrait(f.row, x + 2, y + 13, PW - 4, PH - 27, k % 2 == 0 and -1 or 1)) then
-						say(FS.c, '...', x + PW / 2, y + PH / 2, .3, 150, 170, 200)
+					if not (f and f.row and SS.portrait(f.row, x + 2, y + 12.5, PW - 4, PH - 25, k % 2 == 0 and -1 or 1)) then
+						N.say('...', x + PW / 2, y + PH / 2, 8, { align = 0, c = N.SOFT })
 					end
 					if arenaVault then arenaVault.viewer = nil end
 				end
 			else
-				say(FS.c, 'NOT PLAYING', x + PW / 2, y + PH / 2, .27, 170, 178, 200)
+				N.say('NOT PLAYING', x + PW / 2, y + PH / 2 + 3, 8, { align = 0, c = { 160, 172, 184 } })
 			end
-			-- player bar on top, name bar at the bottom
-			box(x, y, PW, 12, on and col[1] or 70, on and col[2] or 74, on and col[3] or 84)
-			-- text is placed by its baseline: inside the bar, in white
-			say(FS.c, 'P' .. k .. '   ' .. string.upper(KIND[s.kind]), x + PW / 2, y + 9.5, .27, 255, 255, 255)
+			-- who plays (on top) and the fighter's name (at the bottom)
+			N.tex('head_' .. id, x, y, PW, 12.5)
+			local light = { math.floor(col[1] * .5 + 127), math.floor(col[2] * .5 + 127), math.floor(col[3] * .5 + 127) }
+			local a, b = 'P' .. k, string.upper(KIND[s.kind])
+			local wa, wb = N.width(a, 8.4, 'bold'), N.width(b, 8.4)
+			local tx = x + (PW - wa - 6 - wb) / 2
+			N.say(a, tx, y + 9.2, 8.4, { font = 'bold', c = light })
+			N.say(b, tx + wa + 6, y + 9.2, 8.4, { c = { 234, 241, 246 } })
+			if here and focus == 'panels' then      -- Left / Right and Up / Down work here
+				N.center('left', x + 7, y + 6.2) N.center('right', x + PW - 7, y + 6.2)
+			end
+			N.tex('name_' .. id, x, y + PH - 12.5, PW, 12.5)
 			if on then
-				box(x, y + PH - 13, PW, 13, 8, 10, 18)
 				local f = r[s.fighter]
-				local nm = s.fighter == 0 and 'RANDOM' or (f and f.name or '')
-				nm = shortName(nm, 18)
-				say(FS.c, string.upper(nm), x + PW / 2, y + PH - 3.5, .26, 255, 255, 255)
+				local nm = s.fighter == 0 and 'RANDOM' or string.upper(f and f.name or '')
+				N.say(shortName(nm, 24):upper(), x + PW / 2, y + PH - 3.4, 8.4, { font = 'bold', align = 0, c = { 236, 242, 247 }, max = PW - 10 })
 			end
-			if here then
-				frameBox(x - 1, y - 1, PW + 2, PH + 2, 1.5, 255, 230, 120)
-			end
+			N.frame(x, y, PW, PH, id)
+			if here then N.frame(x - 1.4, y - 1.4, PW + 2.8, PH + 2.8, 'pick', { a = .72 + .28 * math.sin(frame / 9) }) end
 		end
-		-- what the cursor is on / what the panel does: a dark band, centred, white lettering
+		-- what the cursor is on / what the panel does
 		local bandY, bandH = L.y0 - 23, 17
 		if focus == 'grid' then
 			local f = r[toFighter(gk)]
-			local cc = COLORS[pl]
+			local cc = N.PLAYER[pl]
 			local nm = gk == n + 1 and 'RANDOM' or string.upper(f and f.name or '')
-			if #nm > 26 then nm = nm:sub(1, 25) .. '.' end
-			local bw = math.min(W - 40, 70 + #nm * 6.2)
-			box(W / 2 - bw / 2, bandY, bw, bandH, 8, 10, 20)
-			frameBox(W / 2 - bw / 2, bandY, bw, bandH, 1.2, cc[1], cc[2], cc[3])
-			box(W / 2 - bw / 2, bandY, 30, bandH, cc[1], cc[2], cc[3])
-			say(FS.c, 'P' .. pl, W / 2 - bw / 2 + 15, bandY + 12.5, .3, 255, 255, 255)
-			say(FS.title, nm, W / 2 + 15, bandY + 13, .3, 255, 255, 255)
+			local nw = math.min(230, N.width(nm, 9.6, 'title'))
+			local bw = math.max(150, nw + 64)
+			N.band(W / 2 - bw / 2, bandY, bw, bandH)
+			N.say('P' .. pl, W / 2 - nw / 2 - 11, bandY + 12, 9.6, { font = 'bold', align = 0, c = cc })
+			N.say(nm, W / 2 + 9, bandY + 12, 9.6, { font = 'title', align = 0, c = { 236, 242, 247 }, max = 230 })
 		elseif focus == 'panels' then
-			local bw = 190
-			box(W / 2 - bw / 2, bandY, bw, bandH, 8, 10, 20)
-			say(FS.c, 'Left/Right: player   ·   Up/Down: Human / CPU / Off', W / 2, bandY + 12, .24, 255, 230, 120)
+			-- two or more people: who plays with what; otherwise what the panel does
+			local who, text = {}, 'Left / Right: player   ·   Up / Down: Human, CPU or Off'
+			for k = 1, 4 do if c.slots[k].kind == 1 then who[#who + 1] = k end end
+			if #who > 1 and arena.seats and arena.seats.preview then
+				local ok, s = pcall(arena.seats.preview, who)
+				if ok and s then text = s end
+			end
+			local bw = math.max(200, math.min(W - 24, 36 + N.width(text, 7.8)))
+			N.band(W / 2 - bw / 2, bandY, bw, bandH)
+			N.say(text, W / 2, bandY + 11.3, 7.8, { align = 0, max = bw - 24 })
 		end
 		-- the strip
 		for k = 1, L.n do
 			local x, y = SS.cellXY(L, k)
 			if x then
-				if not SS.cellBg(L, x, y) then box(x, y, L.cell, L.cell, 10, 13, 22) end
+				if not SS.cellBg(L, x, y) then N.veil(x, y, L.cell, L.cell, .8) end
 				local fi = toFighter(k)
 				if fi == 0 then
-					if not SS.random(L, x, y) then say(FS.title, '?', x + L.cell / 2, y + L.cell * .2, L.cell / 45, 200, 210, 235) end
+					if not SS.random(L, x, y) then N.say('?', x + L.cell / 2, y + L.cell * .75, L.cell * .7, { font = 'title', align = 0 }) end
 				else
 					local f = r[fi]
 					if f and f.row then SS.face(L, f.row, x, y) end
 				end
-				-- each player's pick: a coloured bar under the cell (side by side when shared)
+				-- the players who have this fighter: a frame in the colour of the first, a tag for each in a corner
 				local marks = {}
 				for p = 1, 4 do
-					if c.slots[p].kind ~= 3 and c.slots[p].fighter == fi then marks[#marks + 1] = p end
+					if c.slots[p].kind ~= 3 and c.slots[p].fighter == fi then
+						if p == pl then table.insert(marks, 1, p) else marks[#marks + 1] = p end
+					end
 				end
-				local bw = L.cell / math.max(1, #marks)
-				for m, p in ipairs(marks) do
-					local cc = COLORS[p]
-					box(x + (m - 1) * bw, y + L.cell - math.max(2, L.cell / 9), bw, math.max(2, L.cell / 9), cc[1], cc[2], cc[3])
-				end
-				if focus == 'grid' and k == gk then
-					local cc = COLORS[pl]
-					frameBox(x - 1, y - 1, L.cell + 2, L.cell + 2, math.max(1, L.cell / 18), cc[1], cc[2], cc[3])
-				end
+				if marks[1] then N.mark('mark', marks[1], x, y, L.cell) end
+				local tk = L.cell / 20
+				local corner = { { 0, 0 }, { L.cell - 10 * tk, 0 }, { 0, L.cell - 6.4 * tk }, { L.cell - 10 * tk, L.cell - 6.4 * tk } }
+				for m, p in ipairs(marks) do N.tag(p, x + corner[m][1], y + corner[m][2], L.cell) end
+				if focus == 'grid' and k == gk then N.mark('cursor', pl, x, y, L.cell) end
 			end
 		end
-		SS.scrollbar(L, box)
-		if focus == 'grid' then
-			say(FS.c, 'Arrows: choose   ·   Enter or Cross/A: pick for P' .. pl .. '   ·   Esc or B/Circle: back', W / 2, 235, .22, 190, 205, 230)
-		else
-			say(FS.c, 'Left/Right: player   ·   Up/Down: Human, CPU, Off   ·   Enter or Cross/A: choose fighter   ·   Esc or B/Circle: back', W / 2, 235, .22, 190, 205, 230)
-		end
+		SS.scrollbar(L, N.box)
+		if focus == 'grid' then N.hints({ { 'all', 'choose' }, { 'ok', 'pick for P' .. pl }, { 'back', 'back' } })
+		elseif focus == 'next' then N.hints({ { 'lr', 'player' }, { 'ok', 'match settings' }, { 'back', 'back' } })
+		else N.hints({ { 'lr', 'player' }, { 'ud', 'Human, CPU, Off' }, { 'ok', 'choose fighter' }, { 'back', 'back' } }) end
 		bgDraw(bg.BGDef, 1)
 		refresh()
 		pcall(main.f_preloadTick, 2)
@@ -529,7 +439,7 @@ function brawl.fighterSelect()
 	end
 end
 
-local COLS, CW, CH, GX, GY, X0, Y0 = 4, 64, 36, 70, 42, 14, 40
+local COLS, CW, CH, GX, GY, X0, Y0 = 4, 64, 36, 70, 42, 14, 42
 local PX, PW = 298, 118
 
 local function cardPos(i)   -- i = 1..#STAGES, 0 = Random (under the grid)
@@ -555,27 +465,38 @@ function brawl.stageSelect(cur)
 		frame = frame + 1
 		clearColor(bg.bgclearcolor[1], bg.bgclearcolor[2], bg.bgclearcolor[3])
 		bgDraw(bg.BGDef, 0)
-		put(sel.title, 'CHOOSE A STAGE', arena.W / 2, 22, .5)
+		N.tick()
+		N.veil(0, 0, arena.W, 240, .28)
+		N.headline('CHOOSE A STAGE', 'Brawl Room')
 		for k = 0, n do
 			local x, y = cardPos(k)
-			anim(sel.prev[k], x, y, CW / 672, CH / 378)
-			anim(sel.frame[k == i and 1 or 0], x - 1.2, y - 1.5, (CW + 2.4) / 264, (CH + 3) / 156)
-			if k == 0 then put(sel.card, 'RANDOM', x + CW / 2, y + CH - 4, .26, 220, 226, 240) end
+			if k ~= i then
+				anim(sel.prev[k], x, y, CW / 672, CH / 378)
+				N.frame(x, y, CW, CH, 'off')
+				if k == 0 then N.say('RANDOM', x + CW / 2, y + CH - 4, 7, { font = 'bold', align = 0 }) end
+			end
+		end
+		do      -- the chosen one last, so that nothing lies over its frame
+			local x, y = cardPos(i)
+			anim(sel.prev[i], x, y, CW / 672, CH / 378)
+			N.frame(x, y, CW, CH, 'p1')
+			N.frame(x - 1, y - 1, CW + 2, CH + 2, 'pick', { a = .75 + .25 * math.sin(frame / 9) })
+			if i == 0 then N.say('RANDOM', x + CW / 2, y + CH - 4, 7, { font = 'bold', align = 0 }) end
 		end
 		-- the chosen stage, big, with what it does
 		local st = STAGES[i]
-		anim(sel.prev[i], PX, Y0, PW / 672, (PW * 9 / 16) / 378)
-		anim(sel.frame[1], PX - 2, Y0 - 2.5, (PW + 4) / 264, (PW * 9 / 16 + 5) / 156)
-		local y = Y0 + PW * 9 / 16 + 14
-		put(sel.name, st and st.name:upper() or 'RANDOM STAGE', PX, y, .36, 255, 220, 160)
-		y = y + 12
-		local lines = st and wrap(st.blurb, 31) or wrap('Any of the ' .. n .. ' stages, picked when the fight starts.', 33)
-		for _, l in ipairs(lines) do put(sel.line, l, PX, y, .27) y = y + 9 end
+		local ph = PW * 9 / 16
+		anim(sel.prev[i], PX, Y0, PW / 672, ph / 378)
+		N.frame(PX, Y0, PW, ph, 'p1')
+		N.say(st and st.name:upper() or 'RANDOM STAGE', PX, Y0 + ph + 15, 11, { font = 'title', c = { 224, 236, 244 }, max = PW })
+		N.tex('rule', PX - 20, Y0 + ph + 17.5, PW + 40, 3)
+		local y = Y0 + ph + 28
+		for _, l in ipairs(N.wrap(st and st.blurb or ('Any of the ' .. n .. ' stages, picked when the fight starts.'), PW, 7.6)) do N.say(l, PX, y, 7.6) y = y + 9.4 end
 		if st and st.hazard and st.hazard ~= '' then
 			y = y + 3
-			for _, l in ipairs(wrap(st.hazard, 31)) do put(sel.line, l, PX, y, .27, 255, 170, 120) y = y + 9 end
+			for _, l in ipairs(N.wrap(st.hazard, PW, 7.6)) do N.say(l, PX, y, 7.6, { c = { 255, 178, 120 } }) y = y + 9.4 end
 		end
-		put(sel.hint, 'Arrows: choose   ·   Enter or Cross/A: select   ·   Esc or B/Circle: back', arena.W / 2, 232, .26, 150, 170, 200)
+		N.hints({ { 'all', 'choose' }, { 'ok', 'select' }, { 'back', 'back' } })
 		bgDraw(bg.BGDef, 1)
 		refresh()
 		-- input
@@ -649,9 +570,9 @@ function brawl.screen()
 	t = rows()
 	bgReset(motif.optionbgdef.BGDef)
 	resetKey(); esc(false)
+	local PAGE = { neon = { title = 'BRAWL ROOM  ·  FREE FOR ALL', sub = 'Match setup', right = 'Local lobby', w = 184 } }
 	while true do
-		textImgSetText(title, 'BRAWL ROOM  ·  FREE FOR ALL')
-		main.f_menuCommonDraw(t, item, cursorPosY, moveTxt, motif.option_info, motif.optionbgdef, false)
+		main.f_menuCommonDraw(t, item, cursorPosY, moveTxt, motif.option_info, motif.optionbgdef, false, PAGE)
 		cursorPosY, moveTxt, item = main.f_menuCommonCalc(t, item, cursorPosY, moveTxt, motif.option_info, motif.option_info.cursor)
 		local it = t[item]
 		-- left / right read once per frame: asking the engine for 'L' a second time in the
@@ -674,7 +595,6 @@ function brawl.screen()
 				startMatch()
 				bgReset(motif.optionbgdef.BGDef)
 				fadeInInit(motif.option_info.fadein.FadeData)
-				textImgSetText(title, 'BRAWL ROOM  ·  FREE FOR ALL')
 				resetKey(); esc(false)
 			elseif it.itemname == 'players' then
 				snd(motif.option_info.cursor.done.snd)
@@ -729,7 +649,7 @@ local hud = {}
 local function hudInit()
 	if hud.ready then return end
 	hud.big = fontNew('Cinzel_Black.def', -1)
-	hud.small = fontNew('Open_Sans.def', -1)
+	hud.small = fontNew('Roboto_Bold.def', -1)
 	local function txt(font, align)
 		local ti = textImgNew()
 		textImgSetFont(ti, font)
@@ -801,7 +721,7 @@ hook.add('loop', 'arena.brawl.hud', function()
 					local shake = (ps.flash < 20) and ((frame % 4 < 2) and 1 or -1) or 0
 					draw(hud.pct[i], ps.percent .. '%', x + shake, 228, r, g, b, .52)
 				end
-				draw(hud.stock[i], string.rep('o ', math.max(0, ps.stocks)):gsub(' $', '') .. (ps.kos > 0 and ('   KO ' .. ps.kos) or ''), x, 236, col[1], col[2], col[3], .28)
+				draw(hud.stock[i], (string.rep('o ', math.max(0, ps.stocks)):gsub(' $', '')) .. (ps.kos > 0 and ('   KO ' .. ps.kos) or ''), x, 236, col[1], col[2], col[3], .28)
 			end
 		end
 		-- round start / winner banner

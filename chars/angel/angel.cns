@@ -2460,6 +2460,16 @@ type = ChangeState
 trigger1 = P2Name = "Archangel Raphael" && Random % 2 = 0
 value = 1904
 
+[State 190, rival Moses]
+type = ChangeState
+trigger1 = P2Name = "Moses" && Random % 2 = 0
+value = 1904
+
+[State 190, rival Lot]
+type = ChangeState
+trigger1 = P2Name = "Lot" && Random % 2 = 0
+value = 1904
+
 [State 190, pick 0]
 type = ChangeState
 trigger1 = Random % 3 = 0

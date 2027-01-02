@@ -73,7 +73,7 @@ down.friction.threshold = .05
 victory1 = "Temptation was the easy way. You chose the other one."
 victory2 = "Do come back. There is always room."
 victory3 = "Burn quietly."
-victory4 = "I wore gold long before I wore horns."
+victory4 = "Job kept his gold in the end. You will not."
 victory5 = "I have made a deal with every one of your possible selves."
 
 ;----------------------------------------------------------------------------
@@ -3138,9 +3138,9 @@ type = ChangeState
 trigger1 = P2Name = "Lior ben Iftah" && Random % 2 = 0
 value = 1904
 
-[State 190, rival Rossella]
+[State 190, rival Shoshana]
 type = ChangeState
-trigger1 = P2Name = "Rossella" && Random % 2 = 0
+trigger1 = P2Name = "Shoshana" && Random % 2 = 0
 value = 1904
 
 [State 190, rival Archangel Michael]

@@ -27,3 +27,14 @@ faith.ogg                    "Faith" by Tanner Helland (CC BY 4.0)
 deeper.ogg                   "Deeper" by Tanner Helland (CC BY 4.0)
 tiberian-national-anthem.ogg "Tiberian National Anthem" by Tanner Helland (CC BY 4.0)
 wild-waters.ogg              "Wild Waters" by Tanner Helland (CC BY 4.0)
+
+And six tracks by Kevin MacLeod, https://incompetech.com
+Licence: Creative Commons: By Attribution 4.0, https://creativecommons.org/licenses/by/4.0/
+Changes: re-encoded to Ogg Vorbis and loudness-normalised; otherwise unchanged.
+
+magistar.ogg                 "Magistar" by Kevin MacLeod (incompetech.com), CC BY 4.0
+arcadia.ogg                  "Arcadia" by Kevin MacLeod (incompetech.com), CC BY 4.0
+five-armies.ogg              "Five Armies" by Kevin MacLeod (incompetech.com), CC BY 4.0
+truth-of-the-legend.ogg      "Truth of the Legend" by Kevin MacLeod (incompetech.com), CC BY 4.0
+all-this.ogg                 "All This" by Kevin MacLeod (incompetech.com), CC BY 4.0
+ascending-the-vale.ogg       "Ascending the Vale" by Kevin MacLeod (incompetech.com), CC BY 4.0

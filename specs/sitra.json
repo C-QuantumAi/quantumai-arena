@@ -1514,5 +1514,9 @@
         "ticks": 8
       }
     ]
+  },
+  "impact": {
+    "orb": "coal",
+    "beam": "fire"
   }
 }

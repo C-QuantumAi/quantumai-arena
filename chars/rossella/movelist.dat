@@ -15,30 +15,31 @@ Air attacks						_AIR^P / ^K
 <#f0f000>:Combos:</>
 Chain <#bebebe>light > medium > heavy</>						^LP ^MP ^HP
 Cancel <#bebebe>normal > special > super</>						^MP _QDF^P
-Twin Fangs <#bebebe>(signature)</>						^MP ^HK
+Heel and Blade <#bebebe>(signature)</>						^MP ^HK
 Air combo						_D^HP _U  _AIR^LP ^HK
 Example						^LP ^MP ^HP _QDF^P
 
 <#f0f000>:Special Moves:</>
-Rising Edge						_QDF^P
-Ruin Step						_QDB^K
-Spark Slide <#bebebe>(low slide, goes under projectiles)</>						_QDB^P
-Sidearm <#bebebe>(rifle burst)</>						_QDF^K
+Curtain Up						_QDF^P
+Three Steps Closer <#bebebe>(three cuts, moving forward)</>						_QDB^K
+Under the Table <#bebebe>(a shot from one knee: block it low)</>						_QDB^P
+One for Each of You <#bebebe>(two aimed shots)</>						_QDF^K
+One for Each of You <#bebebe>(in the air: LK ahead, MK / HK down)</>						_AIR_QDF^K
 
 <#f0f000>:Super Move:</>
-Storm Knives <#bebebe>(1 bar)</>						_QDF_QDF^P
+Blue Sapphire <#bebebe>(1 bar)</>						_QDF_QDF^P
 
 <#f0f000>:Finisher:</>
-Last Light <#bebebe>(3 bars)</>						_QDF_QDF^K
-<#bebebe>rush: a storm of charged knife cuts, then a final cross</>
+The Last Dance <#bebebe>(3 bars)</>						_QDF_QDF^K
+<#bebebe>rush: blades and point-blank shots, a launch, then she empties the pistol</>
 
 <#f0f000>:Modern Controls:</>
 Special button <#bebebe>(keyboard P · pad LT)</>						^W
-Rising Edge						^W
-Ruin Step						_F_+^W
-Spark Slide						_B_+^W
-Storm Knives						_D_+^W
-Last Light						_D_D_+^W
+Curtain Up						^W
+Three Steps Closer						_F_+^W
+Under the Table						_B_+^W
+Blue Sapphire						_D_+^W
+The Last Dance						_D_D_+^W
 
 <#f0f000>:Parry and Rage:</>
 Parry <#bebebe>(just before a hit)</>						^MP_+^MK

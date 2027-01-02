@@ -38,7 +38,7 @@
     "source": "art/lilith/source.webp",
     "sprites": "in-fight sprites drawn frame by frame from the pose sheets in art/lilith/v3/"
   },
-  "rig": "art/rossella/rig-v2.json",
+  "rig": "art/shoshana/rig-v2.json",
   "stats": {
     "life": 940,
     "attack": 100,
@@ -529,7 +529,7 @@
       "reach": [
         5.3,
         -112.0,
-        17.2,
+        29.1,
         -58
       ]
     },

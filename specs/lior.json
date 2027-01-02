@@ -1432,5 +1432,8 @@
         "ticks": 7
       }
     ]
+  },
+  "impact": {
+    "orb": "dawn"
   }
 }

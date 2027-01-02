@@ -16,6 +16,7 @@ The **Controls** screen contains:
 
 | Row | What it does |
 |---|---|
+| Setup and Tutorial | the first-start screen again: what is plugged in, what every key does, and the tutorial |
 | Keyboard | rebind keys for Players 1–4 (Tab = next pair of players) |
 | Controllers | rebind controller buttons for Players 1–4 |
 | Stick + D-pad | **On**: the analog stick and the D-pad both move you, whichever one a direction is bound to. **Off**: only the bound input works (stock engine behaviour) |
@@ -49,7 +50,35 @@ If two actions share a key, both are shown in red. Keyboard and controller bindi
 | Start | Enter | Numpad Enter |
 | Pause Menu | Esc (fixed) | Esc (fixed) |
 
-**Picking a fighter:** Enter picks, and so does any punch or kick key. When one person is choosing (Arcade, Story Tower, Training, Survival), the arrow keys and WASD both move. In Versus on one keyboard, player 1 uses WASD and Enter, and player 2 uses the arrows and Numpad Enter; once player 1 has picked, the main Enter also picks for player 2, for keyboards without a number pad. To fight without a number pad, give player 2 other keys under **Controls → Keyboard**, or use a controller.
+**Picking a fighter:** Enter picks, and so does any punch or kick key. When one person is choosing (Arcade, Story Tower, Training, Survival), the arrow keys and WASD both move.
+
+**Your keyboard:** the letters in this table are the ones on a US keyboard. On other keyboards the game uses the keys in the same place: on a French one, for example, movement is Z Q S D. It finds this out by itself.
+
+### Two people, one computer
+
+In Versus, Co-op and the Brawl Room the game gives each player a device and says so under the fighters:
+
+| Plugged in | Player 1 | Player 2 |
+|---|---|---|
+| Two controllers | first controller | second controller |
+| One controller | the controller | the keyboard (Player 1 keys above) |
+| Keyboard with a number pad | W A S D side | arrows and number pad |
+| Keyboard without a number pad | left half (below) | right half (below) |
+
+**Tab** on the fighter select swaps the two. This is only for that match: your own key settings are put back afterwards. Keys you change in the pause menu during such a match are kept for next time.
+
+| Keyboard without a number pad | Left half | Right half |
+|---|---|---|
+| Move | W A S D | arrow keys |
+| Light / Medium / Heavy Punch | R / T / Y | U / I / O |
+| Light / Medium / Heavy Kick | F / G / H | J / K / L |
+| Throw | V | N |
+| Special (Modern) | B | M |
+| Pick / Pause | F / 1 | Enter |
+
+The game takes a keyboard for one without a number pad until a key on it is pressed for the first time (on the setup screen, or at any time).
+
+**In the pause menu,** Enter chooses the highlighted row. Esc, or Options / Start on a controller, closes the menu.
 
 Players 3 and 4 have no keyboard keys by default and are expected to use controllers.
 
@@ -175,7 +204,7 @@ Training mode shows, over the stage: **inputs** (bottom left, numpad notation: 6
 ## Time Attack and rival intros
 
 - **Time Attack** is in the Extras menu next to Survival: clear the ladder as fast as you can (6 matches by default).
-- **Rival intros**: some pairs have a stare-down before the round (a "RIVAL MATCH" banner, slow zoom and a tremor) about half the time they meet: Lior vs The Satan, Yosef vs The Sitra Achra, AXIS vs Cipher, Israel vs Super Stuntz, Volt vs Bulwark, Nephilim vs Bulwark, Angel of Death vs Lior, General Theodore vs Nephilim, Rossella vs The Satan, Archangel Michael vs The Satan, Archangel Gabriel vs Nephilim, Archangel Raphael vs Angel of Death, Archangel Uriel vs The Sitra Achra, Metatron vs The Satan, Lilith vs Archangel Raphael, Cain vs Yosef, Noah vs Nephilim, Pharaoh Ramses vs Israel, General Titus vs Yosef, King Nimrod vs Noah, Moses vs Pharaoh Ramses, King David vs Goliath, Archangel Michael vs Shemyaza, Archangel Raphael vs Azazel, Archangel Uriel vs Kokabiel, Moses vs Samael, Lilith vs Samael, Nephilim vs Shemyaza, Yosef vs Armilus, King David vs Armilus, Queen Makeda vs General Titus, Queen Makeda vs Pharaoh Ramses.
+- **Rival intros**: some pairs have a stare-down before the round (a "RIVAL MATCH" banner, slow zoom and a tremor) about half the time they meet: Lior vs The Satan, Yosef vs The Sitra Achra, AXIS vs Cipher, Israel vs Super Stuntz, Volt vs Bulwark, Nephilim vs Bulwark, Angel of Death vs Lior, General Theodore vs Nephilim, Shoshana vs The Satan, Archangel Michael vs The Satan, Archangel Gabriel vs Nephilim, Archangel Raphael vs Angel of Death, Archangel Uriel vs The Sitra Achra, Metatron vs The Satan, Lilith vs Archangel Raphael, Cain vs Yosef, Noah vs Nephilim, Pharaoh Ramses vs Israel, General Titus vs Yosef, King Nimrod vs Noah, Moses vs Pharaoh Ramses, King David vs Goliath, Archangel Michael vs Shemyaza, Archangel Raphael vs Azazel, Archangel Uriel vs Kokabiel, Moses vs Samael, Lilith vs Samael, Nephilim vs Shemyaza, Yosef vs Armilus, King David vs Armilus, Queen Makeda vs General Titus, Queen Makeda vs Pharaoh Ramses, Samson vs King Achish, Samson vs Goliath, Samson vs Delilah, King Shaul vs King David, King Shaul vs King Agag, Yehuda Maccabee vs King Antiochus, King Solomon vs Ashmedai, King Solomon vs Queen Makeda, Lot vs King Nimrod, Rossella vs Shoshana, Rossella vs Super Stuntz, and more.
 
 ## Pause menu
 

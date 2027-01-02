@@ -25,7 +25,7 @@ local combo = { hits = 0, dmg = 0, start = 0, best = 0, bestdmg = 0 }
 local hud = {}
 local function init()
 	if hud.ready ~= nil then return hud.ready end
-	local ok, f = pcall(fontNew, 'Open_Sans.def', -1)
+	local ok, f = pcall(fontNew, 'Roboto_Bold.def', -1)
 	local ok2, fb = pcall(fontNew, 'Cinzel_Black.def', -1)
 	if not ok or not f or not ok2 or not fb then hud.ready = false return false end
 	local function txt(font, align)

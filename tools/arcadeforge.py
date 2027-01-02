@@ -13,7 +13,7 @@ STAGES = [
     ("vault", "Gates of Gehenna", "stages/vault.def", "The gates of hell stand open, lava pouring down the cavern walls."),
     ("ledger", "On the Ledger", "stages/ledger.def", "A web of chains and glowing blocks, the whole network awake."),
     ("rooftop", "Event Horizon", "stages/rooftop.def", "On the edge of a black hole, stars falling into the light."),
-    ("mempool", "Mempool Station", "stages/mempool.def", "A QuantumAI subway station, late night on the local track."),
+    ("mempool", "Mempool Station", "stages/mempool.def", "Late night on the local track. A train is coming in, and the wires are loose."),
     ("genesis", "Genesis Eruption", "stages/genesis.def", "A volcano erupts under a lightning storm: the world being made."),
     ("third-heights", "The Temple", "stages/third-heights/third-heights.def", "The Temple courtyard, as the fire on the altar rises like a lion."),
     ("eden", "Garden of Eden", "stages/eden.def", "The Garden of Eden: the tree of life, golden vines and still water."),
@@ -36,6 +36,15 @@ STAGES = [
     ("throne", "Samael's Throne", "stages/throne.def", "A cave of bones and green water, and his chair at the end of it."),
     ("endtimes", "End of Times", "stages/endtimes.def", "The holy city after the last war, the fires still burning."),
     ("sheba", "Land of Sheba", "stages/sheba.def", "The queen's temple above the great dam, incense on every step."),
+    ("bethel", "The Temple and The Calf", "stages/bethel.def", "Jeroboam's temple, and the golden calf in front of its doors."),
+    ("den", "Samson's Den", "stages/den.def", "Two cracked pillars, wheat in sheaves, and a temple on the hill."),
+    ("cush", "Land of Cush", "stages/cush.def", "Temples and steep pyramids on the river, at the end of the day."),
+    ("gath", "Land of Gath", "stages/gath.def", "The fortress of the Philistines, its forges lit under a storm."),
+    ("shaul", "King Shaul's Throne", "stages/shaul.def", "The hall at Givah: his spear by the throne, and a harp beside it."),
+    ("revolt", "Maccabean Revolt", "stages/revolt.def", "The hills of Modiin on fire, and war elephants in the valley below."),
+    ("palace", "King Solomon's Palace", "stages/palace.def", "Six steps, twelve gold lions, and the throne everyone came to see."),
+    ("agag", "Agag's Defeat", "stages/agag.def", "The last day of the war with Amalek, and one chariot leaving early."),
+    ("prayer", "Samson's Last Prayer", "stages/prayer.def", "The house is full. They have stood him between the two pillars."),
 ]
 import os, sys
 from PIL import Image, ImageDraw, ImageFilter, ImageFont

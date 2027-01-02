@@ -39,7 +39,7 @@ vault.FIGHTERS = {
 	{ id = 'lior', name = 'Lior ben Iftah' },
 	{ id = 'israel', name = 'Israel' },
 	{ id = 'stuntz', name = 'Super Stuntz' },
-	{ id = 'rossella', name = 'Rossella', look = true },   -- look: her editions have their own drawings and portrait
+	{ id = 'rossella', name = 'Rossella' },
 	{ id = 'sitra', name = 'The Sitra Achra' },
 	{ id = 'satan', name = 'The Satan' },
 	{ id = 'nephilim', name = 'Nephilim' },
@@ -65,6 +65,19 @@ vault.FIGHTERS = {
 	{ id = 'azazel', name = 'Azazel The Fallen Angel' },
 	{ id = 'armilus', name = 'Armilus' },
 	{ id = 'makeda', name = 'Queen Makeda' },
+	{ id = 'samson', name = 'Samson' },
+	{ id = 'jeroboam', name = 'King Jeroboam' },
+	{ id = 'cush', name = 'King of Cush' },
+	{ id = 'achish', name = 'King Achish' },
+	{ id = 'shaul', name = 'King Shaul' },
+	{ id = 'maccabee', name = 'Yehuda Maccabee' },
+	{ id = 'antiochus', name = 'King Antiochus IV Epiphanes' },
+	{ id = 'solomon', name = 'King Solomon' },
+	{ id = 'ashmedai', name = 'Ashmedai' },
+	{ id = 'agag', name = 'King Agag' },
+	{ id = 'lot', name = 'Lot' },
+	{ id = 'delilah', name = 'Delilah' },
+	{ id = 'shoshana', name = 'Shoshana', look = true },   -- look: her editions have their own drawings and portrait. She was called Rossella up to v0.1.4
 }
 -- look ids match charforge SKINS / EDITION_FX (0 Plain, 1 QuantumAI Edition, 2 Divine Edition, 7 own NFT)
 vault.SKINS = {
@@ -78,7 +91,7 @@ vault.REWARDS = { match = 10, win = 40, perfect = 25, finisher = 25, parry = 2, 
 	chapter = 60, tower = 250, bossrush = 400 }
 
 local function blank()
-	return { credits = 0, owned = {}, equipped = {}, equippedNft = {}, tower = {}, editions = 2,
+	return { credits = 0, owned = {}, equipped = {}, equippedNft = {}, tower = {}, editions = 2, shoshana = true,
 		stats = { matches = 0, wins = 0, perfects = 0, finishers = 0, parries = 0, earned = 0 } }
 end
 vault.state = blank()
@@ -119,6 +132,7 @@ function vault.load()
 				for k, v in pairs(t.stats) do s.stats[k] = tonumber(v) or 0 end
 			end
 			s.editions = t.editions
+			s.shoshana = t.shoshana
 			if not s.editions then
 				-- the colour skins were retired for the two editions: refund what was bought
 				local refund = 0
@@ -134,6 +148,13 @@ function vault.load()
 				end
 				s.editions = 2
 				s.refunded = refund
+				migrated = true
+			end
+			if not s.shoshana then
+				-- up to v0.1.4 Shoshana was called Rossella: what was bought and chosen for her then belongs to both now
+				if s.owned['rossella:2'] then s.owned['shoshana:2'] = true end
+				if s.equipped.shoshana == nil then s.equipped.shoshana, s.equippedNft.shoshana = s.equipped.rossella, s.equippedNft.rossella end
+				s.shoshana = true
 				migrated = true
 			end
 		end
@@ -594,28 +615,28 @@ local function vaultItems(fi)
 	local eq, eqNft = vault.equippedSkin(f.id), vault.state.equippedNft[f.id]
 	local t = {}
 	local function row(r) t[#t + 1] = r end
-	row({ itemname = 'fighter', displayname = '< ' .. f.name .. ' >', vardisplay = '' })
-	row({ itemname = 'skin0', displayname = 'Plain', vardisplay = (eq == 0) and 'Equipped' or 'Owned', skin = 0, cost = 0 })
+	row({ itemname = 'fighter', displayname = 'Fighter', vardisplay = '< ' .. f.name .. ' >' })
+	row({ plain = true, itemname = 'skin0', displayname = 'Plain', vardisplay = (eq == 0) and 'Equipped' or 'Owned', skin = 0, cost = 0 })
 	for _, sk in ipairs(vault.SKINS) do
 		local have = vault.skinAvailable(f.id, sk.id)
 		local status
 		if eq == sk.id and have then status = 'Equipped'
 		elseif have then status = (sk.id == 2 and not vault.owned(f.id, 2)) and 'Holder' or 'Owned'
 		else status = sk.cost .. ' credits' end
-		row({ itemname = 'skin' .. sk.id, displayname = sk.name, vardisplay = status, skin = sk.id, cost = sk.cost })
+		row({ plain = true, itemname = 'skin' .. sk.id, displayname = sk.name, vardisplay = status, skin = sk.id, cost = sk.cost })
 	end
 	if w then
 		for _, n in ipairs(w.imported or {}) do
 			local status = (eq == 7 and eqNft == n.id and n.owned) and 'Equipped' or (n.owned and 'Your NFT' or 'Not in wallet')
 			local label = #n.name > 22 and (n.name:sub(1, 20) .. '...') or n.name
-			row({ itemname = 'nft', displayname = label, vardisplay = status, skin = 7, nft = n, wallet = 'nft', ok = n.owned })
+			row({ plain = true, itemname = 'nft', displayname = label, vardisplay = status, skin = 7, nft = n, wallet = 'nft', ok = n.owned })
 		end
 		local wl
 		if w.busy ~= '' then wl = 'Reading…'
 		elseif w.linked then wl = fmtQAI(w) .. (w.tier and (' · ' .. w.tier.name) or '')
 		elseif w.eth ~= '' then wl = 'Ethereum linked'
 		else wl = 'Link' end
-		row({ itemname = 'wallet', displayname = 'Wallet & NFTs', vardisplay = wl })
+		row({ plain = true, itemname = 'wallet', displayname = 'Wallet & NFTs', vardisplay = wl })
 		if w.linked or w.eth ~= '' then
 			row({ itemname = 'walletrefresh', displayname = 'Refresh Wallet', vardisplay = '' })
 		end
@@ -626,13 +647,7 @@ local function vaultItems(fi)
 	return t
 end
 
-local function message(title, lines)
-	local ti = motif.warning_info.title.TextSpriteData
-	textImgSetText(ti, title)
-	local r = main.f_warning(table.concat(lines, '\\n'), motif.option_info, motif.optionbgdef)
-	textImgSetText(ti, motif.warning_info.title.text or 'WARNING')
-	return r
-end
+local function message(title, lines) return arena.neon.message(title, lines) end
 
 -- the picture of a player's NFT, shown beside its row
 local emblems = {}
@@ -649,7 +664,7 @@ local function drawEmblem(n)
 		emblems[n.sff] = e
 	end
 	if e then
-		animSetPos(e, 246, 44)   -- anims: 320x240 frame centred on the screen
+		animSetPos(e, 222, 50)   -- anims: 320x240 frame centred on the screen
 		animUpdate(e)
 		animDraw(e)
 	end
@@ -676,7 +691,7 @@ local function drawPreview(f, skin)
 		if e == nil then return end   -- still loading: try again on the next frame
 		previews[key] = e
 	end
-	animSetPos(e, 246, 90)   -- anims: 320x240 frame centred on the screen
+	animSetPos(e, 224.5, 44)   -- on the card beside the list (anims: 320x240 frame centred on the screen)
 	animUpdate(e)
 	animDraw(e)
 end
@@ -708,6 +723,16 @@ local function openWallet(frag)
 	vault.wallet(true)
 end
 
+local CARD = { x = 270, y = 41, w = 142, h = 167 }
+-- how the list is set out (arena.lua draws it): on the left, the fighter on a card beside it
+local function page(row)
+	local hints = { { 'ud', 'Navigate' }, { 'ok', row and row.skin and 'Equip or unlock' or 'Select' } }
+	if row and row.itemname == 'fighter' then hints[2] = { 'lr', 'Next fighter' } end
+	hints[#hints + 1] = { 'back', 'Back' }
+	return { neon = { title = 'THE VAULT', sub = vault.state.credits .. ' QAI Credits', x = 14, w = 236, hints = hints,
+		before = function(N) N.tex(row and row.skin == 2 and 'bg_p2' or 'bg_p1', CARD.x, CARD.y, CARD.w, CARD.h) end } }
+end
+
 function vault.screen()
 	vault.load()
 	local fi, item, cursorPosY, moveTxt = 1, 1, 1, 0
@@ -732,16 +757,22 @@ function vault.screen()
 				for i, r in ipairs(t) do if r.itemname == keep then item = i break end end
 			end
 		end
-		textImgSetText(title, string.format('THE VAULT  ·  %d QAI CREDITS', vault.state.credits))
 		local bg = motif.optionbgdef
 		clearColor(bg.bgclearcolor[1], bg.bgclearcolor[2], bg.bgclearcolor[3])
-		main.f_menuCommonDraw(t, item, cursorPosY, moveTxt, motif.option_info, bg, true)
+		main.f_menuCommonDraw(t, item, cursorPosY, moveTxt, motif.option_info, bg, true, page(t[item]))
 		if t[item] and t[item].nft then drawEmblem(t[item].nft)
 		elseif t[item] and t[item].skin then pcall(drawPreview, vault.FIGHTERS[fi], t[item].skin)
-		elseif t[item] and t[item].itemname == 'fighter' then pcall(drawPreview, vault.FIGHTERS[fi], vault.equippedSkin(vault.FIGHTERS[fi].id)) end
-		if t[item] and t[item].skin and vault.BADGES[t[item].skin] then drawBadge(t[item].skin, 8, 226, 1, 1) end
+		else pcall(drawPreview, vault.FIGHTERS[fi], vault.equippedSkin(vault.FIGHTERS[fi].id)) end
+		do      -- the card's name bar and frame, over the picture
+			local N, f = arena.neon, vault.FIGHTERS[fi]
+			local gold = t[item] and t[item].skin == 2
+			N.tex(gold and 'name_p2' or 'name_p1', CARD.x, CARD.y + CARD.h - 17, CARD.w, 17)
+			N.say(f.name:upper(), CARD.x + CARD.w / 2, CARD.y + CARD.h - 5.4, 9.2, { font = 'title', align = 0, c = { 236, 242, 247 }, max = CARD.w - 12 })
+			N.frame(CARD.x, CARD.y, CARD.w, CARD.h, gold and 'p2' or 'p1')
+		end
+		if t[item] and t[item].skin and vault.BADGES[t[item].skin] then drawBadge(t[item].skin, CARD.x + CARD.w / 2, CARD.y + 12, 0, 1) end
 		local wsk = walletTierSkin()
-		if wsk then drawBadge(wsk, (arena.W or 427) - 8, 226, -1, 1) end
+		if wsk then drawBadge(wsk, (arena.W or 427) - 8, 12, -1, 1) end
 		if arena.tick then arena.tick() else arena.drawToast() end
 		refresh()
 		cursorPosY, moveTxt, item = main.f_menuCommonCalc(t, item, cursorPosY, moveTxt, motif.option_info, motif.option_info.cursor)
@@ -799,7 +830,7 @@ function vault.screen()
 						'',
 						'Earn credits by playing:',
 						string.format('  match %d · win +%d · perfect +%d · Finisher KO +%d', vault.REWARDS.match, vault.REWARDS.win, vault.REWARDS.perfect, vault.REWARDS.finisher),
-						string.format('  parry +%d each · Story Tower chapter +%d', vault.REWARDS.parry, vault.REWARDS.chapter),
+						string.format('  parry +%d each · story chapter +%d', vault.REWARDS.parry, vault.REWARDS.chapter),
 					})
 				end
 				t = vaultItems(fi)
@@ -813,11 +844,11 @@ function vault.screen()
 			elseif it.itemname == 'record' then
 				local s = vault.state.stats
 				local cleared = 0
-				for _ in pairs(vault.state.tower) do cleared = cleared + 1 end
+				for k in pairs(vault.state.tower) do if tostring(k):match('^s_') then cleared = cleared + 1 end end
 				message('YOUR RECORD', {
 					string.format('Matches %d  ·  Wins %d  ·  Perfects %d', s.matches, s.wins, s.perfects),
 					string.format('Finisher KOs %d  ·  Parries %d', s.finishers, s.parries),
-					string.format('Story Tower chapters cleared %d / 14%s', math.min(cleared, 14), vault.state.tower.champion and '  ·  TOWER CHAMPION' or ''),
+					string.format('Story chapters cleared %d / %d%s', cleared, vault.CHAPTERS, vault.state.tower.champion and '  ·  TOWER CHAMPION' or ''),
 					(vault.state.bossrush and vault.state.bossrush.best) and string.format('Boss Rush best time %d:%02d  ·  HOST OF HEAVEN',
 						math.floor(vault.state.bossrush.best / 60), vault.state.bossrush.best % 60) or 'Boss Rush not cleared yet',
 					'',
@@ -828,7 +859,7 @@ function vault.screen()
 					'QuantumAI Edition: a blue power-up aura the whole match (free).',
 					string.format('Divine Edition: a gold power-up aura, %d credits per fighter,', vault.SKINS[2].cost),
 					'or free for every fighter with a linked $QAI holder wallet.',
-					'Rossella also has her own look in both editions; Plain keeps the original.',
+					'Shoshana also has her own look in both editions; Plain keeps the original.',
 					'Your own NFTs: import them from "Wallet & NFTs".',
 					'',
 					'QAI Credits are earned by playing and saved on this computer.',
@@ -842,24 +873,29 @@ function vault.screen()
 	fadeInInit(motif[main.group].fadein.FadeData)
 end
 
--- ── Story Tower helpers ──
+-- ── Story helpers (data/arena/tower.lua) ──
 function vault.storyPanel(title, lines)
 	return message(title, lines)
 end
 
-function vault.chapterCleared(n, name)
+vault.CHAPTERS = 37          -- data/arena/story.lua
+-- progress is kept by the chapter's own id ('s_field' ...), so chapters can be added in between later without moving anybody
+-- back ('ch1' ... was the first Story Tower)
+function vault.chapterCleared(n, name, id)
+	n = '_' .. tostring(id or n)
 	vault.load()
-	if not vault.state.tower['ch' .. n] then
-		vault.state.tower['ch' .. n] = true
-		vault.award(vault.REWARDS.chapter, 'Story Tower: ' .. name)
+	if not vault.state.tower['s' .. n] then
+		vault.state.tower['s' .. n] = true
+		vault.award(vault.REWARDS.chapter, 'Story: ' .. name)
 	end
 end
 
 function vault.towerConquered()
 	vault.load()
-	if not vault.state.tower.champion then
+	if not vault.state.tower.told then
+		vault.state.tower.told = true
 		vault.state.tower.champion = true
-		vault.award(vault.REWARDS.tower, 'Story Tower conquered')
+		vault.award(vault.REWARDS.tower, 'The whole story told')
 	end
 end
 
